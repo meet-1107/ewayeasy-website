@@ -9,9 +9,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
+// data-clarity-mask: session recordings never show what is typed here (e-mail, OTP, API password, invoice data).
 export default function WebAppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${appFont.variable} font-app`}>
+    <div className={`${appFont.variable} font-app`} data-clarity-mask="True">
       <AppProviders>
         <AuthenticatedLayout>{children}</AuthenticatedLayout>
       </AppProviders>

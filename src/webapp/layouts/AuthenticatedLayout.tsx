@@ -7,6 +7,8 @@ import { useAuth } from '../auth';
 import { useStore } from '../store';
 import AppSidebar from '../components/AppSidebar';
 import AppHeader from '../components/AppHeader';
+import OnboardingBanner from '../components/OnboardingBanner';
+import SupportChat from '../components/SupportChat';
 import { PrimaryButton, SecondaryButton } from '../components/Buttons';
 import { FormCheckbox } from '../components/FormInput';
 import { consentKey, LEGAL_VERSION, PENDING_CONSENT_KEY, pendingConsentFor, PRIVACY_URL, TERMS_URL } from '../shared/legal';
@@ -149,7 +151,8 @@ function Chrome({ children }: { children: ReactNode }) {
         <AppSidebar onClose={() => setDrawer(false)} />
       </aside>
       <AppHeader onMenu={toggle} />
-      <main id="app-main" className="mx-auto w-full max-w-[1400px] px-3 py-4 sm:px-5 lg:px-6 lg:py-5">{children}</main>
+      <main id="app-main" className="mx-auto w-full max-w-[1400px] px-3 py-4 sm:px-5 lg:px-6 lg:py-5"><OnboardingBanner />{children}</main>
+      <SupportChat />
     </div>
   );
 }

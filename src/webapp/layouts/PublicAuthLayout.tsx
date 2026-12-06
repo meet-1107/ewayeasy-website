@@ -10,44 +10,16 @@ const FEATURES: { icon: IconName; title: string }[] = [
   { icon: 'shield', title: 'Secure login' },
 ];
 
-/** A laptop showing the app's dashboard layout, drawn in HTML/CSS (illustration only: no figures). */
+/** A laptop showing the real web app dashboard (screenshot of the sample account, public/images/app). */
 function LaptopVisual() {
-  const bar = 'rounded-full bg-[#DDE7E2]';
   return (
-    <div className="relative mx-auto w-full max-w-[520px]" aria-hidden>
+    <div className="relative mx-auto w-full max-w-[520px]">
       <div className="rounded-t-2xl border-[10px] border-b-0 border-[#1E2A26] bg-[#1E2A26] shadow-2xl">
-        <div className="flex aspect-[16/10] overflow-hidden rounded-t-md bg-ew-bg">
-          <div className="flex w-[22%] flex-col gap-1.5 bg-ew-primary p-2">
-            <div className="mb-1 flex items-center gap-1"><LogoMark className="h-4 w-4" /><span className="h-1.5 w-8 rounded-full bg-white/70" /></div>
-            <span className="h-3 rounded bg-ew-gold" />
-            {[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className="h-2 rounded bg-white/20" />)}
-          </div>
-          <div className="flex flex-1 flex-col gap-2 p-2.5">
-            <div className="flex items-center justify-between"><span className="text-[9px] font-bold text-ink">Dashboard</span><span className={`h-2 w-16 ${bar}`} /></div>
-            <div className="grid grid-cols-4 gap-1.5">
-              {['bg-ew-primary', 'bg-ew-gold', 'bg-ew-primary', 'bg-ew-gold'].map((c, i) => (
-                <div key={i} className="flex items-center gap-1 rounded-md bg-white p-1.5 shadow-sm"><span className={`h-3.5 w-3.5 shrink-0 rounded-full ${c}`} /><span className="grid flex-1 gap-0.5"><span className={`h-1.5 ${bar}`} /><span className={`h-1 w-2/3 ${bar}`} /></span></div>
-              ))}
-            </div>
-            <div className="flex items-center gap-2 rounded-md bg-gradient-to-r from-ew-primary to-ew-secondary p-2">
-              <Icon name="zap" className="h-3 w-3 text-ew-gold" />
-              <span className="text-[8px] font-bold text-white">Generate E-Way Bill</span>
-              <span className="ml-auto h-3 w-12 rounded bg-ew-gold" />
-            </div>
-            <div className="grid flex-1 grid-cols-2 gap-1.5">
-              <div className="rounded-md bg-white p-1.5 shadow-sm">
-                <span className="text-[7px] font-bold text-ink">Recent Activity</span>
-                {[0, 1, 2].map((i) => <div key={i} className="mt-1 flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-ew-secondary" /><span className={`h-1.5 flex-1 ${bar}`} /></div>)}
-              </div>
-              <div className="rounded-md bg-white p-1.5 shadow-sm">
-                <span className="text-[7px] font-bold text-ink">Quick Actions</span>
-                <div className="mt-1 grid grid-cols-3 gap-1">{[0, 1, 2].map((i) => <span key={i} className="h-5 rounded border border-ew-line bg-ew-bg" />)}</div>
-              </div>
-            </div>
-          </div>
+        <div className="aspect-[16/10] overflow-hidden rounded-t-md bg-ew-bg">
+          <img src="/images/app/dashboard-desktop.webp" width={1440} height={900} alt="E-Way Easy web app dashboard with invoices, e-way bills and wallet" className="h-full w-full object-cover object-left-top" loading="eager" decoding="async" />
         </div>
       </div>
-      <div className="relative mx-[-6%] h-3 rounded-b-xl bg-gradient-to-b from-[#C9D1CE] to-[#9AA6A1]"><span className="absolute left-1/2 top-0 h-1.5 w-20 -translate-x-1/2 rounded-b-md bg-[#87938E]" /></div>
+      <div className="relative mx-[-6%] h-3 rounded-b-xl bg-gradient-to-b from-[#C9D1CE] to-[#9AA6A1]" aria-hidden><span className="absolute left-1/2 top-0 h-1.5 w-20 -translate-x-1/2 rounded-b-md bg-[#87938E]" /></div>
     </div>
   );
 }

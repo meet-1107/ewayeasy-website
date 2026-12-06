@@ -10,6 +10,9 @@ import { PENDING_CONSENT_KEY, PRIVACY_URL, TERMS_URL, pendingConsent } from './s
 import { PrimaryButton, SecondaryButton } from './components/Buttons';
 import { FormCheckbox, FormInput } from './components/FormInput';
 import { GoogleIcon, Icon, PasswordToggle, Spinner } from './ui';
+import { rememberSrc, trackSignInStart, trackSignInSuccess } from '@/lib/signin';
+import { OFFER_TEXT } from '@/lib/offer';
+import { withImport } from '@/lib/invoice-handoff';
 
 export type AuthMode = 'sign-in' | 'register' | 'forgot';
 /** choice: Google + the e-mail options; otp: passwordless e-mail code; password: e-mail + password. */
@@ -38,7 +41,9 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
   const auth = useAuth();
   const router = useRouter();
   const params = useSearchParams();
-  const next = safeNext(params.get('next'));
+  // ?import=draft (from the free invoice generator): the create page opens the saved draft after sign-in.
+  const importingDraft = params.get('import') === 'draft';
+  const next = withImport(safeNext(params.get('next')), importingDraft);
   const nextQuery = params.get('next') ? `?next=${encodeURIComponent(next)}` : '';
   const [method, setMethod] = useState<Method>(mode === 'forgot' ? 'password' : 'choice');
   const [otpAvailable, setOtpAvailable] = useState(true);
@@ -57,6 +62,11 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
   const AGREE_FIRST = 'Tick the box to agree to the Terms & Conditions and Privacy Policy.';
 
   useEffect(() => {
+    rememberSrc(params.get('src'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     setRemember(read(REMEMBER_KEY) !== '0');
     if (sessionStorage.getItem(OTP_OFF_KEY) === '1') setOtpAvailable(false);
   }, []);
@@ -69,7 +79,10 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
   const rememberConsent = (forEmail = '') => write(PENDING_CONSENT_KEY, pendingConsent(forEmail));
 
   useEffect(() => {
-    if (!auth.isLoading && auth.signedIn) router.replace(next);
+    if (!auth.isLoading && auth.signedIn) {
+      trackSignInSuccess();
+      router.replace(next);
+    }
   }, [auth.isLoading, auth.signedIn, next, router]);
 
   useEffect(() => {
@@ -110,6 +123,7 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
       rememberConsent();
     }
     write(REMEMBER_KEY, remember ? '1' : '0');
+    trackSignInStart('google');
     setGoogleBusy(true);
     setMessage(null);
     try {
@@ -125,6 +139,7 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
   const sendLoginCode = (resend = false) => run(async () => {
     if (!validEmail()) return warn('Enter a valid email address.');
     if (needsConsent && !agreed) return warn(AGREE_FIRST);
+    if (!resend) trackSignInStart('email_otp');
     try {
       const wait = await auth.sendLoginCode(email);
       setResendIn(wait || 60);
@@ -152,6 +167,7 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
     if (!validEmail()) return warn('Enter a valid email address.');
     if (password.length < 8 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) return warn('Use at least 8 characters with letters and numbers.');
     if (!agreed) return warn(AGREE_FIRST);
+    if (!resend) trackSignInStart('password_register');
     const cooldown = await auth.sendRegistrationCode(email);
     setResendIn(cooldown);
     setCodeSent(true);
@@ -173,6 +189,7 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
         if (!validEmail()) return warn('Enter the email address for your account.');
         if (!password) return warn('Enter your password.');
         write(REMEMBER_KEY, remember ? '1' : '0');
+        trackSignInStart('password');
         await auth.signIn(email, password, remember);
       });
     }
@@ -203,7 +220,13 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
           <span className="text-2xl font-extrabold tracking-tight text-ew-primary">E-Way <span className="text-ew-gold">Easy</span></span>
         </span>
         <p className="mt-3 text-[15px] text-ink-soft">{heading}</p>
+        {mode !== 'forgot' ? <p className="mt-1.5 text-xs text-ink-faint">{OFFER_TEXT.invoices} · {OFFER_TEXT.perBill} · {OFFER_TEXT.noMobile}</p> : null}
       </div>
+      {importingDraft && mode !== 'forgot' ? (
+        <p role="status" className="mt-4 rounded-xl bg-ew-mint px-3.5 py-2.5 text-center text-sm text-ew-primary">
+          Your invoice draft is saved in this browser. Sign in and it opens in the editor, ready for the e-way bill.
+        </p>
+      ) : null}
 
       {!auth.isLoading && auth.signedIn ? (
         <div className="flex items-center justify-center gap-3 py-10 text-ink-soft"><Spinner /> Opening your dashboard…</div>

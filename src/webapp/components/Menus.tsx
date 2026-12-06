@@ -120,7 +120,10 @@ export function UserProfileMenu() {
   );
 }
 
-/** Business + GSTIN of the selected registration; a list to switch when there are several. */
+/**
+ * Business + GSTIN of the selected registration. Always opens a menu: switch between several
+ * registrations, add the GSTIN when none is set yet, or edit the business details.
+ */
 export function GstinSwitcher({ className = '' }: { className?: string }) {
   const store = useStore();
   const [open, setOpen] = useState(false);
@@ -131,40 +134,61 @@ export function GstinSwitcher({ className = '' }: { className?: string }) {
   if (!business) return null;
   const registrations = business.gstRegistrations?.length ? business.gstRegistrations : business.gstin ? [{ gstin: business.gstin, displayName: business.name, state: business.state, isDefault: true }] : [];
   const firm = firmFor(business, store.activeGstin);
-  const many = registrations.length > 1;
+  const noGstin = registrations.length === 0;
   return (
     <div className={`relative min-w-0 ${className}`} ref={ref}>
       <button
-        className={`flex w-full min-w-0 items-center gap-2 rounded-xl border border-ew-line bg-white px-3 py-1.5 text-left ${many ? 'hover:border-ew-secondary' : 'cursor-default'}`}
-        onClick={() => many && setOpen(!open)}
-        aria-haspopup={many ? 'listbox' : undefined}
-        aria-expanded={many ? open : undefined}
-        aria-label={`Business ${firm.name}, GSTIN ${store.activeGstin || 'not added'}${many ? '. Switch GST registration' : ''}`}
+        className="flex w-full min-w-0 items-center gap-2 rounded-xl border border-ew-line bg-white px-3 py-1.5 text-left hover:border-ew-secondary"
+        onClick={() => setOpen(!open)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Business ${firm.name}, GSTIN ${store.activeGstin || 'not added'}. Open business menu`}
       >
         <Icon name="building" className="h-4 w-4 shrink-0 text-ew-primary" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold text-ink">{firm.name || 'Your business'}</span>
-          <span className="block truncate text-[11px] tracking-wide text-ink-faint">{store.activeGstin || 'GSTIN not added'}</span>
+          {noGstin ? (
+            <span className="block truncate text-[11px] font-semibold tracking-wide text-ew-secondary">+ Add GSTIN</span>
+          ) : (
+            <span className="block truncate text-[11px] tracking-wide text-ink-faint">{store.activeGstin || 'Choose GSTIN'}</span>
+          )}
         </span>
-        {many ? <Icon name="chevronDown" className="h-4 w-4 shrink-0 text-ink-faint" /> : null}
+        <Icon name="chevronDown" className="h-4 w-4 shrink-0 text-ink-faint" />
       </button>
       {open ? (
-        <ul className="absolute left-0 top-full z-50 mt-1 w-[min(92vw,360px)] rounded-2xl border border-ew-line bg-white p-1.5 shadow-lift" role="listbox">
-          {registrations.map((registration) => {
-            const selected = registration.gstin.toUpperCase() === store.activeGstin.toUpperCase();
-            return (
-              <li key={registration.gstin}>
-                <button role="option" aria-selected={selected} onClick={() => { void store.setActiveGstin(registration.gstin); setOpen(false); }} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-ew-bg ${selected ? 'bg-ew-mint' : ''}`}>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink">{firmFor(business, registration.gstin).name}</span>
-                    <span className="block text-xs text-ink-faint">{registration.gstin} · {registration.state || 'State not set'}</span>
-                  </span>
-                  {selected ? <Icon name="check" className="h-4 w-4 text-ew-primary" /> : null}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="absolute left-0 top-full z-50 mt-1 w-[min(92vw,360px)] rounded-2xl border border-ew-line bg-white p-1.5 shadow-lift" role="menu">
+          {noGstin ? (
+            <div className="px-3 py-2.5">
+              <p className="text-sm font-semibold text-ink">No GSTIN added</p>
+              <p className="mt-0.5 text-xs text-ink-soft">Invoices work without it. E-way bills need your GSTIN and the portal API login.</p>
+            </div>
+          ) : (
+            <ul role="listbox" aria-label="GST registrations">
+              {registrations.map((registration) => {
+                const selected = registration.gstin.toUpperCase() === store.activeGstin.toUpperCase();
+                return (
+                  <li key={registration.gstin}>
+                    <button role="option" aria-selected={selected} onClick={() => { void store.setActiveGstin(registration.gstin); setOpen(false); }} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-ew-bg ${selected ? 'bg-ew-mint' : ''}`}>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold text-ink">{firmFor(business, registration.gstin).name}</span>
+                        <span className="block text-xs text-ink-faint">{registration.gstin} · {registration.state || 'State not set'}</span>
+                      </span>
+                      {selected ? <Icon name="check" className="h-4 w-4 text-ew-primary" /> : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div className="mt-1 border-t border-ew-line pt-1">
+            {noGstin ? (
+              <Link href="/app/setup?addGstin=1" onClick={close} role="menuitem" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-ew-primary hover:bg-ew-bg"><Icon name="plus" className="h-4 w-4" />Add GSTIN</Link>
+            ) : (
+              <Link href="/app/api-login" onClick={close} role="menuitem" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink hover:bg-ew-bg"><Icon name="key" className="h-4 w-4" />E-way bill API login</Link>
+            )}
+            <Link href="/app/setup" onClick={close} role="menuitem" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink hover:bg-ew-bg"><Icon name="building" className="h-4 w-4" />Edit business details</Link>
+          </div>
+        </div>
       ) : null}
     </div>
   );

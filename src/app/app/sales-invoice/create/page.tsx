@@ -12,6 +12,8 @@ export default function CreateInvoicePage() {
   const params = useSearchParams();
   const id = params.get('id');
   const from = params.get('from') === 'ewb' ? 'ewb' : null;
+  // ?import=draft: open the invoice drafted on the public invoice generator before sign-in.
+  const importDraft = !id && params.get('import') === 'draft';
   return (
     <div>
       <PageHeader
@@ -24,7 +26,7 @@ export default function CreateInvoicePage() {
         </>}
       />
       {/* Remount per invoice, so New Invoice from an edit starts clean. */}
-      <InvoiceEditor key={id ?? 'new'} invoiceId={id} mode="page" returnTo={from} />
+      <InvoiceEditor key={id ?? (importDraft ? 'import' : 'new')} invoiceId={id} mode="page" returnTo={from} importDraft={importDraft} />
     </div>
   );
 }

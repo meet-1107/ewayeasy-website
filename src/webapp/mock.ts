@@ -139,6 +139,8 @@ let notices: Notice[] = [
   { id: 'n2', at: day(8), kind: 'credits', title: '100 credits added', body: 'Your UPI payment was confirmed.', route: 'wallet', read: true },
 ];
 
+let supportMessages: import('./api').SupportMessage[] = [];
+let cewbs: import('./api').CewbRecord[] = [];
 let credentials: EwbCredential[] = [{ gstin: SELLER.gstin, username: 'SAMPLE@2020_API_ABC', updatedAt: day(29), status: 'verified', verifiedAt: day(29) }];
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -299,6 +301,20 @@ export async function mockRequest(path: string, init: RequestInit2): Promise<unk
         return { credential, checked: true, message: 'Verified.' };
       }
       return { credentials, required: true, canStore: true, provider: 'live' };
+    case '/ewb-consolidated':
+      if (init.method === 'POST' || body.ewbIds) {
+        const ids = (body.ewbIds as string[] | undefined) ?? [];
+        const numbers = [...allEwbs().filter((item) => ids.includes(item.id)).map((item) => item.ewbNumber), ...((body.otherEwbNumbers as string[] | undefined) ?? [])];
+        const cewb = { id: `cewb_${Date.now()}`, cewbNumber: String(Date.now()).slice(-10), provider: 'sample', ewbIds: ids, ewbNumbers: numbers, gstin: String(body.gstin ?? ''), vehicleNumber: String(body.vehicleNumber ?? ''), fromPlace: String(body.fromPlace ?? ''), fromState: String(body.fromState ?? ''), transMode: String(body.transMode ?? 'Road'), generatedAt: new Date().toISOString() };
+        cewbs = [cewb, ...cewbs];
+        return { cewb, balance: wallet.balance };
+      }
+      return { cewbs };
+    case '/support':
+      return { messages: supportMessages, status: supportMessages.length ? 'open' : null, unread: 0, topics: [{ value: 'ewb_login', label: 'API login' }, { value: 'payment', label: 'Payment' }, { value: 'credits', label: 'Credits' }, { value: 'ewb_generate', label: 'E-way bill' }, { value: 'other', label: 'Other' }] };
+    case '/support/messages':
+      supportMessages = [...supportMessages, { id: 'm' + Date.now(), at: new Date().toISOString(), from: 'user', text: String(body.text) }, { id: 'b' + Date.now(), at: new Date().toISOString(), from: 'bot', text: 'Thanks! Our team will reply here soon.' }];
+      return { messages: supportMessages, status: 'open', unread: 0, topics: [] };
     case '/notifications':
       return { notices, unread: notices.filter((item) => !item.read).length };
     case '/notifications/read':

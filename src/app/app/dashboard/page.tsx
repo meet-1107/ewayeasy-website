@@ -63,15 +63,18 @@ export default function DashboardPage() {
 
   const lastActivity = activity[0]?.at;
   const latestEwb = ewbs[0];
-  const verified = store.credentials?.some((item) => item.gstin.toUpperCase() === store.activeGstin.toUpperCase() && item.status === 'verified');
-  const showApiBanner = Boolean(store.activeGstin && store.credentials && !verified && store.config?.ewbCredentialsRequired !== false);
+  // Missing or refused login: the setup checklist (OnboardingBanner) on every page asks for it.
+  // Here only a saved login that the portal has not checked yet.
+  const credential = store.credentials?.find((item) => item.gstin.toUpperCase() === store.activeGstin.toUpperCase());
+  const verified = credential?.status === 'verified';
+  const showApiBanner = Boolean(store.activeGstin && credential && credential.status !== 'verified' && credential.status !== 'refused' && store.config?.ewbCredentialsRequired !== false);
   const welcomeCredits = store.wallet?.welcomeCredits;
 
   return (
     <div className="grid gap-4 lg:gap-5">
       {showApiBanner ? (
-        <Notice tone="warning" title="One-time setup: e-way bill API login" action={<PrimaryButton href="/app/api-login" icon="key">Set up API login</PrimaryButton>}>
-          To generate e-way bills for {store.activeGstin}, save the API username and password you create on the e-way bill portal.{welcomeCredits ? ` You get ${plural(welcomeCredits, 'free credit')} once the portal accepts it.` : ''}
+        <Notice tone="warning" title="API login saved, not verified yet" action={<PrimaryButton href={`/app/api-login?gstin=${store.activeGstin}`} icon="key">Check API login</PrimaryButton>}>
+          Your login for {store.activeGstin} is saved and will be checked by the portal on your first e-way bill, or check it now.{welcomeCredits ? ` You get ${plural(welcomeCredits, 'free credit')} once the portal accepts it.` : ''}
         </Notice>
       ) : null}
       {store.online === false ? <Notice tone="info" title="You're offline">Showing the data saved in this browser. E-way bill generation needs a connection.</Notice> : null}

@@ -26,6 +26,8 @@ export default function EwbHistoryPage() {
     <div>
       <PageHeader icon="history" title="E-Way Bills" subtitle={store.ewbsFetchedAt ? `Updated ${relativeTime(store.ewbsFetchedAt)}` : 'Bills generated from the web and the mobile app.'} actions={<>
         <SecondaryButton icon="refresh" loading={refreshing} onClick={() => void refresh()}>Refresh</SecondaryButton>
+        <SecondaryButton href="/app/eway-bill/bulk" icon="listChecks">Bulk</SecondaryButton>
+        <SecondaryButton href="/app/eway-bill/consolidate" icon="layers">Consolidate</SecondaryButton>
         <GoldButton href="/app/eway-bill/generate" icon="zap">Generate</GoldButton>
       </>} />
       <div className="relative mb-4 w-full sm:w-80">

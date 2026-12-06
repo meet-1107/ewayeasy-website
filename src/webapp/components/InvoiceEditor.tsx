@@ -38,6 +38,8 @@ import {
   type Product,
 } from '../shared/domain';
 import { invoiceHtml, invoicePdfLabel } from '../shared/documents';
+import { clearHandoff, readHandoff } from '@/lib/invoice-handoff';
+import { applyHandoff } from '../handoff';
 import { useStore } from '../store';
 import { useGstinVerify } from '../useGstinVerify';
 import { Icon, Notice, Pill } from '../ui';
@@ -72,7 +74,7 @@ const isBlank = (line: InvoiceLine) => !line.description.trim() && !line.taxable
 const CELL = 'h-10 w-full rounded-lg border bg-white px-2 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2';
 const cellCls = (bad?: boolean) => `${CELL} ${bad ? 'border-red-500 focus:ring-red-500/20' : 'border-ew-line focus:border-ew-secondary focus:ring-ew-secondary/20'}`;
 
-export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSaved }: { invoiceId?: string | null; mode?: 'page' | 'ewb'; returnTo?: 'ewb' | null; onSaved?: (invoice: Invoice) => void }) {
+export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSaved, importDraft = false }: { invoiceId?: string | null; mode?: 'page' | 'ewb'; returnTo?: 'ewb' | null; onSaved?: (invoice: Invoice) => void; importDraft?: boolean }) {
   const store = useStore();
   const router = useRouter();
   const dialog = useDialog();
@@ -87,6 +89,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
   const [showShipTo, setShowShipTo] = useState(false);
   const [rateText, setRateText] = useState<Record<string, string>>({});
   const [previewing, setPreviewing] = useState(false);
+  const [importedNote, setImportedNote] = useState(false);
   const loaded = useRef(false);
   const numberTyped = useRef(false);
   const keptPdfNumber = useRef('');
@@ -113,8 +116,20 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
       return;
     }
     loaded.current = true;
-    setInvoice(draftForBusiness(business, store.activeGstin, store.invoices, undefined, store.ewbs, today()));
-  }, [business, invoiceId, store.activeGstin, store.ewbs, store.invoices, store.isHydrated, store.lastSyncAt]);
+    const draft = draftForBusiness(business, store.activeGstin, store.invoices, undefined, store.ewbs, today());
+    // ?import=draft: the invoice drafted on the free invoice generator before signing in (used once, then removed).
+    const handoff = importDraft ? readHandoff() : null;
+    if (handoff) {
+      clearHandoff();
+      const imported = applyHandoff(draft, handoff);
+      setInvoice(imported);
+      setImportedNote(true);
+      setDirty(true);
+      setShowShipTo(hasShipTo(imported));
+      return;
+    }
+    setInvoice(draft);
+  }, [business, invoiceId, importDraft, store.activeGstin, store.ewbs, store.invoices, store.isHydrated, store.lastSyncAt]);
 
   // A new invoice opened before the earlier invoices synced has no number yet: fill it once they arrive (app rule).
   useEffect(() => {
@@ -437,6 +452,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
   return (
     <div className={`grid items-start gap-5 ${mode === 'page' ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,430px)]' : '2xl:grid-cols-[minmax(0,1fr)_minmax(0,440px)]'}`}>
       <section className="grid min-w-0 gap-5 rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-6">
+        {importedNote ? <Notice tone="success" title="Your invoice from the free invoice generator is here">Buyer, items, transport and notes were copied in. The seller and invoice number are your business&apos;s own. Check it, save it, then generate the e-way bill.</Notice> : null}
         {invoice.extraction && !invoice.extraction.confirmed ? <Notice tone="warning" title="Check the values read from your PDF">From {invoice.sourceFileName ?? 'your PDF'}. Nothing is used until you review it.</Notice> : null}
 
         <Block n={1} title="Invoice details">

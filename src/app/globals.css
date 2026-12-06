@@ -98,3 +98,13 @@ body { @apply bg-cream text-ink antialiased; }
 }
 .guide-attention { animation: guide-glow 1.2s ease-in-out 3; }
 @media (prefers-reduced-motion: reduce) { .guide-attention { animation: none; } }
+
+/* Web app: the API login guide's step caption slides in with each frame; the form glows on the last step. */
+@keyframes guide-caption { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.guide-caption { animation: guide-caption .35s ease-out; }
+@keyframes field-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(14, 118, 85, 0); }
+  50% { box-shadow: 0 0 0 5px rgba(14, 118, 85, 0.30); }
+}
+.field-glow { animation: field-glow 1.4s ease-in-out infinite; border-radius: 1rem; }
+@media (prefers-reduced-motion: reduce) { .guide-caption, .field-glow { animation: none; } }

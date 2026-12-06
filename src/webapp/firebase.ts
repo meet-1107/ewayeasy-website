@@ -11,6 +11,7 @@ import {
   onAuthStateChanged,
   sendPasswordResetEmail,
   setPersistence,
+  signInWithCredential,
   signInWithCustomToken,
   signInWithEmailAndPassword,
   signInWithPopup,
@@ -49,6 +50,18 @@ export async function signInWithToken(token: string) {
   if (firebaseAuth) await signInWithCustomToken(firebaseAuth, token);
 }
 
+/**
+ * Google One Tap on the public pages (src/components/GoogleOneTap.tsx): Google Identity Services
+ * returns an ID token for the OAuth Web client, which Firebase accepts as a Google credential.
+ * Same account as "Continue with Google". Kept on this browser (local persistence).
+ */
+export async function signInWithGoogleIdToken(idToken: string) {
+  authClient();
+  if (!firebaseAuth) return;
+  await setPersistence(firebaseAuth, browserLocalPersistence);
+  await signInWithCredential(firebaseAuth, GoogleAuthProvider.credential(idToken));
+}
+
 /** Created on first use in the browser (never during the static export). */
 export function authClient(): AuthClient {
   if (client) return client;
@@ -73,7 +86,11 @@ export function authClient(): AuthClient {
     },
     async signInWithGoogle() {
       try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
+        // select_account: Google always shows the account chooser (every signed-in Google account),
+        // instead of silently reusing the last one.
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        await signInWithPopup(auth, provider);
         return true;
       } catch (error) {
         const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : null;

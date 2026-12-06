@@ -64,6 +64,8 @@ import {
   QrCode,
   Ban,
   Route,
+  Layers,
+  ListChecks,
 } from 'lucide-react';
 import type { WalletPricing } from './api';
 
@@ -131,6 +133,8 @@ const ICONS = {
   qr: QrCode,
   ban: Ban,
   route: Route,
+  layers: Layers,
+  listChecks: ListChecks,
 } as const;
 export type IconName = keyof typeof ICONS;
 

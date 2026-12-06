@@ -177,7 +177,8 @@ export default function ApiLoginPage() {
 
   return (
     <div>
-      <PageHeader icon="key" title="E-way bill API login" subtitle="To generate e-way bills, this one-time setup is required" />
+      <PageHeader icon="key" title="E-way bill API login" subtitle="To generate e-way bills, this one-time setup is required" actions={first || !saved.length ? <SecondaryButton href="/app/dashboard" iconRight="arrowRight">Skip for now</SecondaryButton> : undefined} />
+      {first || !saved.length ? <p className="-mt-3 mb-4 text-sm text-ink-soft">You can skip this and make invoices now. E-way bills need this login: add it any time from the dashboard checklist or Settings.</p> : null}
       <div className="grid gap-3">
         {meta?.provider === 'none' ? <Notice tone="warning" title="E-way bill generation is not switched on yet">The server has no e-way bill provider connected. Your saved login is kept and is checked automatically once it is switched on.</Notice> : null}
         {meta && meta.provider !== 'none' && !meta.required ? <Notice title="Not needed right now">The server is using the sandbox provider, which does not need a portal login.</Notice> : null}
@@ -196,8 +197,10 @@ export default function ApiLoginPage() {
             <FormSelect label="GSTIN" name="gstin" value={gstin} onChange={(event) => { setGstin(event.target.value); setResult(null); }} options={options} required />
             {gstin === 'new' ? <FormInput label="New GSTIN" name="newGstin" required value={newGstin} onChange={(event) => setNewGstin(event.target.value.toUpperCase().replace(/\s/g, ''))} maxLength={15} placeholder="15-character GSTIN" /> : null}
             {current ? <p className="-mt-2 text-xs text-ink-soft">Saved login: {current.username} · {current.status === 'verified' ? `verified ${formatDate(current.verifiedAt ?? current.updatedAt)}` : current.status === 'refused' ? 'refused by the portal (error 108)' : current.status === 'unchecked' ? 'saved, not verified yet' : `saved ${formatDate(current.updatedAt)}`}</p> : null}
+            <div className={frame === FRAMES.length - 1 && !busy ? 'field-glow grid gap-4' : 'grid gap-4'}>
             <FormInput label="API username" name="username" required autoComplete="off" autoCapitalize="none" spellCheck={false} value={username} onChange={(event) => setUsername(event.target.value)} placeholder="e.g. ABC@2020_API_XYZ" hint={usernameHint(username)} />
             <FormInput label="API password" name="password" required type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} hint={passwordHint(password)} right={<PasswordToggle shown={showPassword} onToggle={() => setShowPassword(!showPassword)} />} />
+            </div>
             {busy ? <p className="rounded-xl bg-ew-bg px-4 py-3 text-sm text-ink-soft">Checking with the e-way bill portal… this can take up to a minute.</p> : null}
             {result ? (
               <div className={`rounded-xl border p-4 ${result.tone === 'success' ? 'border-ew-mint-strong bg-ew-mint' : result.tone === 'warning' ? 'border-amber-200 bg-amber-50' : 'border-red-200 bg-red-50'}`} role="alert">
@@ -208,7 +211,7 @@ export default function ApiLoginPage() {
             ) : null}
             <div className="flex flex-wrap gap-3">
               <GoldButton type="submit" size="lg" icon="lock" loading={busy}>Save and verify</GoldButton>
-              {first ? <SecondaryButton href="/app/dashboard" size="lg">Skip for now</SecondaryButton> : null}
+              {first || !saved.length ? <SecondaryButton href="/app/dashboard" size="lg">Skip for now</SecondaryButton> : null}
             </div>
             <p className="text-xs text-ink-faint">Your API password goes only to our server, is stored encrypted and is used only to file the e-way bills you ask for.</p>
           </form>
@@ -245,6 +248,15 @@ export default function ApiLoginPage() {
             <p className="mt-1 text-sm text-ink-soft">One-time setup for each GSTIN, about 5 minutes. The API login is different from your normal portal login.</p>
           </div>
           <GuidePlayer frame={frame} setFrame={setFrame} playing={playing} setPlaying={setPlaying} />
+          <div key={`caption-${frame}`} className="guide-caption rounded-xl border border-ew-mint-strong bg-ew-mint p-4" aria-live="polite">
+            {frame === 0 ? (
+              <><p className="text-xs font-bold uppercase tracking-wide text-ew-secondary">Watch · 7 simple steps</p><p className="mt-1 text-base font-bold text-ink">Create a special API login on the e-way bill portal, then paste it here</p></>
+            ) : frame === FRAMES.length - 1 ? (
+              <><p className="text-xs font-bold uppercase tracking-wide text-ew-gold-dark">Last step</p><p className="mt-1 text-base font-bold text-ink">Enter the API username &amp; password in the form and click Save and verify</p></>
+            ) : (
+              <><p className="text-xs font-bold uppercase tracking-wide text-ew-secondary">Step {frame} of {WORKFLOW.length}</p><p className="mt-1 text-base font-bold text-ink">{WORKFLOW[frame - 1]!.title}</p><p className="mt-0.5 text-sm text-ink-soft">{WORKFLOW[frame - 1]!.text}</p></>
+            )}
+          </div>
           <ol className="grid gap-1">
             {WORKFLOW.map((step, index) => (
               <li key={step.title}>

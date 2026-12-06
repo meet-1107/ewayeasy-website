@@ -1,5 +1,5 @@
 'use client';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAuth } from '@/webapp/auth';
 import { useStore } from '@/webapp/store';
@@ -10,6 +10,8 @@ import { ProgressStepper } from '@/webapp/components/Documents';
 import { FormCheckbox, FormInput, FormSelect } from '@/webapp/components/FormInput';
 import { PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
 import { Notice, Pill } from '@/webapp/ui';
+import { HANDOFF_NEXT, readHandoff } from '@/lib/invoice-handoff';
+import { trackSignUpComplete } from '@/lib/signin';
 
 const stateOptions = STATES.map((state) => ({ value: state.name, label: `${state.name} (${state.code})` }));
 
@@ -18,12 +20,15 @@ export default function SetupPage() {
   const auth = useAuth();
   const store = useStore();
   const router = useRouter();
+  const params = useSearchParams();
+  /** From the header's "Add GSTIN": open with the GSTIN field ready instead of "not GST registered". */
+  const addingGstin = params.get('addGstin') === '1';
   const existing = store.business;
   const editing = Boolean(existing);
   const [form, setForm] = useState<Business>(() => existing ?? { name: '', gstin: '', state: '', address: '', pincode: '', phone: '', email: auth.user?.email ?? '', timezone: 'Asia/Kolkata' });
   const [errors, setErrors] = useState<Partial<Record<keyof Business, string>>>({});
   const [saving, setSaving] = useState(false);
-  const [unregistered, setUnregistered] = useState(Boolean(existing && !existing.gstin));
+  const [unregistered, setUnregistered] = useState(Boolean(existing && !existing.gstin && !addingGstin));
   const { verify, verifying, message } = useGstinVerify();
   const canVerify = store.config?.gstinVerification !== false;
 
@@ -88,6 +93,9 @@ export default function SetupPage() {
           gstRegistrations: gstin ? [{ gstin, displayName: form.name.trim(), state: form.state, isDefault: true }] : [],
         });
         await store.setActiveGstin(gstin);
+        trackSignUpComplete();
+        // An invoice drafted on the free invoice generator before sign-up opens first (API login comes with the e-way bill step).
+        if (readHandoff()) return router.replace(HANDOFF_NEXT);
         router.replace(gstin && store.config?.ewbCredentialsRequired !== false ? '/app/api-login?first=1' : '/app/dashboard');
         return;
       }
@@ -108,6 +116,8 @@ export default function SetupPage() {
           : registrations,
       });
       if (!store.activeGstin) await store.setActiveGstin(gstin);
+      // A GSTIN added for the first time: next step is its e-way bill API login.
+      if (gstin && !existing.gstin && store.config?.ewbCredentialsRequired !== false) return router.replace(`/app/api-login?first=1&gstin=${gstin}`);
       router.push('/app/settings');
     } finally {
       setSaving(false);
@@ -116,7 +126,7 @@ export default function SetupPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader icon="building" title={editing ? 'Business details' : 'Set up your business'} subtitle={editing ? 'Seller details printed on every new invoice.' : 'Add your seller details once — every new invoice starts with them.'} />
+      <PageHeader icon="building" title={editing ? (addingGstin && !existing?.gstin ? 'Add your GSTIN' : 'Business details') : 'Set up your business'} subtitle={editing ? 'Seller details printed on every new invoice.' : 'Add your seller details once — every new invoice starts with them.'} />
       {!editing ? <div className="mb-5 rounded-2xl border border-ew-line bg-white p-4"><ProgressStepper steps={['Account', 'Business', 'API login']} current={1} /></div> : null}
       <form onSubmit={save} className="grid gap-4" noValidate>
         <section className="grid gap-4 rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-6">

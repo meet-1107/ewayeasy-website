@@ -11,6 +11,7 @@ export const APP_NAV: { href: string; label: string; icon: IconName; also?: stri
   { href: '/app/eway-bill/generate', label: 'Generate E-Way Bill', icon: 'truck' },
   { href: '/app/sales-invoice/create', label: 'Sales Invoice', icon: 'file' },
   { href: '/app/sales-invoice/history', label: 'My Invoices', icon: 'list', also: ['/app/sales-invoice/view'] },
+  { href: '/app/eway-bill/bulk', label: 'Bulk E-Way Bill', icon: 'listChecks', also: ['/app/eway-bill/consolidate'] },
   { href: '/app/eway-bill/history', label: 'E-Way Bills', icon: 'history', also: ['/app/eway-bill/view'] },
   { href: '/app/parties', label: 'Saved Parties', icon: 'users' },
   { href: '/app/products', label: 'Products', icon: 'box' },
