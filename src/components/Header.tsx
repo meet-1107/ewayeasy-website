@@ -4,7 +4,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
 import { INDUSTRY_NAV, NAV } from '@/lib/site';
-import PlayLink from './PlayLink';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -53,10 +52,11 @@ export default function Header() {
           })}
         </nav>
         <div className="flex items-center gap-2">
-          <PlayLink placement="header" className="btn-amber whitespace-nowrap px-3.5 py-2.5 sm:px-4">
-            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1Zm-8 15a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
-            <span>Download<span className="hidden sm:inline"> App</span></span>
-          </PlayLink>
+          {/* Sign in opens E-Way Easy on the web (/app): the same account and data as the Android app. */}
+          <Link href="/app" className="btn-amber whitespace-nowrap px-3.5 py-2.5 sm:px-4" aria-label="Sign in to E-Way Easy">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden><path fill="currentColor" d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 9c4.4 0 8 2.2 8 5v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2c0-2.8 3.6-5 8-5Zm0 2c-3.4 0-6 1.6-6 3v1h12v-1c0-1.4-2.6-3-6-3Z"/></svg>
+            <span>Sign in</span>
+          </Link>
           {/* Native <details> so the menu opens even before the page JavaScript has loaded (slow mobile data). */}
           <details ref={menuRef} className="group lg:hidden" onToggle={(e) => setOpen(e.currentTarget.open)}>
             <summary

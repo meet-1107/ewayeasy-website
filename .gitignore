@@ -9,3 +9,6 @@ out
 
 # Firebase deploy cache
 .firebase/
+
+# App web build (made by scripts/build-webapp.mjs)
+webapp/dist/

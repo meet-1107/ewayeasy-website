@@ -15,7 +15,7 @@ export default function StickyCTA() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  if (dismissed || !visible || pathname.startsWith('/tools/') || pathname === '/download') return null;
+  if (dismissed || !visible || pathname.startsWith('/tools/') || pathname === '/download' || pathname === '/app') return null;
   return (
     <div className="sticky-cta no-print fixed inset-x-0 bottom-0 z-40 border-t border-brand-900/10 bg-white/95 px-4 py-3 shadow-lift backdrop-blur md:hidden">
       <div className="flex items-center gap-3">
