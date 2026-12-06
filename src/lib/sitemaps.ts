@@ -36,7 +36,8 @@ function changed(...files: string[]): string | undefined {
 const pageFile = (p: string) => (p === '/' ? 'src/app/page.tsx' : `src/app${p}/page.tsx`);
 
 // Routes that never belong in a sitemap (internal render pages, dynamic segments handled elsewhere).
-const EXCLUDE_TOP = new Set(['cover', 'tools', 'blog', 'authors', ...Object.values(CATEGORY_SLUGS)]);
+// The web app and its sign-in pages are private (noindex, nofollow): never listed.
+const EXCLUDE_TOP = new Set(['cover', 'tools', 'blog', 'authors', 'app', 'login', 'register', 'forgot-password', ...Object.values(CATEGORY_SLUGS)]);
 
 /** Static marketing pages discovered from src/app (every folder with a page.tsx and no dynamic segment). */
 function staticPages(): string[] {

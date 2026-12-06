@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Consent from '@/components/Consent';
 import StickyCTA from '@/components/StickyCTA';
+import HideOnAppRoutes from '@/components/SiteChrome';
 import JsonLd from '@/components/JsonLd';
 import { FOUNDER, GSC_VERIFICATION, PLAY_STORE_URL, SITE, SITE_URL, SUPPORT_EMAIL } from '@/lib/site';
 
@@ -57,10 +58,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" className={`${sans.variable} ${display.variable}`}>
       <body className="font-sans">
         <JsonLd data={orgLd} />
-        <Header />
+        <HideOnAppRoutes><Header /></HideOnAppRoutes>
         <main id="main">{children}</main>
-        <Footer />
-        <StickyCTA />
+        <HideOnAppRoutes>
+          <Footer />
+          <StickyCTA />
+        </HideOnAppRoutes>
         <Consent />
       </body>
     </html>

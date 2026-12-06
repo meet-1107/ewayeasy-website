@@ -12,9 +12,12 @@ const config: Config = {
         },
         amber: { 300: '#F6C873', 400: '#F0B550', 500: '#E5A243', 600: '#C9852A' },
         cream: '#F6F5F0',
+        // E-Way Easy web app (/login, /register, /forgot-password, /app/*).
+        ew: { primary: '#07533F', secondary: '#0E7655', gold: '#F5B51B', 'gold-dark': '#E0A10C', bg: '#F7F9F7', mint: '#E7F5EE', 'mint-strong': '#D3EDDF', line: '#E3EAE6' },
         ink: { DEFAULT: '#16211C', soft: '#4A5A52', faint: '#7A8A82' },
       },
       fontFamily: {
+        app: ['var(--font-app)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'var(--font-sans)', 'sans-serif'],
       },

@@ -90,3 +90,11 @@ body { @apply bg-cream text-ink antialiased; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Web app: the API login guide pulses to draw attention after the portal refuses a login. */
+@keyframes guide-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 181, 27, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 181, 27, 0.45); }
+}
+.guide-attention { animation: guide-glow 1.2s ease-in-out 3; }
+@media (prefers-reduced-motion: reduce) { .guide-attention { animation: none; } }
