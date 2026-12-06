@@ -1,6 +1,7 @@
 import { getApp, getApps, initializeApp, type FirebaseOptions } from 'firebase/app';
 import {
   browserLocalPersistence,
+  browserPopupRedirectResolver,
   browserSessionPersistence,
   createUserWithEmailAndPassword,
   getAuth,
@@ -55,7 +56,9 @@ export function authClient(): AuthClient {
   let auth: Auth;
   try {
     // Both, so a "don't remember me" (session) sign-in is restored on reload too.
-    auth = initializeAuth(app, { persistence: [browserLocalPersistence, browserSessionPersistence] });
+    // initializeAuth (unlike getAuth) adds no popup support by itself: without the resolver,
+    // signInWithPopup (Google) fails with auth/argument-error.
+    auth = initializeAuth(app, { persistence: [browserLocalPersistence, browserSessionPersistence], popupRedirectResolver: browserPopupRedirectResolver });
   } catch (error) {
     const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : null;
     if (code !== 'auth/already-initialized') throw error;
