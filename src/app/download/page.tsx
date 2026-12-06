@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import PlayBadge from '@/components/PlayBadge';
+import { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import { Phone } from '@/components/AppGraphics';
@@ -10,9 +11,9 @@ import { pageMeta, faqLd } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
 export const metadata = pageMeta({
-  title: 'Download E-Way Easy for Android',
+  title: 'E-Way Bill App for Android: Download E-Way Easy',
   description:
-    'Get the E-Way Easy Android app: create the sales invoice, review e-way bill details and generate in three steps. What you need, first-bill walkthrough and FAQs.',
+    'Get the E-Way Easy e-way bill app for Android: make the GST invoice, generate the e-way bill, update Part B, import invoice PDFs. Same account as the web app.',
   path: '/download',
 });
 
@@ -21,7 +22,7 @@ const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLineca
 const NEEDS: { title: string; text: string; icon: ReactNode }[] = [
   {
     title: 'An Android phone',
-    text: 'E-Way Easy is currently listed for Android on Google Play.',
+    text: 'E-Way Easy is listed for Android on Google Play. On a computer, sign in to the same account at ewayeasy.in.',
     icon: <g {...S}><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></g>,
   },
   {
@@ -103,7 +104,7 @@ export default function DownloadPage() {
             <Breadcrumbs crumbs={[{ name: 'Download', href: '/download' }]} light />
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-amber-400">Android app</p>
             <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-5xl">
-              Download {SITE.name}
+              Download the {SITE.name} e-way bill app
             </h1>
             <p className="mt-2 font-display text-xl text-amber-300 md:text-2xl">{SITE.tagline}</p>
             <p className="mt-5 max-w-xl text-lg text-brand-100/90">
@@ -112,6 +113,10 @@ export default function DownloadPage() {
             </p>
             <div className="mt-8 rounded-2xl bg-white p-3 text-ink sm:inline-block">
               <PlayBadge placement="download-hero" />
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-brand-100/90">
+              <span>On a desktop or laptop?</span>
+              <SignInButton placement="download_hero_web" label="Start free on the web — Continue with Google" />
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand-100/90">
               {['3-step flow', 'Saved buyers & products', 'Auto distance from PIN'].map((t) => (

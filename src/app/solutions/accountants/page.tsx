@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
-import DownloadCTA from '@/components/DownloadCTA';
+import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import { Phone } from '@/components/AppGraphics';
@@ -29,7 +29,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Which of my clients would benefit from the app?',
-    a: 'Clients who dispatch goods regularly and make their own sales invoices, such as small manufacturers, wholesalers and distributors. The app lets them make the invoice and review e-way bill details in one flow on their Android phone.',
+    a: 'Clients who dispatch goods regularly and make their own sales invoices, such as small manufacturers, wholesalers and distributors. The app lets them make the invoice and review e-way bill details in one flow, in the browser or on their Android phone.',
   },
   {
     q: 'Does the app generate e-invoices (IRN)?',
@@ -37,7 +37,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'When should a client use the portal’s bulk upload instead of the app?',
-    a: 'When they file many e-way bills in one sitting from a register or ERP. The app works one invoice at a time, so the portal’s bulk generation, with a JSON file prepared in the official tool, fits better. Check the rows first with the free Bulk E-Way Bill Data Checker.',
+    a: 'When the data sits in a register or ERP export rather than in invoices made in the app. E-Way Easy generates bulk e-way bills from invoices saved in it, not from an upload file, so for an export the portal’s bulk generation, with a JSON file prepared in the official tool, fits better. Check the rows first with the free Bulk E-Way Bill Data Checker.',
   },
   {
     q: 'How do I check a client’s e-way bills against their invoices?',
@@ -52,7 +52,7 @@ const ROUTES = [
   },
   {
     label: 'Owner dispatches a few times a day or week',
-    cells: ['E-Way Easy on the client’s own Android phone', 'One invoice at a time; invoice and e-way bill from the same details'],
+    cells: ['E-Way Easy on the client’s own desktop or Android phone', 'One invoice at a time; invoice and e-way bill from the same details'],
   },
   {
     label: 'Month-end batch from a register or Excel',
@@ -85,6 +85,7 @@ export default function AccountantsPage() {
           <a href="#free-tools" className="btn-amber">See the free tools</a>
           <Link href="/contact" className="btn-ghost-dark">Ask about a professional plan</Link>
         </div>
+        <div className="mt-4"><SignInButton placement="solutions_accountants_hero" label="Start free — e-way bills for your clients" /></div>
       </PageHeader>
 
       <section className="section" aria-labelledby="problem">
@@ -283,8 +284,8 @@ export default function AccountantsPage() {
             <div className="mt-8">
               <ComplianceNote title="How the app works today">
                 <p>
-                  E-Way Easy currently works <strong>per business, on a phone</strong>. Each client uses it on their own Android
-                  device. There is no multi-client dashboard, practitioner login, team accounts, API or bulk generation in the
+                  E-Way Easy currently works <strong>per business</strong>. Each client signs in with their own account, in the browser
+                  or on their Android phone. There is no multi-client dashboard, practitioner login, team accounts, API or bulk generation in the
                   app at present.
                 </p>
               </ComplianceNote>
@@ -384,10 +385,13 @@ export default function AccountantsPage() {
       <FaqList id="faq" faq={FAQ} />
 
       <div className="container py-16 md:py-24">
-        <DownloadCTA
-          placement="solutions-accountants"
-          title="A simple app for your dispatching clients"
-          text="Clients can make the sales invoice and review e-way bill details on their own Android phone with E-Way Easy."
+        <SignInCTA
+          variant="banner"
+          placement="solutions_accountants_footer"
+          label="Start free — e-way bills for your clients"
+          title="A simple tool for your dispatching clients"
+          text="Clients make the GST sales invoice and generate the e-way bill from it, in the browser or on their Android phone, with their own API login."
+          secondary={{ href: '/download', label: 'Get the Android app' }}
         />
       </div>
     </>

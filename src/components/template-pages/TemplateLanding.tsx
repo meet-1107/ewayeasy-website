@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import DownloadCTA from '@/components/DownloadCTA';
+import SignInCTA from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import TemplateEditor from '@/components/templates/TemplateEditor';
@@ -74,7 +75,7 @@ export default function TemplateLanding({ id }: { id: TemplateId }) {
       </header>
 
       <section aria-label={`${t.name} editor`} className="container py-6 md:py-8">
-        <TemplateEditor templateId={id} />
+        <TemplateEditor templateId={id} handoff />
       </section>
 
       <div className="no-print">
@@ -163,6 +164,13 @@ export default function TemplateLanding({ id }: { id: TemplateId }) {
             </ul>
           </section>
 
+          {kind === 'sales-invoice' && (
+            <SignInCTA
+              placement="template_sales_invoice"
+              title="Need the e-way bill for this invoice?"
+              text="Use Save & generate e-way bill in the editor, or sign in to make invoices and e-way bills together on desktop or Android."
+            />
+          )}
           <DownloadCTA placement={`template-${id}`} {...CTA_COPY[kind]} />
         </div>
       </div>

@@ -14,6 +14,9 @@ const pages = [];
   }
 })(OUT);
 
+// Owner-approved exceptions to the description length check (see docs/seo/2026-12-positioning-and-signin.md).
+// The homepage description was supplied word for word in the 6 Dec 2026 positioning brief (183 characters).
+const LONG_DESC_OK = new Set(['/']);
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const titles = new Map();
 const descs = new Map();
@@ -31,7 +34,7 @@ for (const file of pages) {
   if (!desc) problems.push(`${url}: missing meta description`);
   if (h1 !== 1) problems.push(`${url}: ${h1} <h1> elements`);
   if (!canonical) problems.push(`${url}: missing canonical`);
-  if (desc && (desc.length < 70 || desc.length > 175)) problems.push(`${url}: description length ${desc.length}`);
+  if (desc && (desc.length < 70 || desc.length > 175) && !LONG_DESC_OK.has(url)) problems.push(`${url}: description length ${desc.length}`);
   (titles.get(title) ?? titles.set(title, []).get(title)).push(url);
   (descs.get(desc) ?? descs.set(desc, []).get(desc)).push(url);
 }

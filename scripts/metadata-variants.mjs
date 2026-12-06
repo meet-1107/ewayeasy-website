@@ -7,7 +7,7 @@ import fs from 'node:fs';
 const SUFFIX = ' | E-Way Easy';
 const rendered = (t) => (!t.includes('E-Way Easy') && t.length + SUFFIX.length <= 65 ? t + SUFFIX : t);
 
-const V = ['Search relevance', 'Customer benefit', 'High-CTR creative', 'Commercial intent', 'Balanced SEO + brand'];
+const V = ['Search relevance', 'Customer benefit', 'High-CTR creative', 'Commercial intent', 'Balanced SEO + brand', 'Positioning (6 Dec 2026)'];
 
 export const PAGES = [
   {
@@ -21,9 +21,10 @@ export const PAGES = [
       ['Easy E-Way Bill: The App, Not Another Portal Login', 'Skip the desktop portal routine. E-Way Easy turns your GST invoice into an e-way bill from Android, ₹5 each. For the government login, use ewaybillgst.gov.in.', 82],
       ['E-Way Bill App for Traders: Pay ₹5 Only on Success', 'Generate, update Part B, extend, cancel and consolidate e-way bills from Android. Credits from ₹50, no yearly plan, refunded if the portal rejects.', 78],
       ['Easy E-Way Bill App for Android | E-Way Easy', 'Generate GST e-way bills from your phone: free invoice, PDF import, Part B, extend, cancel. ₹5 only on success. Not the govt portal: that is ewaybillgst.gov.in.', 88],
+      ['E-Way Bill & GST Invoice Generator Software Online | E-Way Easy', 'Generate GST E-Way Bills and create Sales Invoices online with E-Way Easy. Manage invoices, transport details and E-Way Bills from your mobile or desktop. Simple, fast and affordable.', 0],
     ],
-    pick: 4,
-    why: 'Puts the exact phrase people type ("easy e-way bill") first, keeps the brand via the suffix, and the description is honest with portal-seekers, so the clicks we get are people who want the app.',
+    pick: 5,
+    why: 'Owner positioning brief of 6 Dec 2026: the site now sells a web app as well as the Android app, so the homepage targets "e-way bill generator software" and "GST invoice generator" (topical authority for both). Title and description are the owner’s exact wording; the description (183 chars) is longer than Google shows and is allowed by an exception in scripts/check-seo.mjs. Earlier pick (variant 5) kept for reference.',
   },
   {
     url: '/eway-bill-correction', type: 'Guide', gsc: '972 impr · pos 4.5 · CTR 0.8%',
@@ -333,6 +334,15 @@ export const PAGES = [
   },
 ].filter((p) => !p.skip);
 
+// Pages retitled by the 6 Dec 2026 positioning brief (not in the Search Console set above).
+const POSITIONING = [
+  ['/', 'E-Way Bill & GST Invoice Generator Software Online | E-Way Easy', 'Generate GST E-Way Bills and create Sales Invoices online with E-Way Easy. Manage invoices, transport details and E-Way Bills from your mobile or desktop. Simple, fast and affordable.'],
+  ['/eway-bill-management-app', 'E-Way Bill Generator Software: Generate, Update, Cancel', 'E-way bill generator software for web and Android: make the GST invoice, generate the e-way bill from it, then update Part B, extend or cancel. ₹5 per bill.'],
+  ['/download', 'E-Way Bill App for Android: Download E-Way Easy', 'Get the E-Way Easy e-way bill app for Android: make the GST invoice, generate the e-way bill, update Part B, import invoice PDFs. Same account as the web app.'],
+  ['/features', 'E-Way Easy Features: Invoice to E-Way Bill, Web & Android', 'E-Way Easy features on the web and Android: GST invoice to e-way bill in 3 steps, Part B updates, extend, cancel, multiple GSTINs, plus PDF import on Android.'],
+  ['/tools/distance-calculator', 'PIN to PIN Distance Calculator: Road Distance & Validity', 'Find the estimated road distance between two Indian PIN codes, the e-way bill validity days and expiry time, and the most distance the portal accepts (+10%).'],
+];
+
 // ----- report -----
 const issues = [];
 let md = `# Metadata register (approved ${'2026-11-25'})\n\nSource: Search Console, last 28 days to 23 Nov 2026, pages with ≥100 impressions and average position ≤ 20.\nScores are subjective strategic ratings (prompt section 12), not predicted CTR.\nRendered title = what the site outputs (adds " | E-Way Easy" when it fits within 65 characters).\n\n`;
@@ -354,6 +364,16 @@ PAGES.forEach((p, i) => {
   md += `\n**Recommended:** variant ${p.pick + 1}${p.keepTitle ? ' (title kept, description updated)' : ''}. ${p.why}\n`;
 });
 md += `\n## Keyword overlap check\n\n- Homepage owns "easy e-way bill app"; the product walkthrough post now targets "walkthrough / how it works" so the two stop competing.\n- Correction (edit, Part A fixes) vs cancellation (cancel, 24-hour rule) vs expiry (extend, 8 hours): three distinct actions.\n- Part A/B explainer (what each part is) vs vehicle update post (change vehicle in Part B): explainer vs task.\n- Invoice without GST (decision) vs tax invoice vs bill vs receipt (terminology) vs e-way bill vs tax invoice (movement vs sale): distinct.\n- Intra-state post (state limits, 50 km) does not reuse the ₹50,000 limit post's primary phrase.\n\n## Performance testing\n\n- Deploy, then note the date. In Search Console > Performance, filter each page and compare the 28 days after the change with the 28 days before, same device and country (India).\n- Judge CTR only at a similar average position; if position moved a lot, compare queries ranking in the same band.\n- Expect noise: most pages have 100–1,000 impressions a month, so wait at least 4 weeks before judging, and change one page at a time if you want a cleaner read.\n- Track downstream value too: Play Store clicks (UTM placement) and contact-form leads from these pages.\n`;
+md += `
+## Positioning changes (6 Dec 2026)
+
+Not from Search Console data: owner brief to position E-Way Easy as e-way bill + GST invoice software on web and Android. Details: docs/seo/2026-12-positioning-and-signin.md.
+
+| Page | Rendered title | Chars | Description | Chars |
+|---|---|---:|---|---:|
+`;
+for (const [u, t, d] of POSITIONING) md += `| ${u} | ${rendered(t)} | ${rendered(t).length} | ${d} | ${d.length} |
+`;
 fs.writeFileSync(new URL('../docs/metadata-register.md', import.meta.url), md);
 console.log(issues.length ? 'LENGTH ISSUES:\n' + issues.join('\n') : 'All lengths OK');
 console.log(PAGES.length + ' pages');

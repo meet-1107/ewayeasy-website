@@ -133,12 +133,14 @@ export function breadcrumbLd(crumbs: { name: string; href: string }[]) {
 }
 
 const SOFTWARE_APP_DESCRIPTION =
-  'E-way bill generator app for Android: generate, update, extend, cancel and consolidate e-way bills from a GST invoice or invoice PDF.';
+  'E-way bill and GST sales invoice software for the web and Android: create the invoice, then generate, update Part B, extend and cancel e-way bills.';
 
-// Only features verified in content/EDITORIAL_BRIEF.md belong here.
+// Only features verified in content/EDITORIAL_BRIEF.md belong here. Web = ewayeasy.in/app; Android = the Play app.
 const SOFTWARE_APP_FEATURES = [
-  'Generate an e-way bill from a GST invoice',
-  'Import an invoice PDF and review the extracted details before generating',
+  'Generate an e-way bill from a GST invoice (web and Android)',
+  'GST sales invoice with live preview, free (web and Android)',
+  'Multiple GSTINs under one business (web and Android)',
+  'Import an invoice PDF and review the extracted details before generating (Android)',
   'Fill buyer details from the GSTIN',
   'Fill HSN codes from saved products',
   'Calculate road distance from PIN codes',
@@ -147,7 +149,9 @@ const SOFTWARE_APP_FEATURES = [
   'Extend e-way bill validity',
   'Cancel an e-way bill',
   'Create a consolidated e-way bill',
-  'Download the e-way bill PDF and share it on WhatsApp or email',
+  'Bulk e-way bills from saved invoices',
+  'Print or save the e-way bill PDF and share details on WhatsApp',
+  'Reports and a UPI wallet for credits',
   'Saved buyers, products, transporters and vehicles',
 ];
 
@@ -162,7 +166,7 @@ export function softwareAppLd(description = SOFTWARE_APP_DESCRIPTION) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: SITE.name,
-    operatingSystem: 'Android',
+    operatingSystem: 'Android, Web browser',
     applicationCategory: 'BusinessApplication',
     url: absoluteUrl('/download'),
     ...(PLAY_STORE_URL ? { installUrl: PLAY_STORE_URL, downloadUrl: PLAY_STORE_URL } : {}),

@@ -18,7 +18,7 @@ export const SITE = {
   name: 'E-Way Easy',
   tagline: 'Invoice Bana. E-Way Easy Se Bhejo.',
   description:
-    'E-Way Easy is an Android app that simplifies the e-way bill workflow for Indian businesses — create the sales invoice, review e-way bill details and generate, all from your phone. Free GST calculators, invoice creator and e-way bill guides.',
+    'E-Way Easy is e-way bill and GST sales invoice software for Indian businesses, on the web and on Android: create the sales invoice, then generate, update, extend or cancel the e-way bill from your desktop or phone. Free GST tools and e-way bill guides.',
   locale: 'en_IN',
 };
 

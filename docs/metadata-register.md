@@ -6,7 +6,7 @@ Rendered title = what the site outputs (adds " | E-Way Easy" when it fits within
 
 | # | Page | GSC | Primary keyword | Final title (rendered) | Chars | Final description | Chars |
 |---|---|---|---|---|---:|---|---:|
-| 1 | / | 501 impr · pos 8.4 · CTR 1.8% | easy e-way bill app | Easy E-Way Bill App for Android | E-Way Easy | 44 | Generate GST e-way bills from your phone: free invoice, PDF import, Part B, extend, cancel. ₹5 only on success. Not the govt portal: that is ewaybillgst.gov.in. | 160 |
+| 1 | / | 501 impr · pos 8.4 · CTR 1.8% | easy e-way bill app | E-Way Bill & GST Invoice Generator Software Online | E-Way Easy | 63 | Generate GST E-Way Bills and create Sales Invoices online with E-Way Easy. Manage invoices, transport details and E-Way Bills from your mobile or desktop. Simple, fast and affordable. | 183 |
 | 2 | /eway-bill-correction | 972 impr · pos 4.5 · CTR 0.8% | e-way bill edit / correction | How to Edit an E-Way Bill: Part A and Part B Fixes | E-Way Easy | 63 | Part A cannot be edited: cancel within 24 hours and generate again. Vehicle, transporter and validity can be updated. A fix for every common mistake. | 149 |
 | 3 | /eway-bill-common-errors | 676 impr · pos 6.5 · CTR 0.4% | e-way bill errors | E-Way Bill Error Codes: 702, 604, GSTIN and Fixes | E-Way Easy | 62 | Plain fixes for e-way bill errors: distance code 702, duplicate code 604, invalid GSTIN, tax mismatch and Part B missing, checked on the official code list. | 156 |
 | 4 | /blog/eway-bill-part-a-and-part-b-explained | 612 impr · pos 5.9 · CTR 0.7% | part b of e way bill | Part A and Part B of E-Way Bill: Fields and Rules | E-Way Easy | 62 | Part A carries invoice, GSTIN, HSN and PIN details; Part B the vehicle or transport document. Who fills each, when Part B is needed, and the 50 km relief. | 154 |
@@ -45,9 +45,10 @@ Rendered title = what the site outputs (adds " | E-Way Easy" when it fits within
 | 2. Customer benefit | E-Way Bill on Your Phone in 3 Steps, ₹5 per Bill | E-Way Easy | 61 | Make the GST invoice, review Part A and B, tap Generate. E-Way Easy files on the official system via an authorised GSP. Free invoices, no subscription. | 151 | 80 |
 | 3. High-CTR creative | Easy E-Way Bill: The App, Not Another Portal Login | E-Way Easy | 63 | Skip the desktop portal routine. E-Way Easy turns your GST invoice into an e-way bill from Android, ₹5 each. For the government login, use ewaybillgst.gov.in. | 158 | 82 |
 | 4. Commercial intent | E-Way Bill App for Traders: Pay ₹5 Only on Success | E-Way Easy | 63 | Generate, update Part B, extend, cancel and consolidate e-way bills from Android. Credits from ₹50, no yearly plan, refunded if the portal rejects. | 147 | 78 |
-| 5. Balanced SEO + brand ✅ | Easy E-Way Bill App for Android | E-Way Easy | 44 | Generate GST e-way bills from your phone: free invoice, PDF import, Part B, extend, cancel. ₹5 only on success. Not the govt portal: that is ewaybillgst.gov.in. | 160 | 88 |
+| 5. Balanced SEO + brand | Easy E-Way Bill App for Android | E-Way Easy | 44 | Generate GST e-way bills from your phone: free invoice, PDF import, Part B, extend, cancel. ₹5 only on success. Not the govt portal: that is ewaybillgst.gov.in. | 160 | 88 |
+| 6. Positioning (6 Dec 2026) ✅ | E-Way Bill & GST Invoice Generator Software Online | E-Way Easy | 63 | Generate GST E-Way Bills and create Sales Invoices online with E-Way Easy. Manage invoices, transport details and E-Way Bills from your mobile or desktop. Simple, fast and affordable. | 183 | 0 |
 
-**Recommended:** variant 5. Puts the exact phrase people type ("easy e-way bill") first, keeps the brand via the suffix, and the description is honest with portal-seekers, so the clicks we get are people who want the app.
+**Recommended:** variant 6. Owner positioning brief of 6 Dec 2026: the site now sells a web app as well as the Android app, so the homepage targets "e-way bill generator software" and "GST invoice generator" (topical authority for both). Title and description are the owner’s exact wording; the description (183 chars) is longer than Google shows and is allowed by an exception in scripts/check-seo.mjs. Earlier pick (variant 5) kept for reference.
 
 ## 2. /eway-bill-correction
 
@@ -443,3 +444,15 @@ Rendered title = what the site outputs (adds " | E-Way Easy" when it fits within
 - Judge CTR only at a similar average position; if position moved a lot, compare queries ranking in the same band.
 - Expect noise: most pages have 100–1,000 impressions a month, so wait at least 4 weeks before judging, and change one page at a time if you want a cleaner read.
 - Track downstream value too: Play Store clicks (UTM placement) and contact-form leads from these pages.
+
+## Positioning changes (6 Dec 2026)
+
+Not from Search Console data: owner brief to position E-Way Easy as e-way bill + GST invoice software on web and Android. Details: docs/seo/2026-12-positioning-and-signin.md.
+
+| Page | Rendered title | Chars | Description | Chars |
+|---|---|---:|---|---:|
+| / | E-Way Bill & GST Invoice Generator Software Online | E-Way Easy | 63 | Generate GST E-Way Bills and create Sales Invoices online with E-Way Easy. Manage invoices, transport details and E-Way Bills from your mobile or desktop. Simple, fast and affordable. | 183 |
+| /eway-bill-management-app | E-Way Bill Generator Software: Generate, Update, Cancel | 55 | E-way bill generator software for web and Android: make the GST invoice, generate the e-way bill from it, then update Part B, extend or cancel. ₹5 per bill. | 156 |
+| /download | E-Way Bill App for Android: Download E-Way Easy | 47 | Get the E-Way Easy e-way bill app for Android: make the GST invoice, generate the e-way bill, update Part B, import invoice PDFs. Same account as the web app. | 158 |
+| /features | E-Way Easy Features: Invoice to E-Way Bill, Web & Android | 57 | E-Way Easy features on the web and Android: GST invoice to e-way bill in 3 steps, Part B updates, extend, cancel, multiple GSTINs, plus PDF import on Android. | 158 |
+| /tools/distance-calculator | PIN to PIN Distance Calculator: Road Distance & Validity | 56 | Find the estimated road distance between two Indian PIN codes, the e-way bill validity days and expiry time, and the most distance the portal accepts (+10%). | 157 |

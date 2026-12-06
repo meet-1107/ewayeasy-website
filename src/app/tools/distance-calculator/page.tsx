@@ -4,9 +4,9 @@ import ValidityCalculator from '@/components/tools/ValidityCalculator';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
-  title: 'PIN to PIN Distance Calculator for E-Way Bill',
+  title: 'PIN to PIN Distance Calculator: Road Distance & Validity',
   description:
-    'Enter two PIN codes to see both places, an estimated road distance and e-way bill validity days. Plus the 10% distance allowance and exact expiry time.',
+    'Find the estimated road distance between two Indian PIN codes, the e-way bill validity days and expiry time, and the most distance the portal accepts (+10%).',
   path: '/tools/distance-calculator',
 });
 
@@ -79,7 +79,7 @@ export default function Page() {
       <h2>Distance you can enter: the 10% rule</h2>
       <p>
         You can enter the actual distance up to 10% more than the portal&apos;s PIN-to-PIN distance, and never more than
-        4,000 km. Entering more is rejected with error 702. If the goods go to a different place than the billing address,
+        4,000 km. Entering more is rejected with error 702 (see <Link href="/eway-bill-common-errors">e-way bill error codes and fixes</Link>). If the goods go to a different place than the billing address,
         use the ship-to PIN, because distance and validity follow the place of delivery.
       </p>
       <ul>
@@ -105,7 +105,7 @@ export default function Page() {
       <p>
         A Morbi tile trader enters Part B on 13 October 2026 at 4:30 pm for 620 km of normal cargo. 620 ÷ 200 = 3.1,
         rounded up to 4 days. The e-way bill is valid till 17 October 2026, 11:59:59 pm, and can be extended from about
-        3:59 pm on 17 October to about 7:59 am on 18 October.
+        3:59 pm on 17 October to about 7:59 am on 18 October. Missed it? Read <Link href="/blog/what-to-do-when-eway-bill-expires">what to do when an e-way bill expires</Link>.
       </p>
 
       <h2>Quick checklist</h2>
@@ -117,8 +117,9 @@ export default function Page() {
       </ol>
       <p>
         More on the rules in <Link href="/eway-bill-distance-rules">e-way bill distance rules</Link> and{' '}
-        <Link href="/eway-bill-validity">e-way bill validity</Link>. The E-Way Easy app fills the distance from the PIN
-        codes for you, and you can edit it.
+        <Link href="/eway-bill-validity">e-way bill validity</Link>. When you generate the e-way bill with the{' '}
+        <Link href="/eway-bill-management-app">E-Way Easy e-way bill generator</Link>, the distance is filled from the
+        invoice&apos;s PIN codes, and you can edit it.
       </p>
     </ToolPageLayout>
   );

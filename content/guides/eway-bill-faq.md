@@ -199,7 +199,7 @@ Yes. Under Rule 138E, generation can be blocked for taxpayers who have not filed
 
 ## Using E-Way Easy
 
-E-Way Easy is an independent Android app, not a government portal, that prepares the invoice and e-way bill in one flow and files on the official system through an authorised GSP. It works one invoice at a time. Each e-way bill action costs 5 credits, refunded automatically if the portal rejects it.
+E-Way Easy is an independent web and Android app, not a government portal, that prepares the invoice and e-way bill in one flow and files on the official system through an authorised GSP. E-way bills are made from invoices, one by one or in bulk from saved invoices. Each e-way bill action costs 5 credits, refunded automatically if the portal rejects it.
 
 ### 30. How does the E-Way Easy app help?
 

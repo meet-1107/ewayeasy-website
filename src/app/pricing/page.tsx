@@ -1,6 +1,7 @@
 ﻿import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
-import DownloadCTA from '@/components/DownloadCTA';
+import SignInCTA from '@/components/SignInCTA';
+import { OFFER, OFFER_TEXT } from '@/lib/offer';
 import ComplianceNote from '@/components/ComplianceNote';
 import DataTable from '@/components/DataTable';
 import JsonLd from '@/components/JsonLd';
@@ -33,7 +34,15 @@ const FAQ = [
   },
   {
     q: 'How do I pay for credits?',
-    a: 'Payments are made inside the app and processed securely by Razorpay, using UPI, cards or net banking.',
+    a: 'From the wallet in E-Way Easy. In the web app you pay by UPI; in the Android app you use the payment options its wallet shows (such as Google Play). Credits are added once the payment is confirmed.',
+  },
+  {
+    q: 'Are sales invoices free?',
+    a: 'Yes. Creating, saving, printing and sharing GST sales invoices does not use credits. Credits are used only for e-way bill actions that succeed.',
+  },
+  {
+    q: 'Is there a free trial?',
+    a: `There is no time-limited trial because there is no plan to trial. Signing up and making invoices is free, and new accounts get ${OFFER_TEXT.freeCredits}, enough for a first e-way bill.`,
   },
   {
     q: 'Do I have to buy a big pack?',
@@ -97,7 +106,9 @@ function Glance() {
       : []),
     { label: 'Subscription', cells: ['None, no yearly subscription'] },
     { label: 'Rejected by portal', cells: ['₹0, credits are returned to your wallet automatically'] },
-    { label: 'Payment', cells: ['Razorpay: UPI, cards, net banking'] },
+    { label: 'Payment', cells: ['UPI in the web app; the options shown in the Android app wallet'] },
+    { label: 'Sales invoices', cells: ['Free, no credits used'] },
+    { label: 'To start', cells: [OFFER_TEXT.freeCredits] },
   ];
   return (
     <section aria-labelledby="glance-heading">
@@ -147,7 +158,9 @@ export default function PricingPage() {
         title={`₹${perActionRupees} per e-way bill. Pay only when it works.`}
         description={`${SITE.name} uses pay-as-you-go wallet credits: 1 credit = ₹${PRICING.rupeesPerCredit}, and each e-way bill action costs ${perAction} credits. Buy only what you need.`}
         crumbs={[{ name: 'Pricing', href: '/pricing' }]}
-      />
+      >
+        <SignInCTA variant="button" placement="pricing_hero" tone="dark" />
+      </PageHeader>
 
       <div className="container py-12 md:py-16">
         <div className="mx-auto max-w-3xl space-y-12">
@@ -172,8 +185,8 @@ export default function PricingPage() {
             <ol>
               <li>
                 <strong>Add credits from the app.</strong> Open the Wallet in {SITE.name}, pick a pack or enter any other
-                amount, and tap <strong>Add credits</strong>. Payment is processed by Razorpay (UPI, cards or net
-                banking). There is no yearly subscription.
+                amount, and tap <strong>Add credits</strong>. On the web you pay by UPI; in the Android app, with the options
+                its wallet shows. There is no yearly subscription.
               </li>
               <li>
                 <strong>Credits are used per e-way bill action.</strong> Generating, updating Part B, consolidating,
@@ -236,10 +249,12 @@ export default function PricingPage() {
         </div>
 
         <div className="mx-auto mt-14 max-w-5xl">
-          <DownloadCTA
-            placement="pricing"
-            title={`Start from 50 credits for ₹50`}
-            text={`Install E-Way Easy, add your business and top up your wallet. Each e-way bill action costs ${perAction} credits, charged only when it succeeds.`}
+          <SignInCTA
+            variant="banner"
+            placement="pricing_footer"
+            title="Start free: invoices cost nothing"
+            text={`Sign in, add your business and connect the e-way bill API login to get ${OFFER.freeCreditsAfterApiLogin} free credits. After that, each e-way bill action costs ${perAction} credits, charged only when it succeeds.`}
+            secondary={{ href: '/download', label: 'Get the Android app' }}
           />
         </div>
       </div>

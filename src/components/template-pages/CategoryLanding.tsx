@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import DownloadCTA from '@/components/DownloadCTA';
+import SignInCTA from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import TemplateCard from './TemplateCard';
@@ -157,6 +158,13 @@ export default function CategoryLanding({ kind }: { kind: DocumentKind }) {
           </ul>
         </section>
 
+        {kind === 'sales-invoice' && (
+          <SignInCTA
+            placement="templates_sales_invoice"
+            title="Make sales invoices and e-way bills from one account"
+            text="Sign in to keep buyers and products, number invoices in your own series per GSTIN, and generate the e-way bill from any invoice."
+          />
+        )}
         <DownloadCTA placement={`templates-${kind}`} {...CTA_COPY[kind]} />
       </div>
     </>

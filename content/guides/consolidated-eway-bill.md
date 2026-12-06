@@ -3,7 +3,7 @@ title: "Consolidated E-Way Bill (Form EWB-02): When and How to Use It"
 slug: "consolidated-eway-bill"
 description: "What a consolidated e-way bill (Form GST EWB-02) is, when transporters use it for several consignments in one vehicle, what each consignment still needs, how it works with Part B updates and trans-shipment, and common mistakes."
 publishedAt: "2026-10-29"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-06"
 verifiedAt: "2026-10-29"
 seoTitle: "Consolidated E-Way Bill (EWB-02): Rules and Steps"
 metaDescription: "Consolidated e-way bill (Form EWB-02) explained: one document for many consignments in one vehicle, prerequisites, validity, Part B and common mistakes."
@@ -144,7 +144,7 @@ At a checkpoint, the officer can see the vehicle's consolidated bill, the three 
 
 ## Creating a consolidated e-way bill in the E-Way Easy app
 
-**New for transporters:** consolidated e-way bills are now live in the E-Way Easy Android app. You can create one for multiple consignments in one vehicle, along with Part B updates, extensions, cancellations and PDF sharing. Each of these actions costs 5 credits (₹5), charged only when the action succeeds; if the portal rejects it, the credits return to your wallet. The app files through the official NIC e-way bill system via an authorised GSP using your own API login; it is not a government portal. See [managing e-way bills in the app](/eway-bill-management-app).
+**New for transporters:** consolidated e-way bills are live in the E-Way Easy web app and Android app. You can create one for multiple consignments in one vehicle, along with Part B updates, extensions, cancellations and PDF sharing. Each of these actions costs 5 credits (₹5), charged only when the action succeeds; if the portal rejects it, the credits return to your wallet. The app files through the official NIC e-way bill system via an authorised GSP using your own API login; it is not a government portal. See [managing e-way bills in the app](/eway-bill-management-app).
 
 ## Official sources
 

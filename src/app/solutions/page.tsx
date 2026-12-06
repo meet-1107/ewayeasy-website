@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
-import DownloadCTA from '@/components/DownloadCTA';
+import SignInCTA from '@/components/SignInCTA';
 import { Phone } from '@/components/AppGraphics';
+import { RUPEES_PER_EWAY_BILL } from '@/lib/offer';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -60,7 +61,7 @@ const HUB_FAQ = [
   },
   {
     q: "We dispatch hundreds of e-way bills a day. Is this for us?",
-    a: "Probably not as your main tool. The app works one invoice at a time, so the portal’s bulk upload or an ERP integration is the better fit. The free bulk data checker still helps you clean the upload file.",
+    a: "It depends where the invoices are made. If you make them in E-Way Easy, tick the day’s invoices and their e-way bills are generated one after another. If hundreds come out of an ERP, an ERP integration or the portal’s bulk upload fits better, since E-Way Easy has no file upload. The free bulk data checker helps you clean such a file.",
   },
 ];
 
@@ -142,13 +143,13 @@ export default function SolutionsHubPage() {
           <h2 className="h2 mt-14">What every business gets, and what the app does not do</h2>
           <p className="mt-4 leading-7 text-ink-soft">
             Every business gets the same app: make a GST invoice, review the e-way bill details and generate it on the
-            official e-way bill system, then manage it. Creating invoices is free; each e-way bill action costs ₹5 and is
+            official e-way bill system, then manage it. Creating invoices is free; each e-way bill action costs ₹{RUPEES_PER_EWAY_BILL} and is
             charged only when it succeeds. The pages differ in the problems they solve, not in hidden features.
           </p>
           <ul className="mt-5 grid gap-3 text-sm leading-6 text-ink-soft">
-            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">One invoice at a time.</strong> Bulk generation is not an app feature. For hundreds of e-way bills a day from an ERP, the portal’s <Link href="/bulk-eway-bill-generation" className="text-brand-700 underline">bulk upload</Link> or an API integration fits better.</li>
+            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Bulk from saved invoices, no file upload.</strong> Bulk e-way bills are made from invoices saved in E-Way Easy. For hundreds of e-way bills a day from an ERP, the portal’s <Link href="/bulk-eway-bill-generation" className="text-brand-700 underline">bulk upload</Link> or an API integration fits better.</li>
             <li className="rounded-2xl bg-white p-4"><strong className="text-ink">No e-invoice (IRN).</strong> IRN generation is not part of the app. If e-invoicing applies to you, generate the IRN through your usual route; check with the <Link href="/tools/einvoice-applicability-checker" className="text-brand-700 underline">e-invoice applicability checker</Link>.</li>
-            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Android only.</strong> The app is on Google Play for Android phones; an iOS version and team accounts are not listed features.</li>
+            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Web and Android, no iOS app.</strong> Use E-Way Easy in any desktop browser or in the Android app from Google Play (invoice PDF import is Android-only). An iOS app and team accounts are not listed features.</li>
           </ul>
 
           <h2 className="h2 mt-14">Common questions</h2>
@@ -164,7 +165,7 @@ export default function SolutionsHubPage() {
       </section>
 
       <div className="container pb-16 md:pb-24">
-        <DownloadCTA placement="solutions-hub" />
+        <SignInCTA variant="banner" placement="solutions_hub" secondary={{ href: '/download', label: 'Get the Android app' }} />
       </div>
     </>
   );

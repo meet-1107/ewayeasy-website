@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import PageHeader from '@/components/PageHeader';
-import DownloadCTA from '@/components/DownloadCTA';
+import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import { Phone, WorkflowGraphic } from '@/components/AppGraphics';
@@ -9,13 +9,13 @@ import { pageMeta, softwareAppLd } from '@/lib/seo';
 import PlayLink from '@/components/PlayLink';
 
 export const metadata = pageMeta({
-  title: 'E-Way Easy Features: Invoice to E-Way Bill on Android',
+  title: 'E-Way Easy Features: Invoice to E-Way Bill, Web & Android',
   description:
-    'E-Way Easy Android app features: invoice to e-way bill in 3 steps, invoice PDF import, Part B updates, extend, cancel, consolidate and share e-way bill PDFs.',
+    'E-Way Easy features on the web and Android: GST invoice to e-way bill in 3 steps, Part B updates, extend, cancel, multiple GSTINs, plus PDF import on Android.',
   path: '/features',
 });
 
-type Where = 'app' | 'web';
+type Where = 'app' | 'android' | 'web';
 
 interface Feature {
   title: string;
@@ -55,7 +55,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Import Invoice PDF',
-    where: 'app',
+    where: 'android',
     text: 'Already made the invoice in your billing software? Import the PDF and the app reads the buyer, GSTIN, items, HSN codes and totals. You review and correct anything it read wrongly, then generate.',
     cta: { label: 'Invoice PDF to e-way bill', href: '/invoice-pdf-to-eway-bill' },
     icon: (
@@ -190,10 +190,10 @@ const FEATURES: Feature[] = [
     ),
   },
   {
-    title: 'Bulk Workflow Guidance',
-    where: 'web',
-    text: 'Bulk e-way bill generation is not an app feature. If you dispatch many consignments a day, our guide explains how bulk generation works on the official portal.',
-    cta: { label: 'Read the bulk e-way bill guide', href: '/bulk-eway-bill-generation' },
+    title: 'Bulk E-Way Bills',
+    where: 'app',
+    text: 'Many dispatches a day? Tick your saved invoices and their e-way bills are generated one after another, each with the same checks as a single bill and charged only when it succeeds. No upload file to prepare.',
+    cta: { label: 'How bulk e-way bills work', href: '/bulk-eway-bill-generation' },
     icon: (
       <g {...S}>
         <rect x="7" y="3" width="13" height="13" rx="2" />
@@ -226,10 +226,10 @@ const FEATURES: Feature[] = [
     ),
   },
   {
-    title: 'Mobile Accessibility',
+    title: 'Desktop and Mobile',
     where: 'app',
-    text: 'Built mobile-first for Android, so you can prepare the invoice and e-way bill details from your phone — at the factory, warehouse or on the road. Help is available inside the app.',
-    cta: { label: 'Download for Android', href: '/download' },
+    text: 'Use E-Way Easy in any desktop browser at ewayeasy.in or in the Android app, with one account and the same data: make invoices at the desk and update the vehicle from the road. Help is available inside the app.',
+    cta: { label: 'Get the Android app', href: '/download' },
     icon: (
       <g {...S}>
         <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
@@ -241,6 +241,7 @@ const FEATURES: Feature[] = [
 
 const TAG: Record<Where, { label: string; className: string }> = {
   app: { label: 'In the app', className: 'bg-brand-50 text-brand-700 ring-brand-500/20' },
+  android: { label: 'Android app', className: 'bg-brand-50 text-brand-700 ring-brand-500/20' },
   web: { label: 'On this website', className: 'bg-amber-300/25 text-amber-600 ring-amber-500/30' },
 };
 
@@ -252,7 +253,7 @@ function FeatureCard({ f, index }: { f: Feature; index: number }) {
       <div className="flex items-start justify-between gap-3">
         <span
           className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${
-            f.where === 'app' ? 'bg-brand-700 text-white' : 'bg-amber-500 text-brand-950'
+            f.where !== 'web' ? 'bg-brand-700 text-white' : 'bg-amber-500 text-brand-950'
           }`}
           aria-hidden
         >
@@ -274,18 +275,19 @@ function FeatureCard({ f, index }: { f: Feature; index: number }) {
 }
 
 export default function FeaturesPage() {
-  const appCount = FEATURES.filter((f) => f.where === 'app').length;
+  const appCount = FEATURES.filter((f) => f.where !== 'web').length;
   return (
     <>
       <JsonLd data={softwareAppLd()} />
       <PageHeader
         eyebrow="Features"
         title="Everything E-Way Easy does — and what it doesn’t"
-        description="From the sales invoice to a reviewed e-way bill in three steps, on your Android phone. Each feature below is tagged so you know whether it is in the app or on this website."
+        description="From the sales invoice to a generated e-way bill in three steps, in your desktop browser or on your Android phone. Each feature is tagged: in the app (web and Android unless marked Android app), or free on this website."
         crumbs={[{ name: 'Features', href: '/features' }]}
       >
         <div className="flex flex-wrap gap-3">
-          <PlayLink placement="features_page" className="btn-amber">Get the Android app</PlayLink>
+          <SignInButton placement="features_hero" />
+          <PlayLink placement="features_page" className="btn-ghost-dark">Android app</PlayLink>
           <a href="#all-features" className="btn-ghost-dark">See all features</a>
         </div>
       </PageHeader>
@@ -388,8 +390,8 @@ export default function FeaturesPage() {
               Government of India, GSTN or NIC.
             </p>
             <p>
-              Bulk e-way bill generation, e-invoice (IRN) generation and an iPhone app are not app features. Invoice PDF
-              import needs your review: always check the extracted details before generating. Features can differ between
+              Bulk file upload (Excel/JSON), e-invoice (IRN) generation and an iPhone app are not app features. Invoice PDF
+              import (Android app) needs your review: always check the extracted details before generating. Features can differ between
               app versions, so check the latest version on Google Play.
             </p>
             <p>
@@ -405,10 +407,12 @@ export default function FeaturesPage() {
       </section>
 
       <div className="container pb-16 md:pb-24">
-        <DownloadCTA
-          placement="features"
-          title="Try the 3-step flow on your phone"
-          text="Save your buyers and products once, then go from sales invoice to reviewed e-way bill details in minutes."
+        <SignInCTA
+          variant="banner"
+          placement="features_footer"
+          title="Try the 3-step flow today"
+          text="Save your buyers and products once, then go from sales invoice to generated e-way bill in minutes, on desktop or Android."
+          secondary={{ href: '/download', label: 'Get the Android app' }}
         />
       </div>
     </>

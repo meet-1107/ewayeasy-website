@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import Breadcrumbs, { type Crumb } from './Breadcrumbs';
-import DownloadCTA from './DownloadCTA';
 import JsonLd from './JsonLd';
+import SignInCTA, { SignInButton } from './SignInCTA';
 import { BlogCover } from './AppGraphics';
 import type { Doc } from '@/lib/content';
 import { formatDate } from '@/lib/content';
 import { AUTHOR } from '@/lib/site';
 import { faqLd } from '@/lib/seo';
+import { OFFER_TEXT } from '@/lib/offer';
+import { articleCta, splitForCta, type ArticleCta } from '@/lib/article-cta';
 import PlayLink from './PlayLink';
 
 export default function ArticleLayout({
@@ -21,6 +23,8 @@ export default function ArticleLayout({
   updateHistory?: { date: string; note: string }[];
   after?: ReactNode;
 }) {
+  const mid = splitForCta(doc.html);
+  const cta = articleCta(doc.slug, category);
   return (
     <article>
       {doc.faq.length > 0 && <JsonLd data={faqLd(doc.faq)} />}
@@ -75,7 +79,15 @@ export default function ArticleLayout({
               <Toc doc={doc} />
             </details>
           )}
-          <div className="prose-content" dangerouslySetInnerHTML={{ __html: doc.html }} />
+          {mid ? (
+            <>
+              <div className="prose-content" dangerouslySetInnerHTML={{ __html: mid[0] }} />
+              <MidArticleCta category={category} cta={cta} placement={`${placement}_mid`} />
+              <div className="prose-content" dangerouslySetInnerHTML={{ __html: mid[1] }} />
+            </>
+          ) : (
+            <div className="prose-content" dangerouslySetInnerHTML={{ __html: doc.html }} />
+          )}
 
           {doc.faq.length > 0 && (
             <section className="mt-14" aria-labelledby="faq">
@@ -136,7 +148,16 @@ export default function ArticleLayout({
             </div>
           </div>
 
-          <div className="mt-12"><DownloadCTA placement={placement} /></div>
+          <div className="mt-12">
+            <SignInCTA
+              variant="banner"
+              placement={`${placement}_end`}
+              title={cta.endTitle}
+              label={cta.label}
+              text="E-Way Easy works on your desktop and your Android phone with one account. Create the GST invoice, review Part A and Part B, and generate on the official e-way bill system."
+              secondary={{ href: '/download', label: 'Android app' }}
+            />
+          </div>
         </div>
 
         <aside className="hidden lg:block">
@@ -148,15 +169,38 @@ export default function ArticleLayout({
               </nav>
             )}
             <div className="rounded-2xl bg-brand-900 p-5 text-white">
-              <p className="font-display font-bold">E-Way Easy app</p>
-              <p className="mt-1 text-sm text-brand-100/80">Sales invoice to e-way bill in one mobile flow.</p>
-              <PlayLink placement="article_sidebar" className="btn-amber mt-4 w-full py-2.5">Download app</PlayLink>
+              <p className="font-display font-bold">E-Way Easy</p>
+              <p className="mt-1 text-sm text-brand-100/80">Sales invoice to e-way bill in one flow, on desktop or Android.</p>
+              <SignInButton placement="article_sidebar" label="Start free" className="mt-4 w-full justify-center" />
+              <p className="mt-2 text-xs text-brand-100/70">Invoices free · No mobile number needed</p>
+              <PlayLink placement="article_sidebar" className="mt-3 block text-center text-xs font-semibold text-amber-300 underline">Get the Android app</PlayLink>
             </div>
           </div>
         </aside>
       </div>
       {after}
     </article>
+  );
+}
+
+/** Mid-article card: a descriptive link to the matching product page plus the sign-in button. */
+function MidArticleCta({ category, cta, placement }: { category: string; cta: ArticleCta; placement: string }) {
+  const invoice = category === 'invoicing' || category === 'gst-compliance';
+  return (
+    <aside className="no-print my-10 rounded-3xl border border-amber-300 bg-amber-50/70 p-5 md:p-6" aria-label="E-Way Easy">
+      <p className="font-display text-lg font-bold text-ink">
+        {cta.title}
+      </p>
+      <p className="mt-1 text-[15px] leading-7 text-ink-soft">
+        {invoice ? (
+          <>Make the bill with our <Link href="/invoice-generator" className="font-semibold text-brand-700 underline">free GST invoice generator</Link>, or sign in to keep invoices, buyers and products and turn any invoice into an e-way bill with the <Link href="/eway-bill-management-app" className="font-semibold text-brand-700 underline">E-Way Easy e-way bill generator</Link>.</>
+        ) : (
+          <>The <Link href="/eway-bill-management-app" className="font-semibold text-brand-700 underline">E-Way Easy e-way bill generator</Link> fills Part A from your <Link href="/invoice-generator" className="font-semibold text-brand-700 underline">GST sales invoice</Link> and the distance from the PIN codes, and lets you update Part B, extend or cancel later.</>
+        )}
+      </p>
+      <div className="mt-4"><SignInButton placement={placement} label={cta.label} /></div>
+      <p className="mt-2 text-xs text-ink-faint">{OFFER_TEXT.friction}</p>
+    </aside>
   );
 }
 

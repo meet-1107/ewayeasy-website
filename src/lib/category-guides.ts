@@ -149,6 +149,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
     ],
     rules: [
       { when: 'You raise a handful of e-way bills a day from invoices', then: 'Generating straight from the invoice on mobile saves retyping.' },
+      { when: 'You raise many a day from invoices made in the app', then: 'Tick the saved invoices and generate their e-way bills in bulk.' },
       { when: 'You raise many a day from an ERP', then: 'The portal’s bulk upload or an API integration through your ERP fits better.' },
       { when: 'Dispatch data lives in spreadsheets', then: 'Check and clean the file before uploading, with the bulk data checker.' },
     ],
@@ -165,7 +166,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
     faq: [
       {
         q: 'Does E-Way Easy generate e-way bills in bulk?',
-        a: 'No. The app works one invoice at a time. For bulk generation use the official portal’s bulk upload; the free bulk data checker helps you prepare the file.',
+        a: 'Yes, from invoices saved in E-Way Easy: tick them and their e-way bills are generated one after another. It has no file upload; for an Excel or ERP export use the official portal’s bulk upload, and the free bulk data checker helps you prepare the file.',
       },
       {
         q: 'Who are these guides for?',

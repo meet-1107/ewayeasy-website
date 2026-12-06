@@ -109,7 +109,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'E-Way Easy has no bulk generation or upload: each e-way bill is made one invoice at a time. If your depot generates a large number of e-way bills every day, the official portal’s bulk upload (JSON prepared with the official bulk tool) or an API/GSP integration with your ERP is the better route; see our guide at /bulk-eway-bill-generation and check your file with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: owners, smaller distributors, branch depots and urgent dispatches when you are away from the desk.',
+      'Bulk e-way bills in E-Way Easy are made from invoices saved in it: tick the invoices and their e-way bills are generated one after another. There is no file upload. If your depot generates a large number of e-way bills every day, and the data comes from your ERP, the official portal’s bulk upload (JSON prepared with the official bulk tool) or an API/GSP integration with your ERP is the better route; see our guide at /bulk-eway-bill-generation and check your file with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: owners, smaller distributors, branch depots and urgent dispatches when you are away from the desk.',
     checklist: [
       'Check each invoice’s value separately: taxable value plus GST, without exempt items.',
       'Confirm your state’s intra-state limit for local deliveries.',
@@ -142,7 +142,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         q: 'Can E-Way Easy generate e-way bills for all of today’s invoices in one go?',
-        a: 'No. The app generates e-way bills one invoice at a time; for large daily volumes use the official portal’s bulk upload or an API/GSP integration.',
+        a: 'Yes, if the invoices are saved in E-Way Easy: tick them and their e-way bills are generated one after another, each charged only when it is generated. For data coming from an ERP, use the official portal’s bulk upload or an API/GSP integration.',
       },
     ],
     related: [
@@ -288,7 +288,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'E-Way Easy creates e-way bills one invoice at a time and has no bulk generation, delivery challan creation or ERP integration. Textile units with heavy daily job work and sales volume should look at the official portal’s bulk upload or an API/GSP route; see /bulk-eway-bill-generation and check your data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch invoicing: owners, small mills and garment units, and urgent sales dispatches when you are away from the office.',
+      'E-Way Easy makes bulk e-way bills only from invoices saved in it and has no file upload, delivery challan creation or ERP integration. Textile units with heavy daily job work and sales volume should look at the official portal’s bulk upload or an API/GSP route; see /bulk-eway-bill-generation and check your data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch invoicing: owners, small mills and garment units, and urgent sales dispatches when you are away from the office.',
     checklist: [
       'Decide first: is this a sale (tax invoice) or a job work trip (delivery challan)?',
       'For inter-state job work, generate an e-way bill even if the lot is small.',
@@ -453,7 +453,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'E-Way Easy has no bulk e-way bill generation, ERP or API integration, or e-invoice (IRN) generation. Pharma companies and large C&F agents that produce many e-way bills a day should use the official portal’s bulk upload or an API/GSP integration with their ERP; see /bulk-eway-bill-generation and check upload data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller distributors, branch depots, owners, and urgent dispatches away from the billing desk.',
+      'E-Way Easy has no bulk file upload (bulk e-way bills are made from invoices saved in it), no ERP or API integration and no e-invoice (IRN) generation. Pharma companies and large C&F agents that produce many e-way bills a day should use the official portal’s bulk upload or an API/GSP integration with their ERP; see /bulk-eway-bill-generation and check upload data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller distributors, branch depots, owners, and urgent dispatches away from the billing desk.',
     checklist: [
       'Confirm whether the movement is a sale, an inter-state stock transfer, a same-state transfer or a sample movement.',
       'Use the final invoice value after discounts and schemes for the e-way bill.',
@@ -627,7 +627,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'E-Way Easy has no bulk generation, ERP or API integration, or e-invoice (IRN) generation. Tier-1 suppliers with many dispatches a day usually generate e-way bills from their ERP through an API/GSP route or the official portal’s bulk upload; see /bulk-eway-bill-generation and validate files with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller tier-2 and tier-3 suppliers, owners, and urgent dispatches or vehicle changes when you are away from the desk.',
+      'E-Way Easy has no bulk file upload (bulk e-way bills are made from invoices saved in it), no ERP or API integration and no e-invoice (IRN) generation. Tier-1 suppliers with many dispatches a day usually generate e-way bills from their ERP through an API/GSP route or the official portal’s bulk upload; see /bulk-eway-bill-generation and validate files with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller tier-2 and tier-3 suppliers, owners, and urgent dispatches or vehicle changes when you are away from the desk.',
     checklist: [
       'Match invoice number, value and HSN with the OEM’s schedule before generating.',
       'Use the OEM plant address as Ship To when it differs from the billing address.',
@@ -796,7 +796,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'E-Way Easy has no bulk generation, ERP or API integration. Most machinery makers have few but high-value dispatches, which suits the app’s one-invoice-at-a-time flow for owners, dispatch desks and site teams handling urgent dispatches. If your unit produces a large number of e-way bills, use the official portal’s bulk upload or an API/GSP route; see /bulk-eway-bill-generation and check your file with /tools/bulk-eway-bill-data-checker.',
+      'E-Way Easy has no bulk file upload (bulk e-way bills are made from invoices saved in it) and no ERP or API integration. Most machinery makers have few but high-value dispatches, which suits the app’s invoice-to-e-way-bill flow for owners, dispatch desks and site teams handling urgent dispatches. If your unit produces a large number of e-way bills, use the official portal’s bulk upload or an API/GSP route; see /bulk-eway-bill-generation and check your file with /tools/bulk-eway-bill-data-checker.',
     checklist: [
       'Check whether the load is over-dimensional cargo and plan validity at 1 day per 20 km.',
       'For SKD/CKD or lot shipments, issue the full invoice before the first lot and a challan for each lot.',
@@ -961,7 +961,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'E-Way Easy has no bulk generation, marketplace or ERP integration, or API access. If your warehouse ships many orders above the limit every day, use the official portal’s bulk upload or an API/GSP route, or agree with your courier or operator on Part A; see /bulk-eway-bill-generation and check upload data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: bulk B2B orders, warehouse transfers and urgent shipments handled by owners or small teams.',
+      'E-Way Easy has no bulk file upload (bulk e-way bills are made from invoices saved in it), no marketplace or ERP integration and no API access. If your warehouse ships many orders above the limit every day, use the official portal’s bulk upload or an API/GSP route, or agree with your courier or operator on Part A; see /bulk-eway-bill-generation and check upload data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: bulk B2B orders, warehouse transfers and urgent shipments handled by owners or small teams.',
     checklist: [
       'Check whether the order’s consignment value exceeds ₹50,000 or your state’s intra-state limit.',
       'For courier shipments, agree who furnishes Part A and confirm it is done before pickup.',
@@ -988,7 +988,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         q: 'Can E-Way Easy connect to my marketplace or online store?',
-        a: 'No. The app has no marketplace, ERP or API integration and no bulk upload. You can import an invoice PDF and generate e-way bills one invoice at a time.',
+        a: 'No. The app has no marketplace, ERP or API integration and no bulk file upload. You can import an invoice PDF (Android app), or make invoices in E-Way Easy and generate their e-way bills one by one or in bulk.',
       },
     ],
     related: [

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import ComplianceNote from '@/components/ComplianceNote';
 import DataTable from '@/components/DataTable';
-import DownloadCTA from '@/components/DownloadCTA';
+import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import IndustryIcon from '@/components/IndustryIcon';
 import JsonLd from '@/components/JsonLd';
 import PlayBadge from '@/components/PlayBadge';
@@ -62,6 +62,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         crumbs={[{ name: 'Industries', href: '/industries' }, { name: i.shortName, href: path }]}
       >
         <div className="flex flex-wrap items-center gap-4">
+          <SignInButton placement={`industry_${i.slug.replace(/-/g, '_')}_hero`.slice(0, 48)} label={`Start free — e-way bills for ${i.shortName}`} />
           <PlayBadge placement={`industry-${i.slug}`} />
           <a href="#movements" className="btn-ghost-dark">Which movements need an e-way bill?</a>
         </div>
@@ -226,7 +227,14 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       </section>
 
       <div className="container py-16 md:py-20">
-        <DownloadCTA placement={`industry-${i.slug}-footer`} />
+        <SignInCTA
+          variant="banner"
+          placement={`industry_${i.slug.replace(/-/g, '_')}_footer`.slice(0, 48)}
+          label={`Start free — e-way bills for ${i.shortName}`}
+          title={`E-way bills for ${i.shortName}, made from your invoices`}
+          text="Make the GST sales invoice, generate the e-way bill from it, and update Part-B, extend or cancel later, on your desktop or Android phone."
+          secondary={{ href: '/download', label: 'Get the Android app' }}
+        />
       </div>
     </>
   );

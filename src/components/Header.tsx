@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
 import { INDUSTRY_NAV, NAV } from '@/lib/site';
+import { signInHref, trackSignInCta } from '@/lib/signin';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -61,8 +62,14 @@ export default function Header() {
           })}
         </nav>
         <div className="flex items-center gap-2">
+          {/* Signed out: "Start free" (register) on wider screens, plus "Sign in". Both carry ?src= for attribution. */}
+          {!signedIn && (
+            <Link href={signInHref('header_start', { mode: 'register' })} onClick={() => trackSignInCta('header_start')} rel="nofollow" className="hidden whitespace-nowrap rounded-full px-3.5 py-2.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-700/25 transition hover:bg-brand-50 md:inline-flex">
+              Start free
+            </Link>
+          )}
           {/* Sign in opens E-Way Easy on the web: the same account and data as the Android app. */}
-          <Link href={signedIn ? '/app/dashboard' : '/login'} className="btn-amber whitespace-nowrap px-3.5 py-2.5 sm:px-4" aria-label={signedIn ? 'Open your E-Way Easy dashboard' : 'Sign in to E-Way Easy'}>
+          <Link href={signedIn ? '/app/dashboard' : signInHref('header', { mode: 'login' })} onClick={signedIn ? undefined : () => trackSignInCta('header')} rel={signedIn ? undefined : 'nofollow'} className="btn-amber whitespace-nowrap px-3.5 py-2.5 sm:px-4" aria-label={signedIn ? 'Open your E-Way Easy dashboard' : 'Sign in to E-Way Easy'}>
             <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden><path fill="currentColor" d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 9c4.4 0 8 2.2 8 5v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2c0-2.8 3.6-5 8-5Zm0 2c-3.4 0-6 1.6-6 3v1h12v-1c0-1.4-2.6-3-6-3Z"/></svg>
             <span>{signedIn ? 'Dashboard' : 'Sign in'}</span>
           </Link>

@@ -41,7 +41,7 @@ export default function InvoiceGeneratorSwitch() {
         ))}
       </div>
       <div id="invoice-editor" role="tabpanel" className="mt-5">
-        {mode === 'gst' ? <TemplateEditor key="gst" templateId="gst-tax-invoice" /> : <TemplateEditor key="no-gst" templateId="simple-sales-invoice" />}
+        {mode === 'gst' ? <TemplateEditor key="gst" templateId="gst-tax-invoice" handoff /> : <TemplateEditor key="no-gst" templateId="simple-sales-invoice" />}
       </div>
     </div>
   );

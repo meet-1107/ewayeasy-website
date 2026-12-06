@@ -157,7 +157,7 @@ The official system supports several routes. The exact steps for each are in the
 
 ## How the E-Way Easy app workflow fits in
 
-E-Way Easy is an independent Android app, not a government portal. It is designed around one invoice at a time, in three steps:
+E-Way Easy is an independent web and Android app, not a government portal. Each e-way bill is made from its invoice in three steps (for many invoices, a bulk screen runs the same steps for each one):
 
 1. **Invoice** — Your seller details are saved. Enter the buyer's GSTIN and the name, address, state and PIN fill automatically (leave it empty for an unregistered buyer). Pick products from your saved list with search; the HSN code fills from the product, and you can edit it. Invoice numbers follow your own series.
 2. **Review EWB** — The e-way bill details are laid out from the invoice. The distance is calculated automatically from the PIN codes, and you can edit it manually. Check the values before you move on.

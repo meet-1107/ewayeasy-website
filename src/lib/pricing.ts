@@ -3,6 +3,8 @@
 // credits are charged only when an action succeeds and are refunded to the wallet automatically if the portal rejects it.
 // Play Store listing (October 2026): no yearly subscription; payments through Razorpay (UPI, cards, net banking).
 // `pricePaise` is in paise (₹50 = 5000) to avoid rounding errors.
+// Credits per e-way bill and the value of a credit come from src/lib/offer.ts (the one constants file).
+import { OFFER } from './offer';
 
 export type CreditPack = {
   name: string;
@@ -16,7 +18,7 @@ export type ActionCost = { action: string; credits: number };
 export const PRICING = {
   published: true,
   currency: 'INR',
-  rupeesPerCredit: 1,
+  rupeesPerCredit: OFFER.rupeesPerCredit as number,
   creditPacks: [
     { name: '50 credits', credits: 50, pricePaise: 5000, note: '≈ 10 e-way bills' },
     { name: '100 credits', credits: 100, pricePaise: 10000, note: '≈ 20 e-way bills' },
@@ -26,9 +28,9 @@ export const PRICING = {
   ] as CreditPack[],
   /** The wallet also lets you add any other number of credits. */
   customAmount: true,
-  creditsPerEwayBill: 5 as number | null,
+  creditsPerEwayBill: OFFER.creditsPerEwayBill as number | null,
   actionCosts: [
-    { action: 'Generate a new e-way bill', credits: 5 },
+    { action: 'Generate a new e-way bill', credits: OFFER.creditsPerEwayBill },
     { action: 'Update Part-B (vehicle)', credits: 5 },
     { action: 'Consolidated e-way bill', credits: 5 },
     { action: 'Cancel an e-way bill', credits: 5 },
@@ -38,7 +40,7 @@ export const PRICING = {
     'Credits are taken only when the action succeeds. If the government portal rejects it, the credits are refunded to your wallet automatically.',
     'Need a different amount? The wallet also lets you add any other number of credits.',
     'No yearly subscription: buy credits only when you need them.',
-    'Secure payments by Razorpay (UPI, cards, net banking).',
+    'Pay from the wallet: UPI in the web app, or the payment options shown in the Android app.',
   ] as string[],
 };
 

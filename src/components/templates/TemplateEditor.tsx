@@ -23,6 +23,9 @@ import {
   KEYS, loadDrafts, loadInitial, loadProducts, loadSeries, saveDraft, saveDrafts, seriesNumber,
   type DraftEntry, type Product, type Series,
 } from './storage';
+import { HANDOFF_NEXT, saveHandoff, toHandoff } from '@/lib/invoice-handoff';
+import { isSignedInHint, signInHref, trackSignInCta } from '@/lib/signin';
+import { OFFER_TEXT } from '@/lib/offer';
 
 const SECTION_LABEL: Record<SectionKey, string> = {
   logo: 'Logo', shipTo: 'Ship-to / delivery address', notify: 'Notify party / importer', transport: 'Transport details',
@@ -52,7 +55,7 @@ function hasValueFor(k: (typeof REQUIRED_KEYS)[number], d: DocumentData): boolea
   }
 }
 
-export default function TemplateEditor({ templateId }: { templateId: TemplateId }) {
+export default function TemplateEditor({ templateId, handoff = false }: { templateId: TemplateId; handoff?: boolean }) {
   const preset = getPreset(templateId);
   const L = preset.labels;
   const kind = TEMPLATE_KIND[templateId];
@@ -399,6 +402,25 @@ export default function TemplateEditor({ templateId }: { templateId: TemplateId 
     </span>
   );
 
+  // "Save & generate e-way bill": hands this invoice to the web app (sessionStorage), then sign-in.
+  const canHandoff = handoff && isSalesInvoice && gst;
+  function handToApp() {
+    if (!data.buyer.name.trim() && !data.items.some((it) => it.description.trim())) {
+      setShowRequired(true);
+      return announce('Add the buyer and at least one item first, then save it to generate the e-way bill.');
+    }
+    saveDraft(data);
+    if (!saveHandoff(toHandoff(data))) return announce('Could not save: browser storage is unavailable. Allow site storage and try again.');
+    if (isSignedInHint()) return window.location.assign(HANDOFF_NEXT);
+    trackSignInCta('invoice_generator_handoff');
+    window.location.assign(signInHref('invoice_generator_handoff', { next: HANDOFF_NEXT, extra: { import: 'draft' } }));
+  }
+  const handoffButton = canHandoff ? (
+    <button type="button" className="btn-amber !px-4 !py-2.5" onClick={handToApp}>
+      Save &amp; generate e-way bill <span aria-hidden>→</span>
+    </button>
+  ) : null;
+
   const toolbar = (
     <div className="flex flex-wrap gap-2">
       <button type="button" className="btn-ghost !px-4 !py-2.5" onClick={loadSample}>Load sample</button>
@@ -412,6 +434,7 @@ export default function TemplateEditor({ templateId }: { templateId: TemplateId 
         {pdfBusy ? 'Creating PDF…' : 'Download PDF'}
       </button>
       {shareButton}
+      {handoffButton}
     </div>
   );
 
@@ -427,6 +450,12 @@ export default function TemplateEditor({ templateId }: { templateId: TemplateId 
         </p>
         {toolbar}
         {pdfError && <p className="text-sm font-medium text-red-600" role="alert">{pdfError}</p>}
+        {canHandoff && (
+          <p className="text-xs leading-5 text-ink-faint">
+            <strong className="text-ink">Need the e-way bill too?</strong> Save &amp; generate e-way bill keeps this invoice in this browser tab,
+            asks you to sign in (Google or e-mail, no mobile number), and opens it in the E-Way Easy editor. {OFFER_TEXT.invoices}; {OFFER_TEXT.perBillLong}.
+          </p>
+        )}
       </div>
       <p className="sr-only" role="status" aria-live="polite">{status}</p>
       {status && <p className="no-print -mt-2 text-sm font-medium text-brand-700" aria-hidden>{status}</p>}
@@ -779,6 +808,7 @@ export default function TemplateEditor({ templateId }: { templateId: TemplateId 
             {thermalControls}
             <button type="button" className="btn-primary" onClick={downloadPdf} disabled={pdfBusy}>{pdfBusy ? 'Creating PDF…' : 'Download PDF'}</button>
             {shareButton}
+            {handoffButton}
           </div>
           <Notice>
             The PDF shows exact page breaks; long tables continue on the next page with the column headings repeated.

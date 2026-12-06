@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
-import DownloadCTA from '@/components/DownloadCTA';
+import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import { Phone } from '@/components/AppGraphics';
@@ -50,7 +50,7 @@ export default function TransportersPage() {
       <PageHeader
         eyebrow="Solutions · Transporters"
         title="E-way bills for transporters, managed from the road"
-        description="Vehicles change, loads get combined and trips run late. E-Way Easy lets transporters and logistics firms handle Part B, consolidation and extensions from an Android phone."
+        description="Vehicles change, loads get combined and trips run late. E-Way Easy lets transporters and logistics firms handle Part B updates and extensions from the web app or an Android phone, and consolidation too."
         crumbs={[
           { name: 'Solutions', href: '/solutions' },
           { name: 'Transporters', href: '/solutions/transporters' },
@@ -61,7 +61,8 @@ export default function TransportersPage() {
           Consolidated e-way bills are now live in the app: one e-way bill for every consignment in your truck.
         </p>
         <div className="flex flex-wrap gap-3">
-          <PlayLink placement="solutions_transporters" className="btn-amber">Get the Android app</PlayLink>
+          <SignInButton placement="solutions_transporters_hero" label="Start free — e-way bills for transporters" />
+          <PlayLink placement="solutions_transporters" className="btn-ghost-dark">Android app</PlayLink>
           <a href="#how-the-app-helps" className="btn-ghost-dark">See how it helps on the road</a>
         </div>
       </PageHeader>
@@ -273,10 +274,13 @@ export default function TransportersPage() {
       <FaqList id="faq" faq={FAQ} />
 
       <div className="container py-16 md:py-24">
-        <DownloadCTA
-          placement="solutions-transporters"
+        <SignInCTA
+          variant="banner"
+          placement="solutions_transporters_footer"
+          label="Start free — e-way bills for transporters"
           title="Keep the trucks moving"
-          text="Update Part B, consolidate consignments, extend validity and send the e-way bill PDF to drivers from your Android phone."
+          text="Update Part B, extend validity and make consolidated e-way bills and share them with drivers, from the web app or your Android phone."
+          secondary={{ href: '/download', label: 'Get the Android app' }}
         />
       </div>
     </>

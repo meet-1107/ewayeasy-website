@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
-import DownloadCTA from '@/components/DownloadCTA';
+import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import { Phone } from '@/components/AppGraphics';
@@ -20,7 +20,7 @@ export const metadata = pageMeta({
 const FAQ: Faq[] = [
   {
     q: 'Can E-Way Easy generate many e-way bills at once for our factory?',
-    a: 'No. Bulk e-way bill generation is not an app feature. The app works one invoice at a time in a three-step flow. For large volumes, the official portal offers a bulk upload facility, and our free bulk e-way bill data checker helps you clean the data before you upload it there.',
+    a: 'Yes, from your saved invoices. Tick the day’s invoices and E-Way Easy generates their e-way bills one after another, each checked like a single bill and charged only when it is generated. There is no Excel or JSON file upload; if your ERP produces the data, the official portal’s bulk upload is the other route, and our free bulk e-way bill data checker helps you clean that file.',
   },
   {
     q: 'Do we still need to make a separate sales invoice?',
@@ -47,14 +47,15 @@ export default function ManufacturersPage() {
       <PageHeader
         eyebrow="Solutions · Manufacturers"
         title="E-way bills for manufacturers who dispatch every day"
-        description="When the truck is loaded and waiting, you need the invoice and e-way bill details right the first time. E-Way Easy puts both in one flow on your Android phone."
+        description="When the truck is loaded and waiting, you need the invoice and e-way bill details right the first time. E-Way Easy puts both in one flow, on your desktop or Android phone."
         crumbs={[
           { name: 'Solutions', href: '/solutions' },
           { name: 'Manufacturers', href: '/solutions/manufacturers' },
         ]}
       >
         <div className="flex flex-wrap gap-3">
-          <PlayLink placement="solutions_manufacturers" className="btn-amber">Get the Android app</PlayLink>
+          <SignInButton placement="solutions_manufacturers_hero" label="Start free — e-way bills for manufacturers" />
+          <PlayLink placement="solutions_manufacturers" className="btn-ghost-dark">Android app</PlayLink>
           <a href="#free-tools" className="btn-ghost-dark">Free tools for factories</a>
         </div>
       </PageHeader>
@@ -94,7 +95,7 @@ export default function ManufacturersPage() {
         <div className="container grid items-start gap-12 lg:grid-cols-[1fr_auto]">
           <div>
             <SectionIntro id="workflow" eyebrow="How the app helps" title="One flow: Invoice → Review EWB → Generated">
-              <p>Here is how each dispatch-day problem maps to what the E-Way Easy Android app actually does.</p>
+              <p>Here is how each dispatch-day problem maps to what E-Way Easy (web app and Android app) actually does.</p>
             </SectionIntro>
             <WorkflowMap
               rows={[
@@ -217,10 +218,13 @@ export default function ManufacturersPage() {
       <FaqList id="faq" faq={FAQ} />
 
       <div className="container py-16 md:py-24">
-        <DownloadCTA
-          placement="solutions-manufacturers"
+        <SignInCTA
+          variant="banner"
+          placement="solutions_manufacturers_footer"
+          label="Start free — e-way bills for manufacturers"
           title="Clear the dispatch desk faster"
-          text="Save your products with HSN and your regular buyers once, then make the invoice and review e-way bill details from your phone."
+          text="Save your products with HSN and your regular buyers once, then make the invoice and generate the e-way bill from it, on your desktop or phone."
+          secondary={{ href: '/download', label: 'Get the Android app' }}
         />
       </div>
     </>

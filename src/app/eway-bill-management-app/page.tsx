@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
-import DownloadCTA from '@/components/DownloadCTA';
 import PlayBadge from '@/components/PlayBadge';
+import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import { Phone, FloatCard } from '@/components/AppGraphics';
@@ -10,20 +10,42 @@ import { ActionCard, StepList, CheckList, ICON_STROKE as S } from '@/components/
 import DataTable from '@/components/DataTable';
 import { pageMeta, faqLd, softwareAppLd } from '@/lib/seo';
 import { PRICING } from '@/lib/pricing';
+import { OFFER_TEXT, RUPEES_PER_EWAY_BILL } from '@/lib/offer';
 
+// The commercial "e-way bill generator / software" page (6 Dec 2026 positioning; URL kept).
 const PATH = '/eway-bill-management-app';
 const DESCRIPTION =
-  'Update Part B and vehicle number, extend validity, cancel, make a consolidated e-way bill and share the PDF on WhatsApp from your phone. 5 credits per action.';
+  `E-way bill generator software for web and Android: make the GST invoice, generate the e-way bill from it, then update Part B, extend or cancel. ₹${RUPEES_PER_EWAY_BILL} per bill.`;
 
 export const metadata = pageMeta({
-  title: 'E-Way Bill Management App: Part B, Extend, Cancel, Share',
+  title: 'E-Way Bill Generator Software: Generate, Update, Cancel',
   description: DESCRIPTION,
   path: PATH,
 });
 
+const PLATFORM_ROWS = [
+  { label: 'Generate an e-way bill from a GST invoice', cells: ['Yes', 'Yes'] },
+  { label: 'GST sales invoice with live preview (free)', cells: ['Yes', 'Yes'] },
+  { label: 'Update Part B (vehicle), extend, cancel', cells: ['Yes', 'Yes'] },
+  { label: 'Multiple GSTINs, parties, products, reports', cells: ['Yes', 'Yes'] },
+  { label: 'Distance from PIN codes, buyer details from GSTIN', cells: ['Yes', 'Yes'] },
+  { label: 'Import an invoice PDF made in other software', cells: ['No', 'Yes'] },
+  { label: 'Bulk e-way bills from saved invoices', cells: ['Yes', 'Yes'] },
+  { label: 'Consolidated e-way bill', cells: ['Yes', 'Yes'] },
+  { label: 'Add credits', cells: ['UPI', 'Google Play'] },
+];
+
 const CREDITS = PRICING.creditsPerEwayBill ?? 5;
 
 const FAQ: Faq[] = [
+  {
+    q: 'Can I generate e-way bills online from my computer?',
+    a: 'Yes. Sign in at ewayeasy.in in any desktop browser, add your business and e-way bill API login, create the sales invoice and generate the e-way bill from it. The same account and data work in the Android app.',
+  },
+  {
+    q: 'How much does the e-way bill generator cost?',
+    a: `${OFFER_TEXT.perBillLong}. Invoices are free, there is no subscription, and new accounts get ${OFFER_TEXT.freeCredits}.`,
+  },
   {
     q: 'Can I update the vehicle number in an e-way bill from my phone?',
     a: `Yes. In E-Way Easy you open the e-way bill, update Part B with the new vehicle number (and transporter if needed) and submit. It costs ${CREDITS} credits, taken only if the update succeeds. Part B can be updated within the e-way bill’s validity; our guide on updating vehicle details explains when and why.`,
@@ -34,7 +56,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'How do I make a consolidated e-way bill in the app?',
-    a: `When several consignments travel in one vehicle, choose the e-way bills travelling together and enter the vehicle details to create one consolidated e-way bill. It costs ${CREDITS} credits on success. Each consignment still needs its own valid e-way bill.`,
+    a: `In the web app or the Android app: when several consignments travel in one vehicle, choose the e-way bills travelling together and enter the vehicle details to create one consolidated e-way bill. It costs ${CREDITS} credits on success. Each consignment still needs its own valid e-way bill.`,
   },
   {
     q: 'What happens to my credits if the portal rejects an action?',
@@ -150,21 +172,59 @@ export default function EwayBillManagementAppPage() {
     <>
       <JsonLd data={[softwareAppLd(DESCRIPTION), faqLd(FAQ)]} />
       <PageHeader
-        eyebrow="App feature · Manage e-way bills"
-        title="An e-way bill management app for what happens after generation"
-        description="Vehicles change, trips get delayed and loads get combined. E-Way Easy lets you update Part B, extend, cancel, consolidate and share e-way bills from your Android phone."
+        eyebrow="E-way bill generator · web & Android"
+        title="E-Way Bill Generator Software for GST Businesses"
+        description="Make the GST sales invoice, generate the e-way bill from it on the official system, and update Part B, extend or cancel when plans change. From your desktop browser or Android phone, with one account."
         crumbs={[
           { name: 'Features', href: '/features' },
-          { name: 'E-way bill management', href: PATH },
+          { name: 'E-way bill generator', href: PATH },
         ]}
       >
         <div className="flex flex-wrap items-center gap-4">
-          <PlayBadge placement="ewb-management-hero" />
-          <a href="#actions" className="btn-ghost-dark">See all actions</a>
+          <SignInButton placement="ewb_generator_hero" size="lg" />
+          <a href="#generate" className="btn-ghost-dark">How generation works</a>
         </div>
+        <p className="mt-3 text-sm text-brand-100/80">{OFFER_TEXT.friction}</p>
       </PageHeader>
 
-      <section id="actions" className="section scroll-mt-20" aria-labelledby="actions-heading">
+      <section id="generate" className="section scroll-mt-20" aria-labelledby="generate-heading">
+        <div className="container grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <SectionIntro id="generate-heading" eyebrow="Generate" title="From GST invoice to e-way bill in three steps">
+              <p>
+                An e-way bill repeats what is already on your invoice: GSTINs, document number and date, HSN codes, values and
+                tax. E-Way Easy takes Part A from the saved invoice, fills the road distance from the PIN codes, and asks only
+                for the transport details in Part B. It then files the e-way bill on the official system through your own
+                e-way bill API login and shows the 12-digit number.
+              </p>
+              <p>
+                {OFFER_TEXT.perBillLong}. Making the invoice is free. If the portal rejects the request, nothing is charged.
+                New accounts get {OFFER_TEXT.freeCredits}.
+              </p>
+            </SectionIntro>
+            <StepList
+              steps={[
+                { title: 'Create or pick the sales invoice', text: <>Choose the buyer and products; tax is worked out per line with a live preview. Try the <Link href="/invoice-generator" className={linkClass}>free GST invoice generator</Link> first if you like.</> },
+                { title: 'Review Part A and add Part B', text: <>Check the details taken from the invoice, the distance and the reason for movement, then enter the vehicle or transporter ID. Unsure what goes where? Read <Link href="/blog/eway-bill-part-a-and-part-b-explained" className={linkClass}>Part A and Part B explained</Link>.</> },
+                { title: 'Generate, then print or share', text: <>Submit to the official system, then print or save the PDF and share the details with the driver on WhatsApp. The full process is in <Link href="/eway-bill-generation" className={linkClass}>how to generate an e-way bill</Link>.</> },
+              ]}
+            />
+          </div>
+          <div>
+            <DataTable
+              caption="Where each e-way bill feature works today"
+              columns={['Feature', 'Web app', 'Android app']}
+              rows={PLATFORM_ROWS}
+            />
+            <p className="mt-3 text-xs text-ink-faint">
+              Web app: sign in at ewayeasy.in on any desktop browser. Android app: E-Way Easy on Google Play. One account works in both.
+            </p>
+            <div className="mt-5"><PlayBadge placement="ewb-generator-table" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="actions" className="section scroll-mt-20 bg-white" aria-labelledby="actions-heading">
         <div className="container">
           <SectionIntro id="actions-heading" eyebrow="In the app" title="Everything you can do with an e-way bill after it is generated">
             <p>
@@ -357,15 +417,15 @@ export default function EwayBillManagementAppPage() {
         <div className="mx-auto max-w-3xl">
           <h2 id="limits" className="font-display text-xl font-semibold text-ink">What the app does not do</h2>
           <p className="mt-3 text-ink-soft">
-            E-Way Easy handles one e-way bill at a time on an Android phone. It is built for the everyday fixes a small
-            dispatch desk needs, not for changing hundreds of e-way bills in one go. If that is your volume, the official
-            portal or an ERP integration through a GSP is the better route.
+            E-Way Easy is built for the everyday work of a dispatch desk, in the web app or on an Android phone. For many
+            dispatches, tick your saved invoices and their e-way bills are generated one after another. It has no file upload
+            or ERP connection: if hundreds of e-way bills a day come out of an ERP, an integration through a GSP is the better route.
           </p>
           <div className="mt-4">
             <ComplianceNote title="Honest limits">
               <p>
-                E-Way Easy does not generate e-way bills in bulk, does not create e-invoices (IRN), has no multi-user team
-                accounts and is available on Android only. The app follows the portal’s rules: an action outside the time
+                E-Way Easy has no bulk file upload (bulk e-way bills are made from your saved invoices), does not create e-invoices (IRN) and has no multi-user team
+                accounts. Invoice PDF import is in the Android app only. The app follows the portal’s rules: an action outside the time
                 limits, such as a late cancellation, will be rejected by the portal and your credits refunded.
               </p>
               <p>
@@ -443,10 +503,12 @@ export default function EwayBillManagementAppPage() {
       <FaqList id="faq" faq={FAQ} />
 
       <div className="container py-16 md:py-24">
-        <DownloadCTA
-          placement="ewb-management-footer"
-          title="Manage e-way bills from wherever you are"
-          text="Update Part B, extend, cancel, consolidate and share e-way bills from your Android phone. Pay only for actions that succeed."
+        <SignInCTA
+          variant="banner"
+          placement="ewb_generator_footer"
+          title="Generate your next e-way bill from the invoice"
+          text="Sign in on your desktop or Android phone. Invoices are free; e-way bill actions use credits only when the portal accepts them."
+          secondary={{ href: '/pricing', label: 'See pricing' }}
         />
       </div>
     </>

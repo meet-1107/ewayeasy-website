@@ -27,7 +27,7 @@ export interface Industry {
   painPoints: { label: string; text: string }[];
   /** How E-Way Easy helps, only verified app features, 4–5 rows. */
   appFit: { need: string; how: string }[];
-  /** Honest note on high volumes / bulk: the app has no bulk generation; point to the official portal route. */
+  /** Honest note on high volumes / bulk: bulk e-way bills come only from invoices saved in the app (no file upload); point ERP volumes to the official portal route. */
   volumeNote: string;
   /** Pre-dispatch checklist, 5–7 items. */
   checklist: string[];

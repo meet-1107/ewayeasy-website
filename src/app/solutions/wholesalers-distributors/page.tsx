@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
-import DownloadCTA from '@/components/DownloadCTA';
+import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import { Phone } from '@/components/AppGraphics';
@@ -18,7 +18,7 @@ const CREDITS = PRICING.creditsPerEwayBill ?? 5;
 export const metadata = pageMeta({
   title: 'E-Way Bill App for Wholesalers & Distributors',
   description:
-    'Many small dispatches to the same buyers? Save buyers and products once in E-Way Easy and make each invoice and e-way bill review quickly on your Android phone.',
+    'Many small dispatches to the same buyers? Save buyers and products once in E-Way Easy and make each invoice and e-way bill quickly, on your desktop or Android phone.',
   path: '/solutions/wholesalers-distributors',
 });
 
@@ -63,7 +63,8 @@ export default function WholesalersPage() {
         ]}
       >
         <div className="flex flex-wrap gap-3">
-          <PlayLink placement="solutions_wholesalers" className="btn-amber">Get the Android app</PlayLink>
+          <SignInButton placement="solutions_wholesalers_hero" label="Start free — e-way bills for distributors" />
+          <PlayLink placement="solutions_wholesalers" className="btn-ghost-dark">Android app</PlayLink>
           <a href="#free-tools" className="btn-ghost-dark">Free tools for traders</a>
         </div>
       </PageHeader>
@@ -107,7 +108,7 @@ export default function WholesalersPage() {
               <p>
                 For a repeat-buyer business, the fix is to enter each buyer and product once and pick them after that.
                 E-Way Easy keeps saved buyers and saved products, numbers invoices in your own series, and runs the invoice
-                and e-way bill as one flow on your Android phone. Here is what each part does:
+                and e-way bill as one flow, in the web app or on your Android phone. Here is what each part does:
               </p>
             </SectionIntro>
             <WorkflowMap
@@ -340,7 +341,7 @@ export default function WholesalersPage() {
         <div className="mx-auto max-w-3xl">
           <h2 id="limits" className="font-display text-xl font-semibold text-ink">When the app is not the right fit</h2>
           <p className="mt-3 text-ink-soft">
-            E-Way Easy makes one invoice and e-way bill at a time, for one business, on an Android phone. If your billing
+            E-Way Easy makes one invoice and e-way bill at a time, for one business, in the web app or on an Android phone. If your billing
             team raises a hundred invoices a day from an ERP, or several staff need their own logins, the portal’s bulk
             upload or an ERP integration through a GSP will serve you better.
           </p>
@@ -360,10 +361,13 @@ export default function WholesalersPage() {
       <FaqList id="faq" faq={FAQ} />
 
       <div className="container py-16 md:py-24">
-        <DownloadCTA
-          placement="solutions-wholesalers"
+        <SignInCTA
+          variant="banner"
+          placement="solutions_wholesalers_footer"
+          label="Start free — e-way bills for distributors"
           title="Stop retyping the same buyer details"
-          text="Save your buyers and products once in E-Way Easy, then pick them for every invoice and e-way bill review."
+          text="Save your buyers and products once in E-Way Easy, then pick them for every invoice and generate the e-way bill from it."
+          secondary={{ href: '/download', label: 'Get the Android app' }}
         />
       </div>
     </>

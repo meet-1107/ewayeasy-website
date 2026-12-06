@@ -9,6 +9,8 @@ import ToolUsageTracker from './ToolUsageTracker';
 import { ORG_ID, absoluteUrl, faqLd } from '@/lib/seo';
 import { getTool, toolHref } from '@/lib/tools';
 import { toolGuides } from '@/lib/tool-guides';
+import { toolCta } from '@/lib/tool-cta';
+import SignInCTA from '@/components/SignInCTA';
 
 export type Faq = { q: string; a: string };
 
@@ -39,6 +41,7 @@ export default function ToolPageLayout({
 }) {
   const t = getTool(slug);
   const links = toolGuides(slug);
+  const cta = toolCta(slug);
   return (
     <>
       <JsonLd
@@ -73,6 +76,11 @@ export default function ToolPageLayout({
       {/* data-clarity-mask: session recordings never show what visitors type into tools. */}
       <div className="container py-8 md:py-12" data-clarity-mask="True">
         <ToolUsageTracker slug={slug}>{tool}</ToolUsageTracker>
+      </div>
+
+      {/* Next step after the result: how it is used in E-Way Easy, with the sign-in button. */}
+      <div className="no-print container -mt-4 pb-10 md:-mt-6">
+        <SignInCTA placement={`tool_${slug.replace(/-/g, '_')}`.slice(0, 48)} variant="tool" title={cta.title} text={cta.text} label={cta.label} next={cta.next} />
       </div>
 
       <div className="no-print">
