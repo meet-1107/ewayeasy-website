@@ -1,34 +1,122 @@
 'use client';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { api, ApiError } from '@/webapp/api';
 import { useStore } from '@/webapp/store';
-import { formatDate, formatInr } from '@/webapp/shared/domain';
+import { CANCEL_REASONS, ewbStatusMeta, EXTEND_REASONS, formatDate, formatInr, relativeTime, VEHICLE_PATTERN, VEHICLE_REASONS, type EwbRecord } from '@/webapp/shared/domain';
+import { effectiveEndIso } from '@/webapp/shared/ewb-status';
+import { ewbActionWindows } from '@/webapp/flow';
 import PageHeader from '@/webapp/components/PageHeader';
 import { EWayBillPreview, GoodsDetailsTable, PartyDetailsCard } from '@/webapp/components/Documents';
+import { DocumentActions } from '@/webapp/components/DocumentActions';
+import { Modal, useDialog } from '@/webapp/components/Dialog';
+import { FormInput, FormSelect } from '@/webapp/components/FormInput';
 import { PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
-import { Empty } from '@/webapp/ui';
+import { Empty, Icon, Notice, Pill, plural } from '@/webapp/ui';
 
-/** One e-way bill (?id=…): the bill, its parties, goods and history. */
+type Action = 'cancel' | 'part_b' | 'extend';
+type Body = Parameters<typeof api.ewbAction>[1];
+
+/**
+ * One e-way bill (?id=…): the bill as it prints, its parties, goods and history, and the app's
+ * bill actions the server supports (app/ewb/[id].tsx): cancel within 24 h, update Part-B
+ * (vehicle), extend validity in the 8 hours around expiry. Each shows its credit cost first.
+ */
 export default function EwbViewPage() {
   const store = useStore();
+  const dialog = useDialog();
+  const router = useRouter();
   const id = useSearchParams().get('id') ?? '';
-  const ewb = store.ewbs.find((item) => item.id === id);
+  const cached = store.ewbs.find((item) => item.id === id) ?? null;
+  const [fetched, setFetched] = useState<EwbRecord | null>(null);
+  const [notFound, setNotFound] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [open, setOpen] = useState<Action | null>(null);
+  const newer = (a: EwbRecord, b: EwbRecord) => (a.history.length !== b.history.length ? a.history.length > b.history.length : (a.lastVerifiedAt ?? '') > (b.lastVerifiedAt ?? ''));
+  const ewb = fetched && cached ? (newer(cached, fetched) ? cached : fetched) : fetched ?? cached;
+
+  const refresh = useCallback(async (announce = false) => {
+    if (!store.workspaceId || !id) return;
+    setRefreshing(true);
+    try {
+      const result = await api.getEwb(id);
+      setFetched(result.ewb);
+      store.upsertEwb(result.ewb);
+      if (announce) dialog.toast('Status refreshed from provider', 'success');
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) setNotFound(true);
+      else if (announce) dialog.toast(error instanceof ApiError ? error.message : 'Could not refresh', 'danger');
+    } finally {
+      setRefreshing(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, store.workspaceId]);
+  useEffect(() => { void refresh(); }, [refresh]);
+
   if (!ewb) {
     return (
       <div>
         <PageHeader icon="truck" title="E-way bill" />
-        <Empty icon="truck" title="E-way bill not found" body={store.ewbsFetchedAt ? 'It may belong to another account.' : 'Still loading your bills…'} action={<SecondaryButton href="/app/eway-bill/history">Back to E-Way Bills</SecondaryButton>} />
+        <Empty icon="truck" title={notFound ? 'E-way bill not found' : 'Loading the bill…'} body={notFound ? 'This bill is not in your workspace.' : store.online === false ? 'Connect to load this bill for the first time.' : undefined} action={<SecondaryButton href="/app/eway-bill/history">Back to E-Way Bills</SecondaryButton>} />
       </div>
     );
   }
+
   const invoice = store.invoices.find((item) => item.id === ewb.invoiceId);
+  const windows = ewbActionWindows(ewb);
+  const meta = ewbStatusMeta(windows.status);
+  const costs = store.wallet?.costs ?? store.config?.creditCosts ?? null;
+  const cancelled = windows.status === 'cancelled';
+
+  const done = (next: EwbRecord, balance: number | undefined, message: string) => {
+    setFetched(next);
+    store.upsertEwb(next);
+    store.setWalletBalance(balance);
+    void store.refreshWallet();
+    setOpen(null);
+    dialog.toast(message, 'success');
+  };
+
   return (
     <div>
-      <PageHeader icon="truck" title={`E-Way Bill ${ewb.ewbNumber}`} subtitle={`${ewb.sellerName} → ${ewb.buyerName}`} actions={<>
+      <PageHeader icon="truck" title={`E-Way Bill ${ewb.ewbNumber}`} subtitle={<span className="inline-flex flex-wrap items-center gap-2">{ewb.sellerName} → {ewb.buyerName} <Pill tone={meta.tone}>{meta.label}</Pill></span>} actions={<>
         <SecondaryButton href="/app/eway-bill/history" icon="history">All bills</SecondaryButton>
         {invoice ? <PrimaryButton href={`/app/sales-invoice/view?id=${encodeURIComponent(invoice.id)}`} icon="file">View invoice</PrimaryButton> : null}
       </>} />
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_420px]">
+      {ewb.provider === 'sandbox' ? <div className="mb-4"><Notice tone="warning" title="Sandbox bill — not valid for transport">Generated by the test provider.</Notice></div> : null}
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,480px)]">
         <div className="grid content-start gap-4">
+          <section className="rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-faint">E-way bill number</p>
+                <p className="text-2xl font-bold tracking-widest text-ink">{ewb.ewbNumber.replace(/(\d{4})(?=\d)/g, '$1 ')}</p>
+              </div>
+              <div className="text-right text-sm">
+                {cancelled ? <p className="font-semibold text-red-700">Cancelled {formatDate(ewb.cancelledAt ?? ewb.generatedAt, true)} · {ewb.cancelReason ?? '—'}</p>
+                  : windows.waitingPartB ? <p className="font-semibold text-amber-700">Waiting for Part-B · add vehicle by {formatDate(effectiveEndIso(ewb), true)}</p>
+                  : <p className="text-ink-soft">Valid until <span className="font-semibold text-ink">{formatDate(ewb.validUntil, true)}</span> ({windows.status === 'expired' ? `expired ${relativeTime(effectiveEndIso(ewb))}` : `expires ${relativeTime(effectiveEndIso(ewb))}`})</p>}
+                <p className="text-xs text-ink-faint">Generated {formatDate(ewb.generatedAt, true)}{ewb.extensionCount ? ` · extended ${ewb.extensionCount}×` : ''}</p>
+              </div>
+            </div>
+            <div className="mt-4"><DocumentActions doc={{ kind: 'ewb', ewb, invoice }} /></div>
+          </section>
+
+          {!cancelled ? (
+            <section className="rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-5">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-ink">Bill actions</h2>
+                <span className="text-sm text-ink-soft">{store.wallet ? plural(store.wallet.balance, 'credit') : ''}</span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <ActionTile icon="truck" title="Update Part-B" detail={ewb.consolidatedInto ? `In consolidated bill ${ewb.consolidatedInto}` : windows.canUpdateVehicle ? `Vehicle · ${costs ? plural(costs.part_b, 'credit') : ''}` : 'Bill has expired'} disabled={!windows.canUpdateVehicle} onClick={() => setOpen('part_b')} />
+                <ActionTile icon="clock" title="Extend validity" detail={windows.waitingPartB ? 'Add Part-B first' : windows.canExtend ? `Window open · ${costs ? plural(costs.extend, 'credit') : ''}` : `From ${formatDate(new Date(windows.extendOpensAt).toISOString(), true)}`} disabled={!windows.canExtend} onClick={() => setOpen('extend')} />
+                <ActionTile icon="ban" title="Cancel bill" danger detail={windows.canCancel ? `Within 24 h · ${costs ? plural(costs.cancel, 'credit') : ''}` : '24-hour window closed'} disabled={!windows.canCancel} onClick={() => setOpen('cancel')} />
+                <ActionTile icon="refresh" title="Refresh" detail={refreshing ? 'Checking…' : 'Reload status'} disabled={refreshing} onClick={() => void refresh(true)} />
+              </div>
+            </section>
+          ) : null}
+
           <div className="grid gap-4 md:grid-cols-2">
             <PartyDetailsCard title="From (Dispatch From)" name={ewb.sellerName} gstin={ewb.sellerGstin} address={ewb.dispatch?.place ?? invoice?.sellerAddress} state={ewb.dispatch?.state ?? ewb.fromState} pincode={ewb.dispatch?.pincode ?? invoice?.sellerPincode} />
             <PartyDetailsCard title="To (Ship To)" name={ewb.buyerName} gstin={ewb.buyerGstin} address={ewb.delivery?.place ?? invoice?.buyerAddress} state={ewb.delivery?.state ?? ewb.toState} pincode={ewb.delivery?.pincode ?? invoice?.buyerPincode} />
@@ -39,20 +127,168 @@ export default function EwbViewPage() {
             <p className="mt-2 text-right text-sm text-ink-soft">Taxable {formatInr(ewb.totals.taxable)} · Tax {formatInr(ewb.totals.tax)} · <span className="font-semibold text-ink">Total {formatInr(ewb.totals.total)}</span></p>
           </section>
           <section className="rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-5">
+            <h2 className="mb-3 text-base font-bold text-ink">Transport</h2>
+            <dl className="grid gap-2 text-sm sm:grid-cols-2">
+              <div><dt className="text-ink-soft">Mode</dt><dd className="font-medium text-ink">{ewb.transport.mode}</dd></div>
+              <div><dt className="text-ink-soft">Vehicle</dt><dd className="font-medium text-ink">{ewb.transport.vehicleNumber || 'By transporter'}</dd></div>
+              <div><dt className="text-ink-soft">Distance</dt><dd className="font-medium text-ink">{ewb.transport.distanceKm ? `${ewb.nicDistanceKm ?? ewb.transport.distanceKm} km` : '—'}</dd></div>
+              <div><dt className="text-ink-soft">Transporter</dt><dd className="font-medium text-ink">{ewb.transport.transporterName || '—'}{ewb.transport.transporterId ? ` · ${ewb.transport.transporterId}` : ''}</dd></div>
+              {ewb.transport.docNumber ? <div><dt className="text-ink-soft">Transport doc</dt><dd className="font-medium text-ink">{ewb.transport.docNumber} · {ewb.transport.docDate ?? ''}</dd></div> : null}
+            </dl>
+          </section>
+          <section className="rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-5">
             <h2 className="mb-3 text-base font-bold text-ink">History</h2>
             <ol className="grid gap-2">
               {[...ewb.history].reverse().map((entry, index) => (
                 <li key={index} className="flex flex-wrap gap-x-3 text-sm">
                   <span className="font-medium text-ink">{entry.action}</span>
-                  <span className="text-ink-soft">{entry.detail}</span>
+                  {entry.action === 'Generated' && /^ewbreq_/.test(entry.detail) ? null : <span className="text-ink-soft">{entry.detail}</span>}
                   <span className="text-ink-faint">{formatDate(entry.at, true)}</span>
                 </li>
               ))}
             </ol>
+            <p className="mt-3 text-xs text-ink-faint">Source: {ewb.verificationSource} · last verified {formatDate(ewb.lastVerifiedAt, true)}</p>
           </section>
         </div>
-        <div><EWayBillPreview ewb={ewb} /></div>
+        <div className="xl:sticky xl:top-24"><EWayBillPreview ewb={ewb} invoice={invoice} /></div>
       </div>
+
+      {open === 'cancel' ? <CancelDialog ewb={ewb} cost={costs?.cancel ?? 0} onClose={() => setOpen(null)} onDone={done} onWallet={() => router.push('/app/wallet')} /> : null}
+      {open === 'part_b' ? <VehicleDialog ewb={ewb} cost={costs?.part_b ?? 0} defaultPlace={store.business?.verified?.city ?? ''} onClose={() => setOpen(null)} onDone={done} onWallet={() => router.push('/app/wallet')} /> : null}
+      {open === 'extend' ? <ExtendDialog ewb={ewb} cost={costs?.extend ?? 0} defaultPlace={store.business?.verified?.city ?? ''} defaultPin={store.business?.pincode ?? ''} onClose={() => setOpen(null)} onDone={done} onWallet={() => router.push('/app/wallet')} /> : null}
     </div>
+  );
+}
+
+function ActionTile({ icon, title, detail, disabled, danger, onClick }: { icon: 'truck' | 'clock' | 'ban' | 'refresh'; title: string; detail: string; disabled?: boolean; danger?: boolean; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} disabled={disabled} className={`flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50 ${danger ? 'border-red-200 hover:bg-red-50' : 'border-ew-line hover:border-ew-secondary hover:bg-ew-mint'}`}>
+      <Icon name={icon} className={`h-5 w-5 ${danger ? 'text-red-600' : 'text-ew-primary'}`} />
+      <span className={`text-sm font-semibold ${danger ? 'text-red-700' : 'text-ink'}`}>{title}</span>
+      <span className="text-xs text-ink-soft">{detail}</span>
+    </button>
+  );
+}
+
+type DialogProps = { ewb: EwbRecord; cost: number; onClose: () => void; onDone: (ewb: EwbRecord, balance: number | undefined, message: string) => void; onWallet: () => void };
+
+/** Sends one bill action; the same error handling as the app's runAction. */
+function useRunAction({ ewb, onDone, onWallet }: Pick<DialogProps, 'ewb' | 'onDone' | 'onWallet'>) {
+  const store = useStore();
+  const dialog = useDialog();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const inFlight = useRef(false);
+  const run = async (label: string, body: Body, success: string) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setBusy(true);
+    setError('');
+    try {
+      const result = await api.ewbAction(ewb.id, body);
+      onDone(result.ewb, result.balance, success);
+    } catch (caught) {
+      const apiError = caught instanceof ApiError ? caught : null;
+      if (apiError?.code === 'insufficient_credits') {
+        void store.refreshWallet();
+        if (await dialog.confirm({ title: 'Not enough credits', message: apiError.message, confirmLabel: 'Open wallet', cancelLabel: 'Not now', tone: 'warning' })) onWallet();
+      } else if (apiError?.code === 'credentials_missing') {
+        setError(`${apiError.message} Set it up on the API login page.`);
+      } else if (!apiError || apiError.status === 0 || apiError.status >= 500) {
+        setError(apiError?.code === 'outcome_unknown' ? apiError.message : 'We could not confirm whether this change was applied. Check the bill on the e-way bill portal before trying again.');
+      } else {
+        setError(`Could not ${label.toLowerCase()}: ${apiError.message}`);
+      }
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
+  };
+  return { run, busy, error };
+}
+
+function CostLine({ cost }: { cost: number }) {
+  const store = useStore();
+  const balance = store.wallet?.balance ?? null;
+  if (!cost) return <p className="text-sm text-ink-soft">This action is free.</p>;
+  return <p className={`text-sm ${balance !== null && balance < cost ? 'text-red-600' : 'text-ink-soft'}`}>Uses {plural(cost, 'credit')}{balance !== null ? ` · balance ${balance} → ${balance - cost}` : ''}. Refunded automatically if the portal rejects it.</p>;
+}
+
+function CancelDialog({ ewb, cost, onClose, onDone, onWallet }: DialogProps) {
+  const [reason, setReason] = useState('');
+  const [sure, setSure] = useState(false);
+  const { run, busy, error } = useRunAction({ ewb, onDone, onWallet });
+  return (
+    <Modal title="Cancel this e-way bill?" subtitle={`E-way bill ${ewb.ewbNumber}`} onClose={onClose} busy={busy} footer={<>
+      <SecondaryButton onClick={onClose} disabled={busy}>Keep bill</SecondaryButton>
+      <button type="button" disabled={!reason || !sure || busy} onClick={() => void run('Cancel', { action: 'cancel', reason }, 'E-way bill cancelled')} className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50">{busy ? 'Cancelling…' : cost ? `Yes, cancel · ${cost} credits` : 'Yes, cancel bill'}</button>
+    </>}>
+      <div className="grid gap-3">
+        <p className="text-sm text-ink-soft">Cancelling is permanent and is reported to the provider. Goods cannot move on a cancelled bill. The invoice becomes available to generate a new bill.</p>
+        <FormSelect id="f-cancel-reason" label="Reason" required value={reason} placeholder="Choose a reason" options={CANCEL_REASONS.map((item) => ({ value: item, label: item }))} onChange={(event) => setReason(event.target.value)} />
+        <CostLine cost={cost} />
+        <label className="flex items-start gap-2 text-sm text-ink"><input type="checkbox" checked={sure} onChange={(event) => setSure(event.target.checked)} className="mt-0.5 h-4 w-4 accent-red-600" />I understand this cannot be undone.</label>
+        {error ? <Notice tone="danger" title="Not cancelled">{error}</Notice> : null}
+      </div>
+    </Modal>
+  );
+}
+
+function VehicleDialog({ ewb, cost, defaultPlace, onClose, onDone, onWallet }: DialogProps & { defaultPlace: string }) {
+  const first = ewb.status === 'part_b_pending';
+  const reasons = first ? ['First time', ...VEHICLE_REASONS.filter((item) => item !== 'First time')] : VEHICLE_REASONS;
+  const [reason, setReason] = useState(reasons[0]!);
+  const [vehicle, setVehicle] = useState('');
+  const [place, setPlace] = useState(defaultPlace);
+  const [attempted, setAttempted] = useState(false);
+  const { run, busy, error } = useRunAction({ ewb, onDone, onWallet });
+  const clean = vehicle.replace(/[\s-]/g, '').toUpperCase();
+  const vehicleError = attempted && !VEHICLE_PATTERN.test(clean) ? 'Format looks wrong (e.g. MH12AB1234).' : undefined;
+  const placeError = attempted && !place.trim() ? 'Enter the place the vehicle is at now.' : undefined;
+  const submit = () => {
+    setAttempted(true);
+    if (!VEHICLE_PATTERN.test(clean) || !place.trim()) return;
+    void run('Update vehicle', { action: 'update_vehicle', reason, vehicleNumber: clean, fromPlace: place.trim(), fromState: ewb.fromState }, 'Vehicle updated');
+  };
+  return (
+    <Modal title="Update vehicle (Part-B)" subtitle="Enter the new vehicle carrying these goods." onClose={onClose} busy={busy} footer={<><SecondaryButton onClick={onClose} disabled={busy}>Close</SecondaryButton><PrimaryButton icon="truck" loading={busy} onClick={submit}>Update vehicle</PrimaryButton></>}>
+      <div className="grid gap-3">
+        <FormSelect id="f-vehicle-reason" label="Reason" value={reason} options={reasons.map((item) => ({ value: item, label: item }))} onChange={(event) => setReason(event.target.value)} />
+        <FormInput id="f-new-vehicle" label="New vehicle number" required value={vehicle} maxLength={12} placeholder="MH12AB1234" onChange={(event) => setVehicle(event.target.value.toUpperCase())} error={vehicleError} />
+        <FormInput id="f-vehicle-place" label="Where is the vehicle now? (city or town)" required value={place} placeholder="e.g. Satara" onChange={(event) => setPlace(event.target.value)} error={placeError} hint="The e-way bill portal records the place the goods move from with the new vehicle." />
+        <CostLine cost={cost} />
+        {error ? <Notice tone="danger" title="Not updated">{error}</Notice> : null}
+      </div>
+    </Modal>
+  );
+}
+
+function ExtendDialog({ ewb, cost, defaultPlace, defaultPin, onClose, onDone, onWallet }: DialogProps & { defaultPlace: string; defaultPin: string }) {
+  const [reason, setReason] = useState(EXTEND_REASONS[0]!);
+  const [km, setKm] = useState('');
+  const [place, setPlace] = useState(defaultPlace);
+  const [pin, setPin] = useState(defaultPin);
+  const [attempted, setAttempted] = useState(false);
+  const { run, busy, error } = useRunAction({ ewb, onDone, onWallet });
+  const kmOk = Number.isInteger(Number(km)) && Number(km) > 0 && Number(km) <= 4000;
+  const pinOk = /^[1-9]\d{5}$/.test(pin.trim());
+  const submit = () => {
+    setAttempted(true);
+    if (!kmOk || !place.trim() || !pinOk) return;
+    void run('Extend validity', { action: 'extend', reason, remainingKm: Number(km), fromPlace: place.trim(), fromState: ewb.fromState, fromPincode: pin.trim() }, 'Validity extended');
+  };
+  return (
+    <Modal title="Extend validity" subtitle="Allowed within 8 hours before or after expiry, when goods are still in transit." onClose={onClose} busy={busy} footer={<><SecondaryButton onClick={onClose} disabled={busy}>Close</SecondaryButton><PrimaryButton icon="clock" loading={busy} onClick={submit}>Extend</PrimaryButton></>}>
+      <div className="grid gap-3">
+        <FormSelect id="f-extend-reason" label="Reason" value={reason} options={EXTEND_REASONS.map((item) => ({ value: item, label: item }))} onChange={(event) => setReason(event.target.value)} />
+        <FormInput id="f-extend-km" label="Remaining distance (km)" required inputMode="numeric" value={km} placeholder="e.g. 150" onChange={(event) => setKm(event.target.value.replace(/\D/g, '').slice(0, 4))} error={attempted && !kmOk ? 'Enter 1–4000 km.' : undefined} />
+        <div className="grid gap-3 sm:grid-cols-2">
+          <FormInput id="f-extend-place" label="Where are the goods now?" required value={place} placeholder="e.g. Satara" onChange={(event) => setPlace(event.target.value)} error={attempted && !place.trim() ? 'Enter the current place.' : undefined} />
+          <FormInput id="f-extend-pin" label="PIN code of that place" required inputMode="numeric" value={pin} placeholder="415001" onChange={(event) => setPin(event.target.value.replace(/\D/g, '').slice(0, 6))} error={attempted && !pinOk ? 'Enter a 6-digit PIN code.' : undefined} />
+        </div>
+        <CostLine cost={cost} />
+        {error ? <Notice tone="danger" title="Not extended">{error}</Notice> : null}
+      </div>
+    </Modal>
   );
 }

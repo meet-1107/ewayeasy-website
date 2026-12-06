@@ -64,6 +64,8 @@ type StoreValue = Omit<Persisted, 'tombstones'> & {
   removeParty: (id: string) => Promise<void>;
   saveProduct: (product: Omit<Product, 'id' | 'updatedAt'> & { id?: string }) => Promise<Product>;
   removeProduct: (id: string) => Promise<void>;
+  saveTransporter: (transporter: Omit<Transporter, 'id' | 'updatedAt'> & { id?: string }) => Promise<Transporter>;
+  removeTransporter: (id: string) => Promise<void>;
   upsertEwb: (ewb: EwbRecord) => void;
   refreshEwbs: (options?: { full?: boolean }) => Promise<void>;
   refreshServices: () => Promise<void>;
@@ -416,6 +418,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     update((state) => ({ ...state, products: [saved, ...state.products.filter((existing) => existing.id !== saved.id)] }));
     return saved;
   }, [update]);
+  const saveTransporter = useCallback(async (item: Omit<Transporter, 'id' | 'updatedAt'> & { id?: string }) => {
+    const saved: Transporter = { ...item, id: item.id ?? uid('tr_'), updatedAt: new Date().toISOString() };
+    update((state) => ({ ...state, transporters: [saved, ...state.transporters.filter((existing) => existing.id !== saved.id)] }));
+    return saved;
+  }, [update]);
+  const removeTransporter = useCallback(async (id: string) => {
+    update((state) => ({ ...state, transporters: state.transporters.filter((item) => item.id !== id), tombstones: tombstone(state, 'transporters', id) }));
+  }, [update]);
   const removeParty = useCallback(async (id: string) => {
     update((state) => ({ ...state, parties: state.parties.filter((item) => item.id !== id), tombstones: tombstone(state, 'parties', id) }));
   }, [update]);
@@ -464,13 +474,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     removeParty,
     saveProduct,
     removeProduct,
+    saveTransporter,
+    removeTransporter,
     upsertEwb,
     refreshEwbs,
     refreshServices,
     refreshWallet,
     setWalletBalance,
     syncNow,
-  }), [data, scope, hydratedScope, storageError, workspaceId, online, syncState, config, wallet, credentials, refreshCredentials, saveBusiness, setActiveGstin, saveInvoice, removeInvoice, saveParty, removeParty, saveProduct, removeProduct, upsertEwb, refreshEwbs, refreshServices, refreshWallet, setWalletBalance, syncNow]);
+  }), [data, scope, hydratedScope, storageError, workspaceId, online, syncState, config, wallet, credentials, refreshCredentials, saveBusiness, setActiveGstin, saveInvoice, removeInvoice, saveParty, removeParty, saveProduct, removeProduct, saveTransporter, removeTransporter, upsertEwb, refreshEwbs, refreshServices, refreshWallet, setWalletBalance, syncNow]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

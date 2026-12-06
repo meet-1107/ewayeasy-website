@@ -1,23 +1,32 @@
 'use client';
 import Link from 'next/link';
-import { amountInWords, ewbStatusMeta, formatDate, formatInr, invoiceTotals, lineTax, liveEwbStatus, type EwbRecord, type Invoice } from '../shared/domain';
+import { useMemo, type ReactNode } from 'react';
+import { LogoMark } from '@/components/Logo';
+import { amountInWords, ewbStatusMeta, formatDate, formatInr, formatRoundOff, hasDispatch, hasShipTo, invoiceTotals, lineTax, liveEwbStatus, type EwbRecord, type Invoice } from '../shared/domain';
 import { code128Digits } from '../shared/code128';
+import { ewbSheet, qrPath } from '../shared/ewb-sheet';
 import { Icon, Pill, type IconName } from '../ui';
 
 /** Numbered steps of a flow (used by the e-way bill and invoice editors). */
-export function ProgressStepper({ steps, current }: { steps: string[]; current: number }) {
+export function ProgressStepper({ steps, current, onStep }: { steps: string[]; current: number; onStep?: (index: number) => void }) {
   return (
     <ol className="flex items-start">
       {steps.map((step, index) => {
         const done = index < current;
         const active = index === current;
-        return (
-          <li key={step} className="relative flex flex-1 flex-col items-center text-center">
-            {index > 0 ? <span className={`absolute right-1/2 top-4 h-0.5 w-full -translate-y-1/2 ${done || active ? 'bg-ew-primary' : 'bg-ew-line'}`} aria-hidden /> : null}
-            <span className={`relative z-10 grid h-8 w-8 place-items-center rounded-full border-2 text-sm font-bold ${done ? 'border-ew-primary bg-ew-primary text-white' : active ? 'border-ew-primary bg-ew-primary text-white' : 'border-ew-line bg-white text-ink-soft'}`}>
+        const canGo = Boolean(onStep && done);
+        const body = (
+          <>
+            <span className={`relative z-10 grid h-8 w-8 place-items-center rounded-full border-2 text-sm font-bold ${done || active ? 'border-ew-primary bg-ew-primary text-white' : 'border-ew-line bg-white text-ink-soft'}`}>
               {done ? <Icon name="check" className="h-4 w-4" /> : index + 1}
             </span>
             <span className={`mt-1.5 text-xs sm:text-sm ${active ? 'font-semibold text-ink' : 'text-ink-soft'}`}>{step}</span>
+          </>
+        );
+        return (
+          <li key={step} className="relative flex flex-1 flex-col items-center text-center" aria-current={active ? 'step' : undefined}>
+            {index > 0 ? <span className={`absolute right-1/2 top-4 h-0.5 w-full -translate-y-1/2 ${done || active ? 'bg-ew-primary' : 'bg-ew-line'}`} aria-hidden /> : null}
+            {canGo ? <button type="button" onClick={() => onStep!(index)} className="flex flex-col items-center hover:opacity-80">{body}</button> : body}
           </li>
         );
       })}
@@ -76,147 +85,195 @@ export function GoodsDetailsTable({ lines }: { lines: GoodsLine[] }) {
   );
 }
 
-function Row({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="grid grid-cols-[110px_1fr] gap-2 text-[13px] sm:grid-cols-[130px_1fr]">
-      <span className="text-ink-soft">{label}</span>
-      <span className="break-words font-medium text-ink">: {value || '—'}</span>
-    </div>
-  );
-}
-
-/** Code 128 barcode of the e-way bill number, as printed on the bill. */
+/** Code 128 barcode of the e-way bill number, as printed on the bill (shared/code128). */
 function Barcode({ digits }: { digits: string }) {
-  let widths: number[] = [];
-  try {
-    widths = code128Digits(digits);
-  } catch {
-    return null;
-  }
-  let x = 0;
-  const rects: { x: number; w: number }[] = [];
-  widths.forEach((width, index) => {
-    if (index % 2 === 0) rects.push({ x, w: width });
-    x += width;
-  });
+  const rects = useMemo(() => {
+    let widths: number[] = [];
+    try {
+      widths = code128Digits(digits);
+    } catch {
+      return null;
+    }
+    let x = 0;
+    const out: { x: number; w: number }[] = [];
+    widths.forEach((width, index) => {
+      if (index % 2 === 0) out.push({ x, w: width });
+      x += width;
+    });
+    return { out, width: x };
+  }, [digits]);
+  if (!rects) return null;
   return (
-    <svg viewBox={`0 0 ${x} 40`} className="h-12 w-full max-w-[300px]" preserveAspectRatio="none" role="img" aria-label={`Barcode ${digits}`}>
-      {rects.map((rect, index) => <rect key={index} x={rect.x} y={0} width={rect.w} height={40} fill="#111" />)}
+    <svg viewBox={`0 0 ${rects.width} 40`} className="h-12 w-full max-w-[300px]" preserveAspectRatio="none" role="img" aria-label={`Barcode ${digits}`}>
+      {rects.out.map((rect, index) => <rect key={index} x={rect.x} y={0} width={rect.w} height={40} fill="#111" />)}
     </svg>
   );
 }
 
-/** A generated e-way bill, laid out like the printed bill (no emblems or government marks). */
-export function EWayBillPreview({ ewb, compact = false }: { ewb: EwbRecord; compact?: boolean }) {
-  const status = ewbStatusMeta(liveEwbStatus(ewb));
-  const goods = ewb.lines.map((line) => `${line.description}${line.hsn ? ` (HSN ${line.hsn})` : ''}, ${line.quantity} ${line.unit}`).join('; ');
+/** QR code of the bill (bill number / GSTIN / time, as on the portal's print), drawn from shared/ewb-sheet. */
+function QrCode({ text, className = 'h-24 w-24' }: { text: string; className?: string }) {
+  const qr = useMemo(() => qrPath(text), [text]);
   return (
-    <div className="rounded-xl border border-ew-line bg-white p-4 shadow-sm">
-      <div className="flex items-start justify-between gap-3 border-b border-ew-line pb-3">
+    <svg viewBox={`-2 -2 ${qr.size + 4} ${qr.size + 4}`} className={className} shapeRendering="crispEdges" role="img" aria-label="E-way bill QR code">
+      <rect x={-2} y={-2} width={qr.size + 4} height={qr.size + 4} fill="#fff" />
+      <path d={qr.d} fill="#000" />
+    </svg>
+  );
+}
+
+/**
+ * A generated e-way bill laid out like the portal's print (EWB-01), from the same model as the
+ * app's preview and PDF (ewbSheet): QR, header, Part A, Part B and the barcode. No emblem.
+ */
+export function EWayBillPreview({ ewb, invoice, compact = false }: { ewb: EwbRecord; invoice?: Invoice | null; compact?: boolean }) {
+  const sheet = useMemo(() => ewbSheet(ewb, invoice), [ewb, invoice]);
+  const status = ewbStatusMeta(liveEwbStatus(ewb));
+  const sandbox = ewb.provider === 'sandbox';
+  const row = ([label, value]: [string, string], big = false) => (
+    <div key={label} className="grid grid-cols-[minmax(110px,38%)_1fr] gap-2 border-t border-ew-line px-3 py-1.5 text-[13px]">
+      <span className="text-ink-soft">{label}</span>
+      <span className={`break-words font-semibold text-ink ${big ? 'text-base tracking-wide' : ''}`}>{value || '—'}</span>
+    </div>
+  );
+  return (
+    <div className="relative overflow-hidden rounded-xl border border-ew-line bg-white text-ink shadow-sm">
+      {sheet.stamp ? <div className="pointer-events-none absolute inset-x-0 top-1/3 -rotate-12 text-center text-5xl font-extrabold text-red-600/15" aria-hidden>{sheet.stamp}</div> : null}
+      <div className="flex items-center justify-between gap-3 px-3 py-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-faint">e-Way Bill</p>
-          <p className="text-lg font-bold tracking-wide text-ink">{ewb.ewbNumber}</p>
+          <p className="text-lg font-bold">e-Way Bill</p>
+          <div className="mt-1 flex flex-wrap gap-1.5"><Pill tone={status.tone}>{status.label}</Pill>{sandbox ? <Pill tone="red">Test bill · not valid</Pill> : null}</div>
         </div>
-        <Pill tone={status.tone}>{status.label}</Pill>
+        <QrCode text={sheet.qrText} className={compact ? 'h-16 w-16' : 'h-24 w-24'} />
       </div>
-      <div className="grid gap-1 border-b border-ew-line py-3">
-        <Row label="Generated" value={formatDate(ewb.generatedAt, true)} />
-        <Row label="Valid upto" value={formatDate(ewb.validUntil, true)} />
-        <Row label="Invoice" value={`${ewb.invoiceNumber} · ${formatDate(ewb.invoiceDate)}`} />
-      </div>
-      <div className="grid gap-1 border-b border-ew-line py-3">
-        <p className="mb-1 text-sm font-bold text-ink">Part - A</p>
-        <Row label="GSTIN" value={ewb.sellerGstin} />
-        <Row label="From" value={`${ewb.sellerName}, ${ewb.dispatch?.place || ewb.fromState}`} />
-        <Row label="To" value={`${ewb.buyerName}, ${ewb.delivery?.place || ewb.toState}`} />
-        {!compact ? <Row label="Value" value={formatInr(ewb.totals.total)} /> : null}
-      </div>
+      {sheet.header.map((item, index) => (compact && index > 4 ? null : row(item, index === 0)))}
+      <p className="border-t border-ew-line bg-ew-bg px-3 py-1.5 text-sm font-bold">Part - A</p>
+      {(compact ? sheet.partA.slice(0, 4) : sheet.partA).map((item) => row(item))}
       {!compact ? (
-        <div className="grid gap-1 border-b border-ew-line py-3">
-          <p className="mb-1 text-sm font-bold text-ink">Part - B</p>
-          <Row label="Transporter ID" value={ewb.transport.transporterId} />
-          <Row label="Vehicle No." value={ewb.transport.vehicleNumber} />
-          <Row label="Mode" value={ewb.transport.mode} />
-          <Row label="Distance" value={ewb.transport.distanceKm ? `${ewb.nicDistanceKm ?? ewb.transport.distanceKm} km` : ''} />
-        </div>
+        <>
+          <p className="border-t border-ew-line bg-ew-bg px-3 py-1.5 text-sm font-bold">Part - B</p>
+          <div className="overflow-x-auto border-t border-ew-line">
+            <table className="w-full min-w-[460px] text-[12px]">
+              <thead className="text-left text-ink-soft">
+                <tr><th className="px-3 py-1.5 font-semibold">Mode</th><th className="px-2 py-1.5 font-semibold">Vehicle / Trans Doc No &amp; Dt.</th><th className="px-2 py-1.5 font-semibold">From</th><th className="px-2 py-1.5 font-semibold">Entered Date</th><th className="px-2 py-1.5 font-semibold">Entered By</th></tr>
+              </thead>
+              <tbody>
+                {sheet.partB.length ? sheet.partB.map((item, index) => (
+                  <tr key={index} className="border-t border-ew-line"><td className="px-3 py-1.5">{item.mode}</td><td className="px-2 py-1.5 font-semibold">{item.vehicle || '—'}</td><td className="px-2 py-1.5">{item.from}</td><td className="px-2 py-1.5">{item.enteredDate}</td><td className="px-2 py-1.5">{item.enteredBy}</td></tr>
+                )) : <tr className="border-t border-ew-line"><td colSpan={5} className="px-3 py-2 text-ink-soft">Part-B (vehicle) not entered yet.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </>
       ) : null}
-      {!compact ? (
-        <div className="grid gap-1 border-b border-ew-line py-3">
-          <p className="mb-1 text-sm font-bold text-ink">Goods</p>
-          <p className="text-[13px] text-ink">{goods || '—'}</p>
-        </div>
-      ) : null}
-      <div className="flex justify-center pt-3"><Barcode digits={ewb.ewbNumber} /></div>
+      <div className="flex flex-col items-center gap-1 border-t border-ew-line px-3 py-3">
+        <Barcode digits={ewb.ewbNumber} />
+        <span className="text-xs tracking-widest">{ewb.ewbNumber}</span>
+      </div>
     </div>
   );
 }
 
-/** A sales invoice laid out as a document (read-only). */
+/**
+ * A sales invoice laid out like the app's invoice preview and printed copy (components/InvoicePreview
+ * and documents.ts invoiceHtml): seller, document type and number, bill to / ship to, products,
+ * totals, amount in words, bank, transport, notes, signatory. Our logo, no other marks.
+ */
 export function InvoicePreview({ invoice }: { invoice: Invoice }) {
   const totals = invoiceTotals(invoice);
+  const lines = invoice.lines.filter((line) => line.description.trim() || line.taxablePaise);
+  const shipTo = hasShipTo(invoice);
+  const party = (title: string, name: string, gstin: string, address: string, state: string, pincode: string) => (
+    <div className="rounded-lg border border-ew-line p-3">
+      <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">{title}</p>
+      <p className="mt-0.5 font-bold text-ink">{name || '—'}</p>
+      {address ? <p className="text-xs text-ink-soft">{address}</p> : null}
+      <p className="text-xs text-ink-soft">{[state, pincode].filter(Boolean).join(' ') || '—'}</p>
+      <p className="mt-0.5 text-xs text-ink">GSTIN: <span className="font-semibold">{gstin || 'Unregistered'}</span></p>
+    </div>
+  );
+  const money = (label: string, value: ReactNode, strong = false) => (
+    <div className={`flex justify-between gap-3 ${strong ? 'mt-1 border-t-2 border-ew-primary pt-2 text-base font-bold text-ink' : 'text-ink-soft'}`}><span>{label}</span><span className={strong ? '' : 'font-medium text-ink'}>{value}</span></div>
+  );
   return (
-    <article className="rounded-xl border border-ew-line bg-white p-5 shadow-sm">
-      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-ew-line pb-4">
-        <div>
-          <p className="text-lg font-bold text-ink">{invoice.sellerName}</p>
-          <p className="text-sm text-ink-soft">{[invoice.sellerAddress, [invoice.sellerState, invoice.sellerPincode].filter(Boolean).join(' - ')].filter(Boolean).join(', ')}</p>
-          {invoice.sellerGstin ? <p className="text-sm text-ink-soft">GSTIN: <span className="font-medium text-ink">{invoice.sellerGstin}</span></p> : null}
+    <article className="rounded-xl border border-ew-line bg-white p-4 text-sm shadow-sm sm:p-5">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b-[3px] border-ew-primary pb-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-lg font-bold text-ew-primary">{invoice.sellerName || 'Your business'}</p>
+          {invoice.sellerAddress ? <p className="text-xs text-ink-soft">{invoice.sellerAddress}</p> : null}
+          <p className="text-xs text-ink-soft">{invoice.sellerState} {invoice.sellerPincode}{invoice.sellerGstin.trim() ? ` · GSTIN ${invoice.sellerGstin}` : ''}</p>
+          {hasDispatch(invoice) ? <p className="text-xs text-ink-soft">Dispatch from: {invoice.dispatchFrom || invoice.sellerAddress}, {invoice.dispatchState} {invoice.dispatchPincode}</p> : null}
         </div>
         <div className="text-right">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ew-secondary">{invoice.documentType || 'Tax invoice'}</p>
-          <p className="text-base font-bold text-ink">{invoice.invoiceNumber || 'No number yet'}</p>
-          <p className="text-sm text-ink-soft">{formatDate(invoice.invoiceDate)}</p>
+          <span className="mb-1 inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft"><LogoMark className="h-5 w-5" />E-Way <span className="text-ew-gold">Easy</span></span>
+          <p className="text-base font-extrabold uppercase tracking-wide text-ink">{invoice.documentType || 'Tax invoice'}</p>
+          <p className="font-bold text-ink">{invoice.invoiceNumber || 'No number'}</p>
+          <p className="text-xs text-ink-soft">{formatDate(invoice.invoiceDate)}</p>
         </div>
       </header>
-      <section className="grid gap-4 border-b border-ew-line py-4 sm:grid-cols-2">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-faint">Bill to</p>
-          <p className="font-semibold text-ink">{invoice.buyerName || '—'}</p>
-          <p className="text-sm text-ink-soft">{[invoice.buyerAddress, [invoice.buyerState, invoice.buyerPincode].filter(Boolean).join(' - ')].filter(Boolean).join(', ')}</p>
-          {invoice.buyerGstin ? <p className="text-sm text-ink-soft">GSTIN: <span className="font-medium text-ink">{invoice.buyerGstin}</span></p> : null}
-        </div>
-        <div className="sm:text-right">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-faint">Place of supply</p>
-          <p className="text-sm text-ink">{invoice.placeOfSupply || invoice.buyerState || '—'}</p>
-          {invoice.vehicleNumber ? <p className="mt-1 text-sm text-ink-soft">Vehicle: <span className="font-medium text-ink">{invoice.vehicleNumber}</span></p> : null}
-          {invoice.ewbNumber ? <p className="mt-1 text-sm text-ink-soft">E-way bill: <span className="font-medium text-ink">{invoice.ewbNumber}</span></p> : null}
-        </div>
+      <section className="mt-3 grid gap-2 sm:grid-cols-2">
+        {party('Bill to', invoice.buyerName, invoice.buyerGstin, invoice.buyerAddress, invoice.buyerState, invoice.buyerPincode)}
+        {party('Ship to', (shipTo && invoice.shipToName?.trim()) || invoice.buyerName, (shipTo && invoice.shipToGstin?.trim()) || invoice.buyerGstin, shipTo ? invoice.shipTo || invoice.buyerAddress : invoice.buyerAddress, shipTo ? invoice.shipToState : invoice.buyerState, shipTo ? invoice.shipToPincode : invoice.buyerPincode)}
       </section>
-      <div className="overflow-x-auto py-4">
-        <table className="w-full min-w-[520px] text-sm">
-          <thead className="text-left text-ink-soft">
-            <tr className="border-b border-ew-line">
-              <th className="py-2 pr-2 font-semibold">Item</th>
-              <th className="py-2 pr-2 font-semibold">HSN</th>
-              <th className="py-2 pr-2 text-right font-semibold">Qty</th>
-              <th className="py-2 pr-2 text-right font-semibold">Rate</th>
-              <th className="py-2 pr-2 text-right font-semibold">GST</th>
-              <th className="py-2 text-right font-semibold">Amount</th>
+      <p className="mt-2 text-xs text-ink-soft">Place of supply: <span className="font-semibold text-ink">{invoice.placeOfSupply || invoice.buyerState || '—'}</span> · {invoice.supplyType === 'intra' ? 'Intra-state (CGST + SGST)' : 'Inter-state (IGST)'}</p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full text-[11px] sm:text-xs">
+          <thead className="bg-ew-primary text-left text-white">
+            <tr>
+              <th className="px-2 py-2 font-semibold">#</th>
+              <th className="px-2 py-2 font-semibold">Description</th>
+              <th className="px-2 py-2 font-semibold">HSN</th>
+              <th className="px-2 py-2 text-right font-semibold">Qty</th>
+              <th className="px-2 py-2 text-right font-semibold">Rate</th>
+              <th className="px-2 py-2 text-right font-semibold">GST</th>
+              <th className="px-2 py-2 text-right font-semibold">Amount</th>
             </tr>
           </thead>
           <tbody>
-            {invoice.lines.map((line) => (
-              <tr key={line.id} className="border-b border-ew-line/70">
-                <td className="py-2 pr-2 text-ink">{line.description || '—'}</td>
-                <td className="py-2 pr-2 text-ink-soft">{line.hsn}</td>
-                <td className="py-2 pr-2 text-right">{line.quantity} {line.unit}</td>
-                <td className="py-2 pr-2 text-right">{line.unitPricePaise !== undefined ? formatInr(line.unitPricePaise) : '—'}</td>
-                <td className="py-2 pr-2 text-right">{line.taxRate}% · {formatInr(lineTax(line))}</td>
-                <td className="py-2 text-right font-medium">{formatInr(line.taxablePaise)}</td>
+            {lines.length ? lines.map((line, index) => (
+              <tr key={line.id} className="border-b border-ew-line">
+                <td className="px-2 py-2 text-ink-soft">{index + 1}</td>
+                <td className="px-2 py-2 text-ink">{line.description || '—'}{line.discountPaise ? <span className="block text-ink-faint">Discount {formatInr(line.discountPaise)}</span> : null}</td>
+                <td className="px-2 py-2 text-ink-soft">{line.hsn}</td>
+                <td className="px-2 py-2 text-right">{line.quantity} {line.unit}</td>
+                <td className="px-2 py-2 text-right">{line.unitPricePaise ? formatInr(line.unitPricePaise) : '—'}</td>
+                <td className="px-2 py-2 text-right">{line.taxRate}%<span className="block text-ink-faint">{formatInr(lineTax(line))}</span></td>
+                <td className="px-2 py-2 text-right font-semibold">{formatInr(line.taxablePaise + lineTax(line))}</td>
               </tr>
-            ))}
+            )) : <tr><td colSpan={7} className="px-2 py-4 text-center text-ink-faint">No products added.</td></tr>}
           </tbody>
         </table>
       </div>
-      <section className="ml-auto grid max-w-xs gap-1 text-sm">
-        <div className="flex justify-between"><span className="text-ink-soft">Taxable value</span><span>{formatInr(totals.taxable)}</span></div>
-        {totals.cgst ? <div className="flex justify-between"><span className="text-ink-soft">CGST</span><span>{formatInr(totals.cgst)}</span></div> : null}
-        {totals.sgst ? <div className="flex justify-between"><span className="text-ink-soft">SGST</span><span>{formatInr(totals.sgst)}</span></div> : null}
-        {totals.igst ? <div className="flex justify-between"><span className="text-ink-soft">IGST</span><span>{formatInr(totals.igst)}</span></div> : null}
-        {totals.roundOff ? <div className="flex justify-between"><span className="text-ink-soft">Round off</span><span>{formatInr(totals.roundOff)}</span></div> : null}
-        <div className="mt-1 flex justify-between border-t border-ew-line pt-2 text-base font-bold"><span>Total</span><span>{formatInr(totals.total)}</span></div>
+      <section className="mt-3 grid gap-4 sm:grid-cols-2">
+        <div className="grid content-start gap-2 text-xs">
+          <div><p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">Amount in words</p><p className="text-ink">{amountInWords(totals.total)}</p></div>
+          {invoice.bank ? (
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">Bank details</p>
+              <p className="font-semibold text-ink">{invoice.bank.accountName}</p>
+              <p className="text-ink-soft">{invoice.bank.bankName}{invoice.bank.branch ? `, ${invoice.bank.branch}` : ''}</p>
+              <p className="text-ink-soft">A/c {invoice.bank.accountNumber} · IFSC {invoice.bank.ifsc}{invoice.bank.upiId ? ` · UPI ${invoice.bank.upiId}` : ''}</p>
+            </div>
+          ) : null}
+          {invoice.notes ? <div><p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">Notes</p><p className="whitespace-pre-line text-ink-soft">{invoice.notes}</p></div> : null}
+        </div>
+        <div className="grid content-start gap-1 rounded-lg bg-ew-bg p-3 text-[13px]">
+          {money('Taxable value', formatInr(totals.taxable))}
+          {invoice.supplyType === 'intra' ? <>{money('CGST', formatInr(totals.cgst))}{money('SGST', formatInr(totals.sgst))}</> : money('IGST', formatInr(totals.igst))}
+          {totals.roundOff ? money('Round off', formatRoundOff(totals.roundOff)) : null}
+          {money('Total', formatInr(totals.total), true)}
+        </div>
       </section>
-      <p className="mt-3 text-xs text-ink-soft">{amountInWords(totals.total)}</p>
+      {invoice.vehicleNumber || invoice.transporterName || invoice.ewbNumber ? (
+        <div className="mt-3 rounded-lg border border-ew-line p-3 text-xs">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">Transport</p>
+          <p className="text-ink">{invoice.transportMode} · Vehicle {invoice.vehicleNumber || '—'} · {invoice.distanceKm || '—'} km{invoice.transporterName ? ` · ${invoice.transporterName}${invoice.transporterId ? ` (${invoice.transporterId})` : ''}` : ''}</p>
+          {invoice.ewbNumber ? <p className="mt-0.5 text-ink">E-way bill: <span className="font-semibold">{invoice.ewbNumber}</span></p> : null}
+        </div>
+      ) : null}
+      <footer className="mt-6 flex items-end justify-between gap-3 text-[11px]">
+        <span className="text-ink-faint">Computer-generated document.</span>
+        <span className="min-w-[150px] border-t border-ink-faint pt-1 text-center text-ink-soft">For {invoice.sellerName || 'your business'}<br />Authorised signatory</span>
+      </footer>
     </article>
   );
 }

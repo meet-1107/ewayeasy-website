@@ -51,6 +51,19 @@ import {
   Receipt,
   ChartColumn,
   User,
+  Download,
+  Printer,
+  Trash2,
+  Pencil,
+  Copy,
+  Save,
+  Send,
+  ArrowLeft,
+  Info,
+  BookmarkPlus,
+  QrCode,
+  Ban,
+  Route,
 } from 'lucide-react';
 import type { WalletPricing } from './api';
 
@@ -105,6 +118,19 @@ const ICONS = {
   receipt: Receipt,
   chart: ChartColumn,
   user: User,
+  download: Download,
+  printer: Printer,
+  trash: Trash2,
+  pencil: Pencil,
+  copy: Copy,
+  save: Save,
+  send: Send,
+  arrowLeft: ArrowLeft,
+  info: Info,
+  bookmarkPlus: BookmarkPlus,
+  qr: QrCode,
+  ban: Ban,
+  route: Route,
 } as const;
 export type IconName = keyof typeof ICONS;
 

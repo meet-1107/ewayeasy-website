@@ -6,6 +6,9 @@ import { useStore } from '@/webapp/store';
 import { formatDate } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
 import { PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
+import { FormInput } from '@/webapp/components/FormInput';
+import { useDialog } from '@/webapp/components/Dialog';
+import { UpiPayDialog, UpiPayments } from '@/webapp/components/UpiPay';
 import { creditsToRupees, Icon, Notice, plural } from '@/webapp/ui';
 
 /** Same rows and labels as the app's wallet screen (app/wallet.tsx). */
@@ -34,6 +37,32 @@ export default function WalletPage() {
     setRefreshing(true);
     await store.refreshWallet();
     setRefreshing(false);
+  };
+  const dialog = useDialog();
+  /** Pay by UPI to the owner's UPI ID (QR + UTR); null when not offered. */
+  const upi = pricing?.upi ?? null;
+  /** Credits shown in the UPI dialog; null when it is closed. */
+  const [upiPack, setUpiPack] = useState<number | null>(null);
+  const [custom, setCustom] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
+  const rupees = (credits: number) => `₹${((credits * (pricing?.creditPricePaise ?? 100)) / 100).toLocaleString('en-IN')}`;
+  /** The app's buy(): the amount must be within the server's min and max; the web pays by UPI. */
+  const buy = (credits: number) => {
+    if (!pricing || !upi) return;
+    if (!Number.isInteger(credits) || credits < pricing.min || credits > pricing.max) {
+      dialog.toast(`Choose between ${pricing.min} and ${pricing.max.toLocaleString('en-IN')} credits.`, 'danger');
+      return;
+    }
+    void api.paymentStep('checkout_opened', { credits, appVersion: 'website', note: 'UPI (website)' }).catch(() => undefined);
+    setUpiPack(credits);
+  };
+  /** UTR accepted: the purchase waits for an admin to confirm the money arrived. */
+  const upiSubmitted = (message: string) => {
+    setUpiPack(null);
+    setCustom('');
+    setReloadKey((key) => key + 1);
+    void store.refreshWallet();
+    void dialog.alert({ title: 'Payment details received', message, tone: 'success' });
   };
   const requestHref = SUPPORT_EMAIL ? `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Add wallet credits')}&body=${encodeURIComponent(`Please add credits to my E-Way Easy wallet.\nWallet ID: ${store.workspaceId ?? ''}\nCredits needed: `)}` : null;
   const low = Boolean(wallet && wallet.balance < wallet.costs.generate);
@@ -75,29 +104,36 @@ export default function WalletPage() {
           </section>
 
           <section className="rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-5">
-            <h2 className="mb-3 text-base font-bold text-ink">Credit packs</h2>
-            {pricing && pricing.packs.length ? (
+            <h2 className="mb-3 text-base font-bold text-ink">Add credits</h2>
+            {!wallet ? <p className="text-sm text-ink-soft">Loading prices…</p> : pricing && upi && pricing.packs.length ? (
               <>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {pricing.packs.map((credits) => (
-                    <div key={credits} className="rounded-xl border border-ew-line p-3 text-center">
+                    <button key={credits} type="button" onClick={() => buy(credits)} aria-label={`Buy ${credits} credits for ${creditsToRupees(credits, pricing)}`} className="rounded-xl border border-ew-line p-3 text-center transition hover:border-ew-secondary hover:bg-ew-mint">
                       <p className="text-2xl font-bold text-ink">{credits.toLocaleString('en-IN')}</p>
                       <p className="text-xs text-ink-soft">credits</p>
                       <p className="mt-1 font-semibold text-ew-primary">{creditsToRupees(credits, pricing)}</p>
-                      {wallet?.costs.generate ? <p className="text-[11px] text-ink-faint">≈ {Math.floor(credits / wallet.costs.generate)} e-way bills</p> : null}
-                    </div>
+                      {wallet.costs.generate ? <p className="text-[11px] text-ink-faint">≈ {Math.floor(credits / wallet.costs.generate)} e-way bills</p> : null}
+                    </button>
                   ))}
                 </div>
-                <p className="mt-3 text-xs text-ink-faint">1 credit = {creditsToRupees(1, pricing)}. Credits never expire.</p>
+                <div className="mt-3 flex flex-wrap items-end gap-2">
+                  <FormInput id="f-custom-credits" label="Other amount (credits)" className="min-w-[180px] flex-1" inputMode="numeric" value={custom} placeholder={`${pricing.min} or more`} onChange={(event) => setCustom(event.target.value.replace(/\D/g, '').slice(0, 6))} hint={custom ? `You pay ${rupees(Number(custom))}` : `1 credit = ${rupees(1)}`} />
+                  <PrimaryButton icon="qr" disabled={!custom} onClick={() => buy(Number(custom))} className="mb-5">{custom ? `Buy ${custom} credits` : 'Buy'}</PrimaryButton>
+                </div>
+                <p className="mt-1 text-xs text-ink-soft">Pay by UPI (scan a QR code or use any UPI app). <span className="font-semibold text-ink">Credits are added after we confirm your payment</span>, usually within a few hours, and never expire.</p>
               </>
-            ) : <p className="text-sm text-ink-soft">{wallet ? 'Online payment is not switched on yet.' : 'Loading prices…'}</p>}
-            <div className="mt-4 rounded-xl bg-ew-mint p-4 text-sm text-ink-soft">
-              <p className="font-semibold text-ink">Add credits</p>
-              <p className="mt-1">Buy credits in the E-Way Easy app&apos;s Wallet, or send a request with your wallet ID and credits are added after payment.</p>
-              <p className="mt-2 text-xs">Wallet ID: <span className="font-mono text-ink">{store.workspaceId ?? '—'}</span></p>
-              {requestHref ? <div className="mt-3"><PrimaryButton href={requestHref} external icon="mail">Request credits</PrimaryButton></div> : null}
-            </div>
+            ) : (
+              <div className="rounded-xl bg-ew-mint p-4 text-sm text-ink-soft">
+                <p className="font-semibold text-ink">Online payment is not available right now; contact support.</p>
+                <p className="mt-1">Send a request with your wallet ID and credits are added after payment.</p>
+                <p className="mt-2 text-xs">Wallet ID: <span className="font-mono text-ink">{store.workspaceId ?? '—'}</span></p>
+                {requestHref ? <div className="mt-3"><PrimaryButton href={requestHref} external icon="mail">Contact support</PrimaryButton></div> : null}
+              </div>
+            )}
           </section>
+          {upi ? <UpiPayments wallet={wallet} rupees={rupees} reloadKey={reloadKey} /> : null}
+          {upiPack !== null && upi && pricing ? <UpiPayDialog credits={upiPack} creditPricePaise={pricing.creditPricePaise} payee={upi} onClose={() => setUpiPack(null)} onSubmitted={upiSubmitted} /> : null}
         </div>
         <WalletHistory />
       </div>

@@ -143,11 +143,131 @@ let credentials: EwbCredential[] = [{ gstin: SELLER.gstin, username: 'SAMPLE@202
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** Bills "generated" in this browser tab (sample numbers), kept for the session like the server would keep them. */
+const GENERATED_KEY = 'ewayeasy-web-mock:ewbs';
+function generatedEwbs(): EwbRecord[] {
+  try { return JSON.parse(sessionStorage.getItem(GENERATED_KEY) ?? '[]') as EwbRecord[]; } catch { return []; }
+}
+function saveGenerated(list: EwbRecord[]) {
+  try { sessionStorage.setItem(GENERATED_KEY, JSON.stringify(list)); } catch { /* ignore */ }
+}
+function allEwbs() {
+  const extra = generatedEwbs();
+  return [...extra, ...invoices.filter((item) => item.ewbId).map(ewbFor).filter((item) => !extra.some((other) => other.id === item.id))];
+}
+type MockPurchase = { id: string; provider: 'upi'; credits: number; amountPaise: number; status: 'created'; createdAt: string; utr: string };
+const purchases: MockPurchase[] = [];
+
+async function fail(message: string, status: number, code: string, extra: Record<string, unknown> = {}): Promise<never> {
+  const { ApiError } = await import('./api');
+  throw new ApiError(message, status, code, { error: code, message, ...extra });
+}
+
+type MockPlace = { name: string; gstin: string; address: string; state: string; pincode: string };
+type MockInput = { invoiceId: string; invoiceNumber: string; invoiceDate: string; documentType: string; seller: MockPlace; buyer: MockPlace; dispatch?: Omit<MockPlace, 'name' | 'gstin'>; shipTo?: Omit<MockPlace, 'name' | 'gstin'>; lines: EwbRecord['lines']; transport: EwbRecord['transport'] & { vehicleType?: string }; totals: EwbRecord['totals'] };
+
+async function mockGenerate(body: Record<string, unknown>) {
+  const input = body.input as MockInput;
+  const key = String(body.idempotencyKey ?? '');
+  const existing = generatedEwbs().find((item) => item.history.some((entry) => entry.detail === key));
+  if (existing) return { ewb: existing, replay: true, balance: wallet.balance };
+  if (wallet.balance < costs.generate) await fail(`Generating an e-way bill needs ${costs.generate} credits. Your wallet has ${wallet.balance}. Add credits to continue.`, 402, 'insufficient_credits', { cost: costs.generate, balance: wallet.balance });
+  const now = new Date();
+  const km = Number(input.transport.distanceKm) || 1;
+  const days = Math.max(1, Math.ceil(km / (input.transport.vehicleType === 'odc' ? 20 : 200)));
+  const partB = input.transport.mode === 'Road' && !input.transport.vehicleNumber;
+  const lastPart = (address: string, state: string) => address.split(',').pop()?.trim() || state;
+  const from = input.dispatch ?? input.seller;
+  const to = input.shipTo ?? input.buyer;
+  const ewbNumber = `38${String(Math.floor(Math.random() * 1e10)).padStart(10, '0')}`;
+  const ewb: EwbRecord = {
+    id: uid('ewb_'),
+    invoiceId: input.invoiceId,
+    invoiceNumber: input.invoiceNumber,
+    invoiceDate: input.invoiceDate,
+    provider: 'sample',
+    providerBillId: ewbNumber,
+    ewbNumber,
+    status: partB ? 'part_b_pending' : 'active',
+    generatedAt: now.toISOString(),
+    validUntil: new Date(now.getTime() + days * 86_400_000).toISOString(),
+    validityDays: days,
+    lastVerifiedAt: now.toISOString(),
+    verificationSource: 'sample',
+    sellerName: input.seller.name,
+    sellerGstin: input.seller.gstin,
+    buyerName: input.buyer.name,
+    buyerGstin: input.buyer.gstin,
+    fromState: from.state,
+    toState: to.state,
+    totals: input.totals,
+    lines: input.lines,
+    transport: { transporterName: input.transport.transporterName, transporterId: input.transport.transporterId, vehicleNumber: input.transport.vehicleNumber, mode: input.transport.mode, distanceKm: input.transport.distanceKm, docNumber: input.transport.docNumber, docDate: input.transport.docDate },
+    history: [{ at: now.toISOString(), action: 'Generated', detail: key }],
+    extensionCount: 0,
+    documentType: input.documentType,
+    dispatch: { place: lastPart(from.address, from.state), state: from.state, pincode: from.pincode },
+    delivery: { place: lastPart(to.address, to.state), state: to.state, pincode: to.pincode },
+    nicDistanceKm: km,
+  };
+  wallet.balance -= costs.generate;
+  wallet.ledger = [{ id: uid('w'), at: ewb.generatedAt, kind: 'generate', credits: -costs.generate, status: 'charged', label: 'E-way bill generated', ewbNumber }, ...wallet.ledger];
+  saveGenerated([ewb, ...generatedEwbs()]);
+  return { ewb, balance: wallet.balance };
+}
+
+async function mockAction(id: string, body: Record<string, unknown>) {
+  const current = allEwbs().find((item) => item.id === id);
+  if (!current) return fail('This e-way bill is not in your workspace.', 404, 'not_found');
+  if (current.status === 'cancelled') return fail('This bill is cancelled; no further changes are allowed.', 409, 'cancelled');
+  const action = String(body.action);
+  const cost = action === 'cancel' ? costs.cancel : action === 'extend' ? costs.extend : costs.part_b;
+  if (wallet.balance < cost) await fail(`This needs ${cost} credits. Your wallet has ${wallet.balance}. Add credits to continue.`, 402, 'insufficient_credits');
+  const at = new Date().toISOString();
+  let next: EwbRecord = { ...current, lastVerifiedAt: at };
+  if (action === 'cancel') next = { ...next, status: 'cancelled', cancelledAt: at, cancelReason: String(body.reason), history: [...current.history, { at, action: 'Cancelled', detail: String(body.reason) }] };
+  else if (action === 'update_vehicle') next = { ...next, status: 'active', transport: { ...current.transport, vehicleNumber: String(body.vehicleNumber).toUpperCase() }, history: [...current.history, { at, action: 'Vehicle updated', detail: `${current.transport.vehicleNumber || 'None'} → ${String(body.vehicleNumber).toUpperCase()} · ${String(body.reason)}` }] };
+  else if (action === 'extend') {
+    const days = Math.max(1, Math.ceil(Number(body.remainingKm) / 200));
+    next = { ...next, validUntil: new Date(Date.parse(current.validUntil) + days * 86_400_000).toISOString(), extensionCount: current.extensionCount + 1, history: [...current.history, { at, action: 'Extended', detail: `${String(body.reason)} · ${String(body.remainingKm)} km` }] };
+  }
+  wallet.balance -= cost;
+  saveGenerated([next, ...generatedEwbs().filter((item) => item.id !== id)]);
+  return { ewb: next, balance: wallet.balance };
+}
+
 export async function mockRequest(path: string, init: RequestInit2): Promise<unknown> {
   await wait(150);
   const route = path.split('?')[0]!;
+  const query = new URLSearchParams(path.split('?')[1] ?? '');
   const body = (init.body ?? {}) as Record<string, unknown>;
+  const actionMatch = /^\/ewb\/([^/]+)\/actions$/.exec(route);
+  if (actionMatch) return mockAction(decodeURIComponent(actionMatch[1]!), body);
+  const oneMatch = /^\/ewb\/([^/]+)$/.exec(route);
+  if (oneMatch && !['validate', 'generate'].includes(oneMatch[1]!)) {
+    const found = allEwbs().find((item) => item.id === decodeURIComponent(oneMatch[1]!));
+    return found ? { ewb: found } : fail('This e-way bill is not in your workspace.', 404, 'not_found');
+  }
   switch (route) {
+    case '/ewb/validate':
+      return { issues: [], warnings: [], provider: { id: 'sample', label: 'Sample', sandbox: false } };
+    case '/ewb/generate':
+      return mockGenerate(body);
+    case '/distance': {
+      const gap = Math.abs(Number(query.get('from')) - Number(query.get('to')));
+      return { from: query.get('from'), to: query.get('to'), km: 12 + (Math.round(gap / 40) % 1800), cached: true };
+    }
+    case '/wallet/upi-claim': {
+      const utr = String(body.utr ?? '');
+      if (!/^\d{12}$/.test(utr)) return fail('Enter the 12-digit UTR.', 400, 'bad_utr');
+      if (purchases.some((item) => item.utr === utr)) return fail('This UTR was already submitted.', 409, 'utr_used');
+      const credits = Number(body.credits);
+      const purchase: MockPurchase = { id: `upi_${utr}`, provider: 'upi', credits, amountPaise: credits * (wallet.pricing?.creditPricePaise ?? 100), status: 'created', createdAt: new Date().toISOString(), utr };
+      purchases.unshift(purchase);
+      return { purchase, message: `We received UTR ${utr}. ${credits} credits are added once we confirm the payment.` };
+    }
+    case '/wallet/invoices':
+      return { invoices: [], payments: purchases };
     case '/config':
       return { authMode: 'firebase', ewbProvider: { id: 'sample', label: 'Sample', sandbox: false }, gstProvider: null, billingMode: 'credits', pdfParser: 'none', gstinVerification: true, ewbCredentialsRequired: true, creditCosts: costs };
     case '/wallet':
@@ -167,7 +287,7 @@ export async function mockRequest(path: string, init: RequestInit2): Promise<unk
             },
           };
     case '/ewb':
-      return { ewbs: invoices.filter((item) => item.ewbId).map(ewbFor), full: true, serverTime: new Date().toISOString(), provider: null };
+      return { ewbs: allEwbs(), full: true, serverTime: new Date().toISOString(), provider: null };
     case '/ewb-credentials':
       if (init.method === 'PUT') {
         const username = String(body.username ?? '');

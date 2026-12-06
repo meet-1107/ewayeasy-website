@@ -14,6 +14,7 @@ export const APP_NAV: { href: string; label: string; icon: IconName; also?: stri
   { href: '/app/eway-bill/history', label: 'E-Way Bills', icon: 'history', also: ['/app/eway-bill/view'] },
   { href: '/app/parties', label: 'Saved Parties', icon: 'users' },
   { href: '/app/products', label: 'Products', icon: 'box' },
+  { href: '/app/reports', label: 'Reports', icon: 'chart' },
   { href: '/app/wallet', label: 'Wallet', icon: 'wallet' },
   { href: '/app/settings', label: 'Settings', icon: 'settings', also: ['/app/api-login', '/app/setup'] },
 ];
