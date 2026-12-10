@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
               <li>You can read our guides and use our free tools without creating an account.</li>
               <li>The free tools (calculators, invoice creator and similar) run in your browser. What you type is not sent to our servers.</li>
               <li>Invoice drafts you save on this website are kept in your browser&rsquo;s local storage, on your device only.</li>
-              <li>We use Microsoft Clarity (and Google Analytics, if we enable it) to see how visitors use the site. Text you type into the tools, templates and contact form is masked and not recorded.</li>
+              <li>We use Microsoft Clarity and Google Analytics to see how visitors use the site. Text you type into the tools, templates and contact form is masked and not recorded.</li>
               <li>We do not sell your personal data.</li>
             </ul>
 
@@ -60,10 +60,9 @@ export default function PrivacyPolicyPage() {
               access to your device and browser profile may be able to see these drafts, so avoid saving them on a shared
               computer.
             </p>
-            <h3>Google Analytics (if enabled)</h3>
+            <h3>Google Analytics</h3>
             <p>
-              If analytics is configured for this website, we use Google Analytics to understand which pages are useful
-              and how visitors find us. It may collect
+              We use Google Analytics to understand which pages are useful and how visitors find us. It may collect
               information such as pages visited, approximate location, device and browser type, and referral source,
               using cookies or similar identifiers. Google processes
               this data under its own terms and privacy policy.
