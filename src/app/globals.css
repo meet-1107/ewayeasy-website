@@ -108,3 +108,10 @@ body { @apply bg-cream text-ink antialiased; }
 }
 .field-glow { animation: field-glow 1.4s ease-in-out infinite; border-radius: 1rem; }
 @media (prefers-reduced-motion: reduce) { .guide-caption, .field-glow { animation: none; } }
+
+/* Site header: animated underline on nav links, a soft shine across the main button. */
+.nav-link::after { content: ''; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.2rem; height: 2px; border-radius: 2px; background: #F5B51B; transform: scaleX(0); transform-origin: left; transition: transform .25s ease-out; }
+.nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+.cta-shine::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-120%); animation: cta-shine 4.5s ease-in-out 1.5s infinite; pointer-events: none; }
+@keyframes cta-shine { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .cta-shine::before { animation: none; } .site-header, .header-pill { transition: none !important; } }

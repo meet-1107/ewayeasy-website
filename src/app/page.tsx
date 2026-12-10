@@ -178,12 +178,6 @@ export default function Home() {
                 <li key={t} className="flex items-center gap-1.5"><span aria-hidden className="text-amber-400">✓</span>{t}</li>
               ))}
             </ul>
-            {/* Many visitors search "e-way bill login" looking for the government portal: point them there honestly. */}
-            <p className="mt-5 text-xs text-brand-100/70">
-              Looking for the government e-way bill login? That is{' '}
-              <a href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener" className="font-semibold text-white underline">ewaybillgst.gov.in</a>.
-              E-Way Easy is independent software that files there with your API login.
-            </p>
           </div>
           <div className="mx-auto w-full max-w-[540px]">
             <DispatchAnimation className="mx-auto w-full overflow-hidden rounded-[2rem] shadow-lift" />

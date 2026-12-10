@@ -186,6 +186,24 @@
             "value": "public, max-age=604800"
           }
         ]
+      },
+      {
+        "source": "**/*.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/x-component"
+          }
+        ]
+      },
+      {
+        "source": "/@(robots|llms|2f36bf4493a7d9b2e030dd97300cb7b3).txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          }
+        ]
       }
     ]
   }
