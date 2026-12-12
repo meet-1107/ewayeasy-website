@@ -41,8 +41,19 @@ export const OFFER_TEXT = {
 export const RUPEES_PER_EWAY_BILL = rupeesPerBill;
 
 /**
- * The only social-proof line the site may show. Owner-approved (6 Dec 2026), from a read-only count of
- * production accounts: 271 have a business profile, rounded DOWN to 250+. No ratings, review quotes,
- * logos or bigger numbers. Re-check the count before raising it.
+ * Figures confirmed by the owner on 12 Dec 2026 (Google Play listing and app records). Shown as plain text
+ * only: never as review/rating markup (no aggregateRating in JSON-LD; Google does not allow ratings copied
+ * from another site). Update the numbers here and every page follows.
  */
-export const SOCIAL_PROOF = '250+ businesses use E-Way Easy';
+export const PROOF = { installs: '1,000+', rating: '4.7', invoices: '250+', ewayBills: '100+' } as const;
+
+/** The short social-proof line under sign-in cards; empty = none shown anywhere. */
+export const SOCIAL_PROOF: string = `${PROOF.installs} installs · Rated ${PROOF.rating}★ on Google Play`;
+
+/** Longer line with usage figures (homepage, download page). */
+export const PROOF_STATS = [
+  `Rated ${PROOF.rating}★ on Google Play`,
+  `${PROOF.installs} installs`,
+  `${PROOF.invoices} GST invoices made`,
+  `${PROOF.ewayBills} e-way bills generated`,
+] as const;

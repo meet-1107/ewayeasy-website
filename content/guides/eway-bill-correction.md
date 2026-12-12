@@ -3,10 +3,10 @@ title: "E-Way Bill Correction: What Can and Cannot Be Changed"
 slug: "eway-bill-correction"
 description: "An e-way bill cannot be edited, but some details can be updated. This guide shows what you can change (Part B, transporter, validity), what you cannot (Part A), and how to fix each kind of mistake."
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-10-16"
-seoTitle: "How to Edit an E-Way Bill: Part A and Part B Fixes"
-metaDescription: "Part A cannot be edited: cancel within 24 hours and generate again. Vehicle, transporter and validity can be updated. A fix for every common mistake."
+seoTitle: "How to Edit an E-Way Bill: What You Can Change (2026)"
+metaDescription: "There is no edit button. Update Part B (vehicle), the transporter or validity; if Part A is wrong, cancel within 24 hours and generate a new e-way bill."
 imageAlt: "Two columns labelled can update and cannot edit, listing e-way bill fields"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -34,6 +34,8 @@ faq:
     a: "You cannot change it. The document type, number and date are Part A details, so cancel within 24 hours and generate again with the date printed on the invoice. The two must match exactly, and the portal blocks documents dated more than 180 days before generation."
 related: ["eway-bill-cancellation", "eway-bill-common-errors", "eway-bill-validity"]
 updateHistory:
+  - date: "2026-12-12"
+    note: "Sharper title and description; links to the E-Way Easy pages that do each step."
   - date: "2026-11-21"
     note: "Added answers on editing Part A, ship-to address, place of delivery and document date."
   - date: "2026-10-16"
@@ -154,6 +156,8 @@ A Pune auto-parts supplier ships 500 units, but the invoice and e-way bill show 
 - Review every bill before submission.
 
 In the E-Way Easy app, the **Review EWB** step shows the e-way bill details pulled from your invoice before they are completed, and HSN fills from your saved products. That review step is the cheapest place to catch errors. The free [HSN code lookup](/tools/hsn-code-lookup) helps keep product codes right.
+
+If a mistake does slip through, the fixes above are on the e-way bill screen in E-Way Easy: Update Part-B, Extend validity and Cancel bill, each filed on the official system ([managing e-way bills](/eway-bill-management-app)). To regenerate after cancelling, correct the invoice and generate again with the [e-way bill generator](/eway-bill-generator).
 
 ## Official sources
 

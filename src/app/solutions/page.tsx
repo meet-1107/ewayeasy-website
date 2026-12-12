@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import SignInCTA from '@/components/SignInCTA';
-import { Phone } from '@/components/AppGraphics';
+import ProductShot from '@/components/ProductShot';
 import { RUPEES_PER_EWAY_BILL } from '@/lib/offer';
 import { pageMeta } from '@/lib/seo';
 
@@ -103,11 +103,10 @@ export default function SolutionsHubPage() {
               <Link href="/how-it-works" className="btn-primary mt-4">See how it works</Link>
             </div>
           </div>
-          <div className="mx-auto hidden lg:block">
-            <Phone
-              screen="dashboard"
-              width={240}
-              alt="E-Way Easy dashboard with business GSTIN, total sales for the financial year and invoice and e-way bill counts"
+          <div className="mx-auto hidden w-[240px] lg:sticky lg:top-28 lg:block">
+            <ProductShot
+              name="android-dashboard"
+              alt="E-Way Easy Android app dashboard with wallet credits, total sales for the financial year, Create invoice, Import PDF and invoice and e-way bill counts (business details blurred)"
             />
           </div>
         </div>

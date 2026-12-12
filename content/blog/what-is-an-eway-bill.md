@@ -5,7 +5,7 @@ excerpt: "A plain-English guide to the e-way bill: what it is, when you need one
 category: "eway-bill"
 tags: ["e-way bill", "basics", "GST", "transport"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-02"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-10-16"
 seoTitle: "What Is an E-Way Bill? Rules, Parts & Process (2026 Guide)"
 metaDescription: "Understand the e-way bill under GST: when it is required, the ₹50,000 rule, Part A and Part B, validity, who generates it and common mistakes."
@@ -158,7 +158,7 @@ As reported in GSTN advisories (verify current position on the official portal):
 
 ## Where E-Way Easy fits
 
-E-Way Easy is an Android app built to make the routine part faster: you create the sales invoice and review the e-way bill details in one flow (Invoice → Review EWB → Generated), with buyer details filled from GSTIN, HSN pulled from your saved products and distance calculated from PIN codes. It is an independent app, not a government portal, and the legal responsibility for correct details stays with you. See [features](/features) if you want to try it.
+E-Way Easy is web and Android software built to make the routine part faster: you create the sales invoice and review the e-way bill details in one flow (Invoice → Review EWB → Generated), with buyer details filled from GSTIN, HSN pulled from your saved products and distance calculated from PIN codes. It is an independent app, not a government portal, and the legal responsibility for correct details stays with you. See [features](/features) if you want to try it.
 
 ## Official sources
 

@@ -5,10 +5,10 @@ excerpt: "What goes into Part A and Part B of Form GST EWB-01, who fills each pa
 category: "eway-bill"
 tags: ["e-way bill", "Part A", "Part B", "EWB-01"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-14"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-10-16"
-seoTitle: "Part A and Part B of E-Way Bill: Fields and Rules"
-metaDescription: "Part A carries invoice, GSTIN, HSN and PIN details; Part B the vehicle or transport document. Who fills each, when Part B is needed, and the 50 km relief."
+seoTitle: "Part A and Part B of E-Way Bill: Who Fills What, When"
+metaDescription: "Part A holds the invoice, GSTINs, HSN, value and PIN codes; Part B the vehicle or transport document. Who fills each, when Part B can wait, and how to update it."
 imageAlt: "E-way bill form split into two halves, Part A with consignment details and Part B with a truck and vehicle number"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -129,7 +129,7 @@ Where a transporter carries multiple consignments, each with its own e-way bill,
 
 ## Getting Part A right at the source
 
-Since Part A can't be edited, the place to prevent errors is invoicing. In the E-Way Easy app, the sales invoice and e-way bill details are reviewed together before saving: your seller details are stored, the buyer's address, state and PIN fill from their GSTIN, HSN comes from your saved products, and distance is calculated from PIN codes. It's an independent app, not a government portal — the review step is there so you can catch mistakes before they become a cancel-and-regenerate job.
+Since Part A can't be edited, the place to prevent errors is invoicing. In the E-Way Easy app, the sales invoice and e-way bill details are reviewed together before saving: your seller details are stored, the buyer's address, state and PIN fill from their GSTIN, HSN comes from your saved products, and distance is calculated from PIN codes. It's an independent app, not a government portal — the review step is there so you can catch mistakes before they become a cancel-and-regenerate job. See how the [e-way bill generator](/eway-bill-generator) fills Part A from the invoice, and how Part B is [updated later](/eway-bill-management-app) when the vehicle changes.
 
 ## Official sources
 

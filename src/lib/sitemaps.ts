@@ -2,7 +2,7 @@ import 'server-only';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { getAllGuides, getAllPosts } from './content';
+import { PAGE_OWNED_GUIDES, getAllGuides, getAllPosts } from './content';
 import { absoluteUrl } from './seo';
 import { AUTHOR, CATEGORIES } from './site';
 import { categoryIndexable } from './category-guides';
@@ -56,7 +56,7 @@ function staticPages(): string[] {
   return ['/', ...out.sort()];
 }
 
-const PRIORITY: Record<string, number> = { '/': 1, '/download': 0.9, '/features': 0.9, '/how-it-works': 0.8, '/pricing': 0.8, '/guides': 0.8 };
+const PRIORITY: Record<string, number> = { '/': 1, '/eway-bill-generator': 0.9, '/bulk-eway-bill-generation': 0.9, '/download': 0.9, '/features': 0.9, '/how-it-works': 0.8, '/pricing': 0.8, '/guides': 0.8 };
 
 export const SITEMAPS: Record<string, () => Entry[]> = {
   pages: () =>
@@ -85,7 +85,7 @@ export const SITEMAPS: Record<string, () => Entry[]> = {
       { path: categoryHref(kind), lastmod: changed('src/lib/templates/catalog.ts'), changefreq: 'monthly' as const, priority: 0.8 },
       ...templatesOf(kind).map((id) => ({ path: templateHref(id), lastmod: changed('src/lib/templates/catalog.ts', 'src/lib/templates/presets.ts'), changefreq: 'monthly' as const, priority: 0.7 })),
     ]),
-  guides: () => getAllGuides().map((g) => ({ path: `/${g.slug}`, lastmod: g.updatedAt, changefreq: 'monthly', priority: 0.8, images: g.image ? [g.image] : undefined })),
+  guides: () => getAllGuides().filter((g) => !PAGE_OWNED_GUIDES.has(g.slug)).map((g) => ({ path: `/${g.slug}`, lastmod: g.updatedAt, changefreq: 'monthly', priority: 0.8, images: g.image ? [g.image] : undefined })),
   blog: () => {
     const posts = getAllPosts();
     const entries: Entry[] = [

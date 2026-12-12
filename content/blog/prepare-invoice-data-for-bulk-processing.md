@@ -5,7 +5,7 @@ excerpt: "Set up a clean invoice spreadsheet, run simple validation checks and r
 category: "business-guides"
 tags: ["bulk processing", "spreadsheet", "data validation", "e-way bill"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-12"
 seoTitle: "Prepare Invoice Data for Bulk Processing: Checklist"
 metaDescription: "How to structure invoice data in a spreadsheet, validate GSTINs, PINs and HSN codes, remove duplicates and prepare files for bulk e-way bill upload."
 imageAlt: "Spreadsheet of invoice rows with highlighted validation errors next to a JSON file icon"
@@ -154,7 +154,7 @@ Most bulk upload failures trace back to inconsistent data, not to the portal. Ro
 
 ## Where E-Way Easy fits
 
-The E-Way Easy Android app creates invoices and e-way bills one consignment at a time on a phone, with saved buyers and products, HSN from the product and PIN-based distance. It does not offer bulk generation. For high-volume uploads, use the official portal's bulk facility or an authorised API integration.
+E-Way Easy (web and Android) creates invoices and e-way bills with saved buyers and products, HSN from the product and PIN-based distance, and can [generate e-way bills in bulk](/bulk-eway-bill-generation) from invoices saved in it, one after the other. It does not take Excel or JSON files, so for high-volume uploads from an ERP, use the official portal's bulk facility or an authorised API integration.
 
 ## Quick action checklist
 

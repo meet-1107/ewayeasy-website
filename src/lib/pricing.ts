@@ -1,7 +1,7 @@
 // Pricing configuration for the /pricing page — must match what the app wallet shows.
 // Verified from the app's Wallet screen (October 2026): 1 credit = ₹1, every e-way bill action costs 5 credits,
 // credits are charged only when an action succeeds and are refunded to the wallet automatically if the portal rejects it.
-// Play Store listing (October 2026): no yearly subscription; payments through Razorpay (UPI, cards, net banking).
+// No yearly subscription. Payments (owner, 12 Dec 2026): Google Play billing in the Android app, UPI in the web app.
 // `pricePaise` is in paise (₹50 = 5000) to avoid rounding errors.
 // Credits per e-way bill and the value of a credit come from src/lib/offer.ts (the one constants file).
 import { OFFER } from './offer';
@@ -40,7 +40,7 @@ export const PRICING = {
     'Credits are taken only when the action succeeds. If the government portal rejects it, the credits are refunded to your wallet automatically.',
     'Need a different amount? The wallet also lets you add any other number of credits.',
     'No yearly subscription: buy credits only when you need them.',
-    'Pay from the wallet: UPI in the web app, or the payment options shown in the Android app.',
+    'Pay from the wallet: UPI in the web app, or Google Play billing in the Android app.',
   ] as string[],
 };
 

@@ -54,7 +54,7 @@ const OFFER: { title: string; text: string }[] = [
   },
   {
     title: 'No yearly subscription',
-    text: 'Your clients buy credits only when they need them, through Razorpay (UPI, cards, net banking).',
+    text: 'Your clients buy credits only when they need them: through Google Play billing in the Android app, or by UPI in the web app.',
   },
   {
     title: 'Refunded if the portal rejects it',

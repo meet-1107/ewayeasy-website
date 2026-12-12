@@ -4,7 +4,7 @@ import PageHeader from '@/components/PageHeader';
 import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
-import { Phone, WorkflowGraphic } from '@/components/AppGraphics';
+import ProductShot from '@/components/ProductShot';
 import { pageMeta, softwareAppLd } from '@/lib/seo';
 import PlayLink from '@/components/PlayLink';
 
@@ -303,10 +303,21 @@ export default function FeaturesPage() {
               review screen, where you check everything before generation.
             </p>
           </div>
-          <div className="mt-10">
-            <WorkflowGraphic />
-          </div>
-          <p className="mt-4 text-xs text-ink-faint">Sample data shown for illustration.</p>
+          <ol className="mt-10 grid gap-8 lg:grid-cols-3">
+            {[
+              { n: 1, t: 'Sales invoice', shot: 'invoice' as const, alt: 'E-Way Easy sales invoice screen with buyer GSTIN verified, address filled and a live invoice preview (sample data)' },
+              { n: 2, t: 'Review e-way bill', shot: 'generate' as const, alt: 'E-Way Easy generate e-way bill screen with transport mode, vehicle, distance and the bill summary (sample data)' },
+              { n: 3, t: 'Generated', shot: 'ewb-view' as const, alt: 'Generated e-way bill with its number, validity, Download PDF, Print and Share on WhatsApp (sample data)' },
+            ].map((x) => (
+              <li key={x.n}>
+                <p className="mb-3 flex items-center gap-2 font-display font-semibold text-ink">
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-700 text-sm font-bold text-white" aria-hidden>{x.n}</span>
+                  {x.t}
+                </p>
+                <ProductShot name={x.shot} alt={x.alt} sizes="(max-width: 1024px) 94vw, 400px" />
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -357,23 +368,24 @@ export default function FeaturesPage() {
                 </span>
               </li>
             </ul>
-            <p className="mt-6 text-sm text-ink-faint">
+            <p className="mt-6 text-xs text-ink-faint">Real Android app screens · business details blurred. The same account works in the web app.</p>
+            <p className="mt-3 text-sm text-ink-faint">
               Pay as you go: 1 credit = ₹1 and each e-way bill action (generate, Part-B update, consolidate, cancel, extend) costs 5 credits, charged only when it succeeds. See <a className="underline" href="/pricing">pricing</a>.
             </p>
           </div>
           <div className="relative mx-auto flex w-full max-w-md items-start justify-center gap-4 sm:gap-6">
             <div aria-hidden className="absolute inset-x-4 top-10 bottom-0 rounded-[3rem] bg-gradient-to-br from-amber-400/30 via-brand-400/25 to-transparent blur-2xl" />
-            <Phone
-              screen="dashboard"
-              width={210}
-              alt="E-Way Easy dashboard with business GSTIN, wallet credits, total sales for the financial year and a create invoice button"
-              className="relative"
+            <ProductShot
+              name="android-dashboard"
+              alt="E-Way Easy Android app dashboard with wallet credits, total sales for the financial year, Create invoice, Import PDF and invoice and e-way bill counts (business details blurred)"
+              className="relative w-[210px]"
+              caption={false}
             />
-            <Phone
-              screen="invoice"
-              width={210}
-              alt="E-Way Easy new invoice screen with the 3-step progress bar, seller details and buyer GSTIN auto-fill"
-              className="relative mt-12 hidden sm:block"
+            <ProductShot
+              name="android-invoice"
+              alt="E-Way Easy Android app new invoice screen with the 3-step progress bar, seller details and buyer GSTIN auto-fill (business details blurred)"
+              className="relative mt-12 hidden w-[210px] sm:block"
+              caption={false}
             />
           </div>
         </div>
@@ -411,7 +423,7 @@ export default function FeaturesPage() {
           variant="banner"
           placement="features_footer"
           title="Try the 3-step flow today"
-          text="Save your buyers and products once, then go from sales invoice to generated e-way bill in minutes, on desktop or Android."
+          text="Save your buyers and products once, then go from sales invoice to generated e-way bill in three steps, on desktop or Android."
           secondary={{ href: '/download', label: 'Get the Android app' }}
         />
       </div>

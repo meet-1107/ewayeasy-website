@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleLayout from '@/components/ArticleLayout';
 import JsonLd from '@/components/JsonLd';
-import { getAllGuides, getGuide } from '@/lib/content';
+import { PAGE_OWNED_GUIDES, getAllGuides, getGuide } from '@/lib/content';
 import { absoluteUrl, articleLd, pageMeta } from '@/lib/seo';
 
 // Guides about GST invoices (not e-way bills) get their own breadcrumb and labels.
@@ -12,7 +12,7 @@ import { AUTHOR, SITE } from '@/lib/site';
 // E-way bill learning centre pages live at the site root, e.g. /eway-bill-rules.
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return getAllGuides().map((g) => ({ guide: g.slug }));
+  return getAllGuides().filter((g) => !PAGE_OWNED_GUIDES.has(g.slug)).map((g) => ({ guide: g.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ guide: string }> }) {

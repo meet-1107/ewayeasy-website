@@ -118,7 +118,7 @@ export default function Page() {
       <p>
         More on the rules in <Link href="/eway-bill-distance-rules">e-way bill distance rules</Link> and{' '}
         <Link href="/eway-bill-validity">e-way bill validity</Link>. When you generate the e-way bill with the{' '}
-        <Link href="/eway-bill-management-app">E-Way Easy e-way bill generator</Link>, the distance is filled from the
+        <Link href="/eway-bill-generator">E-Way Easy e-way bill generator</Link>, the distance is filled from the
         invoice&apos;s PIN codes, and you can edit it.
       </p>
     </ToolPageLayout>

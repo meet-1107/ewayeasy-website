@@ -36,7 +36,7 @@ export default function PlayBadge({ placement, className = '', size = 'md' }: { 
       target="_blank"
       rel="noopener"
       className={`inline-block transition hover:-translate-y-0.5 ${className}`}
-      onClick={() => trackEvent('download_click', { placement })}
+      onClick={() => { trackEvent('download_click', { placement }); trackEvent('app_download_click', { placement, page: window.location.pathname }); }}
     >
       {art}
     </a>

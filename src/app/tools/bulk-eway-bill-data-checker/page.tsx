@@ -17,7 +17,7 @@ const faq: Faq[] = [
   },
   {
     q: 'Can the E-Way Easy app generate e-way bills in bulk?',
-    a: 'No. The E-Way Easy app works one invoice at a time: you create the invoice, review the e-way bill details and generate it from your phone. Use this checker when you prepare a bulk file for the portal.',
+    a: 'Yes, from invoices saved in E-Way Easy (web and Android): tick them and their e-way bills are generated one after the other, with no file upload. Use this checker when you prepare a bulk file for the official portal’s Excel → JSON tool instead.',
   },
   {
     q: 'Why is a document older than 180 days flagged as an error?',

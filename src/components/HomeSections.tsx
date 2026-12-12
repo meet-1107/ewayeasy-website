@@ -85,7 +85,7 @@ export function WalletSection() {
             <li>• 1 credit = ₹1. Top up from 50 credits (₹50), or any amount you like.</li>
             <li>• Each e-way bill action costs {PER} credits: generate, Part B, consolidate, cancel or extend.</li>
             <li>• If the government portal rejects an action, the credits come straight back.</li>
-            <li>• Pay by UPI, card or net banking (Razorpay). No yearly subscription.</li>
+            <li>• Pay through Google Play in the Android app, or by UPI in the web app. No yearly subscription.</li>
           </ul>
           <Link href="/pricing" className="btn-amber mt-8">See pricing →</Link>
         </div>

@@ -26,7 +26,7 @@ export type SignInCTAProps = {
   next?: string;
   /** Hide the friction-killer line (e.g. when the surrounding block already states it). */
   hideFriction?: boolean;
-  /** Show the "250+ businesses" line (default: on for card, tool and banner; off for button). */
+  /** Show the social-proof line from offer.ts when one is set (default: on for card, tool and banner; off for button). */
   proof?: boolean;
   /** Secondary link shown beside the button. */
   secondary?: { href: string; label: string };
@@ -74,7 +74,7 @@ export function SignInButton({
 export default function SignInCTA({
   placement, variant = 'card', title, text, label, mode, next, hideFriction, proof, secondary, className = '', tone,
 }: SignInCTAProps) {
-  const showProof = proof ?? variant !== 'button';
+  const showProof = Boolean(SOCIAL_PROOF) && (proof ?? variant !== 'button');
   const friction = hideFriction ? null : OFFER_TEXT.friction;
   const proofLine = showProof ? <span className="font-semibold">{SOCIAL_PROOF}</span> : null;
   const button = <SignInButton placement={placement} label={label} mode={mode} next={next} />;

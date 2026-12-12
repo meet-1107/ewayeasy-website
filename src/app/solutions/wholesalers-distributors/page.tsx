@@ -3,7 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
-import { Phone } from '@/components/AppGraphics';
+import ProductShot from '@/components/ProductShot';
 import {
   SectionIntro, ProblemGrid, WorkflowMap, ToolCards, ReadingList, FaqList, linkClass, type Faq,
 } from '@/components/solutions/SolutionBlocks';
@@ -102,7 +102,7 @@ export default function WholesalersPage() {
       </section>
 
       <section className="section bg-white" aria-labelledby="workflow">
-        <div className="container grid items-start gap-12 lg:grid-cols-[1fr_auto]">
+        <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <SectionIntro id="workflow" eyebrow="How the app helps" title="Save once, pick every time">
               <p>
@@ -140,13 +140,11 @@ export default function WholesalersPage() {
               read the <Link href="/features" className={linkClass}>full feature list</Link>.
             </p>
           </div>
-          <div className="mx-auto">
-            <Phone
-              screen="invoice"
-              width={250}
-              alt="E-Way Easy new invoice screen with buyer GSTIN entered and name, address, state and PIN filled automatically (sample data)"
+          <div className="w-full lg:sticky lg:top-28">
+            <ProductShot
+              name="invoice"
+              alt="E-Way Easy sales invoice screen: buyer chosen from saved parties with GSTIN verified, address filled, and the live invoice preview (sample data)"
             />
-            <p className="mt-3 text-center text-xs text-ink-faint">Sample data shown for illustration.</p>
           </div>
         </div>
       </section>

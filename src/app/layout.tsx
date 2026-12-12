@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   verification: GSC_VERIFICATION ? { google: GSC_VERIFICATION } : undefined,
 };
 
-export const viewport: Viewport = { themeColor: '#174F39', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#07533F', width: 'device-width', initialScale: 1 };
 
 const orgLd = {
   '@context': 'https://schema.org',

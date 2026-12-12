@@ -1,10 +1,10 @@
 import PlayBadge from './PlayBadge';
-import { Phone } from './AppGraphics';
+import ProductShot from './ProductShot';
 
 export default function DownloadCTA({
   placement,
   title = 'Make your e-way bill workflow simpler',
-  text = 'Create the sales invoice, review e-way bill details and generate, all from your phone with E-Way Easy.',
+  text = 'Create the sales invoice, review e-way bill details and generate, from your phone with the E-Way Easy Android app. Same account as the web app.',
 }: { placement: string; title?: string; text?: string }) {
   return (
     <section className="no-print relative overflow-hidden rounded-4xl bg-gradient-to-br from-brand-800 to-brand-950 p-8 text-white shadow-lift md:p-10">
@@ -16,8 +16,15 @@ export default function DownloadCTA({
           <p className="mt-3 max-w-xl text-brand-100/90">{text}</p>
           <div className="mt-6"><PlayBadge placement={placement} /></div>
         </div>
-        <div className="-mb-24 hidden md:block">
-          <Phone screen="dashboard" width={170} alt="E-Way Easy app dashboard" className="rotate-6" />
+        <div className="hidden md:block">
+          <ProductShot
+            name="android-dashboard"
+            alt="E-Way Easy Android app dashboard with wallet, total sales, Create invoice and Import PDF (business details blurred)"
+            className="w-[170px]"
+            caption="Real app screen"
+            dark
+            sizes="170px"
+          />
         </div>
       </div>
     </section>

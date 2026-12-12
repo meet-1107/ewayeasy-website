@@ -4,7 +4,7 @@ import PlayBadge from '@/components/PlayBadge';
 import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
-import { Phone, FloatCard } from '@/components/AppGraphics';
+import ProductShot from '@/components/ProductShot';
 import { SectionIntro, ProblemGrid, ReadingList, FaqList, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
 import { ActionCard, StepList, CheckList, ICON_STROKE as S } from '@/components/feature-pages/FeatureBlocks';
 import DataTable from '@/components/DataTable';
@@ -12,13 +12,15 @@ import { pageMeta, faqLd, softwareAppLd } from '@/lib/seo';
 import { PRICING } from '@/lib/pricing';
 import { OFFER_TEXT, RUPEES_PER_EWAY_BILL } from '@/lib/offer';
 
-// The commercial "e-way bill generator / software" page (6 Dec 2026 positioning; URL kept).
+// Managing e-way bills after generation (12 Dec 2026 redesign). Generator intent moved to /eway-bill-generator,
+// so this page targets "manage / update / extend / cancel" and links there for generating.
+// Before: "E-Way Bill Generator Software: Generate, Update, Cancel" (6 Dec 2026 positioning).
 const PATH = '/eway-bill-management-app';
 const DESCRIPTION =
-  `E-way bill generator software for web and Android: make the GST invoice, generate the e-way bill from it, then update Part B, extend or cancel. ₹${RUPEES_PER_EWAY_BILL} per bill.`;
+  `Manage e-way bills on web or Android after generation: update Part B and the vehicle, extend validity, cancel within 24 hours and consolidate. ₹${RUPEES_PER_EWAY_BILL} per successful action.`;
 
 export const metadata = pageMeta({
-  title: 'E-Way Bill Generator Software: Generate, Update, Cancel',
+  title: 'E-Way Bill Management App: Update Part B, Extend, Cancel',
   description: DESCRIPTION,
   path: PATH,
 });
@@ -43,8 +45,8 @@ const FAQ: Faq[] = [
     a: 'Yes. Sign in at ewayeasy.in in any desktop browser, add your business and e-way bill API login, create the sales invoice and generate the e-way bill from it. The same account and data work in the Android app.',
   },
   {
-    q: 'How much does the e-way bill generator cost?',
-    a: `${OFFER_TEXT.perBillLong}. Invoices are free, there is no subscription, and new accounts get ${OFFER_TEXT.freeCredits}.`,
+    q: 'How much does updating, extending or cancelling cost?',
+    a: `Each action (Part B update, extension, cancellation or consolidated e-way bill) costs ${CREDITS} credits, which is ₹${RUPEES_PER_EWAY_BILL}, taken only if the portal accepts it. Generating a bill costs the same. Invoices are free and there is no subscription.`,
   },
   {
     q: 'Can I update the vehicle number in an e-way bill from my phone?',
@@ -172,17 +174,17 @@ export default function EwayBillManagementAppPage() {
     <>
       <JsonLd data={[softwareAppLd(DESCRIPTION), faqLd(FAQ)]} />
       <PageHeader
-        eyebrow="E-way bill generator · web & Android"
-        title="E-Way Bill Generator Software for GST Businesses"
-        description="Make the GST sales invoice, generate the e-way bill from it on the official system, and update Part B, extend or cancel when plans change. From your desktop browser or Android phone, with one account."
+        eyebrow="Manage e-way bills · web & Android"
+        title="E-Way Bill Management App: Update, Extend, Cancel"
+        description="After the e-way bill is generated: update Part B when the vehicle changes, extend validity near expiry, cancel within 24 hours or combine bills into a consolidated e-way bill. From your desktop browser or Android phone, with one account."
         crumbs={[
           { name: 'Features', href: '/features' },
-          { name: 'E-way bill generator', href: PATH },
+          { name: 'Manage e-way bills', href: PATH },
         ]}
       >
         <div className="flex flex-wrap items-center gap-4">
-          <SignInButton placement="ewb_generator_hero" size="lg" />
-          <a href="#generate" className="btn-ghost-dark">How generation works</a>
+          <SignInButton placement="ewb_manage_hero" size="lg" />
+          <a href="#actions" className="btn-ghost-dark">What you can do</a>
         </div>
         <p className="mt-3 text-sm text-brand-100/80">{OFFER_TEXT.friction}</p>
       </PageHeader>
@@ -190,24 +192,23 @@ export default function EwayBillManagementAppPage() {
       <section id="generate" className="section scroll-mt-20" aria-labelledby="generate-heading">
         <div className="container grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <SectionIntro id="generate-heading" eyebrow="Generate" title="From GST invoice to e-way bill in three steps">
+            <SectionIntro id="generate-heading" eyebrow="Generated with E-Way Easy" title="Every bill you generate stays in one list">
               <p>
-                An e-way bill repeats what is already on your invoice: GSTINs, document number and date, HSN codes, values and
-                tax. E-Way Easy takes Part A from the saved invoice, fills the road distance from the PIN codes, and asks only
-                for the transport details in Part B. It then files the e-way bill on the official system through your own
-                e-way bill API login and shows the 12-digit number.
+                Bills generated in E-Way Easy, one at a time with the{' '}
+                <Link href="/eway-bill-generator" className={linkClass}>e-way bill generator</Link> or many at once with{' '}
+                <Link href="/bulk-eway-bill-generation" className={linkClass}>bulk generation</Link>, are listed under E-Way Bills
+                with their validity. Open one to update Part B, extend, cancel, print or share it, on the web or in the Android app.
               </p>
               <p>
-                {OFFER_TEXT.perBillLong}. Making the invoice is free. If the portal rejects the request, nothing is charged.
-                New accounts get {OFFER_TEXT.freeCredits}.
+                Each action is filed on the official NIC system through your own e-way bill API login. Each action costs {CREDITS} credits (₹{RUPEES_PER_EWAY_BILL}),
+                charged only if the portal accepts it.
               </p>
             </SectionIntro>
-            <StepList
-              steps={[
-                { title: 'Create or pick the sales invoice', text: <>Choose the buyer and products; tax is worked out per line with a live preview. Try the <Link href="/invoice-generator" className={linkClass}>free GST invoice generator</Link> first if you like.</> },
-                { title: 'Review Part A and add Part B', text: <>Check the details taken from the invoice, the distance and the reason for movement, then enter the vehicle or transporter ID. Unsure what goes where? Read <Link href="/blog/eway-bill-part-a-and-part-b-explained" className={linkClass}>Part A and Part B explained</Link>.</> },
-                { title: 'Generate, then print or share', text: <>Submit to the official system, then print or save the PDF and share the details with the driver on WhatsApp. The full process is in <Link href="/eway-bill-generation" className={linkClass}>how to generate an e-way bill</Link>.</> },
-              ]}
+            <ProductShot
+              name="ewbs"
+              className="mt-8"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              alt="E-Way Bills list in the E-Way Easy web app with e-way bill numbers, buyers, validity and status (sample data)"
             />
           </div>
           <div>
@@ -281,7 +282,7 @@ export default function EwayBillManagementAppPage() {
       </section>
 
       <section className="section bg-white" aria-labelledby="where">
-        <div className="container grid items-center gap-12 lg:grid-cols-[1fr_auto]">
+        <div className="container grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
           <div>
             <SectionIntro id="where" eyebrow="On the road" title="When the vehicle changes mid-way">
               <p>
@@ -296,16 +297,12 @@ export default function EwayBillManagementAppPage() {
             </SectionIntro>
           </div>
           <div className="relative mx-auto">
-            <Phone
-              screen="generated"
-              width={240}
-              alt="E-Way Easy screen showing a generated e-way bill number with Print and Share PDF buttons (sample data)"
+            <ProductShot
+              name="ewb-view"
+              className="w-full max-w-[560px]"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              alt="An e-way bill opened in the E-Way Easy web app, with its number, validity, Part A and Part B details and the actions for it (sample data)"
             />
-            <FloatCard className="-left-10 bottom-16 hidden sm:block">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-faint">Part B updated</p>
-              <p className="text-sm font-bold">GJ03 AB 1234 → GJ03 CD 5678</p>
-            </FloatCard>
-            <p className="mt-3 text-center text-xs text-ink-faint">Sample data shown for illustration.</p>
           </div>
         </div>
       </section>
@@ -391,8 +388,8 @@ export default function EwayBillManagementAppPage() {
               {CREDITS} credits, and a rejected action costs nothing because the credits return automatically.
             </p>
             <p>
-              There is no yearly subscription. Buy credits when you need them and pay through Razorpay by UPI, card or net
-              banking. Full details are on the <Link href="/pricing" className={linkClass}>pricing page</Link>.
+              There is no yearly subscription. Buy credits when you need them: through Google Play billing in the Android
+              app, or by UPI in the web app. Full details are on the <Link href="/pricing" className={linkClass}>pricing page</Link>.
             </p>
           </SectionIntro>
           <figure>

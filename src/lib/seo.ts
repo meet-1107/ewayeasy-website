@@ -133,7 +133,7 @@ export function breadcrumbLd(crumbs: { name: string; href: string }[]) {
 }
 
 const SOFTWARE_APP_DESCRIPTION =
-  'E-way bill and GST sales invoice software for the web and Android: create the invoice, then generate, update Part B, extend and cancel e-way bills.';
+  'E-way bill generator software for the web and Android: create the GST sales invoice free, generate e-way bills from it one at a time or in bulk, then update Part B, extend or cancel them.';
 
 // Only features verified in content/EDITORIAL_BRIEF.md belong here. Web = ewayeasy.in/app; Android = the Play app.
 const SOFTWARE_APP_FEATURES = [
@@ -171,9 +171,9 @@ export function softwareAppLd(description = SOFTWARE_APP_DESCRIPTION) {
     url: absoluteUrl('/download'),
     ...(PLAY_STORE_URL ? { installUrl: PLAY_STORE_URL, downloadUrl: PLAY_STORE_URL } : {}),
     description,
-    // Promo banner with sample data (the older screenshots showed a real business and GSTIN).
-    image: absoluteUrl('/images/app-banner.webp'),
-    screenshot: [absoluteUrl('/images/app-banner.webp')],
+    // Real web-app screens captured on sample data (public/images/product, see ProductShot.tsx).
+    image: absoluteUrl('/images/product/dashboard-1600.webp'),
+    screenshot: ['dashboard', 'invoice', 'generate', 'bulk'].map((s) => absoluteUrl(`/images/product/${s}-1600.webp`)),
     featureList: SOFTWARE_APP_FEATURES,
     ...(pricesArePublished()
       ? {

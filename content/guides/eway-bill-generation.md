@@ -3,7 +3,7 @@ title: "How to Generate an E-Way Bill: Complete Process"
 slug: "eway-bill-generation"
 description: "Step-by-step process to generate an e-way bill on the official portal: login, Generate New, transaction type, sub-type, document details, Part A, Part B, submit and print. Also covers SMS, app, API and IRN-based generation."
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-10-16"
 seoTitle: "How to Generate an E-Way Bill: Step-by-Step (2026)"
 metaDescription: "Generate an e-way bill on the official portal step by step: Part A, Part B, transaction types, sub-types and printing. Plus SMS, app, API and IRN routes."
@@ -34,6 +34,8 @@ faq:
     a: "On the portal, enter URP (unregistered person) in place of the recipient GSTIN, then type the buyer’s name, address, state and PIN. Everything else, including the ₹50,000 test and Part B, works as for a registered buyer. In the E-Way Easy app, leave the buyer GSTIN empty and fill in the details."
 related: ["documents-required-for-eway-bill", "eway-bill-distance-rules", "eway-bill-validity", "eway-bill-common-errors"]
 updateHistory:
+  - date: "2026-12-12"
+    note: "Moved the E-Way Easy workflow to the top as a short route, with bulk generation and the one-time API login; the portal steps are unchanged."
   - date: "2026-11-21"
     note: "Added an answer on e-way bills for unregistered buyers."
   - date: "2026-10-28"
@@ -47,7 +49,19 @@ updateHistory:
 
 Generating an e-way bill takes a few minutes once your invoice is ready, but small slips — a wrong PIN code, the wrong sub-type, a missing vehicle number — cause most of the trouble later. Part A cannot be edited after generation, so a wrong GSTIN or invoice number means cancelling and starting again. The way to get it right first time is to have the details ready before you log in and move through the form in order.
 
-This guide walks through the official portal flow field by field, then covers the other generation routes and how the E-Way Easy app workflow fits in. Screen labels can change between portal updates, so treat it as a map and the official user documentation as the final reference.
+This guide starts with the shorter E-Way Easy workflow, then walks through the official portal flow field by field and the other generation routes. Screen labels can change between portal updates, so treat it as a map and the official user documentation as the final reference.
+
+## The E-Way Easy workflow
+
+E-Way Easy is independent web and Android software, not a government portal. It makes the e-way bill from the invoice, so most of Part A is never typed twice:
+
+1. **Invoice** — create the GST sales invoice (free) or pick a saved one. Enter the buyer's GSTIN and the name, address, state and PIN fill in (leave it empty for an unregistered buyer). Products bring their HSN code and tax rate. In the Android app you can [import an invoice PDF](/invoice-pdf-to-eway-bill) made in other software instead.
+2. **Transport details** — choose road, rail, air or ship, enter the vehicle number or transporter ID for Part B, and check the distance, which is filled from the PIN codes.
+3. **Generate** — the bill is filed on the official NIC e-way bill system through an authorised GSP using your own API login, and the 12-digit number and validity come back. Download the PDF, print it or share it on WhatsApp.
+
+Before the first bill you create an e-way bill **API login** once per GSTIN on the portal (Registration → For GSP). It is separate from your normal portal login; the [API login guide](/eway-bill-api-setup) shows each screen. Each generated bill costs 5 credits (₹5), taken only if the portal accepts it.
+
+For many invoices at once, [bulk generation](/bulk-eway-bill-generation) runs the same steps for each ticked invoice, one after the other. The product page for the [e-way bill generator](/eway-bill-generator) shows the screens. The rest of this guide covers the portal itself.
 
 ## Before you start
 
@@ -155,17 +169,9 @@ The official system supports several routes. The exact steps for each are in the
 | API / GSP integration | Large taxpayers with ERP systems | Authorised integration sends data directly to the e-way bill system |
 | Using IRN | Taxpayers issuing e-invoices | Part A is filled from the e-invoice; you add transport details |
 
-## How the E-Way Easy app workflow fits in
+## After generation, in any tool
 
-E-Way Easy is an independent web and Android app, not a government portal. Each e-way bill is made from its invoice in three steps (for many invoices, a bulk screen runs the same steps for each one):
-
-1. **Invoice** — Your seller details are saved. Enter the buyer's GSTIN and the name, address, state and PIN fill automatically (leave it empty for an unregistered buyer). Pick products from your saved list with search; the HSN code fills from the product, and you can edit it. Invoice numbers follow your own series.
-2. **Review EWB** — The e-way bill details are laid out from the invoice. The distance is calculated automatically from the PIN codes, and you can edit it manually. Check the values before you move on.
-3. **Generated** — After you tap Generate, the bill is filed on the official NIC e-way bill system through an authorised GSP using your own API login, and the e-way bill number comes back to the app. You can download the PDF and share it.
-
-If the invoice was made in other billing software, you can [import the invoice PDF](/invoice-pdf-to-eway-bill) instead of step 1 and review what the app read before generating.
-
-The app's dashboard shows your sales for the financial year, invoice and e-way bill counts, and recent activity. Later actions on the same bill — updating Part B, cancelling, consolidating or extending validity — are also available, each using 5 wallet credits that are deducted only when the action succeeds. E-Way Easy is an independent app; whichever tool you use, you can always check an EWB number on the official portal. The same rules — consignment value, distance margin, Part B — apply whichever tool you use. See [features](/features) or [download the app](/download).
+Later actions on the same bill (updating Part B, cancelling, consolidating or extending validity) are available on the portal and in software such as E-Way Easy, where each uses 5 wallet credits deducted only when the action succeeds; see [managing e-way bills](/eway-bill-management-app). Whichever tool you use, you can always check an EWB number on the official portal, and the same rules (consignment value, distance margin, Part B) apply.
 
 ## Example (illustrative): intra-state sale
 

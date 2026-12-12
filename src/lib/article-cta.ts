@@ -16,24 +16,26 @@ export function splitForCta(html: string): [string, string] | null {
   return [html.slice(0, at), html.slice(at)];
 }
 
-export type ArticleCta = { title: string; label: string; endTitle: string };
+/** feature: the product page that does what the article explains (shown as a plain link, not a sales pitch). */
+export type ArticleCta = { title: string; label: string; endTitle: string; feature?: { href: string; label: string } };
 
 /**
  * Topic-matched sign-in wording for a guide or blog post (mid-article card and end banner).
  * Matched on the slug, first rule wins; every claim is a feature of the web app or the Android app.
  */
 const RULES: { test: RegExp; cta: ArticleCta }[] = [
-  { test: /cancel/, cta: { title: 'Need to cancel an e-way bill?', label: 'Start free — cancel e-way bills in one click', endTitle: 'Cancel e-way bills in one click, within the 24-hour window' } },
-  { test: /consolidat/, cta: { title: 'Moving several consignments in one vehicle?', label: 'Start free — consolidated e-way bill in one click', endTitle: 'Make the consolidated e-way bill in one click' } },
-  { test: /bulk/, cta: { title: 'Many dispatches a day?', label: 'Start free — bulk e-way bills from your invoices', endTitle: 'Generate bulk e-way bills from your saved invoices' } },
-  { test: /part-b|vehicle|transporter|transshipment/, cta: { title: 'Vehicle changed on the way?', label: 'Start free — update Part-B from your phone', endTitle: 'Update Part-B and vehicle details from your desk or phone' } },
-  { test: /extend|validity|expir/, cta: { title: 'E-way bill about to expire?', label: 'Start free — extend e-way bills on time', endTitle: 'See expiry times and extend e-way bills on time' } },
-  { test: /distance|pin-code/, cta: { title: 'Tired of working out the distance?', label: 'Start free — distance filled from PIN codes', endTitle: 'Generate e-way bills with the distance filled from PIN codes' } },
-  { test: /error|reject|mistake/, cta: { title: 'Want fewer portal errors?', label: 'Start free — e-way bills checked before submitting', endTitle: 'Catch GSTIN, PIN and date mistakes before the portal does' } },
+  { test: /cancel/, cta: { title: 'Need to cancel an e-way bill?', label: 'Start free — cancel e-way bills in one click', endTitle: 'Cancel e-way bills in one click, within the 24-hour window', feature: {"href":"/eway-bill-management-app","label":"Managing e-way bills in E-Way Easy"} } },
+  { test: /correction|(^|-)edit(-|$)/, cta: { title: 'Made a mistake on an e-way bill?', label: 'Start free — fix Part B, extend or cancel', endTitle: 'Update Part B, extend or cancel e-way bills from your desk or phone', feature: {"href":"/eway-bill-management-app","label":"Managing e-way bills in E-Way Easy"} } },
+  { test: /consolidat/, cta: { title: 'Moving several consignments in one vehicle?', label: 'Start free — consolidated e-way bill in one click', endTitle: 'Make the consolidated e-way bill in one click', feature: {"href":"/eway-bill-management-app","label":"Managing e-way bills in E-Way Easy"} } },
+  { test: /bulk/, cta: { title: 'Many dispatches a day?', label: 'Start free — bulk e-way bills from your invoices', endTitle: 'Generate bulk e-way bills from your saved invoices', feature: { href: '/bulk-eway-bill-generation', label: 'Bulk e-way bill generation in E-Way Easy' } } },
+  { test: /part-b|vehicle|transporter|transshipment/, cta: { title: 'Vehicle changed on the way?', label: 'Start free — update Part-B from your phone', endTitle: 'Update Part-B and vehicle details from your desk or phone', feature: { href: '/eway-bill-management-app', label: 'Updating Part B in E-Way Easy' } } },
+  { test: /extend|validity|expir/, cta: { title: 'E-way bill about to expire?', label: 'Start free — extend e-way bills on time', endTitle: 'See expiry times and extend e-way bills on time', feature: { href: '/eway-bill-management-app', label: 'Extending e-way bills in E-Way Easy' } } },
+  { test: /distance|pin-code/, cta: { title: 'Tired of working out the distance?', label: 'Start free — distance filled from PIN codes', endTitle: 'Generate e-way bills with the distance filled from PIN codes', feature: { href: '/eway-bill-generator', label: 'The E-Way Easy e-way bill generator' } } },
+  { test: /error|reject|mistake/, cta: { title: 'Want fewer portal errors?', label: 'Start free — e-way bills checked before submitting', endTitle: 'Catch GSTIN, PIN and date mistakes before the portal does', feature: { href: '/eway-bill-generator', label: 'How the e-way bill generator checks details' } } },
 ];
 
-const INVOICE_CTA: ArticleCta = { title: 'Doing this on real invoices?', label: 'Start free — make GST invoices free', endTitle: 'Make GST sales invoices free, and the e-way bill from the same invoice' };
-const EWB_CTA: ArticleCta = { title: 'Generating e-way bills every week?', label: 'Start free — e-way bills from your invoices', endTitle: 'Generate your next e-way bill from the invoice, in a few clicks' };
+const INVOICE_CTA: ArticleCta = { title: 'Doing this on real invoices?', label: 'Start free — make GST invoices free', endTitle: 'Make GST sales invoices free, and the e-way bill from the same invoice', feature: { href: '/invoice-generator', label: 'The free GST invoice generator' } };
+const EWB_CTA: ArticleCta = { title: 'Generating e-way bills every week?', label: 'Start free — e-way bills from your invoices', endTitle: 'Generate your next e-way bill from the invoice, in a few clicks', feature: { href: '/eway-bill-generator', label: 'The E-Way Easy e-way bill generator' } };
 
 export function articleCta(slug: string, category: string): ArticleCta {
   const rule = RULES.find((r) => r.test.test(slug));

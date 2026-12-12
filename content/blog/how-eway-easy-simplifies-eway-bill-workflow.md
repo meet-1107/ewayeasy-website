@@ -5,7 +5,7 @@ excerpt: "A walkthrough of the E-Way Easy Android app: one-time setup, the 3-ste
 category: "product-updates"
 tags: ["E-Way Easy", "app", "e-way bill workflow", "invoicing"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-14"
+updatedAt: "2026-12-12"
 seoTitle: "E-Way Easy App Walkthrough: Setup to First E-Way Bill"
 metaDescription: "The E-Way Easy Android app step by step: one-time setup, invoice to e-way bill in 3 steps, PDF import, Part B, cancel, extend, and ₹5 credits with no plan."
 imageAlt: "Phone screens showing the E-Way Easy app's Invoice, Review EWB and Generated steps"
@@ -18,14 +18,14 @@ faq:
   - q: "Is E-Way Easy a government portal?"
     a: "No. E-Way Easy is an independent app and is not affiliated with GSTN or NIC. The official e-way bill system is at ewaybillgst.gov.in."
   - q: "Does E-Way Easy work on iPhone?"
-    a: "E-Way Easy is an Android app."
+    a: "There is no iPhone app, but E-Way Easy also runs in any browser at ewayeasy.in, including on an iPhone or a computer, with the same account as the Android app."
   - q: "How is the app paid for?"
-    a: "There is no yearly subscription. You buy wallet credits in the app (1 credit = ₹1), paid through Razorpay using UPI, cards or net banking, and each e-way bill action costs 5 credits."
+    a: "There is no yearly subscription. You buy wallet credits in the app (1 credit = ₹1), paid through Google Play billing in the Android app or by UPI in the web app, and each e-way bill action costs 5 credits."
 related: ["avoid-errors-in-invoice-and-transport-details", "digital-tools-for-indian-manufacturers"]
 ---
-> **Quick answer:** E-Way Easy is an independent Android app that creates your GST invoice and files the e-way bill on the official NIC system through an authorised GSP, using your own API login. It also updates Part B, extends, cancels and creates consolidated e-way bills, at 5 credits per action with no yearly subscription.
+> **Quick answer:** E-Way Easy is independent web and Android software that creates your GST invoice and files the e-way bill on the official NIC system through an authorised GSP, using your own API login. It also updates Part B, extends, cancels and creates consolidated e-way bills, at 5 credits per action with no yearly subscription.
 
-Preparing an e-way bill is rarely hard in itself. What slows people down is everything around it: finding the buyer's GSTIN and PIN code, remembering the HSN code, working out the distance, keeping invoice numbers in order, and making sure the invoice and the e-way bill say the same thing. E-Way Easy is an Android app built to take that repetitive work off your hands, so you are not re-typing details you have entered before.
+Preparing an e-way bill is rarely hard in itself. What slows people down is everything around it: finding the buyer's GSTIN and PIN code, remembering the HSN code, working out the distance, keeping invoice numbers in order, and making sure the invoice and the e-way bill say the same thing. E-Way Easy, on the web and Android, is built to take that repetitive work off your hands, so you are not re-typing details you have entered before.
 
 This article walks through what the app does today, step by step.
 
@@ -124,11 +124,11 @@ The app is not only for creating a new e-way bill. From the same app you can als
 
 ## What it costs
 
-E-Way Easy uses pay-as-you-go wallet credits, with **no yearly subscription**. **1 credit = ₹1**, and each e-way bill action — generating, updating Part B, consolidating, cancelling or extending validity — costs **5 credits (₹5)**. Credits are taken only when the action succeeds; if the government portal rejects it, they go back to your wallet automatically. Packs start at 50 credits for ₹50, and you can add any other amount. Payments go through Razorpay (UPI, cards or net banking). See the [pricing page](/pricing) for details.
+E-Way Easy uses pay-as-you-go wallet credits, with **no yearly subscription**. **1 credit = ₹1**, and each e-way bill action — generating, updating Part B, consolidating, cancelling or extending validity — costs **5 credits (₹5)**. Credits are taken only when the action succeeds; if the government portal rejects it, they go back to your wallet automatically. Packs start at 50 credits for ₹50, and you can add any other amount. In the Android app you pay through Google Play billing; in the web app, by UPI. See the [pricing page](/pricing) for details.
 
 ## Get started
 
-E-Way Easy is available for Android. [Download the app](/download) or see the [full feature list](/features). For background on the process itself, read [how to generate an e-way bill step by step](/eway-bill-generation).
+E-Way Easy runs in the browser at ewayeasy.in and on Android, with one account. [Download the app](/download), [see bulk generation](/bulk-eway-bill-generation) or see the [full feature list](/features). For background on the process itself, read [how to generate an e-way bill step by step](/eway-bill-generation).
 
 ## Official sources
 

@@ -21,6 +21,9 @@ body { @apply bg-cream text-ink antialiased; }
   .btn-amber { @apply btn bg-amber-500 text-brand-950 hover:bg-amber-400; }
   .btn-ghost { @apply btn border border-brand-900/15 bg-white text-ink hover:border-brand-700 hover:text-brand-700; }
   .btn-ghost-dark { @apply btn border border-white/25 text-white hover:bg-white/10; }
+  /* Dec 2026 brand buttons: sand (#F5EBDD) on the dark green sections, green #0E7655 on light ones. */
+  .btn-sand { @apply btn bg-sand text-brand-800 hover:bg-white; }
+  .btn-green { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
   .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
   .input { @apply w-full rounded-xl border border-brand-900/15 bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-faint focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/25; }
   .input-error { @apply border-red-500 focus:border-red-500 focus:ring-red-500/20; }

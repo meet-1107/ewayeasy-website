@@ -3,10 +3,10 @@ title: "Common E-Way Bill Errors and How to Fix Them"
 slug: "eway-bill-common-errors"
 description: "The everyday problems businesses face while generating e-way bills, explained in plain words: GSTIN issues, duplicate documents, distance rejections, tax mismatches, login trouble, expired bills and more, with practical fixes."
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-14"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-10-16"
-seoTitle: "E-Way Bill Error Codes: 702, 604, GSTIN and Fixes"
-metaDescription: "Plain fixes for e-way bill errors: distance code 702, duplicate code 604, invalid GSTIN, tax mismatch and Part B missing, checked on the official code list."
+seoTitle: "E-Way Bill Error Codes and Fixes: 702, 604, 311, GSTIN"
+metaDescription: "What each e-way bill error means and how to fix it: 702 distance, 604 duplicate document, 311 validity lapsed, invalid GSTIN, tax mismatch, Part B missing."
 imageAlt: "Warning icons next to e-way bill fields like GSTIN, PIN code, HSN and distance, each with a fix tick"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -44,6 +44,8 @@ faq:
     a: "Generation can be blocked for taxpayers who have not filed returns for the prescribed period under Rule 138E. Filing the pending returns is the usual way to restore access."
 related: ["eway-bill-correction", "eway-bill-cancellation", "eway-bill-distance-rules", "documents-required-for-eway-bill"]
 updateHistory:
+  - date: "2026-12-12"
+    note: "Sharper title and description; links to the E-Way Easy pages that do each step."
   - date: "2026-11-14"
     note: "Marked the official error message for code 658 as a verbatim quote."
   - date: "2026-11-02"
@@ -315,7 +317,7 @@ Part A cannot be edited afterwards, so a wrong value that slips through means ca
 
 **The fix:** no. The 24-hour cancellation limit, the 8-hour extension window and the distance and validity rules are the same on every route, so act within them.
 
-In the E-Way Easy app, details are checked before filing, Part B updates, extensions and cancellations can be done from the phone, and credits are refunded to the wallet if the portal rejects an action.
+In E-Way Easy, the invoice is checked for missing or invalid details before filing (on the [bulk screen](/bulk-eway-bill-generation), an invoice with a problem shows a Fix link instead of a tick box). Part B updates, extensions and cancellations can be done on the web or the phone ([managing e-way bills](/eway-bill-management-app)), and credits are refunded to the wallet if the portal rejects an action.
 
 ## When it is not your error
 

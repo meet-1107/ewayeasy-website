@@ -80,7 +80,7 @@ export default function ToolPageLayout({
 
       {/* Next step after the result: how it is used in E-Way Easy, with the sign-in button. */}
       <div className="no-print container -mt-4 pb-10 md:-mt-6">
-        <SignInCTA placement={`tool_${slug.replace(/-/g, '_')}`.slice(0, 48)} variant="tool" title={cta.title} text={cta.text} label={cta.label} next={cta.next} />
+        <SignInCTA placement={`tool_${slug.replace(/-/g, '_')}`.slice(0, 48)} variant="tool" title={cta.title} text={cta.links ? <>{cta.text}{" "}{cta.links.map((l, i) => <span key={l.href}>{i ? " · " : ""}<Link href={l.href} className="font-semibold text-brand-700 underline underline-offset-2">{l.label}</Link></span>)}</> : cta.text} label={cta.label} next={cta.next} />
       </div>
 
       <div className="no-print">

@@ -193,11 +193,14 @@ function MidArticleCta({ category, cta, placement }: { category: string; cta: Ar
       </p>
       <p className="mt-1 text-[15px] leading-7 text-ink-soft">
         {invoice ? (
-          <>Make the bill with our <Link href="/invoice-generator" className="font-semibold text-brand-700 underline">free GST invoice generator</Link>, or sign in to keep invoices, buyers and products and turn any invoice into an e-way bill with the <Link href="/eway-bill-management-app" className="font-semibold text-brand-700 underline">E-Way Easy e-way bill generator</Link>.</>
+          <>Make the bill with our <Link href="/invoice-generator" className="font-semibold text-brand-700 underline">free GST invoice generator</Link>, or sign in to keep invoices, buyers and products and turn any invoice into an e-way bill with the <Link href="/eway-bill-generator" className="font-semibold text-brand-700 underline">E-Way Easy e-way bill generator</Link>.</>
         ) : (
-          <>The <Link href="/eway-bill-management-app" className="font-semibold text-brand-700 underline">E-Way Easy e-way bill generator</Link> fills Part A from your <Link href="/invoice-generator" className="font-semibold text-brand-700 underline">GST sales invoice</Link> and the distance from the PIN codes, and lets you update Part B, extend or cancel later.</>
+          <>The <Link href="/eway-bill-generator" className="font-semibold text-brand-700 underline">E-Way Easy e-way bill generator</Link> fills Part A from your <Link href="/invoice-generator" className="font-semibold text-brand-700 underline">GST sales invoice</Link> and the distance from the PIN codes, generates many at once with <Link href="/bulk-eway-bill-generation" className="font-semibold text-brand-700 underline">bulk generation</Link>, and lets you update Part B, extend or cancel later.</>
         )}
       </p>
+      {cta.feature && !['/eway-bill-generator', '/invoice-generator'].includes(cta.feature.href) ? (
+        <p className="mt-2 text-sm"><Link href={cta.feature.href} className="font-semibold text-brand-700 underline">{cta.feature.label}</Link></p>
+      ) : null}
       <div className="mt-4"><SignInButton placement={placement} label={cta.label} /></div>
       <p className="mt-2 text-xs text-ink-faint">{OFFER_TEXT.friction}</p>
     </aside>

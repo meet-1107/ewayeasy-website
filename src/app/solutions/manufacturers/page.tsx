@@ -3,7 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
-import { Phone } from '@/components/AppGraphics';
+import ProductShot from '@/components/ProductShot';
 import {
   SectionIntro, ProblemGrid, WorkflowMap, ToolCards, ReadingList, FaqList, linkClass, type Faq,
 } from '@/components/solutions/SolutionBlocks';
@@ -92,7 +92,7 @@ export default function ManufacturersPage() {
       </section>
 
       <section className="section bg-white" aria-labelledby="workflow">
-        <div className="container grid items-start gap-12 lg:grid-cols-[1fr_auto]">
+        <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <SectionIntro id="workflow" eyebrow="How the app helps" title="One flow: Invoice → Review EWB → Generated">
               <p>Here is how each dispatch-day problem maps to what E-Way Easy (web app and Android app) actually does.</p>
@@ -130,13 +130,11 @@ export default function ManufacturersPage() {
               browse <Link href="/features" className={linkClass}>all app features</Link>.
             </p>
           </div>
-          <div className="mx-auto">
-            <Phone
-              screen="review"
-              width={250}
-              alt="E-Way Easy review e-way bill screen showing distance calculated from PIN codes, HSN from the product and vehicle details (sample data)"
+          <div className="w-full lg:sticky lg:top-28">
+            <ProductShot
+              name="generate"
+              alt="E-Way Easy generate e-way bill screen: transport mode, vehicle number, distance from PIN codes and the bill summary from the invoice (sample data)"
             />
-            <p className="mt-3 text-center text-xs text-ink-faint">Sample data shown for illustration.</p>
           </div>
         </div>
       </section>

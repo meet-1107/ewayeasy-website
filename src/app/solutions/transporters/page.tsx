@@ -3,7 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
-import { Phone } from '@/components/AppGraphics';
+import ProductShot from '@/components/ProductShot';
 import {
   SectionIntro, ProblemGrid, WorkflowMap, ToolCards, ReadingList, FaqList, linkClass, type Faq,
 } from '@/components/solutions/SolutionBlocks';
@@ -99,7 +99,7 @@ export default function TransportersPage() {
       </section>
 
       <section id="how-the-app-helps" className="section scroll-mt-20 bg-white" aria-labelledby="workflow">
-        <div className="container grid items-start gap-12 lg:grid-cols-[1fr_auto]">
+        <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <SectionIntro id="workflow" eyebrow="How the app helps" title="Part B, consolidation and extensions on your phone">
               <p>
@@ -158,13 +158,11 @@ export default function TransportersPage() {
               ]}
             />
           </div>
-          <div className="mx-auto">
-            <Phone
-              screen="generated"
-              width={250}
-              alt="E-Way Easy screen showing a generated e-way bill number with Print and Share PDF buttons for sending to the driver (sample data)"
+          <div className="w-full lg:sticky lg:top-28">
+            <ProductShot
+              name="ewb-view"
+              alt="E-Way Easy e-way bill screen: e-way bill number and validity, Download PDF, Print and Share on WhatsApp for the driver, plus Update Part-B, Extend and Cancel (sample data)"
             />
-            <p className="mt-3 text-center text-xs text-ink-faint">Sample data shown for illustration.</p>
           </div>
         </div>
       </section>

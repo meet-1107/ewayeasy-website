@@ -103,17 +103,18 @@ export default function RefundPolicyPage() {
 
             <h2>4. How payments are processed</h2>
             <p>
-              Payments for wallet credits are made inside the app and processed by Razorpay, using UPI, cards or net banking.
-              There is no yearly subscription; you pay only for the credits you choose to buy. Where a refund is due under
-              section 2, it is made to the original payment method through Razorpay, and the time it takes to reach you
-              depends on your bank or payment method.
+              Wallet credits bought in the Android app are paid through Google Play’s official billing system. Credits
+              bought in the web app at ewayeasy.in are paid by UPI from the wallet. There is no yearly subscription; you pay
+              only for the credits you choose to buy. Where a refund is due under section 2, it is made to the original
+              payment method (through Google Play for Google Play purchases, or to the UPI account that paid), and the time
+              it takes to reach you depends on Google Play, your bank or your payment method.
             </p>
 
             <h2>5. How to contact us about a payment</h2>
             <p>Email <Contact /> with:</p>
             <ul>
               <li>your business name and the GSTIN shown in the app;</li>
-              <li>the date, amount and payment reference (Razorpay payment ID or UPI transaction reference);</li>
+              <li>the date, amount and payment reference (Google Play order number, which starts with GPA., or UPI transaction reference);</li>
               <li>a screenshot of the payment confirmation and the wallet screen;</li>
               <li>the invoice number, if your question is about an e-way bill action.</li>
             </ul>

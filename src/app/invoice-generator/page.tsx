@@ -8,9 +8,8 @@ import JsonLd from '@/components/JsonLd';
 import PlayBadge from '@/components/PlayBadge';
 import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import { OFFER_TEXT } from '@/lib/offer';
-import { Phone } from '@/components/AppGraphics';
 import { CheckList, StepList } from '@/components/feature-pages/FeatureBlocks';
-import GstinAutofillGraphic from '@/components/feature-pages/GstinAutofillGraphic';
+import ProductShot from '@/components/ProductShot';
 import { FaqList, ReadingList, SectionIntro, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
 import { absoluteUrl, faqLd, pageMeta } from '@/lib/seo';
 import { INVOICE_PHOTOS } from '@/lib/industry-photos';
@@ -280,15 +279,11 @@ export default function InvoiceGeneratorPage() {
                 <Link href="/blog/how-to-make-gst-invoice-on-mobile" className="btn-ghost-dark">How it works on mobile</Link>
               </div>
             </div>
-            <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-end sm:justify-center">
-              <GstinAutofillGraphic />
-              <Phone
-                screen="invoice"
-                width={210}
-                className="hidden sm:block"
-                alt="E-Way Easy new invoice screen with buyer details filled from GSTIN, items and GST totals (sample data)"
-              />
-            </div>
+            <ProductShot
+              name="invoice"
+              dark
+              alt="E-Way Easy sales invoice screen after sign-in: buyer GSTIN verified with name and address filled, HSN and GST worked out, and a live invoice preview (sample data)"
+            />
           </div>
         </section>
 
@@ -310,15 +305,6 @@ export default function InvoiceGeneratorPage() {
                 caption="Free online invoice generator compared with E-Way Easy after sign-in"
                 columns={['', 'Online generator (this page)', 'E-Way Easy (signed in, web or Android)']}
                 rows={COMPARE_ROWS}
-              />
-            </div>
-            <div className="mt-10 overflow-hidden rounded-[1.75rem] border border-brand-900/10 shadow-card">
-              <Image
-                src="/images/app-banner.webp"
-                alt="E-Way Easy app: GST invoices and e-way bills, made easy. Invoice, PDF import, NIC e-way bill and wallet on an Android phone"
-                width={1024}
-                height={500}
-                className="h-auto w-full"
               />
             </div>
           </div>

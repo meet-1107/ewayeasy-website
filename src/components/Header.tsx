@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -6,15 +6,19 @@ import Logo from './Logo';
 import { INDUSTRY_NAV, NAV } from '@/lib/site';
 import { signInHref, trackSignInCta } from '@/lib/signin';
 
+const UserIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden><path fill="currentColor" d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 9c4.4 0 8 2.2 8 5v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2c0-2.8 3.6-5 8-5Zm0 2c-3.4 0-6 1.6-6 3v1h12v-1c0-1.4-2.6-3-6-3Z"/></svg>
+);
+
 export default function Header() {
   const [open, setOpen] = useState(false);
-  // Signed in to the web app on this browser (set by src/webapp/auth.tsx): the button opens the dashboard.
+  // Signed in to the web app on this browser (set by src/webapp/auth.tsx): the buttons open the dashboard.
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
     try {
       setSignedIn(localStorage.getItem('ewayeasy-web:signed-in') === '1');
     } catch {
-      // Storage blocked: keep "Sign in".
+      // Storage blocked: keep "Sign In".
     }
   }, []);
   const pathname = usePathname();
@@ -43,17 +47,19 @@ export default function Header() {
     return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
   }, []);
   const home = pathname === '/';
+  const startHref = signInHref('header_start', { mode: 'register' });
+  const loginHref = signInHref('header', { mode: 'login' });
 
   return (
-    <header className={`site-header sticky top-0 z-50 px-3 pt-3 transition-[transform,background-color] duration-300 ease-out sm:px-5 ${hidden ? '-translate-y-[calc(100%+8px)]' : 'translate-y-0'} ${home && !scrolled ? 'bg-brand-900' : 'bg-transparent'}`}>
+    <header className={`site-header sticky top-0 z-50 px-3 pt-3 transition-[transform,background-color] duration-300 ease-out sm:px-5 ${hidden ? '-translate-y-[calc(100%+8px)]' : 'translate-y-0'} ${home && !scrolled ? 'bg-brand-700' : 'bg-transparent'}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <div className={`header-pill relative mx-auto flex max-w-[1240px] items-center justify-between gap-4 rounded-full border bg-white/95 pl-5 pr-2 backdrop-blur-md transition-all duration-300 ease-out sm:pl-7 ${scrolled ? 'h-14 border-brand-900/10 shadow-[0_12px_32px_-12px_rgba(7,83,63,.35)]' : 'h-16 border-white/60 shadow-[0_8px_24px_-16px_rgba(7,83,63,.4)]'}`}>
-        <Link href="/" aria-label="E-Way Easy home"><Logo /></Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+      <div className={`header-pill relative mx-auto flex max-w-[1240px] items-center justify-between gap-3 rounded-full border bg-white/95 pl-5 pr-2 backdrop-blur-md transition-all duration-300 ease-out sm:pl-6 ${scrolled ? 'h-14 border-brand-900/10 shadow-[0_12px_32px_-12px_rgba(7,83,63,.35)]' : 'h-16 border-white/60 shadow-[0_8px_24px_-16px_rgba(7,83,63,.4)]'}`}>
+        <Link href="/" aria-label="E-Way Easy home" className="shrink-0"><Logo /></Link>
+        <nav aria-label="Main" className="hidden items-center xl:flex">
           {NAV.map((n) => {
-            const cls = `nav-link relative px-3 py-2 text-[15px] font-medium transition-colors hover:text-brand-700 ${
+            const cls = `nav-link relative whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors hover:text-brand-700 ${
               active(n.href) ? 'is-active text-brand-700' : 'text-ink-soft'
             }`;
             if (n.href !== '/industries') return <Link key={n.href} href={n.href} className={cls}>{n.label}</Link>;
@@ -82,20 +88,24 @@ export default function Header() {
             );
           })}
         </nav>
-        <div className="flex items-center gap-2">
-          {/* Signed out: "Start free" (register) on wider screens, plus "Sign in". Both carry ?src= for attribution. */}
-          {!signedIn && (
-            <Link href={signInHref('header_start', { mode: 'register' })} onClick={() => trackSignInCta('header_start')} rel="nofollow" className="hidden whitespace-nowrap rounded-full px-3.5 py-2.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-700/25 transition hover:bg-brand-50 md:inline-flex">
-              Start free
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {signedIn ? (
+            <Link href="/app/dashboard" className="btn-primary whitespace-nowrap px-4 py-2.5" aria-label="Open your E-Way Easy dashboard">
+              <UserIcon /><span>Dashboard</span>
             </Link>
+          ) : (
+            <>
+              {/* Sign In opens E-Way Easy on the web: the same account and data as the Android app. */}
+              <Link href={loginHref} onClick={() => trackSignInCta('header')} rel="nofollow" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-700/25 transition hover:bg-brand-50">
+                <UserIcon /><span>Sign In</span>
+              </Link>
+              <Link href={startHref} onClick={() => trackSignInCta('header_start')} rel="nofollow" className="btn-primary cta-shine relative hidden overflow-hidden whitespace-nowrap px-4 py-2.5 shadow-sm sm:inline-flex">
+                Start Generating Free
+              </Link>
+            </>
           )}
-          {/* Sign in opens E-Way Easy on the web: the same account and data as the Android app. */}
-          <Link href={signedIn ? '/app/dashboard' : signInHref('header', { mode: 'login' })} onClick={signedIn ? undefined : () => trackSignInCta('header')} rel={signedIn ? undefined : 'nofollow'} className="btn-amber cta-shine relative overflow-hidden whitespace-nowrap rounded-full px-4 py-2.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:px-5" aria-label={signedIn ? 'Open your E-Way Easy dashboard' : 'Sign in to E-Way Easy'}>
-            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden><path fill="currentColor" d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 9c4.4 0 8 2.2 8 5v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2c0-2.8 3.6-5 8-5Zm0 2c-3.4 0-6 1.6-6 3v1h12v-1c0-1.4-2.6-3-6-3Z"/></svg>
-            <span>{signedIn ? 'Dashboard' : 'Sign in'}</span>
-          </Link>
           {/* Native <details> so the menu opens even before the page JavaScript has loaded (slow mobile data). */}
-          <details ref={menuRef} className="group lg:hidden" onToggle={(e) => setOpen(e.currentTarget.open)}>
+          <details ref={menuRef} className="group xl:hidden" onToggle={(e) => setOpen(e.currentTarget.open)}>
             <summary
               className="list-none cursor-pointer rounded-full p-2.5 text-ink hover:bg-brand-50 [&::-webkit-details-marker]:hidden"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -113,7 +123,7 @@ export default function Header() {
                       {n.label}
                     </Link>
                     {n.href === '/industries' && (
-                      <ul className="mb-1 ml-3 grid grid-cols-2 gap-1 border-l-2 border-amber-400 pl-3">
+                      <ul className="mb-1 ml-3 grid grid-cols-2 gap-1 border-l-2 border-brand-200 pl-3">
                         {INDUSTRY_NAV.map((x) => (
                           <li key={x.href}>
                             <Link href={x.href} onClick={close} className={`block rounded-lg px-2 py-2 text-sm ${pathname === x.href ? 'bg-brand-50 font-semibold text-brand-700' : 'text-ink-soft'}`}>
@@ -126,6 +136,13 @@ export default function Header() {
                   </li>
                 ))}
               </ul>
+              {!signedIn && (
+                <div className="grid gap-2 border-t border-brand-900/10 p-3 sm:hidden">
+                  <Link href={signInHref('mobile_menu_start', { mode: 'register' })} onClick={() => { trackSignInCta('mobile_menu_start'); close(); }} rel="nofollow" className="btn-primary w-full">
+                    Start Generating Free
+                  </Link>
+                </div>
+              )}
             </nav>
           </details>
         </div>

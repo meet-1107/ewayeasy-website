@@ -4,7 +4,7 @@ import DownloadCTA from '@/components/DownloadCTA';
 import PlayBadge from '@/components/PlayBadge';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
-import { Phone } from '@/components/AppGraphics';
+import ProductShot from '@/components/ProductShot';
 import { SectionIntro, ReadingList, FaqList, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
 import { StepList, CheckList } from '@/components/feature-pages/FeatureBlocks';
 import { pageMeta, faqLd } from '@/lib/seo';
@@ -141,13 +141,11 @@ export default function EwayBillApiSetupPage() {
               <Link href="/how-it-works" className={linkClass}>how E-Way Easy works</Link>.
             </p>
           </div>
-          <div className="mx-auto">
-            <Phone
-              screen="dashboard"
-              width={240}
-              alt="E-Way Easy dashboard after setup, showing the business name and GSTIN, wallet credits, Create invoice and Import PDF (sample data)"
+          <div className="mx-auto w-full max-w-sm lg:sticky lg:top-28 lg:w-[380px]">
+            <ProductShot
+              name="api-login"
+              alt="E-Way Easy API login screen: pick the GSTIN, enter the e-way bill API username and password, then Save and verify (sample data)"
             />
-            <p className="mt-3 text-center text-xs text-ink-faint">Sample data shown for illustration.</p>
           </div>
         </div>
       </section>
@@ -178,11 +176,12 @@ export default function EwayBillApiSetupPage() {
                 text: 'Your data is yours. You can export it from the app whenever you want.',
               },
               {
-                label: 'Payments through Razorpay',
+                label: 'Payments through Google Play or UPI',
                 text: (
                   <>
-                    Credits are bought through Razorpay by UPI, card or net banking, with payment details entered on
-                    Razorpay’s own screens. See <Link href="/pricing" className={linkClass}>pricing</Link>.
+                    In the Android app, credits are bought through Google Play’s official billing, with payment details
+                    entered on Google Play’s own screens. In the web app, you pay by UPI from the wallet. See{' '}
+                    <Link href="/pricing" className={linkClass}>pricing</Link>.
                   </>
                 ),
               },
@@ -203,7 +202,7 @@ export default function EwayBillApiSetupPage() {
               'Your GST portal password, over phone, WhatsApp, chat or email.',
               'OTPs sent to your registered mobile or email.',
               'Your normal e-way bill portal password. The app needs only the API login you create for GSP filing, entered by you inside the app.',
-              'Card numbers, UPI PINs or bank passwords. Payments go through Razorpay’s own screens.',
+              'Card numbers, UPI PINs or bank passwords. Payments go through Google Play or your own UPI app.',
             ].map((t) => (
               <li key={t} className="flex gap-3">
                 <span aria-hidden className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-red-600 text-[11px] font-bold text-white">✕</span>

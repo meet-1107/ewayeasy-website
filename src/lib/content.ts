@@ -168,6 +168,13 @@ export function getAllGuides(): Guide[] {
   }
   return guidesCache;
 }
+/**
+ * Guides whose markdown is rendered inside a dedicated page under src/app instead of the [guide] route
+ * (the page owns the URL). They stay in getAllGuides() for listings, the feed and author pages, but
+ * [guide] must not build them and the guides sitemap must not list them (the pages sitemap does).
+ */
+export const PAGE_OWNED_GUIDES = new Set(['bulk-eway-bill-generation']);
+
 export function getGuide(slug: string) {
   return getAllGuides().find((g) => g.slug === slug);
 }

@@ -5,10 +5,10 @@ excerpt: "Truck broke down or goods shifted to another vehicle? Here is how Part
 category: "eway-bill"
 tags: ["e-way bill", "part b", "vehicle update", "transporter"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-02"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-10-16"
 seoTitle: "How to Update Vehicle Number in an E-Way Bill (Part B)"
-metaDescription: "Changed trucks? Update Part B instead of a new e-way bill, as often as needed during validity. Portal steps, who can update it and transhipment cases."
+metaDescription: "Truck changed? Update Part B with the new vehicle number before it moves, as often as needed while the bill is valid. Portal steps, who can update, transhipment."
 imageAlt: "Illustration of a truck being swapped for another truck with an e-way bill form showing the Part B vehicle number field"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -104,7 +104,7 @@ What does **not** change: the e-way bill number, the invoice details and the val
 
 ## How E-Way Easy fits in
 
-In the E-Way Easy app, invoice and e-way bill details are prepared together in a three-step flow (Invoice → Review EWB → Generated), with distance calculated from PIN codes. Getting the vehicle number right at that review stage avoids most Part B corrections later. For changes during transit, always follow the update process on the official system. You can learn more on the [features page](/features).
+In E-Way Easy, Part B can be updated from the e-way bill screen on the web or in the Android app: enter the new vehicle number (and transporter if needed) and submit. It is filed on the official system for 5 credits, charged only if the portal accepts it ([managing e-way bills](/eway-bill-management-app)). Getting the vehicle number right when you [generate the e-way bill](/eway-bill-generator) avoids most corrections; if the vehicle is not known yet, a transporter ID can stand in and Part B is added later. The timing rules above apply either way.
 
 ## Official sources
 

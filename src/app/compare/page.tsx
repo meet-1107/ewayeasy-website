@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
-import DownloadCTA from '@/components/DownloadCTA';
+import LinkHub from '@/components/LinkHub';
+import PlayBadge from '@/components/PlayBadge';
+import { SignupButton } from '@/components/Tracked';
 import ComplianceNote from '@/components/ComplianceNote';
 import DataTable from '@/components/DataTable';
 import JsonLd from '@/components/JsonLd';
@@ -13,12 +15,14 @@ import { PRICING } from '@/lib/pricing';
 // price, rating or features, so any named comparison must wait until that data exists, with its
 // sources and the date it was checked shown on the page. Keep that column to "varies by product".
 
+// 12 Dec 2026: updated for the web app and bulk generation; columns in the order portal, E-Way Easy, software.
+// Before: "E-Way Bill App vs Portal vs Billing Software".
 const PATH = '/compare';
 const DESCRIPTION =
-  'Compare the E-Way Easy Android app, the official e-way bill portal and full billing software on cost, device, bulk filing, invoice PDF import and setup.';
+  'Compare the official e-way bill portal, E-Way Easy (web and Android) and full accounting software on cost, devices, invoices, bulk generation and setup.';
 
 export const metadata = pageMeta({
-  title: 'E-Way Bill App vs Portal vs Billing Software',
+  title: 'E-Way Bill Portal vs E-Way Easy vs Accounting Software',
   description: DESCRIPTION,
   path: PATH,
 });
@@ -31,59 +35,59 @@ const COMPARISON = [
   {
     label: 'Best for',
     cells: [
-      'GST-registered traders, manufacturers, wholesalers, distributors and transporters who want to handle e-way bills from a phone and pay per action',
-      'Anyone who wants to work directly on the government system, including high-volume filers using the bulk tool',
-      'Businesses that want billing, accounts and reports in one system',
+      'Anyone who wants to work directly on the government system, including high-volume filers using its bulk tool',
+      'GST-registered businesses that want the invoice and e-way bill in one flow, on a computer or phone, paying per bill',
+      'Businesses that want billing, accounts, inventory and reports in one system',
     ],
   },
-  { label: 'Device', cells: ['Android phone', 'Web browser', VARIES] },
+  { label: 'Device', cells: ['Web browser', 'Web browser on any computer, and the Android app (one account)', VARIES] },
   {
     label: 'Creating the sales invoice',
-    cells: [
-      'Yes, as step one of the e-way bill flow',
-      'No, you enter details from an invoice you already have',
-      'Yes, usually the main purpose',
-    ],
+    cells: ['No, you enter details from an invoice you already have', 'Yes, free, with a live preview', 'Yes, usually the main purpose'],
   },
   {
     label: 'E-way bill generation',
     cells: [
-      'Yes, filed on the official NIC system through an authorised GSP, using your own API login',
       'Yes, directly on the official system',
-      VARIES,
-    ],
-  },
-  {
-    label: 'Invoice PDF import',
-    cells: [
-      'Yes, the app reads the PDF and you review the details before generating',
-      'Not a portal feature; you enter the details or use the bulk tool',
+      'Yes, from the saved invoice, filed on the official NIC system through an authorised GSP with your own API login',
       VARIES,
     ],
   },
   {
     label: 'Bulk generation',
-    cells: ['Not available', 'Yes, through the official bulk generation tool', VARIES],
+    cells: [
+      'Yes: fill the official Excel template, convert it to JSON and upload it',
+      'Yes: tick saved invoices; bills are generated one after the other, with no file upload',
+      VARIES,
+    ],
   },
   {
-    label: 'Part B, extend and cancel',
-    cells: [`Yes, in the app, at ₹${RUPEES} per successful action`, 'Yes, on the portal', VARIES],
+    label: 'Invoice from other software',
+    cells: ['Enter the details, or use the bulk tool', 'Import the invoice PDF in the Android app and review it', VARIES],
+  },
+  {
+    label: 'Part B, extend, cancel, consolidate',
+    cells: ['Yes, on the portal', `Yes, on web and Android, ₹${RUPEES} per successful action`, VARIES],
   },
   {
     label: 'Cost',
     cells: [
-      `₹${RUPEES} per successful action (${CREDITS} credits), no yearly subscription`,
       'No charge for using the official portal',
+      `₹${RUPEES} per successful action (${CREDITS} credits); invoices free; no subscription`,
       'Varies, usually a plan or licence; check the vendor',
     ],
   },
   {
     label: 'Setup needed',
     cells: [
-      'Sign up, add your GSTIN and connect your e-way bill API login once, guided in the app',
       'Register on the portal with your GSTIN and sign in with your portal login',
+      'Sign up, add your GSTIN and create the e-way bill API login once per GSTIN, guided in the app',
       VARIES,
     ],
+  },
+  {
+    label: 'Team logins',
+    cells: ['Sub-users with limited roles', 'No: one sign-in per account', 'Often, depending on the plan'],
   },
 ];
 
@@ -98,11 +102,11 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Can E-Way Easy generate e-way bills in bulk?',
-    a: 'No. Bulk e-way bill generation is not an app feature, and you generate each e-way bill separately. For high volumes, the official portal offers bulk generation through its own bulk tool.',
+    a: 'Yes, from invoices saved in E-Way Easy, on the web and in the Android app. Tick the invoices and their e-way bills are generated one after the other, each charged only if it is generated. It does not take Excel or JSON files; for data exported from an ERP, the official bulk tool is the better route.',
   },
   {
     q: 'Do I need billing software if I use E-Way Easy?',
-    a: 'Not to create the invoice for a dispatch, because the app makes the GST invoice as part of the e-way bill flow. E-Way Easy is not accounting software, though. If you need full accounts, keep your billing software and import its invoice PDFs into the app, reviewing the details before you generate.',
+    a: 'Not to create the invoice for a dispatch, because E-Way Easy makes the GST invoice as part of the e-way bill flow. It is not accounting software, though. If you need full accounts, keep your billing software and import its invoice PDFs in the Android app, reviewing the details before you generate.',
   },
 ];
 
@@ -112,7 +116,7 @@ export default function ComparePage() {
       <JsonLd data={faqLd(FAQ)} />
       <PageHeader
         eyebrow="Compare"
-        title="E-Way Easy app, official portal or billing software: which fits?"
+        title="Official Portal, E-Way Easy or Accounting Software: Which Fits?"
         description="Three ways to handle e-way bills, what each one does, what it costs and when it is the wrong choice."
         crumbs={[{ name: 'Compare', href: PATH }]}
       />
@@ -122,18 +126,18 @@ export default function ComparePage() {
           <div className="max-w-3xl">
             <h2 id="quick-answer" className="h2">Quick answer</h2>
             <p className="mt-4 text-lg leading-8 text-ink-soft">
-              Use the official portal if you want to work directly on the government system, or if you need its bulk tool
-              for high volumes. Use E-Way Easy if you want to create or import an invoice and generate e-way bills from an
-              Android phone, at ₹{RUPEES} per successful action with no yearly subscription. Use full billing or accounting
-              software if you need invoicing and accounts in one system; how it handles e-way bills varies by product, so
-              check with the vendor.
+              Use the official portal if you want to work directly on the government system at no charge, or upload large
+              files from an ERP with its bulk tool. Use E-Way Easy if you want to make the invoice and generate the e-way bill
+              from it, one at a time or in bulk, on a computer or Android phone, at ₹{RUPEES} per successful action with no
+              subscription. Use full accounting software if you need invoicing, accounts and inventory in one system; how it
+              handles e-way bills varies by product, so check with the vendor.
             </p>
           </div>
 
           <h2 id="comparison" className="h2 mb-8 mt-12">Side-by-side comparison</h2>
           <DataTable
-            caption="E-Way Easy app compared with the official e-way bill portal and full billing or accounting software"
-            columns={['What to compare', 'E-Way Easy app', 'Official e-way bill portal (ewaybillgst.gov.in)', 'Full billing or accounting software']}
+            caption="The official e-way bill portal compared with E-Way Easy and full accounting software"
+            columns={['What to compare', 'Official e-way bill portal (ewaybillgst.gov.in)', 'E-Way Easy (web + Android)', 'Full accounting software']}
             rows={COMPARISON}
             width="wide"
           />
@@ -151,18 +155,19 @@ export default function ComparePage() {
         <div className="container">
           <SectionIntro id="when-fits" eyebrow="Honest advice" title="When each one fits" />
           <div className="prose-content mt-8 max-w-3xl">
-            <h3>E-Way Easy fits when</h3>
-            <ul>
-              <li>You raise e-way bills from a phone, at the factory, godown or on the road.</li>
-              <li>You want the invoice and e-way bill in one flow, or already have the invoice as a PDF and don&rsquo;t want to retype it.</li>
-              <li>Your volume is manageable one e-way bill at a time, and you prefer paying per action to a yearly plan.</li>
-            </ul>
-
             <h3>The official portal fits when</h3>
             <ul>
               <li>You are comfortable entering details yourself and only occasionally need an e-way bill.</li>
               <li>You file high volumes and can prepare data for the <Link href="/bulk-eway-bill-generation">official bulk generation tool</Link>.</li>
               <li>You want to work on the government system directly, with nothing in between.</li>
+            </ul>
+
+            <h3>E-Way Easy fits when</h3>
+            <ul>
+              <li>You want the invoice and e-way bill in one flow, so nothing is typed twice.</li>
+              <li>You dispatch several invoices a day and want their e-way bills <Link href="/bulk-eway-bill-generation">in bulk without a file upload</Link>.</li>
+              <li>You work at a desk and on the road: the web app and Android app share one account.</li>
+              <li>You prefer paying per successful bill to a yearly plan.</li>
             </ul>
 
             <h3>Billing or accounting software fits when</h3>
@@ -173,10 +178,10 @@ export default function ComparePage() {
 
             <h3>E-Way Easy is not the right choice when</h3>
             <ul>
-              <li>You are a high-volume filer who needs bulk generation.</li>
+              <li>Your invoices are made in an ERP and you need to upload them in large files or by integration.</li>
               <li>Your team needs multi-user accounts with separate logins.</li>
               <li>You need full accounting, not just invoices and e-way bills.</li>
-              <li>You need e-invoice (IRN) generation, or an app for iPhone.</li>
+              <li>You need e-invoice (IRN) generation, or a native iPhone app (the web app works in any browser).</li>
             </ul>
           </div>
         </div>
@@ -200,7 +205,7 @@ export default function ComparePage() {
               {
                 href: '/bulk-eway-bill-generation',
                 label: 'Bulk e-way bill generation',
-                text: 'How bulk generation works on the official portal.',
+                text: 'Bulk from saved invoices in E-Way Easy, and the official Excel → JSON tool.',
               },
               {
                 href: '/eway-bill-api-setup',
@@ -222,13 +227,22 @@ export default function ComparePage() {
 
       <FaqList id="faq" faq={FAQ} />
 
-      <div className="container py-16 md:py-24">
-        <DownloadCTA
-          placement="compare"
-          title="Generate e-way bills from your phone"
-          text={`Create or import the invoice, review the details and generate. ${CREDITS} credits per action, charged only when it succeeds.`}
-        />
+      <div className="container py-16">
+        <div className="relative overflow-hidden rounded-4xl bg-brand-700 p-8 text-white shadow-lift md:p-12">
+          <div aria-hidden className="absolute inset-0 bg-hero-grid opacity-60" />
+          <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
+            <div>
+              <h2 className="font-display text-3xl font-bold leading-tight">Try E-Way Easy on your next dispatch</h2>
+              <p className="mt-3 max-w-xl text-brand-50/90">Invoices are free. {CREDITS} credits (₹{RUPEES}) per e-way bill action, charged only when it succeeds.</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+              <SignupButton placement="compare_final" label="Start Generating Free" className="btn-sand px-6 py-3.5 text-base" />
+              <div className="rounded-xl bg-white p-2"><PlayBadge placement="compare-final" /></div>
+            </div>
+          </div>
+        </div>
       </div>
+      <div className="container pb-20"><LinkHub current={PATH} /></div>
     </>
   );
 }

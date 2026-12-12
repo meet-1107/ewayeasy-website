@@ -1,5 +1,7 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
+import ProductShot from '@/components/ProductShot';
+import { SignupButton, TrackView } from '@/components/Tracked';
 import SignInCTA from '@/components/SignInCTA';
 import { OFFER, OFFER_TEXT } from '@/lib/offer';
 import ComplianceNote from '@/components/ComplianceNote';
@@ -12,7 +14,7 @@ import { PRICING, formatPaise, pricesArePublished, type CreditPack } from '@/lib
 export const metadata = pageMeta({
   title: 'Pricing: ₹5 per E-Way Bill, Pay-As-You-Go Credits',
   description:
-    'E-Way Easy pricing: 1 credit = ₹1, each e-way bill action costs 5 credits, no yearly subscription. Credits are taken only when the action succeeds.',
+    'E-Way Easy pricing: ₹5 (5 credits) per successful e-way bill action, 1 credit = ₹1. Invoices free, no subscription, credits never expire, failed actions refunded.',
   path: '/pricing',
 });
 
@@ -34,7 +36,19 @@ const FAQ = [
   },
   {
     q: 'How do I pay for credits?',
-    a: 'From the wallet in E-Way Easy. In the web app you pay by UPI; in the Android app you use the payment options its wallet shows (such as Google Play). Credits are added once the payment is confirmed.',
+    a: 'From the wallet in E-Way Easy. In the web app you pay by UPI (scan the QR code or use any UPI app); credits are added once the payment is confirmed, usually within a few hours. In the Android app, you pay through Google Play’s official billing. It is the same wallet in both.',
+  },
+  {
+    q: 'Do credits expire?',
+    a: 'No. Credits never expire, and the same balance is used in the web app and the Android app.',
+  },
+  {
+    q: 'What does 20 e-way bills cost?',
+    a: `20 × ₹${perActionRupees} = ₹${20 * perActionRupees}, if all 20 are generated. Any the portal refuses are not charged. The invoices for them are free.`,
+  },
+  {
+    q: 'Does looking up a buyer’s GSTIN cost anything?',
+    a: 'Verifying a new party GSTIN (filling the name and address from the GSTIN) is free for the first 20 lookups on your account, then 1 credit each. A GSTIN you have verified before is always free. The wallet shows how many free lookups are left.',
   },
   {
     q: 'Are sales invoices free?',
@@ -54,7 +68,7 @@ const FAQ = [
   },
   {
     q: 'Can I pay from the website?',
-    a: 'No. Credits are added only from inside the app, from the Wallet screen. This website does not take payments.',
+    a: 'Yes, from the wallet in the web app after you sign in at ewayeasy.in, by UPI. The public pages of this website do not take payments, and nobody from E-Way Easy will ask you to pay outside the wallet.',
   },
 ];
 
@@ -105,8 +119,10 @@ function Glance() {
       ? [{ label: 'Custom amount', cells: ['Yes, add any other number of credits from the wallet'] }]
       : []),
     { label: 'Subscription', cells: ['None, no yearly subscription'] },
+    { label: 'Credits expire', cells: ['Never; one wallet for web and Android'] },
+    { label: 'New party GSTIN lookup', cells: ['First 20 free, then 1 credit each; a GSTIN verified before is free'] },
     { label: 'Rejected by portal', cells: ['₹0, credits are returned to your wallet automatically'] },
-    { label: 'Payment', cells: ['UPI in the web app; the options shown in the Android app wallet'] },
+    { label: 'Payment', cells: ['UPI in the web app; Google Play billing in the Android app'] },
     { label: 'Sales invoices', cells: ['Free, no credits used'] },
     { label: 'To start', cells: [OFFER_TEXT.freeCredits] },
   ];
@@ -153,17 +169,50 @@ export default function PricingPage() {
   return (
     <>
       <JsonLd data={[softwareAppLd(), faqLd(FAQ)]} />
+      <TrackView event="pricing_view" />
       <PageHeader
-        eyebrow="Pricing"
-        title={`₹${perActionRupees} per e-way bill. Pay only when it works.`}
-        description={`${SITE.name} uses pay-as-you-go wallet credits: 1 credit = ₹${PRICING.rupeesPerCredit}, and each e-way bill action costs ${perAction} credits. Buy only what you need.`}
+        eyebrow="Pricing · pay as you go"
+        title={`Simple E-Way Bill Pricing – ₹${perActionRupees} per Successful Action`}
+        description={`${SITE.name} uses wallet credits: 1 credit = ₹${PRICING.rupeesPerCredit}, and each e-way bill action costs ${perAction} credits, taken only when it succeeds. Invoices are free and there is no subscription.`}
         crumbs={[{ name: 'Pricing', href: '/pricing' }]}
       >
-        <SignInCTA variant="button" placement="pricing_hero" tone="dark" />
+        <div className="flex flex-wrap items-center gap-3">
+          <SignupButton placement="pricing_hero" label="Start Generating Free" className="btn-sand px-6 py-3.5 text-base" />
+          <Link href="/bulk-eway-bill-generation" className="btn-ghost-dark px-5 py-3.5">Bulk generation pricing</Link>
+        </div>
+        <p className="mt-3 text-sm text-brand-50/80">{OFFER_TEXT.freeCredits}.</p>
       </PageHeader>
+
+      <section className="border-b border-brand-900/10 bg-white">
+        <div className="container grid gap-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { k: `₹${PRICING.rupeesPerCredit} = 1 credit`, v: 'Buy any amount from the wallet' },
+            { k: 'Invoices free', v: 'GST sales invoices never use credits' },
+            { k: 'No subscription', v: 'Credits never expire' },
+            { k: 'Refund on failure', v: 'Refused by the portal? Credits come back automatically' },
+          ].map((x) => (
+            <div key={x.k} className="rounded-2xl bg-cream p-4">
+              <p className="font-display text-lg font-bold text-brand-700">{x.k}</p>
+              <p className="mt-1 text-sm text-ink-soft">{x.v}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <div className="container py-12 md:py-16">
         <div className="mx-auto max-w-3xl space-y-12">
+          <section aria-labelledby="example-heading" className="grid items-center gap-6 rounded-4xl bg-brand-700 p-6 text-white md:grid-cols-[1fr_auto] md:p-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sand">Example</p>
+              <h2 id="example-heading" className="mt-2 font-display text-2xl font-bold md:text-3xl">20 e-way bills × ₹{perActionRupees} = ₹{20 * perActionRupees}</h2>
+              <p className="mt-2 text-brand-50/90">
+                Generate 20 e-way bills, one at a time or in bulk, and 100 credits are used. If 2 are refused by the portal you pay
+                for 18 (₹{18 * perActionRupees}); the rest stays in your wallet. The 20 invoices cost nothing.
+              </p>
+            </div>
+            <SignupButton placement="pricing_example" label="Start Generating Free" className="btn-sand px-6 py-3.5" />
+          </section>
+
           {published && (
             <>
               <Glance />
@@ -171,6 +220,13 @@ export default function PricingPage() {
               <Packs />
             </>
           )}
+
+          <ProductShot
+            name="wallet"
+            caption="The wallet in the E-Way Easy web app (real screen, sample data): balance, packs, UPI payment and what each action costs."
+            sizes="(min-width: 768px) 768px, 100vw"
+            alt="Wallet screen in the E-Way Easy web app with the credit balance, credit packs, UPI payment and the cost of each action (sample data)"
+          />
 
           <div className="prose-content">
             <h2>Example (illustrative)</h2>
@@ -185,8 +241,8 @@ export default function PricingPage() {
             <ol>
               <li>
                 <strong>Add credits from the app.</strong> Open the Wallet in {SITE.name}, pick a pack or enter any other
-                amount, and tap <strong>Add credits</strong>. On the web you pay by UPI; in the Android app, with the options
-                its wallet shows. There is no yearly subscription.
+                amount, and tap <strong>Add credits</strong>. On the web you pay by UPI; in the Android app, through Google
+                Play billing. There is no yearly subscription.
               </li>
               <li>
                 <strong>Credits are used per e-way bill action.</strong> Generating, updating Part B, consolidating,
@@ -199,8 +255,16 @@ export default function PricingPage() {
               <li>
                 <strong>Keep an eye on your balance.</strong> The wallet shows available credits, credits used and counts of
                 e-way bills generated, Part B updates, consolidated and cancelled. It warns you when the balance is low.
+                Credits never expire.
               </li>
             </ol>
+
+            <h2>Other charges</h2>
+            <p>
+              Verifying a new party&rsquo;s GSTIN (to fill their name and address) is free for the first 20 lookups on your
+              account, then 1 credit each; a GSTIN you verified before is always free. Saving parties and products, printing
+              and sharing PDFs, reports and the API login setup cost nothing.
+            </p>
 
             <h2>Free on this website</h2>
             <p>

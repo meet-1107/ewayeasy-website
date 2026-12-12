@@ -5,10 +5,10 @@ excerpt: "How to approach e-way bills for sales returns, supply on approval, exh
 category: "eway-bill"
 tags: ["e-way bill", "sales return", "bill to ship to", "delivery challan", "special cases"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-10-16"
-seoTitle: "E-Way Bill for Returns, SKD/CKD Lots and Line Sales"
-metaDescription: "Which document and reason to use for sales returns, SKD/CKD lots, line sales, supply on approval and exhibitions, with a summary table and common mistakes."
+seoTitle: "E-Way Bill for Sales Returns, SKD/CKD Lots and Line Sales"
+metaDescription: "Sales returns, SKD/CKD lots, line sales, supply on approval and exhibitions: the document, reason and generator for each e-way bill, with a summary table."
 imageAlt: "Six cards showing special e-way bill cases: returns, approval, exhibition, bill-to-ship-to, line sales and lots"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -164,7 +164,7 @@ Special-case mistakes usually come from treating every movement like a normal sa
 4. For SKD/CKD orders, keep a lot table that reconciles to the invoice total.
 5. Read the official user documentation once before your first bill-to-ship-to e-way bill.
 
-Most of these movements start with a challan. The free [delivery challan generator](/tools/delivery-challan-generator) creates a numbered challan for job work, transfers and approval that you can print or save as PDF.
+Most of these movements start with a challan. The free [delivery challan generator](/tools/delivery-challan-generator) creates a numbered challan for job work, transfers and approval that you can print or save as PDF. In the E-Way Easy web app, a delivery challan can be the base document with the portal's reasons, including SKD/CKD/Lots, Line sales, Exhibition or fairs and Job work, and the e-way bill is then generated from it like any invoice ([e-way bill generator](/eway-bill-generator)).
 
 ## Official sources
 

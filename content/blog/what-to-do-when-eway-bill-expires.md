@@ -5,10 +5,10 @@ excerpt: "Goods stuck on the road and the e-way bill about to lapse? Learn the 8
 category: "eway-bill"
 tags: ["e-way bill", "validity", "extension", "transporter"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-10-16"
-seoTitle: "E-Way Bill Expired: You May Still Have 8 Hours"
-metaDescription: "Extension is allowed up to 8 hours after expiry. How to extend, the reason and distance to enter, who can do it, and your options if the window has closed."
+seoTitle: "E-Way Bill Expired? You May Still Have 8 Hours to Extend"
+metaDescription: "Extend within 8 hours before or after expiry if a genuine delay stopped the goods. How to extend, the reason and distance to enter, who can, and what if it is too late."
 imageAlt: "Truck stopped on a highway with a countdown timer over an e-way bill"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -126,7 +126,7 @@ This is the situation to avoid, because the options are limited:
 
 ## A note on tools
 
-E-Way Easy calculates distance automatically from PIN codes (with manual edit if your route differs), which helps you see the expected validity before you generate. Extension itself must be done on the official e-way bill system.
+E-Way Easy fills the distance from PIN codes (editable if your route differs), so you see the expected validity before you generate, and each bill shows its valid-until time. When a genuine delay happens, the extension can be filed from the bill in E-Way Easy within the same 8-hour window; it goes to the official system and is charged only if accepted ([managing e-way bills](/eway-bill-management-app)). The rules above apply whichever tool you use.
 
 ## Official sources
 

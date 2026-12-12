@@ -60,14 +60,15 @@ export function playStoreHref(placement: string): string | null {
   }
 }
 
-// Compact primary navigation; secondary pages live in the footer.
+// Primary navigation (Dec 2026 redesign): product pages first; tools, blog and the rest live in the footer.
 export const NAV = [
+  { label: 'E-Way Bill Generator', href: '/eway-bill-generator' },
+  { label: 'Bulk Generation', href: '/bulk-eway-bill-generation' },
+  { label: 'GST Invoice', href: '/invoice-generator' },
   { label: 'Features', href: '/features' },
   { label: 'Industries', href: '/industries' },
-  { label: 'Free Tools', href: '/tools' },
   { label: 'Guides', href: '/guides' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Blog', href: '/blog' },
 ];
 
 /** Header dropdown under Industries. Must match src/lib/industries.ts (checked by industries.test.ts). */

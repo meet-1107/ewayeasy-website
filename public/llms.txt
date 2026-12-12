@@ -1,24 +1,26 @@
 # E-Way Easy
 
-E-Way Easy is an Android app for GST-registered traders, manufacturers, wholesalers, distributors and transporters in India. It creates a GST invoice or imports an invoice PDF, lets the user review the details, and files the e-way bill on the official NIC e-way bill system from a phone. The website also has a free online invoice generator (with or without GST), free Excel invoice formats, free GST tools and plain-English guides on e-way bills and GST invoices.
+E-Way Easy is e-way bill generator software for GST-registered traders, manufacturers, wholesalers, distributors and transporters in India. It runs in the browser at https://ewayeasy.in (web app) and as an Android app, with one account and the same data on both. It creates the GST sales invoice (free), generates the e-way bill from it on the official NIC e-way bill system, one at a time or in bulk from saved invoices, and manages bills afterwards (Part B, extend, cancel, consolidate). The website also has a free online invoice generator (with or without GST), free Excel invoice formats, free GST tools and plain-English guides on e-way bills and GST invoices.
 
 ## Key facts
 
-- Platform: Android only, available on Google Play (https://play.google.com/store/apps/details?id=com.ewayeasy.app). There is no iPhone app. More than 100 businesses are registered and create invoices and e-way bills in the app (founder, from app records, November 2026). No rating figures are published.
+- Platforms: web app at https://ewayeasy.in (any desktop or laptop browser) and Android app on Google Play (https://play.google.com/store/apps/details?id=com.ewayeasy.app). There is no native iPhone app. Google Play: 1,000+ installs, rated 4.7 (owner, December 2026). In E-Way Easy: 250+ GST invoices made and 100+ e-way bills generated (owner, December 2026).
 - Pricing: pay-as-you-go wallet credits. 1 credit = ₹1 (Rs 1). Each e-way bill action costs 5 credits, which is ₹5 (Rs 5). No yearly subscription.
-- Making, saving, downloading and sharing invoices in the app is free, with or without an e-way bill. Credits are used only for e-way bill actions.
+- Making, saving, downloading and sharing invoices in the app is free, with or without an e-way bill. Credits are used only for e-way bill actions (and for new-party GSTIN lookups after the free ones).
 - Actions that use credits: generate, update Part B (vehicle), consolidated e-way bill, cancel, extend validity.
 - Credit packs: 50 credits (₹50), 100 credits (₹100), 250 credits (₹250), 500 credits (₹500), 1,000 credits (₹1,000), or any other amount.
-- Credits are taken only when an action succeeds. If the portal rejects it, they return to the wallet automatically.
-- Payment: inside the app through Razorpay (UPI, cards, net banking). Purchased credits are not refundable; if a payment goes through but credits are not added, the credits are added or the payment is refunded.
-- Filing route: e-way bills are filed on the official NIC e-way bill system (ewaybillgst.gov.in) through an authorised GST Suvidha Provider (GSP), using the user's own e-way bill API login. That login is stored encrypted and used only for the bills the user asks for.
+- Credits are taken only when an action succeeds. If the portal rejects it, they return to the wallet automatically. Credits never expire. Example: 20 e-way bills × ₹5 = ₹100.
+- Verifying a new party GSTIN: the first 20 lookups are free, then 1 credit each; a GSTIN verified before is free.
+- Payment: from the wallet; Google Play's official billing in the Android app, UPI in the web app. Purchased credits are not refundable; if a payment goes through but credits are not added, the credits are added or the payment is refunded.
+- Filing route: e-way bills are filed on the official NIC e-way bill system (ewaybillgst.gov.in) through an authorised GST Suvidha Provider (GSP), using the user's own e-way bill API login. The API login is created once per GSTIN on the portal (Registration → For GSP, GSP: Chartered Information Systems Private Limited) and is separate from the normal portal login. It is stored encrypted and used only for the bills the user asks for.
 - Independence: E-Way Easy is a private product. It is not a government portal and is not affiliated with or endorsed by the Government of India, GSTN or NIC.
 - Founder: Meet Akabari. Guides and blog articles are written by Bhavesh Akabari.
 
 ## What the app does
 
-- Generate an e-way bill from a GST invoice created in the app.
-- Import an invoice PDF: the app reads the buyer, GSTIN, items, HSN codes and totals, and the user must review them before generating.
+- Generate an e-way bill from a GST invoice created in the app (web and Android).
+- Bulk e-way bills: tick saved invoices and their e-way bills are generated one after the other, each as its own request with the same checks; no Excel or JSON upload (web and Android).
+- Import an invoice PDF (Android app only): the app reads the buyer, GSTIN, items, HSN codes and totals, and the user must review them before generating.
 - Fill buyer details from the GSTIN, HSN codes from saved products, and road distance from PIN codes.
 - Support Bill To / Ship To and Dispatch From details.
 - Update Part B and vehicle number, extend validity, cancel, and create consolidated e-way bills.
@@ -36,7 +38,7 @@ E-Way Easy is an Android app for GST-registered traders, manufacturers, wholesal
 
 ## What the app does not do
 
-- No bulk e-way bill generation and no bulk upload of many PDFs at once.
+- No Excel or JSON bulk upload and no bulk upload of many PDFs at once (bulk generation works from invoices saved in E-Way Easy).
 - No e-invoice (IRN) generation.
 - No multi-user or team accounts.
 - No full accounting.
@@ -45,12 +47,14 @@ E-Way Easy is an Android app for GST-registered traders, manufacturers, wholesal
 ## Product
 
 - [Home](https://ewayeasy.in/)
+- [E-way bill generator](https://ewayeasy.in/eway-bill-generator)
+- [Bulk e-way bill generation](https://ewayeasy.in/bulk-eway-bill-generation)
 - [Features](https://ewayeasy.in/features)
 - [How it works](https://ewayeasy.in/how-it-works)
 - [Pricing](https://ewayeasy.in/pricing)
-- [Compare: app vs official portal vs billing software](https://ewayeasy.in/compare)
+- [Compare: official portal vs E-Way Easy vs accounting software](https://ewayeasy.in/compare)
 - [Invoice PDF to e-way bill](https://ewayeasy.in/invoice-pdf-to-eway-bill)
-- [E-way bill management app](https://ewayeasy.in/eway-bill-management-app)
+- [Manage e-way bills: Part B, extend, cancel, consolidate](https://ewayeasy.in/eway-bill-management-app)
 - [E-way bill API login setup](https://ewayeasy.in/eway-bill-api-setup)
 - [Download](https://ewayeasy.in/download)
 - [Help centre](https://ewayeasy.in/help)
@@ -67,7 +71,7 @@ E-Way Easy is an Android app for GST-registered traders, manufacturers, wholesal
 
 ## Industries
 
-Sector guides with the goods movements, e-way bill rules and a dispatch checklist for each industry. They state plainly that the app does not do bulk generation and point high-volume shippers to the official portal bulk upload or API route.
+Sector guides with the goods movements, e-way bill rules and a dispatch checklist for each industry. They state plainly that E-Way Easy has no file upload or ERP integration (bulk generation works from invoices saved in it) and point ERP-based shippers to the official portal bulk upload or API route.
 
 - [All industries](https://ewayeasy.in/industries)
 - [FMCG and packaged foods](https://ewayeasy.in/industries/fmcg)

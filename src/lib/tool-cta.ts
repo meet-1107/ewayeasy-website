@@ -2,7 +2,8 @@
 // Each card is tied to what the visitor just worked out: the button label says what they can do
 // with that result in E-Way Easy ("Start free — …"). Only features that exist in the web app or the
 // Android app are mentioned. Unknown slugs fall back to DEFAULT.
-export type ToolCta = { title: string; text: string; label: string; next?: string };
+/** links: product pages shown as plain links under the text (no extra button). */
+export type ToolCta = { title: string; text: string; label: string; next?: string; links?: { href: string; label: string }[] };
 
 const DEFAULT: ToolCta = {
   title: 'Turn this into a GST invoice and e-way bill',
@@ -12,9 +13,13 @@ const DEFAULT: ToolCta = {
 
 export const TOOL_CTA: Record<string, ToolCta> = {
   'distance-calculator': {
-    title: 'Generate the e-way bill for this trip',
-    text: 'In E-Way Easy the invoice’s PIN codes fill the road distance, and the e-way bill is generated from the same invoice.',
+    title: 'Need this distance for an e-way bill?',
+    text: 'E-Way Easy fills the road distance from the invoice’s PIN codes and generates the e-way bill from the same invoice, one at a time or in bulk.',
     label: 'Start free — generate the e-way bill for this trip',
+    links: [
+      { href: '/eway-bill-generator', label: 'E-way bill generator' },
+      { href: '/bulk-eway-bill-generation', label: 'Bulk e-way bill generation' },
+    ],
   },
   'gst-calculator': {
     title: 'Put this amount on a GST invoice',

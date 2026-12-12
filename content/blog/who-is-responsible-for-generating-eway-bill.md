@@ -5,10 +5,10 @@ excerpt: "Supplier, recipient or transporter? How responsibility for the e-way b
 category: "eway-bill"
 tags: ["e-way bill", "responsibility", "transporter", "supplier"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-10-16"
 seoTitle: "Who Generates an E-Way Bill? Supplier, Buyer or Transporter"
-metaDescription: "Supplier, recipient or transporter: who must generate the e-way bill, when the transporter steps in, unregistered parties, and who can reject it in 72 hours."
+metaDescription: "Usually the supplier or recipient causing the movement; the transporter must if neither has. Unregistered parties, who updates or cancels, and 72-hour rejection."
 imageAlt: "Three figures labelled supplier, recipient and transporter around a single e-way bill document"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -132,7 +132,7 @@ Responsibility mistakes come from unclear ownership, not from the law. There is 
 4. Have accounts review e-way bills against your GSTIN within the 72-hour window.
 5. Decide who handles cancellation, Part B updates and extensions for each route.
 
-For most small suppliers, the simplest choice is to generate the e-way bill yourself at invoicing time. See the E-Way Easy [app features](/features) to check whether creating the invoice and e-way bill in one flow suits your dispatch desk.
+For most small suppliers, the simplest choice is to generate the e-way bill yourself at invoicing time. With the [E-Way Easy e-way bill generator](/eway-bill-generator) the e-way bill is made from the saved invoice, on the web or Android; if the transporter will add the vehicle, enter their transporter ID for Part B instead.
 
 ## Official sources
 

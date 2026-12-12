@@ -2,8 +2,30 @@
 // Removed from the production export by scripts/postbuild.mjs; never linked or indexed.
 import { notFound } from 'next/navigation';
 import { COVERS } from '@/lib/covers';
-import { Phone } from '@/components/AppGraphics';
+import type { ScreenName } from '@/components/AppScreens';
 import { LogoMark } from '@/components/Logo';
+
+// Real web-app screenshots (public/images/product, sample data) cropped to the main panel. Nothing is drawn.
+const SHOT: Record<ScreenName, string> = { dashboard: 'dashboard', invoice: 'invoice', review: 'generate', generated: 'ewb-view' };
+const CROP = { x: 240, y: 150, w: 940 }; // in the 1600 px wide shot: the panel right of the sidebar
+function RealScreen({ screen, width, rotate = 0, caption = true }: { screen: ScreenName; width: number; rotate?: number; caption?: boolean }) {
+  const scale = width / CROP.w;
+  const height = Math.round(width / 1.2);
+  return (
+    <figure style={{ width, transform: `rotate(${rotate}deg)` }}>
+      <div className="relative overflow-hidden rounded-2xl bg-white shadow-lift ring-4 ring-white/80" style={{ width, height }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`/images/product/${SHOT[screen]}-1600.webp`}
+          alt=""
+          className="absolute max-w-none"
+          style={{ width: 1600 * scale, left: -CROP.x * scale, top: -CROP.y * scale }}
+        />
+      </div>
+      {caption && <figcaption className="mt-2 text-center text-[15px] font-medium text-white/75">Real web app screen · sample data</figcaption>}
+    </figure>
+  );
+}
 
 export const dynamicParams = false;
 export const metadata = { robots: { index: false, follow: false } };
@@ -17,7 +39,7 @@ export default async function Cover({ params }: { params: Promise<{ slug: string
   if (!c) notFound();
   const long = Math.max(c.l1.length, c.l2.length);
   // Fit the headline into the space the artwork leaves free (uppercase glyphs ≈ 0.66em wide).
-  const free = { phones: 560, person: 620, phone: 760, truck: 700 }[c.variant];
+  const free = { phones: 580, person: 590, phone: 620, truck: 700 }[c.variant];
   const size = Math.min(132, Math.floor(free / (0.66 * long)));
 
   return (
@@ -32,8 +54,8 @@ export default async function Cover({ params }: { params: Promise<{ slug: string
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/covers/src/truck.jpg" alt="" className="absolute right-0 top-0 h-full w-[820px] object-cover" style={{ filter: 'blur(3px) saturate(1.15)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #071C15 0%, #071C15 38%, rgba(7,28,21,.55) 62%, rgba(7,28,21,.05) 100%)' }} />
-          <div className="absolute right-14 top-[150px]">
-            <Phone screen="review" width={230} alt="" className="rotate-[5deg]" />
+          <div className="absolute right-[50px] top-[170px]">
+            <RealScreen screen="review" width={380} rotate={4} />
           </div>
         </>
       )}
@@ -50,26 +72,29 @@ export default async function Cover({ params }: { params: Promise<{ slug: string
             />
             <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #071C15 0%, rgba(7,28,21,.0) 35%), linear-gradient(0deg, rgba(7,28,21,.7) 0%, transparent 30%)' }} />
           </div>
-          <div className="absolute right-[330px] top-[190px]">
-            <Phone screen={c.screen ?? 'review'} width={225} alt="" className="-rotate-[5deg]" />
+          <div className="absolute right-[300px] top-[230px]">
+            <RealScreen screen={c.screen ?? 'review'} width={300} rotate={-5} />
           </div>
           <div className="absolute right-[38px] top-[60px] grid h-24 w-24 place-items-center rounded-full bg-red-600 font-display text-6xl font-extrabold text-white shadow-lift">?</div>
         </>
       )}
 
       {c.variant === 'phone' && (
-        <div className="absolute right-[90px] top-[70px]">
+        <div className="absolute right-[70px] top-[130px]">
           <div className="absolute -inset-10 rounded-full bg-amber-400/25 blur-3xl" />
-          <Phone screen={c.screen ?? 'review'} width={290} alt="" className="relative rotate-[6deg]" />
+          <div className="relative"><RealScreen screen={c.screen ?? 'review'} width={470} rotate={4} /></div>
         </div>
       )}
 
       {c.variant === 'phones' && (
-        <div className="absolute right-[36px] top-[80px] flex items-start gap-3">
-          <Phone screen="invoice" width={170} alt="" className="mt-20 -rotate-[5deg]" />
-          <Phone screen="review" width={195} alt="" className="relative z-10 mt-6" />
-          <Phone screen="generated" width={170} alt="" className="mt-20 rotate-[5deg]" />
-        </div>
+        <>
+          <div className="absolute right-[230px] top-[120px]">
+            <RealScreen screen="invoice" width={380} rotate={-5} caption={false} />
+          </div>
+          <div className="absolute right-[40px] top-[250px] z-10">
+            <RealScreen screen="generated" width={400} rotate={4} />
+          </div>
+        </>
       )}
 
       {/* brand badge */}

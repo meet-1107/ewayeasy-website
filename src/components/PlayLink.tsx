@@ -12,7 +12,7 @@ export default function PlayLink({ placement, className = '', children }: { plac
       href={href}
       className={className}
       {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-      onClick={() => trackEvent('download_click', { placement })}
+      onClick={() => { trackEvent('download_click', { placement }); trackEvent('app_download_click', { placement, page: window.location.pathname }); }}
     >
       {children}
     </a>

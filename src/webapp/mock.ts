@@ -13,8 +13,8 @@ const KEY = 'ewayeasy-web-mock:user';
 const day = (offset: number) => new Date(Date.now() - offset * 86_400_000).toISOString();
 const date = (offset: number) => day(offset).slice(0, 10);
 
-const SELLER = { gstin: '24AAACS1234A1Z8', name: 'Sample Traders', address: '12 Market Yard, Rajkot', state: 'Gujarat', pincode: '360001' };
-const SECOND = { gstin: '27AAACS1234A1Z2', name: 'Sample Traders (Mumbai)', address: '4 Dock Road, Mumbai', state: 'Maharashtra', pincode: '400001' };
+const SELLER = { gstin: '24AAAZS1234A1ZX', name: 'Sample Traders', address: '12 Market Yard, Rajkot', state: 'Gujarat', pincode: '360001' };
+const SECOND = { gstin: '27AAAZS1234A1ZR', name: 'Sample Traders (Mumbai)', address: '4 Dock Road, Mumbai', state: 'Maharashtra', pincode: '400001' };
 
 const business: Business = {
   name: SELLER.name,
@@ -34,9 +34,11 @@ const business: Business = {
 };
 
 const parties: Party[] = [
-  { id: 'pa_1', name: 'Shree Ganesh Steel', gstin: '24AABCG1111B1ZP', address: 'GIDC Phase 2, Ahmedabad', state: 'Gujarat', pincode: '380025', phone: '9800000001', updatedAt: day(20) },
-  { id: 'pa_2', name: 'Patel Hardware Mart', gstin: '27AABCP2222C1Z2', address: 'Lamington Road, Mumbai', state: 'Maharashtra', pincode: '400007', phone: '9800000002', updatedAt: day(12) },
-  { id: 'pa_3', name: 'Om Industries', gstin: '24AABCO3333D1Z1', address: 'Aji GIDC, Rajkot', state: 'Gujarat', pincode: '360003', phone: '', updatedAt: day(5) },
+  { id: 'pa_1', name: 'Shree Ganesh Steel', gstin: '24AABZG1111B1ZE', address: 'GIDC Phase 2, Ahmedabad', state: 'Gujarat', pincode: '380025', phone: '9800000001', updatedAt: day(20) },
+  { id: 'pa_2', name: 'Patel Hardware Mart', gstin: '27AABZP2222C1ZR', address: 'Lamington Road, Mumbai', state: 'Maharashtra', pincode: '400007', phone: '9800000002', updatedAt: day(12) },
+  { id: 'pa_3', name: 'Om Industries', gstin: '24AABZO3333D1ZQ', address: 'Aji GIDC, Rajkot', state: 'Gujarat', pincode: '360003', phone: '', updatedAt: day(5) },
+  { id: 'pa_4', name: 'Krishna Packaging', gstin: '29AABZK4444E1ZC', address: 'Peenya Industrial Area, Bengaluru', state: 'Karnataka', pincode: '560058', phone: '', updatedAt: day(3) },
+  { id: 'pa_5', name: 'Mehta Electricals', gstin: '08AABZM5555F1Z6', address: 'Sitapura Industrial Area, Jaipur', state: 'Rajasthan', pincode: '302022', phone: '', updatedAt: day(2) },
 ];
 
 const products: Product[] = [
@@ -76,6 +78,9 @@ function invoice(n: number, party: Party, product: Product, qty: number, offset:
 }
 
 const invoices: Invoice[] = [
+  invoice(10, parties[3]!, products[2]!, 120, 0, 'ready'),
+  invoice(9, parties[4]!, products[1]!, 30, 0, 'ready'),
+  invoice(8, parties[1]!, products[0]!, 1500, 0, 'ready'),
   invoice(7, parties[0]!, products[0]!, 1200, 0, 'ready'),
   invoice(6, parties[1]!, products[1]!, 8, 1, 'ewb_generated'),
   invoice(5, parties[2]!, products[2]!, 40, 3, 'ewb_generated'),
@@ -114,16 +119,16 @@ function ewbFor(inv: Invoice): EwbRecord {
 }
 
 const ledger: WalletEntry[] = [
-  { id: 'w5', at: day(1), kind: 'generate', credits: -5, status: 'charged', label: 'E-way bill generated', ewbNumber: invoices[1]!.ewbNumber },
-  { id: 'w4', at: day(3), kind: 'generate', credits: -5, status: 'charged', label: 'E-way bill generated', ewbNumber: invoices[2]!.ewbNumber },
-  { id: 'w3', at: day(8), kind: 'topup', credits: 100, status: 'credited', label: 'Credits added (UPI)' },
-  { id: 'w2', at: day(9), kind: 'generate', credits: -5, status: 'charged', label: 'E-way bill generated', ewbNumber: invoices[4]!.ewbNumber },
-  { id: 'w1', at: day(30), kind: 'grant', credits: 25, status: 'credited', label: 'Welcome credits' },
+  { id: 'w5', at: day(1), kind: 'generate', credits: -5, status: 'charged', label: 'E-way bill generated', ewbNumber: invoices[4]!.ewbNumber },
+  { id: 'w4', at: day(3), kind: 'generate', credits: -5, status: 'charged', label: 'E-way bill generated', ewbNumber: invoices[5]!.ewbNumber },
+  { id: 'w3', at: day(8), kind: 'topup', credits: 250, status: 'credited', label: 'Credits added (UPI)' },
+  { id: 'w2', at: day(9), kind: 'generate', credits: -5, status: 'charged', label: 'E-way bill generated', ewbNumber: invoices[7]!.ewbNumber },
+  { id: 'w1', at: day(30), kind: 'grant', credits: 5, status: 'credited', label: 'Welcome credits' },
 ];
 
 const costs = { generate: 5, part_b: 5, consolidate: 5, cancel: 5, extend: 5, gst_verify: 1 };
 const wallet: WalletSummary = {
-  balance: 110,
+  balance: 240,
   costs,
   counts: { generate: 3, part_b: 0, consolidate: 0, cancel: 0, extend: 0, gst_verify: 0 },
   creditsUsed: 15,
@@ -131,12 +136,12 @@ const wallet: WalletSummary = {
   ledgerMore: false,
   historyMonths: [],
   pricing: { creditPricePaise: 100, packs: [50, 100, 250, 500, 1000], min: 10, max: 100_000, payments: 'off', upi: { id: 'sample@upi', name: 'E-Way Easy' }, playBilling: null },
-  gstLookups: { free: 10, used: 2 },
+  gstLookups: { free: 20, used: 2 },
 };
 
 let notices: Notice[] = [
-  { id: 'n1', at: day(1), kind: 'ewb', title: 'E-way bill generated', body: `EWB ${invoices[1]!.ewbNumber} for ${invoices[1]!.buyerName}.`, route: 'ewb', targetId: invoices[1]!.ewbId, read: false },
-  { id: 'n2', at: day(8), kind: 'credits', title: '100 credits added', body: 'Your UPI payment was confirmed.', route: 'wallet', read: true },
+  { id: 'n1', at: day(1), kind: 'ewb', title: 'E-way bill generated', body: `EWB ${invoices[4]!.ewbNumber} for ${invoices[4]!.buyerName}.`, route: 'ewb', targetId: invoices[4]!.ewbId, read: false },
+  { id: 'n2', at: day(8), kind: 'credits', title: '250 credits added', body: 'Your UPI payment was confirmed.', route: 'wallet', read: true },
 ];
 
 let supportMessages: import('./api').SupportMessage[] = [];

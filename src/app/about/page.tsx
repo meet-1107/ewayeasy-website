@@ -40,7 +40,7 @@ const JOURNEY: { when: string; title: string; text: string }[] = [
   {
     when: 'Today',
     title: 'E-Way Easy on Google Play',
-    text: 'The result is an Android app where you create or import the sales invoice, review the e-way bill details and tap Generate, with Part B updates, extensions, cancellation and sharing in the same place.',
+    text: 'The result is E-Way Easy, on the web and Android, where you create or import the sales invoice, review the e-way bill details and tap Generate, with Part B updates, extensions, cancellation and sharing in the same place.',
   },
 ];
 

@@ -4,7 +4,7 @@ import DownloadCTA from '@/components/DownloadCTA';
 import PlayBadge from '@/components/PlayBadge';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
-import { Phone } from '@/components/AppGraphics';
+import ProductShot from '@/components/ProductShot';
 import { SectionIntro, ProblemGrid, ReadingList, FaqList, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
 import { StepList, CheckList } from '@/components/feature-pages/FeatureBlocks';
 import PdfExtractGraphic from '@/components/feature-pages/PdfExtractGraphic';
@@ -229,13 +229,11 @@ export default function InvoicePdfToEwayBillPage() {
               ]}
             />
           </div>
-          <div className="mx-auto">
-            <Phone
-              screen="review"
-              width={250}
-              alt="E-Way Easy review e-way bill screen with buyer, HSN, distance from PIN codes and vehicle details ready for checking (sample data)"
+          <div className="mx-auto w-[250px] lg:sticky lg:top-28">
+            <ProductShot
+              name="android-invoice"
+              alt="E-Way Easy Android app: new invoice screen with the seller, buyer GSTIN, business name and address fields to check before generating (business details blurred)"
             />
-            <p className="mt-3 text-center text-xs text-ink-faint">Sample data shown for illustration.</p>
           </div>
         </div>
       </section>
@@ -340,12 +338,11 @@ export default function InvoicePdfToEwayBillPage() {
       </section>
 
       <section className="section bg-white" aria-labelledby="after">
-        <div className="container grid items-center gap-12 lg:grid-cols-[auto_1fr]">
-          <div className="order-2 mx-auto lg:order-1">
-            <Phone
-              screen="generated"
-              width={230}
-              alt="E-Way Easy screen confirming the e-way bill was generated, with the e-way bill number and options to share the PDF (sample data)"
+        <div className="container grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div className="order-2 w-full lg:order-1">
+            <ProductShot
+              name="ewb-view"
+              alt="E-Way Easy e-way bill screen after generation: e-way bill number, validity, Download PDF, Print and Share on WhatsApp (sample data)"
             />
           </div>
           <div className="order-1 lg:order-2">

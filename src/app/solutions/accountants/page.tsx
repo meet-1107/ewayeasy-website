@@ -3,7 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
-import { Phone } from '@/components/AppGraphics';
+import ProductShot from '@/components/ProductShot';
 import DataTable from '@/components/DataTable';
 import { CheckList } from '@/components/feature-pages/FeatureBlocks';
 import {
@@ -253,12 +253,12 @@ export default function AccountantsPage() {
       </section>
 
       <section className="section bg-white" aria-labelledby="clients">
-        <div className="container grid items-start gap-12 lg:grid-cols-[1fr_auto]">
+        <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <SectionIntro id="clients" eyebrow="For your clients" title="Recommend E-Way Easy to clients who dispatch goods">
               <p>
-                E-Way Easy suits clients who make their own sales invoices and move goods regularly, but do not file in
-                batches. The Android app gives them one flow: Invoice → Review EWB → Generated. For you, that means the
+                E-Way Easy suits clients who make their own sales invoices and move goods regularly. On the web or the
+                Android app it gives them one flow, Invoice → Review EWB → Generated, and many saved invoices can be generated at once. For you, that means the
                 invoice and e-way bill are built from the same details, so fewer mismatches reach your desk.
               </p>
             </SectionIntro>
@@ -295,13 +295,11 @@ export default function AccountantsPage() {
               the <Link href="/features" className={linkClass}>app feature list</Link> with your clients.
             </p>
           </div>
-          <div className="mx-auto">
-            <Phone
-              screen="dashboard"
-              width={240}
-              alt="E-Way Easy dashboard for a single business showing GSTIN, total sales for the financial year and invoice and e-way bill counts (sample data)"
+          <div className="w-full lg:sticky lg:top-28">
+            <ProductShot
+              name="reports"
+              alt="E-Way Easy reports screen: month-wise sales, party-wise totals and Sales CSV and E-way bills CSV downloads for the financial year (sample data)"
             />
-            <p className="mt-3 text-center text-xs text-ink-faint">Sample data shown for illustration.</p>
           </div>
         </div>
       </section>

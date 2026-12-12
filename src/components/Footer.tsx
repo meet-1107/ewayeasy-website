@@ -7,6 +7,8 @@ const COLS = [
   {
     title: 'Product',
     links: [
+      { label: 'E-way bill generator', href: '/eway-bill-generator' },
+      { label: 'Bulk e-way bill generation', href: '/bulk-eway-bill-generation' },
       { label: 'Features', href: '/features' },
       { label: 'How it works', href: '/how-it-works' },
       { label: 'Invoice PDF to e-way bill', href: '/invoice-pdf-to-eway-bill' },
@@ -84,7 +86,7 @@ export default function Footer() {
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo light />
           <p className="mt-4 max-w-xs text-sm leading-6">
-            E-Way Easy is an Android app that makes the e-way bill workflow simpler for Indian businesses: invoice, review, generate.
+            E-Way Easy is e-way bill software for Indian businesses, on the web and Android: invoice, review, generate, one bill or many.
           </p>
           {SUPPORT_EMAIL && (
             <p className="mt-4 text-sm">

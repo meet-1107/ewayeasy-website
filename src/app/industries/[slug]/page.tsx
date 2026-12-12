@@ -8,7 +8,7 @@ import SignInCTA, { SignInButton } from '@/components/SignInCTA';
 import IndustryIcon from '@/components/IndustryIcon';
 import JsonLd from '@/components/JsonLd';
 import PlayBadge from '@/components/PlayBadge';
-import { Phone } from '@/components/AppGraphics';
+import ProductShot from '@/components/ProductShot';
 import { CheckList } from '@/components/feature-pages/FeatureBlocks';
 import {
   FaqList, ProblemGrid, ReadingList, SectionIntro, ToolCards, WorkflowMap, linkClass,
@@ -148,7 +148,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       </section>
 
       <section className="section bg-brand-950 text-white" aria-labelledby="fit">
-        <div className="container grid items-start gap-12 lg:grid-cols-[1fr_auto]">
+        <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-400">E-Way Easy app</p>
             <h2 id="fit" className="mt-3 font-display text-3xl font-bold md:text-4xl">How E-Way Easy helps your dispatch desk</h2>
@@ -156,8 +156,12 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               <WorkflowMap rows={i.appFit.map((r) => ({ need: r.need, app: r.how }))} />
             </div>
           </div>
-          <div className="mx-auto hidden lg:block">
-            <Phone screen="review" width={240} alt="E-Way Easy review e-way bill screen with buyer, HSN, distance and vehicle details (sample data)" />
+          <div className="hidden w-full lg:sticky lg:top-28 lg:block">
+            <ProductShot
+              name="generate"
+              dark
+              alt="E-Way Easy generate e-way bill screen: transport mode, vehicle number, distance from PIN codes and the bill summary from the invoice (sample data)"
+            />
           </div>
         </div>
       </section>

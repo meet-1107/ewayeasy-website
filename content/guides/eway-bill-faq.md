@@ -3,7 +3,7 @@ title: "E-Way Bill FAQ: 30 Common Questions Answered"
 slug: "eway-bill-faq"
 description: "Short, practical answers to 30 common e-way bill questions on applicability, generation, Part A and Part B, distance, validity, cancellation, corrections, penalties and recent changes."
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-10-16"
 seoTitle: "E-Way Bill FAQ: 30 Common Questions Answered"
 metaDescription: "30 e-way bill questions answered briefly: threshold, who generates, Part A/B, 50 km rule, validity, extension, cancellation, corrections and penalties."
@@ -203,7 +203,7 @@ E-Way Easy is an independent web and Android app, not a government portal, that 
 
 ### 30. How does the E-Way Easy app help?
 
-It follows a three-step workflow, Invoice → Review EWB → Generated, with saved buyers and products, buyer address from GSTIN, HSN from your product list, and distance from PIN codes (all editable). The app is ready for the 14-digit e-way bill numbers. Bulk generation is not a claimed feature; see [features](/features).
+It follows a three-step workflow, Invoice → Review EWB → Generated, with saved buyers and products, buyer address from GSTIN, HSN from your product list, and distance from PIN codes (all editable). The app is ready for the 14-digit e-way bill numbers. Many invoices can be generated at once with [bulk generation](/bulk-eway-bill-generation), from invoices saved in E-Way Easy; see [features](/features).
 
 ## Quick action checklist
 

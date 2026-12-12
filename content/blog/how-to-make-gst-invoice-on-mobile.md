@@ -5,7 +5,7 @@ excerpt: "Create a GST invoice on your Android phone with the E-Way Easy app: GS
 category: "invoicing"
 tags: ["gst invoice on mobile", "invoice maker app", "android", "e-way easy app", "gst invoice"]
 publishedAt: "2026-11-06"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-12"
 verifiedAt: "2026-11-06"
 seoTitle: "How to Make a GST Invoice on Mobile (Free, Step by Step)"
 metaDescription: "Make a GST invoice on your phone, step by step: add your GSTIN, auto-fill buyer details, pick products with HSN, preview and continue to the e-way bill."
@@ -133,7 +133,7 @@ Making invoices in the E-Way Easy app costs nothing. You pay only for e-way bill
 | Update Part B (vehicle), cancel, extend validity, consolidated EWB | 5 credits each |
 | Portal rejects the request | Credits refunded to wallet automatically |
 
-Buy packs or any amount through Razorpay (UPI, cards, net banking). Purchased credits are not refundable, so top up in amounts you expect to use.
+Buy packs or any amount from the wallet: through Google Play billing in the Android app, or by UPI in the web app. Purchased credits are not refundable, so top up in amounts you expect to use.
 
 ## Mistakes to avoid on mobile
 
