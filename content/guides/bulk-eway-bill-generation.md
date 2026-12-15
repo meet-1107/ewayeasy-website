@@ -3,8 +3,8 @@ title: "Bulk E-Way Bill Generation: Complete Guide"
 slug: "bulk-eway-bill-generation"
 description: "Generate bulk e-way bills from invoices saved in E-Way Easy, with no Excel or JSON upload, and how the official Excel-to-JSON Bulk Generation Tool compares: data checks, errors and safe retries."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-12"
-verifiedAt: "2026-10-16"
+updatedAt: "2026-12-15"
+verifiedAt: "2026-12-15"
 seoTitle: "Bulk E-Way Bill Generation Tool: Multiple Bills from Invoices"
 metaDescription: "Generate bulk e-way bills from your saved invoices in one go. No Excel or JSON upload is needed. Web and Android app. Pay only ₹5 per successful bill. Free to start."
 imageAlt: "Spreadsheet of invoice rows flowing into a JSON file and then to a list of generated and failed e-way bills"
@@ -33,21 +33,17 @@ faq:
   - q: "Can e-invoice taxpayers generate e-way bills at volume without a separate upload?"
     a: "Often, yes. An e-way bill can be generated using the IRN of an e-invoice, with Part A taken from the e-invoice data. When e-invoices are produced in bulk through an ERP, the e-way bills can usually follow in the same process."
   - q: "Is there a new version of the bulk e-way bill generation tool?"
-    a: "The portal publishes the current bulk generation tool and replaces it when formats change. Always download the latest file from the official portal instead of reusing an old copy; an outdated template is a common reason a whole upload fails."
+    a: "Yes, the portal replaces the tool when formats change. On 15 December 2026 the E-Waybill JSON Preparation file on the portal was marked New, dated 23/11/2026. If the portal says to download the new version, download the current file from Tools → Bulk Generation Tools, copy your rows into it and create the JSON again."
   - q: "Where do I download the bulk e-way bill generation tool?"
-    a: "From the official e-way bill portal, which lists its bulk generation tools in its help or tools section (menu names can change). It is free. Avoid copies from chat groups or third-party sites."
+    a: "From the official e-way bill portal: open ewaybillgst.gov.in, then Tools → Bulk Generation Tools, and download the E-Waybill JSON Preparation file (.xlsm). It is free and needs no login. Avoid copies from chat groups or third-party sites."
   - q: "How do I print many e-way bills at once?"
     a: "After a bulk upload the portal shows the e-way bill number for each record; download or print each bill from the portal’s print option. You may not need paper at all: the driver can carry the e-way bill number or an RFID mapping instead of a printout, so sharing the numbers is often enough."
 related: ["documents-required-for-eway-bill", "eway-bill-common-errors", "eway-bill-generation", "eway-bill-correction"]
 updateHistory:
+  - date: "2026-12-15"
+    note: "Added the portal menu path (Tools → Bulk Generation Tools), the list of official tools with their dates, and the fix for the new version message, and quick answers on setup, old version numbers, uploading and Tally."
   - date: "2026-12-12"
     note: "Rebuilt as the bulk generation page: E-Way Easy's bulk screen first, a comparison with the official tool, and this guide below. Fixed the table note that said only the official route produces e-way bills in bulk."
-  - date: "2026-11-25"
-    note: "Added how to get the latest bulk generation tool, the Excel format, and printing bulk e-way bills."
-  - date: "2026-11-21"
-    note: "Added an answer on printing many e-way bills."
-  - date: "2026-10-22"
-    note: "Merged our separate article on generating bulk e-way bills into this guide"
   - date: "2026-10-16"
     note: "First published."
 ---
@@ -80,13 +76,41 @@ The official e-way bill system provides a bulk generation facility:
 
 The portal also offers bulk options for some other functions, such as updating Part B or generating consolidated e-way bills. Which bulk operations are available at any time is listed in the user documentation.
 
-### Getting the latest version of the bulk generation tool
+### Download the bulk generation tool (official, free)
 
-The bulk generation tool is a free Excel utility published on the official e-way bill portal, and the portal replaces it when formats change. There is no separate "new version" to buy or install: download the current file from the portal each time the format changes, and stop using copies saved months ago or shared on chat groups.
+The official tools are free Excel macro files (.xlsm) on the e-way bill portal. On [ewaybillgst.gov.in](https://ewaybillgst.gov.in/), open **Tools → Bulk Generation Tools**. You do not need to log in to download them. On 15 December 2026 the page listed these tools:
 
-- **Where to find it:** the portal lists its bulk generation tools in its help or tools section (menu names can change), and the [user documentation](https://docs.ewaybillgst.gov.in/) explains each one. Start from the [official portal](https://ewaybillgst.gov.in/).
-- **Signs your copy is old:** the upload is rejected as a format or schema error, a column you expect is missing, or the converter will not produce a JSON file.
-- **If** a whole file fails at once rather than row by row, **then** check the tool version before checking your data.
+| Tool on the portal | What it prepares | Latest file on the page |
+| --- | --- | --- |
+| E-Waybill JSON Preparation | New e-way bills in bulk | Marked New, 23/11/2026 |
+| Consolidated E-Waybill JSON Preparation | Consolidated e-way bills | Marked New, 23/11/2026 |
+| Vehicle No. Updation JSON Preparation | Part B / vehicle updates in bulk | Marked New, 23/11/2026 |
+| Transporter Updation JSON Preparation | Transporter ID updates in bulk | No date shown |
+| Masters JSON Preparation | Customer, supplier, product and transporter masters | No date shown |
+
+The same page has an attributes file for each tool (the JSON schema with a sample JSON file) and a short bulk upload video. Open the tool in Microsoft Excel on a computer and enable macros, or the convert button does nothing.
+
+### "Please download the new version of Bulk e-Waybill generation tool"
+
+This message means the JSON file was made with an older copy of the tool than the portal now accepts. The data may be fine. The fix:
+
+1. Download the current **E-Waybill JSON Preparation** file from Tools → Bulk Generation Tools.
+2. Copy your rows into the new file. Paste values only, so old formats and hidden columns do not come along.
+3. Validate and create the JSON again, then upload that new file.
+
+Delete old copies saved months ago or shared in chat groups, so nobody on the team uses one by mistake. If the whole file fails at once rather than row by row, check the tool version before you check your data.
+
+### Quick answers on the bulk generation tool
+
+**Is there a setup file or installer?** No. The tool is a single Excel macro file (.xlsm). Download it, open it in Microsoft Excel on a computer and click Enable Content so the macros run. It does not work in Google Sheets or in Excel on a phone, because neither runs the macros.
+
+**My copy says version 1.0.0219 (or another old number). Can I use it?** Not if the portal rejects it. A version number printed in an old file or an old error message tells you which copy you have, not which one the portal wants today. Download the current E-Waybill JSON Preparation file and prepare the JSON again.
+
+**How do I upload the bulk file?** Log in to the portal, open the e-waybill menu and choose **Generate Bulk**. Select the JSON file made by the tool, upload it, then generate. The portal shows the e-way bill number for each row that passed and the reason for each row that failed.
+
+**Can I generate bulk e-way bills from Tally?** Tally has its own e-way bill features, and Tally partners sell TDL add-ons (TDL is Tally's customisation language) that prepare e-way bill data from vouchers. Steps differ by Tally release, such as older Tally.ERP 9 6.x versions and TallyPrime, so follow Tally's help for your release. If it produces a JSON file in the portal's format, upload it through Generate Bulk as above. Install TDL files only from Tally or a partner you trust, because they handle your invoice data.
+
+**Is there a way to skip the Excel file?** Yes. In E-Way Easy you tick saved invoices and their e-way bills are generated one after the other, with no Excel tool, no JSON file and no upload.
 
 Large taxpayers usually connect their ERP to the e-way bill system via **API**, either directly (where eligible) or through a **GST Suvidha Provider (GSP)**. That is system-to-system integration with its own registration, credentials and security requirements. The ERP sends e-way bill data when the invoice is finalised and receives the e-way bill number back, so there is no manual upload at all. In return it needs:
 

@@ -8,7 +8,7 @@ import StickyCTA from '@/components/StickyCTA';
 import GoogleOneTap from '@/components/GoogleOneTap';
 import HideOnAppRoutes from '@/components/SiteChrome';
 import JsonLd from '@/components/JsonLd';
-import { FOUNDER, GSC_VERIFICATION, PLAY_STORE_URL, SITE, SITE_URL, SUPPORT_EMAIL } from '@/lib/site';
+import { FOUNDER, FOUNDER_PROFILES, GSC_VERIFICATION, PLAY_STORE_URL, SITE, SITE_URL, SOCIAL, SUPPORT_EMAIL } from '@/lib/site';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const display = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-display', display: 'swap', weight: ['600', '700', '800'] });
@@ -45,11 +45,11 @@ const orgLd = {
       url: SITE_URL,
       description: SITE.description,
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
-      founder: { '@type': 'Person', name: FOUNDER.name, url: `${SITE_URL}/about` },
+      founder: { '@type': 'Person', name: FOUNDER.name, url: `${SITE_URL}/about`, sameAs: FOUNDER_PROFILES.map((p) => p.href) },
       address: { '@type': 'PostalAddress', addressLocality: 'Nani Bhagedi', addressRegion: 'Gujarat', addressCountry: 'IN' },
       areaServed: { '@type': 'Country', name: 'India' },
       ...(SUPPORT_EMAIL ? { email: SUPPORT_EMAIL, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SUPPORT_EMAIL } } : {}),
-      ...(PLAY_STORE_URL ? { sameAs: [PLAY_STORE_URL] } : {}),
+      sameAs: [...SOCIAL.map((p) => p.href), ...(PLAY_STORE_URL ? [PLAY_STORE_URL] : [])],
     },
   ],
 };

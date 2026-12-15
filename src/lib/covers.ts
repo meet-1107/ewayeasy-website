@@ -33,6 +33,7 @@ export const COVERS: Record<string, CoverSpec> = {
   'eway-bill-intrastate-movement-considerations': { l1: 'WITHIN', l2: 'YOUR STATE', tag: 'CHECK STATE LIMIT', variant: 'truck', ribbon: 'amber' },
   'eway-bill-rules-for-job-work': { l1: 'JOB WORK', l2: 'E-WAY BILL', tag: 'INTERSTATE = ALWAYS', variant: 'person', screen: 'review' },
   'eway-bill-returns-and-special-transactions': { l1: 'SALES', l2: 'RETURNS?', tag: 'SPECIAL CASES', variant: 'person', screen: 'invoice', flip: true },
+  'eway-bill-for-skd-ckd-lots': { l1: 'SKD / CKD', l2: 'IN LOTS', tag: 'ONE INVOICE, MANY TRUCKS', variant: 'truck', ribbon: 'amber' },
   'prepare-invoice-data-for-bulk-processing': { l1: 'BULK DATA', l2: 'READY', tag: 'SPREADSHEET TIPS', variant: 'phone', screen: 'dashboard', ribbon: 'amber' },
   'avoid-errors-in-invoice-and-transport-details': { l1: 'STOP', l2: 'MISTAKES', tag: 'PRE-DISPATCH CHECKLIST', variant: 'person', screen: 'invoice' },
   'digital-tools-for-indian-manufacturers': { l1: 'DIGITAL', l2: 'TOOLS', tag: 'FOR MANUFACTURERS', variant: 'phone', screen: 'dashboard' },
@@ -56,6 +57,7 @@ export const COVERS: Record<string, CoverSpec> = {
   'gst-invoice-rules': { l1: 'GST INVOICE', l2: 'RULES', tag: 'RULE 46 · MUST-HAVE FIELDS', variant: 'phone', screen: 'invoice' },
   'eway-bill-faq': { l1: '30 FAQs', l2: 'ANSWERED', tag: 'E-WAY BILL Q&A', variant: 'person', screen: 'review', ribbon: 'amber' },
   'consolidated-eway-bill': { l1: 'CONSOLIDATED', l2: 'E-WAY BILL', tag: 'ONE VEHICLE, MANY BILLS', variant: 'truck' },
+  'eway-bill-login': { l1: 'E-WAY BILL', l2: 'LOGIN', tag: 'PORTAL · API · APP', variant: 'phone', screen: 'review', ribbon: 'amber' },
 };
 
 export const coverPath = (slug: string) => `/images/covers/${slug}.jpg`;

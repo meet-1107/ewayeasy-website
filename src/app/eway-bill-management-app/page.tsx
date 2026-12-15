@@ -338,7 +338,7 @@ export default function EwayBillManagementAppPage() {
           />
           <p className="mt-6 max-w-3xl text-sm text-ink-soft">
             Distances, values and timings are made up for illustration. Work out your own validity with the{' '}
-            <Link href="/tools/distance-calculator" className={linkClass}>validity calculator</Link>.
+            <Link href="/tools/distance-calculator" className={linkClass}>PIN to PIN distance and validity calculator</Link>.
           </p>
         </div>
       </section>

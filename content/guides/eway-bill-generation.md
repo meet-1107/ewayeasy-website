@@ -1,12 +1,19 @@
 ---
-title: "How to Generate an E-Way Bill: Complete Process"
+title: "E-Way Bill Generation: How to Generate an E-Way Bill Online"
 slug: "eway-bill-generation"
 description: "Step-by-step process to generate an e-way bill on the official portal: login, Generate New, transaction type, sub-type, document details, Part A, Part B, submit and print. Also covers SMS, app, API and IRN-based generation."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-12"
-verifiedAt: "2026-10-16"
-seoTitle: "How to Generate an E-Way Bill: Step-by-Step (2026)"
-metaDescription: "Generate an e-way bill on the official portal step by step: Part A, Part B, transaction types, sub-types and printing. Plus SMS, app, API and IRN routes."
+updatedAt: "2026-12-15"
+verifiedAt: "2026-12-15"
+seoTitle: "E-Way Bill Generation: How to Generate E-Way Bill Online"
+metaDescription: "E-way bill generation step by step on the portal, a short video, and direct answers: multiple invoices, no GSTIN, blocked GSTIN, private vehicle and more."
+video:
+  id: "ea3dGE3bLds"
+  title: "How to generate an e-way bill in the E-Way Easy app"
+  description: "A 96-second Short from the E-Way Easy YouTube channel: the invoice-to-e-way-bill flow in the app."
+  uploadDate: "2026-12-07T09:35:17-08:00"
+  duration: "PT1M36S"
+  caption: "96 seconds"
 imageAlt: "Flow diagram showing login, Part A entry, Part B entry and a generated e-way bill with a 12-digit number"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -34,6 +41,8 @@ faq:
     a: "On the portal, enter URP (unregistered person) in place of the recipient GSTIN, then type the buyer’s name, address, state and PIN. Everything else, including the ₹50,000 test and Part B, works as for a registered buyer. In the E-Way Easy app, leave the buyer GSTIN empty and fill in the details."
 related: ["documents-required-for-eway-bill", "eway-bill-distance-rules", "eway-bill-validity", "eway-bill-common-errors"]
 updateHistory:
+  - date: "2026-12-15"
+    note: "Added the how-to video and quick answers on multiple invoices and vehicles, timing, generating without a GSTIN, blocked GSTINs, which portal to use, and who can generate or cancel."
   - date: "2026-12-12"
     note: "Moved the E-Way Easy workflow to the top as a short route, with bulk generation and the one-time API login; the portal steps are unchanged."
   - date: "2026-11-21"
@@ -203,6 +212,126 @@ A Surat textile trader sends goods to a buyer in Indore. The movement is inter-s
 | **Total** | | **₹55,000** | | **₹2,750** |
 
 Consignment value = ₹55,000 + ₹2,750 = **₹57,750**. That is above ₹50,000, so an e-way bill is needed. Note that the threshold is tested on the consignment value including GST, not on the taxable value alone. Sub-type is Supply, and the tax lines are IGST only. (Rates are illustrative; confirm the correct HSN and rate for your goods with the [HSN code lookup](/tools/hsn-code-lookup).)
+
+## Quick answers: e-way bill generation questions
+
+Short, direct answers to the questions people ask most while generating e-way bills, with how E-Way Easy handles each one. Rules are general; check the official portal for your case.
+
+### Multiple invoices, vehicles and repeat e-way bills
+
+#### Can I generate one e-way bill for multiple invoices?
+
+No. One e-way bill covers one document: one invoice, bill of supply or delivery challan. If several invoices travel in one vehicle, generate an e-way bill for each invoice, then a [consolidated e-way bill](/consolidated-eway-bill) so the driver carries one document for all of them.
+
+**In E-Way Easy:** tick the saved invoices to generate their e-way bills in bulk, then combine them into a consolidated e-way bill for the vehicle.
+
+#### Can we generate 2 e-way bills on a single invoice?
+
+Not with the same document number. The portal allows one e-way bill per document, and a second attempt is rejected as a duplicate (error 604). If the first one is wrong, cancel it within 24 hours, then generate a new one. If one invoice's goods must go in several vehicles, see the next question.
+
+**In E-Way Easy:** each e-way bill is generated from one saved invoice, and bulk generation has duplicate protection, so the same invoice is not filed twice by mistake.
+
+#### How do I generate e-way bills when one invoice goes in multiple vehicles?
+
+If the goods are split from the start, treat them as lots. Issue the full invoice once, move each vehicle's share on a **delivery challan** that refers to the invoice, and generate a separate e-way bill for each challan with the sub-type SKD/CKD/Lots. If the goods leave in one vehicle and have to be split midway (for example at a transhipment point), the portal's multi-vehicle option adds the extra vehicles under the same e-way bill. The full method is in [e-way bill for SKD/CKD and lots](/blog/eway-bill-for-skd-ckd-lots).
+
+**In E-Way Easy:** in the web app, a delivery challan can be the base document with the SKD/CKD/Lots reason, and each challan gets its own e-way bill.
+
+#### Do I need an e-way bill against each invoice?
+
+Yes, for every invoice whose consignment value crosses the threshold (generally ₹50,000, including GST; some states set a higher limit for movement within the state). Each invoice is a separate consignment with its own e-way bill.
+
+**In E-Way Easy:** the [bulk screen](/bulk-eway-bill-generation) lists your saved invoices, and you tick the ones that need an e-way bill.
+
+#### Can an e-way bill be generated many times against the same invoice?
+
+Only one active e-way bill at a time. After a cancellation you can generate again against the same invoice; the cancelled e-way bill number cannot be used again.
+
+### Timing: when to generate
+
+#### Is there a due date to generate an e-way bill after the invoice date?
+
+There is no fixed number of days. The e-way bill must exist **before the goods start moving**. One outer limit: since 1 January 2025 the portal does not accept base documents (invoice or challan) dated more than 180 days before the generation date.
+
+#### Can an e-way bill be generated the next day after the invoice date?
+
+Yes. The invoice can be dated earlier than the e-way bill. What matters is that the e-way bill is generated before dispatch. Validity counts from when Part B is entered, not from the invoice date.
+
+#### Can an e-way bill be generated while the goods are in transit?
+
+No. Goods that need an e-way bill must not leave without one, and a vehicle caught without it risks detention and a penalty. What you can do in transit is update Part B: change the vehicle after a breakdown or transhipment, or extend the validity near expiry.
+
+**In E-Way Easy:** update Part B or extend the validity from the phone in the Android app while the truck is on the road.
+
+### Without a GST number, and blocked GSTINs
+
+#### How do I generate an e-way bill without a GST number?
+
+It depends on who has no GSTIN:
+
+| Who has no GSTIN | What to do |
+| --- | --- |
+| The **buyer** | The supplier generates it and enters **URP** (unregistered person) in place of the recipient's GSTIN, with the buyer's state and PIN. |
+| The **supplier** (an unregistered person) | Enrol on the e-way bill portal with **Form ENR-03** to get a 15-character enrolment ID, which is used in place of a GSTIN. |
+| The **transporter** | Enrol on the portal to get a **Transporter ID (TRANSIN)**. |
+
+**In E-Way Easy:** leave the buyer's GSTIN empty and the buyer is treated as unregistered. E-Way Easy itself is for GST-registered businesses, because it files with your GSTIN's API login; an unregistered supplier uses the portal with the ENR-03 enrolment ID.
+
+#### Why is e-way bill generation blocked when GST returns are not filed?
+
+Under Rule 138E, the portal blocks e-way bills for a GSTIN that has not filed its returns for two consecutive tax periods (GSTR-3B for regular taxpayers, CMP-08 for composition dealers). The block applies when that GSTIN is the supplier or the recipient. To restore it, file the pending returns; the portal lifts the block after it updates. A taxpayer can also apply to the tax officer for unblocking in Form EWB-05.
+
+**In E-Way Easy:** the app cannot get past a block. The portal rejects the request, and because credits are taken only when a bill is generated, nothing is charged.
+
+#### Is the e-way bill amount with GST or without GST?
+
+With GST. The consignment value for the ₹50,000 test is the taxable value plus CGST, SGST, IGST and cess, excluding exempt goods on the same invoice. The e-way bill shows the taxable value and each tax separately. More in [e-way bill limit ₹50,000](/blog/eway-bill-limit-50000-threshold-exceptions).
+
+**In E-Way Easy:** the values come straight from the invoice, so the e-way bill matches it.
+
+### Which portal to use
+
+#### Is the e-way bill generated on the GST portal?
+
+No. The GST portal (gst.gov.in) is for registration and returns. E-way bills are generated on the separate e-way bill portal, [ewaybillgst.gov.in](https://ewaybillgst.gov.in/), with its own username and password. See [e-way bill login](/eway-bill-login).
+
+#### Is there a separate e-way bill portal for Tamil Nadu or Chennai?
+
+No. Under GST, every state, including Tamil Nadu, uses the same national e-way bill portal, ewaybillgst.gov.in. The state's rules differ only in the intra-state value limit.
+
+**In E-Way Easy:** the same app works for businesses in every state.
+
+### Who can generate, and what they can change
+
+#### Can a buyer generate the e-way bill?
+
+Yes. A registered recipient can generate it when the supplier has not, for example when the buyer arranges the transport. Who should generate in each case is in [who is responsible for generating an e-way bill](/blog/who-is-responsible-for-generating-eway-bill).
+
+#### Can composition dealers generate an e-way bill?
+
+Yes. A composition dealer is GST-registered and generates e-way bills like anyone else. The document is a **bill of supply** instead of a tax invoice, and no GST is charged on it.
+
+#### Can a casual taxable person (CTP) generate an e-way bill?
+
+Yes. A casual taxable person has a GSTIN for the period of registration and generates e-way bills with it while the registration is active.
+
+#### Can an e-way bill be generated for a private vehicle?
+
+Yes. Enter that vehicle's registration number in Part B with the mode "Road". Your own vehicle or a hired private vehicle both work; what matters is a correct vehicle number.
+
+**In E-Way Easy:** save your own vehicles once and pick them for Part B.
+
+#### Can I cancel an e-way bill generated by the sender?
+
+No. Only the person who generated it can cancel it, within 24 hours. As the buyer, you can **reject** it on the portal within 72 hours of the details being made available, or before delivery if that is earlier.
+
+**In E-Way Easy:** you can cancel the e-way bills you generated within 24 hours, from the web or the phone.
+
+#### Can the bill be amended after the e-way bill is generated?
+
+Part A of the e-way bill cannot be edited. If the invoice changes (value, items, buyer), cancel the e-way bill within 24 hours and generate a new one from the corrected invoice. After 24 hours, see [what you can fix](/eway-bill-correction).
+
+**In E-Way Easy:** cancel (5 credits), correct the invoice, and generate again from it.
 
 ## Common mistakes
 

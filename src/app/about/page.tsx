@@ -5,9 +5,10 @@ import DownloadCTA from '@/components/DownloadCTA';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import PlayBadge from '@/components/PlayBadge';
+import SocialLinks from '@/components/SocialLinks';
 import VillageNight from '@/components/VillageNight';
 import { absoluteUrl, pageMeta } from '@/lib/seo';
-import { AUTHOR, FOUNDER, OFFICIAL_SOURCES, SITE, SITE_URL } from '@/lib/site';
+import { AUTHOR, FOUNDER, FOUNDER_PROFILES, OFFICIAL_SOURCES, SITE, SITE_URL } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'Our Story: E-Way Easy and Founder Meet Akabari',
@@ -88,6 +89,7 @@ export default function AboutPage() {
               jobTitle: 'Founder',
               image: absoluteUrl(FOUNDER.photo),
               homeLocation: { '@type': 'Place', name: `${FOUNDER.village}, ${FOUNDER.near}, ${FOUNDER.state}, India` },
+              sameAs: FOUNDER_PROFILES.map((p) => p.href),
             },
           },
         }}
@@ -108,6 +110,10 @@ export default function AboutPage() {
               It started on one laptop, after office hours, so that businesses could make their sales invoice and e-way bill in a single tap.
             </p>
             <div className="mt-6"><PlayBadge placement="about-hero" /></div>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <p className="text-sm font-semibold text-brand-100/90">Follow {FOUNDER.name}:</p>
+              <SocialLinks links={FOUNDER_PROFILES} owner={FOUNDER.name} />
+            </div>
           </div>
           <figure className="mx-auto w-full max-w-[300px] md:max-w-[340px]">
             <div className="overflow-hidden rounded-[2rem] border-4 border-white/10 shadow-lift">

@@ -45,6 +45,20 @@ export const FOUNDER = {
   buildMonths: 5,
 };
 
+// Official profiles, as supplied by the business (December 2026). Shown in the footer and listed as the
+// Organization's sameAs in the site-wide JSON-LD.
+export const SOCIAL = [
+  { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596256965492' },
+  { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@E-WAYEASY' },
+] as const;
+
+// The founder's own profiles (supplied by the business, December 2026). Shown where the founder is introduced
+// and listed as the founder Person's sameAs.
+export const FOUNDER_PROFILES = [
+  { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@meetakabari5837' },
+  { network: 'x', label: 'X', href: 'https://x.com/meetakabari1107' },
+] as const;
+
 export function playStoreHref(placement: string): string | null {
   if (!PLAY_STORE_URL) return null;
   try {

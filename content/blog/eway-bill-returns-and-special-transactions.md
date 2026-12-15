@@ -115,7 +115,7 @@ The general approach under Rule 55:
 - Each consignment carries its challan with a **duly certified copy of the invoice**, and the **original invoice goes with the last consignment**. Check the current rule text.
 - An **e-way bill is generated for each consignment** against its challan, with the value of that lot. The portal has an SKD/CKD/lots option.
 
-The lot values should add up to the invoice. Keep a small table of lot, challan number, value and e-way bill number, so the totals reconcile when the last lot leaves.
+The lot values should add up to the invoice. Keep a small table of lot, challan number, value and e-way bill number, so the totals reconcile when the last lot leaves. The portal fields and a three-lot example with numbers are in [e-way bill for SKD/CKD and goods sent in lots](/blog/eway-bill-for-skd-ckd-lots).
 
 ## Summary table
 

@@ -3,11 +3,12 @@ import type { ReactNode } from 'react';
 import Breadcrumbs, { type Crumb } from './Breadcrumbs';
 import JsonLd from './JsonLd';
 import SignInCTA, { SignInButton } from './SignInCTA';
+import VideoEmbed from './VideoEmbed';
 import { BlogCover } from './AppGraphics';
 import type { Doc } from '@/lib/content';
 import { formatDate } from '@/lib/content';
 import { AUTHOR } from '@/lib/site';
-import { faqLd } from '@/lib/seo';
+import { ORG_ID, faqLd } from '@/lib/seo';
 import { OFFER_TEXT } from '@/lib/offer';
 import { articleCta, splitForCta, type ArticleCta } from '@/lib/article-cta';
 import PlayLink from './PlayLink';
@@ -28,6 +29,21 @@ export default function ArticleLayout({
   return (
     <article>
       {doc.faq.length > 0 && <JsonLd data={faqLd(doc.faq)} />}
+      {doc.video && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'VideoObject',
+            name: doc.video.title,
+            description: doc.video.description,
+            thumbnailUrl: [`https://i.ytimg.com/vi/${doc.video.id}/hqdefault.jpg`],
+            uploadDate: doc.video.uploadDate,
+            duration: doc.video.duration,
+            embedUrl: `https://www.youtube.com/embed/${doc.video.id}`,
+            publisher: { '@id': ORG_ID },
+          }}
+        />
+      )}
       <header className="bg-white">
         <div className="container grid grid-cols-1 items-center gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div>
@@ -79,6 +95,7 @@ export default function ArticleLayout({
               <Toc doc={doc} />
             </details>
           )}
+          {doc.video && <VideoEmbed video={doc.video} />}
           {mid ? (
             <>
               <div className="prose-content" dangerouslySetInnerHTML={{ __html: mid[0] }} />

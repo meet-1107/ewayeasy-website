@@ -12,11 +12,12 @@ import { faqLd, pageMeta } from '@/lib/seo';
 
 // Redesign of 12 Dec 2026: real Android screens (business details blurred) instead of drawn phone mock-ups and
 // the promotional poster; features limited to what the Android app has (artifacts/ewb-vendor-app, v1.3.35).
-// Before: "E-Way Bill App for Android: Download E-Way Easy".
+// Before: "E-Way Bill App for Android: Download E-Way Easy", then "Download E-Way Easy: E-Way Bill App for Android" (to 15 Dec 2026).
+// Searches include "e way bill app", "eway bill mobile app" and "eway bill app download for pc", so the title names both.
 export const metadata = pageMeta({
-  title: 'Download E-Way Easy: E-Way Bill App for Android',
+  title: 'E-Way Bill App Download for Android & PC | E-Way Easy',
   description:
-    'Download the E-Way Easy e-way bill app for Android: create GST invoices, import invoice PDFs, generate e-way bills singly or in bulk. Same account as the web app.',
+    'Download the E-Way Easy e-way bill app for Android, or use it on a PC or laptop in the browser: free GST invoices, e-way bills singly or in bulk, one account.',
   path: '/download',
   image: '/images/product/android-dashboard-460.webp',
 });
@@ -51,6 +52,10 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: 'Is E-Way Easy a government app?',
     a: 'No. E-Way Easy is independent software and is not affiliated with the Government of India, GSTN or NIC. E-way bills are generated on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), and the official portal stays available to you at all times.',
+  },
+  {
+    q: 'Is there an e-way bill app for PC or laptop?',
+    a: 'Yes. On a PC or laptop, open ewayeasy.in in any browser and sign in: the web app needs no download. It uses the same account and data as the Android app. Invoice PDF import is only in the Android app.',
   },
   {
     q: 'Can I generate bulk e-way bills in the Android app?',
@@ -88,7 +93,7 @@ export default function DownloadPage() {
             <Breadcrumbs crumbs={[{ name: 'Download', href: '/download' }]} light />
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-sand">Android app · same account as the web</p>
             <h1 className="mt-3 font-display text-[2.1rem] font-extrabold leading-[1.1] tracking-tight md:text-5xl">
-              Download E-Way Easy – E-Way Bill Generation App
+              E-Way Bill App for Android and PC: Download E-Way Easy
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-brand-50/90">
               Create the sales invoice, review the e-way bill and generate it on your phone. Import invoice PDFs from other

@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Logo from './Logo';
 import PlayBadge from './PlayBadge';
-import { AUTHOR, SUPPORT_EMAIL } from '@/lib/site';
+import SocialLinks from './SocialLinks';
+import { AUTHOR, SOCIAL, SUPPORT_EMAIL } from '@/lib/site';
 
 const COLS = [
   {
@@ -47,7 +48,7 @@ const COLS = [
       { label: 'Purchase order templates', href: '/purchase-order-templates' },
       { label: 'Commercial invoice templates', href: '/commercial-invoice-templates' },
       { label: 'E-way bill eligibility', href: '/tools/eway-bill-eligibility-checker' },
-      { label: 'Validity calculator', href: '/tools/distance-calculator' },
+      { label: 'PIN to PIN distance', href: '/tools/distance-calculator' },
       { label: 'Bulk e-way bill checker', href: '/tools/bulk-eway-bill-data-checker' },
       { label: 'GSTIN validator', href: '/tools/gstin-validator' },
       { label: 'All free tools', href: '/tools' },
@@ -97,6 +98,8 @@ export default function Footer() {
             </p>
           )}
           <div className="mt-5"><PlayBadge placement="footer" /></div>
+          <p className="mt-6 text-sm font-semibold text-white">Follow E-Way Easy</p>
+          <SocialLinks links={SOCIAL} owner="E-Way Easy" className="mt-3" />
         </div>
         {COLS.map((col) => (
           <div key={col.title}>

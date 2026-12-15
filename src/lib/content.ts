@@ -29,7 +29,10 @@ export interface Doc {
   words: number;
   /** Generated thumbnail cover (public/images/covers/<slug>.jpg) when present. */
   image?: string;
+  /** Optional YouTube video shown at the top of the article (our own channel only). */
+  video?: DocVideo;
 }
+export interface DocVideo { id: string; title: string; description: string; uploadDate: string; duration: string; caption: string }
 export interface Post extends Doc { category: string; tags: string[] }
 export interface Guide extends Doc { updateHistory: { date: string; note: string }[] }
 
@@ -131,6 +134,7 @@ function base(data: Record<string, unknown>, body: string, file: string): Doc {
     faq: (data.faq as Faq[]) ?? [],
     related: (data.related as string[]) ?? [],
     image: coverFor(String(data.slug ?? file)),
+    video: data.video ? (data.video as DocVideo) : undefined,
     ...r,
   };
 }
