@@ -112,7 +112,7 @@ Sector guides with the goods movements, e-way bill rules and a dispatch checklis
 - [E-way bill correction](https://ewayeasy.in/eway-bill-correction)
 - [Consolidated e-way bill](https://ewayeasy.in/consolidated-eway-bill)
 - [Bulk e-way bill generation on the official portal](https://ewayeasy.in/bulk-eway-bill-generation)
-- [Common e-way bill errors](https://ewayeasy.in/eway-bill-common-errors)
+- [Common e-way bill errors, with exact error messages (702, 721, invalid fromGSTN, invalid consignee GSTIN, 604, 715) and fixes](https://ewayeasy.in/eway-bill-common-errors)
 - [E-way bill vs sales invoice](https://ewayeasy.in/eway-bill-vs-sales-invoice)
 - [E-way bill FAQ](https://ewayeasy.in/eway-bill-faq)
 - [E-way bill login: portal sign-in, registration and fixes](https://ewayeasy.in/eway-bill-login)

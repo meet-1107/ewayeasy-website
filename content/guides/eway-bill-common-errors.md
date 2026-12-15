@@ -3,10 +3,10 @@ title: "Common E-Way Bill Errors and How to Fix Them"
 slug: "eway-bill-common-errors"
 description: "The everyday problems businesses face while generating e-way bills, explained in plain words: GSTIN issues, duplicate documents, distance rejections, tax mismatches, login trouble, expired bills and more, with practical fixes."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-12"
-verifiedAt: "2026-10-16"
+updatedAt: "2026-12-15"
+verifiedAt: "2026-12-15"
 seoTitle: "E-Way Bill Error Codes and Fixes: 702, 604, 311, GSTIN"
-metaDescription: "What each e-way bill error means and how to fix it: 702 distance, 604 duplicate document, 311 validity lapsed, invalid GSTIN, tax mismatch, Part B missing."
+metaDescription: "Find your exact e-way bill error message and fix it: 702 distance too high, 721 distance not available, invalid fromGSTN, invalid consignee GSTIN, 604, 715 and more."
 imageAlt: "Warning icons next to e-way bill fields like GSTIN, PIN code, HSN and distance, each with a fix tick"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -30,6 +30,10 @@ faq:
     a: "An e-way bill has already been generated for the same supplier GSTIN, document type and document number, either by you, the buyer or the transporter. Find the existing e-way bill instead of creating another."
   - q: "What does e-way bill error code 604 mean?"
     a: "On the official API error list, code 604 means e-way bills are already generated for the same document number, so you cannot generate again on it. Find and use the existing e-way bill."
+  - q: "What does invalid fromGSTN mean in an e-way bill?"
+    a: "The supplier (from) GSTIN could not be found or is not valid. Search it with the Taxpayer search in the e-way bill portal's Search menu, fix any typing slip, and check that the registration is active on the GST portal before trying again."
+  - q: "What does e-way bill error 721 mean?"
+    a: "The portal has no PIN-to-PIN distance for your two PIN codes. Check that both PIN codes are correct, then enter the actual road distance yourself."
   - q: "Why is my distance not accepted?"
     a: "The distance entered is more than 10% above the portal's PIN-to-PIN distance, or above 4,000 km. Check the PIN codes and enter a distance within the limit."
   - q: "Why can't I generate an e-way bill for a buyer's GSTIN?"
@@ -44,18 +48,14 @@ faq:
     a: "Generation can be blocked for taxpayers who have not filed returns for the prescribed period under Rule 138E. Filing the pending returns is the usual way to restore access."
 related: ["eway-bill-correction", "eway-bill-cancellation", "eway-bill-distance-rules", "documents-required-for-eway-bill"]
 updateHistory:
+  - date: "2026-12-15"
+    note: "Added a section of exact error messages, worded as they appear, with the meaning and fix for each: distance 702, 721 and 4029, invalid fromGSTN, invalid consignee GSTIN, HSN, UQC, 604, 715, 820, 382, 390, 381 and the bulk tool message."
   - date: "2026-12-12"
     note: "Sharper title and description; links to the E-Way Easy pages that do each step."
-  - date: "2026-11-14"
-    note: "Marked the official error message for code 658 as a verbatim quote."
   - date: "2026-11-02"
     note: "Rebuilt around the questions people ask when something fails, with a direct fix under each. Added official error codes checked against the e-way bill API error list."
-  - date: "2026-10-22"
-    note: "Merged our separate article on common e-way bill errors and solutions into this guide"
-  - date: "2026-10-16"
-    note: "First published."
 ---
-> **Quick answer:** Most e-way bill errors come from a mistyped or inactive GSTIN, a duplicate document number, totals that do not add up, a distance more than 10% above the portal's PIN-to-PIN figure, or a wrongly typed vehicle number. Match your exact message to the fixes below.
+> **Quick answer:** Most e-way bill errors come from a mistyped or inactive GSTIN, a duplicate document number, totals that do not add up, a distance more than 10% above the portal's PIN-to-PIN figure, or a wrongly typed vehicle number. Look up your exact message in [Exact error messages](#exact-error-messages-and-what-they-mean), or match it to the fixes below.
 
 Most e-way bill problems fall into a few familiar situations. This guide groups them by where you got stuck and phrases each one as the question people ask. Under each question you get the fix first, then the reason.
 
@@ -80,6 +80,124 @@ Most e-way bill problems fall into a few familiar situations. This guide groups 
 | Cannot extend | 382, 821 | Outside the 8-hour window, or at the 360-day cap | Generate a fresh EWB if needed |
 | Cannot cancel | 315, 316, 728 | Over 24 hours, or verified in transit | See cancellation options |
 | Cannot log in | 101, 102, 108 | Password, OTP or account issue | Reset and check registered mobile |
+
+## Exact error messages and what they mean
+
+Press Ctrl+F (or Find in page on a phone) and type the first few words of your message. Each entry says what the message means and how to fix it. The wording comes from the official [API error codes list](https://docs.ewaybillgst.gov.in/apidocs/api-error-codes-list.html) and the [e-way bill error list of the e-invoice system](https://einvoice1.gst.gov.in/others/geterrorcodes/EWB), read on 15 December 2026, except for two messages marked below.
+
+### Distance messages
+
+#### "The distance between the pincodes given is too high" (702)
+
+**Means:** the distance you entered is more than the portal allows for these two PIN codes. The limit is 10% above the portal's PIN-to-PIN figure, and never more than 4,000 km.
+
+**Fix:** check both PIN codes first, because a wrong PIN gives a wrong portal figure. Then enter the portal's figure, or a number no more than 10% above it. You can look the figure up without logging in on the portal's PIN to PIN page, or estimate it with our [PIN to PIN distance calculator](/tools/distance-calculator). More detail: [why a distance is rejected](#why-is-my-distance-being-rejected).
+
+**In E-Way Easy:** the distance is filled in from the PIN codes, and you can check it before you generate.
+
+#### "The distance entered in kms for movement of goods between source and destination is more than allowed distance (calculated+10%) or (calculated-10%)"
+
+*This wording is not in the published API lists; it is the message people search when a distance is refused.*
+
+**Means:** the same problem as 702. Your number is outside the range the portal allows around its own PIN-to-PIN figure. The message names both +10% and −10%, and the e-invoice list has a "too high or low" version (4013), so a figure well below the portal's distance can be refused too.
+
+**Fix:** enter the portal's own PIN-to-PIN figure, or a number close to it.
+
+#### "The distance between the given pincodes are not available in the system. Please provide distance." (721)
+
+**Means:** the portal has no PIN-to-PIN figure for this pair of PIN codes, so it cannot fill the distance in.
+
+**Fix:** check that both PIN codes are correct and current. If they are, type the actual road distance yourself. Our [distance calculator](/tools/distance-calculator) gives an estimate to compare against.
+
+#### "Valid distance to be sent in case of same pin codes, you cannot send 0 as distance in this case." (4029)
+
+**Means:** the dispatch and delivery PIN codes are the same, and the distance was sent as 0.
+
+**Fix:** enter the actual distance travelled. For movement within the same PIN code, up to 100 km can be entered.
+
+### GSTIN, HSN and unit messages
+
+#### "Invalid fromGSTN, pls check the correctness of GSTIN entered…"
+
+*This wording is not in the published API lists; it is the message people search when the supplier's GSTIN is refused. The API version is code 208, "Invalid Supplier GSTIN".*
+
+**Means:** the GSTIN in the supplier ("from") field could not be found, or is not valid.
+
+**Fix:** do what the message itself asks: search the GSTIN with the Taxpayer search in the e-way bill portal's Search menu. If it is not found, look for a typing slip (0/O, 1/I, 5/S, 8/B), then check the registration status on the [GST portal](https://www.gst.gov.in/). If the GSTIN exists and is active, try generating again. More detail: [why a GSTIN is invalid](#why-does-the-portal-say-the-gstin-is-invalid).
+
+#### "Invalid Consignee GSTIN" (212)
+
+**Means:** the buyer's GSTIN is mistyped, cancelled or suspended, or does not exist. A related code, 722, means the buyer's GSTIN was cancelled before your document date.
+
+**Fix:** search the GSTIN on the GST portal and confirm it with the buyer. If the buyer's registration was cancelled, do not simply switch to URP (unregistered person); the tax treatment changes, so check with your accountant first.
+
+**In E-Way Easy:** when you type the buyer's GSTIN, their name, address, state and PIN fill in. If the details that appear are not your buyer's, the GSTIN is wrong.
+
+#### "Invalid HSN Code" (216) and "At least 4 digit HSN code is mandatory for taxpayers with turnover less than 5Cr." (282)
+
+**Means:** the HSN code does not exist, or it is shorter than your turnover requires. Code 283 asks for at least 6 digits when turnover is ₹5 crore or more.
+
+**Fix:** correct the code from an HSN list, for example with our [HSN code lookup](/tools/hsn-code-lookup), and confirm it on official sources. More detail: [why an HSN code is invalid](#why-is-my-hsn-code-invalid).
+
+**In E-Way Easy:** each product keeps its HSN code, so correct it once in the product and every later invoice uses the right code.
+
+#### "Invalid UQC Code" (217)
+
+**Means:** the item's unit of quantity is not one of GST's standard unit codes (UQC). A unit typed in your own style, such as "kg" instead of KGS, is not on that list.
+
+**Fix:** pick the unit from the list the portal offers, such as NOS (numbers), PCS (pieces), KGS (kilograms), MTR (metres), LTR (litres) or BOX (box), and use the same codes in your billing software.
+
+### Duplicate, blocked and old document messages
+
+#### "E-way bill(s) are already generated for the same document number, you cannot generate again on same document number" (604)
+
+**Means:** an e-way bill already exists for this document number, made by you, the buyer or the transporter.
+
+**Fix:** find the existing e-way bill and use it. Generate a new one only after cancelling the old one within 24 hours. More detail: [when an e-way bill already exists](#why-does-it-say-an-e-way-bill-already-exists-for-this-document).
+
+**In E-Way Easy:** bulk generation has duplicate protection, so the same invoice is not filed twice by mistake.
+
+#### "The Consignor GSTIN is blocked from e-waybill generation as Return is not filed for past 2 months" (715)
+
+**Means:** the supplier has not filed GST returns for two tax periods in a row, so the portal blocks e-way bills for that GSTIN under Rule 138E. Code 716 is the same message for the buyer (consignee), and 717 for the transporter.
+
+**Fix:** file the pending returns. The portal lifts the block once it updates. More detail: [why a GSTIN is blocked](#why-is-my-gstin-blocked-from-generating-e-way-bills).
+
+**In E-Way Easy:** the app cannot get past a block. The portal refuses the request, and nothing is charged, because credits are taken only when a bill is generated.
+
+#### "You cannot generate e-Waybill with document date earlier than 180 days" (820)
+
+**Means:** the invoice or challan is dated more than 180 days before today. Since 1 January 2025 the portal does not accept documents that old.
+
+**Fix:** check the document date for a typing slip, such as the wrong year. More detail: [why a document date is refused](#why-is-my-document-date-not-accepted).
+
+### Extension and Part B messages
+
+#### "You Cannot Extend as EWB can be Extended only 8 hour before or after w.r.t Validity of EWB..!!" (382)
+
+**Means:** you are outside the extension window, which runs from 8 hours before the validity ends to 8 hours after.
+
+**Fix:** if the window has not opened yet, wait and extend later. If it has closed, see [what to do after the expiry window](#how-do-i-extend-an-e-way-bill-after-the-expiry-window).
+
+**In E-Way Easy:** you can extend the validity on the web or in the Android app while the truck is on the road.
+
+#### "Remaining Distance Can not be greater than Actual Distance." (390)
+
+**Means:** while extending, you entered a remaining distance larger than the distance entered when the e-way bill was generated. People also search a similar message: "entered distance should be less than the approximate distance entered during ewb generation".
+
+**Fix:** enter only the distance still left, from where the goods are now to the destination. It cannot be more than the original distance.
+
+#### "There is No PART-B/Vehicle Entry.. So Please Update Vehicle Information.." (381)
+
+**Means:** you tried to extend an e-way bill that has no vehicle details in Part B.
+
+**Fix:** update Part B with the vehicle number first, then extend. See [how to update vehicle details](/blog/how-to-update-vehicle-details-in-eway-bill).
+
+#### "Please download the new version of Bulk e-Waybill generation tool"
+
+**Means:** the bulk JSON file was made with an old copy of the official Excel tool.
+
+**Fix:** download the current tool from the portal and prepare the file again. The steps are on [bulk e-way bill generation](/bulk-eway-bill-generation#please-download-the-new-version-of-bulk-e-waybill-generation-tool).
 
 ## Login and access
 
