@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useMemo, type ReactNode } from 'react';
 import { LogoMark } from '@/components/Logo';
-import { amountInWords, ewbStatusMeta, formatDate, formatInr, formatRoundOff, hasDispatch, hasShipTo, invoiceAccent, invoiceTotals, lineTax, liveEwbStatus, type EwbRecord, type Invoice } from '../shared/domain';
+import { amountInWords, ewbStatusMeta, formatDate, formatInr, formatRoundOff, hasDispatch, hasShipTo, invoiceAccent, invoiceCharges, invoiceTotals, lineTax, liveEwbStatus, type EwbRecord, type Invoice } from '../shared/domain';
 import { code128Digits } from '../shared/code128';
 import { ewbSheet, qrPath } from '../shared/ewb-sheet';
 import { Icon, Pill, type IconName } from '../ui';
@@ -180,6 +180,8 @@ export function EWayBillPreview({ ewb, invoice, compact = false }: { ewb: EwbRec
  */
 export function InvoicePreview({ invoice }: { invoice: Invoice }) {
   const totals = invoiceTotals(invoice);
+  const charges = invoiceCharges(invoice);
+  const cashPercent = Number(invoice.cashDiscountPercent) || 0;
   const accent = invoiceAccent(invoice);
   const lines = invoice.lines.filter((line) => line.description.trim() || line.taxablePaise);
   const shipTo = hasShipTo(invoice);
@@ -258,8 +260,10 @@ export function InvoicePreview({ invoice }: { invoice: Invoice }) {
           {invoice.notes ? <div><p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">Notes</p><p className="whitespace-pre-line text-ink-soft">{invoice.notes}</p></div> : null}
         </div>
         <div className="grid content-start gap-1 rounded-lg bg-ew-bg p-3 text-[13px]">
+          {charges.length ? <>{money('Goods value', formatInr(totals.goodsTaxable))}{charges.map((charge) => <div key={charge.id}>{money(`${charge.name || 'Charges'} (${charge.taxRate}% GST)`, formatInr(charge.amountPaise))}</div>)}</> : null}
           {money('Taxable value', formatInr(totals.taxable))}
           {invoice.supplyType === 'intra' ? <>{money('CGST', formatInr(totals.cgst))}{money('SGST', formatInr(totals.sgst))}</> : money('IGST', formatInr(totals.igst))}
+          {totals.cashDiscount ? <>{money('Total before discount', formatInr(totals.gross))}{money(cashPercent > 0 ? `Cash discount (${cashPercent}%)` : 'Cash discount', `−${formatInr(totals.cashDiscount)}`)}</> : null}
           {totals.roundOff ? money('Round off', formatRoundOff(totals.roundOff)) : null}
           {money('Total', formatInr(totals.total), true)}
         </div>

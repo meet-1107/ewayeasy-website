@@ -61,6 +61,11 @@ export type Invoice = {
   placeOfSupply: string;
   supplyType: SupplyType;
   lines: InvoiceLine[];
+  /** Freight, packing, labour… added after the products, each with its own GST rate. */
+  charges?: InvoiceCharge[];
+  /** Cash discount off the final amount (after GST): this amount, or cashDiscountPercent of it when that is set. */
+  cashDiscountPaise?: number;
+  cashDiscountPercent?: number;
   transporterName: string;
   transporterId: string;
   vehicleNumber: string;
@@ -369,6 +374,13 @@ export const STATES: { code: string; name: string }[] = [
 
 // 40% applies from 22 Sep 2025; 12% and 28% remain for some goods.
 export const GST_RATES = [0, 3, 5, 12, 18, 28, 40];
+
+export type InvoiceCharge = { id: string; name: string; amountPaise: number; taxRate: number };
+/** Charges commonly added to an invoice; any other name can be typed. */
+export const CHARGE_NAMES = ['Freight', 'Packing charges', 'Labour charges', 'Loading charges', 'Unloading charges', 'Insurance', 'Handling charges', 'Other charges'];
+export const chargeTax = (charge: Pick<InvoiceCharge, 'amountPaise' | 'taxRate'>) => Math.round((charge.amountPaise * charge.taxRate) / 100);
+/** The charges that count: those with an amount. */
+export const invoiceCharges = (invoice: { charges?: InvoiceCharge[] }) => (invoice.charges ?? []).filter((charge) => charge.amountPaise > 0);
 /**
  * GST unit quantity codes (UQC): all 45 units on the official e-way bill master codes list
  * (docs.ewaybillgst.gov.in/apidocs/master-codes-list.html). The code is what is saved and sent to NIC.
@@ -570,12 +582,23 @@ export function lineTax(line: InvoiceLine) {
   return Math.round((line.taxablePaise * line.taxRate) / 100);
 }
 
-export function invoiceTotals(invoice: Pick<Invoice, 'lines' | 'supplyType'>) {
-  const taxable = invoice.lines.reduce((sum, line) => sum + line.taxablePaise, 0);
-  const tax = invoice.lines.reduce((sum, line) => sum + lineTax(line), 0);
+export function invoiceTotals(invoice: Pick<Invoice, 'lines' | 'supplyType' | 'charges' | 'cashDiscountPaise' | 'cashDiscountPercent'>) {
+  const goodsTaxable = invoice.lines.reduce((sum, line) => sum + line.taxablePaise, 0);
+  const goodsTax = invoice.lines.reduce((sum, line) => sum + lineTax(line), 0);
+  // Additional charges are taxable supplies too: they add to the taxable value and the GST.
+  const charges = invoiceCharges(invoice);
+  const chargesTaxable = charges.reduce((sum, charge) => sum + charge.amountPaise, 0);
+  const chargesTax = charges.reduce((sum, charge) => sum + chargeTax(charge), 0);
+  const taxable = goodsTaxable + chargesTaxable;
+  const tax = goodsTax + chargesTax;
   const halfTax = invoice.supplyType === 'intra' ? Math.round(tax / 2) : 0;
+  // The cash discount comes off the amount after GST (it does not change the tax), never below zero.
+  const gross = taxable + tax;
+  const percent = Number(invoice.cashDiscountPercent) || 0;
+  const wanted = percent > 0 ? Math.round((gross * Math.min(percent, 100)) / 100) : Math.round(Number(invoice.cashDiscountPaise) || 0);
+  const cashDiscount = Math.min(Math.max(wanted, 0), Math.max(gross, 0));
   // Invoices, purchase bills and e-way bills total to the nearest rupee (the difference is the round off).
-  const exact = taxable + tax;
+  const exact = gross - cashDiscount;
   const total = Math.round(exact / 100) * 100;
   return {
     taxable,
@@ -586,6 +609,12 @@ export function invoiceTotals(invoice: Pick<Invoice, 'lines' | 'supplyType'>) {
     exact,
     roundOff: total - exact,
     total,
+    goodsTaxable,
+    goodsTax,
+    chargesTaxable,
+    chargesTax,
+    gross,
+    cashDiscount,
   };
 }
 
@@ -602,7 +631,7 @@ export function expectedSupplyType(invoice: Pick<Invoice, 'sellerState' | 'buyer
 }
 
 export type FieldKey = keyof Invoice | `line.${string}.${keyof InvoiceLine}` | 'lines';
-export type Section = 'seller' | 'buyer' | 'invoice' | 'items' | 'transport';
+export type Section = 'seller' | 'buyer' | 'invoice' | 'items' | 'charges' | 'transport';
 export type Issue = { field: string; section: Section; message: string };
 
 /** Invoice completeness (needed to save as "Ready"). */
@@ -762,8 +791,9 @@ export function toEwbInput(invoice: Invoice) {
       docDate: invoice.transportDocDate.trim() || undefined,
       vehicleType: invoice.vehicleType,
     },
-    // The bill's rounded total; the server reports the round off as "other value" so the two match.
-    totals: { taxable: totals.taxable, tax: totals.tax, total: totals.total },
+    // The goods' value and GST, and their rounded total; the server reports the round off as "other value".
+    // Additional charges and the cash discount stay on the invoice: the e-way bill carries the goods only.
+    totals: { taxable: totals.goodsTaxable, tax: totals.goodsTax, total: Math.round((totals.goodsTaxable + totals.goodsTax) / 100) * 100 },
   };
 }
 

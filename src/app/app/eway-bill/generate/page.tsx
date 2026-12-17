@@ -355,7 +355,7 @@ export default function GenerateEwbPage() {
 
                 <div className="grid gap-3 md:grid-cols-3">
                   <Summary title="Parties" onEdit={() => router.push(editHref)} rows={[['From', `${stored.sellerName} · ${stored.sellerGstin}`], ['Dispatch', `${stored.dispatchState || stored.sellerState} ${stored.dispatchPincode || stored.sellerPincode}`], ['To', `${stored.buyerName} · ${stored.buyerGstin || 'URP (unregistered)'}`], ['Deliver to', `${stored.shipToState || stored.buyerState} ${stored.shipToPincode || stored.buyerPincode}`]]} />
-                  <Summary title="Document & value" onEdit={() => router.push(editHref)} rows={[[stored.documentType, `${stored.invoiceNumber} · ${formatDate(stored.invoiceDate)}`], ['Taxable value', formatInr(invoiceTotals(stored).taxable)], [stored.supplyType === 'intra' ? 'CGST + SGST' : 'IGST', formatInr(invoiceTotals(stored).tax)], ['Total value', formatInr(invoiceTotals(stored).total)]]} />
+                  <Summary title="Document & value" onEdit={() => router.push(editHref)} rows={[[stored.documentType, `${stored.invoiceNumber} · ${formatDate(stored.invoiceDate)}`], ['Taxable value', formatInr(toEwbInput(stored).totals.taxable)], [stored.supplyType === 'intra' ? 'CGST + SGST' : 'IGST', formatInr(toEwbInput(stored).totals.tax)], ['Total value', formatInr(toEwbInput(stored).totals.total)], ...(invoiceTotals(stored).chargesTaxable || invoiceTotals(stored).cashDiscount ? [['Invoice total', `${formatInr(invoiceTotals(stored).total)} (with additional charges and cash discount, which stay on the invoice)`] as [string, string]] : [])]} />
                   <Summary title="Transport" onEdit={() => setStep(1)} rows={[['Mode', `${stored.transportMode}${stored.vehicleType === 'odc' ? ' · Over-dimensional' : ''}`], [stored.transportMode === 'Road' ? 'Vehicle' : 'Transport doc', stored.transportMode === 'Road' ? stored.vehicleNumber || 'By transporter (Part-B later)' : `${stored.transportDocNo} · ${stored.transportDocDate}`], ['Distance', stored.distanceKm ? `${stored.distanceKm} km` : '—'], ['Transporter', stored.transporterName ? `${stored.transporterName}${stored.transporterId ? ` · ${stored.transporterId}` : ''}` : '—']]} />
                 </div>
 
@@ -419,7 +419,7 @@ export default function GenerateEwbPage() {
                   <Row label="Invoice" value={`${stored.invoiceNumber} · ${formatDate(stored.invoiceDate)}`} />
                   <Row label="From" value={`${stored.sellerName}, ${stored.dispatchState || stored.sellerState}`} />
                   <Row label="To" value={`${stored.buyerName}, ${stored.shipToState || stored.buyerState}`} />
-                  <Row label="Value" value={formatInr(invoiceTotals(stored).total)} />
+                  <Row label="Value" value={formatInr(toEwbInput(stored).totals.total)} />
                   <Row label="Vehicle" value={(transport?.vehicleNumber ?? stored.vehicleNumber) || '—'} />
                   <Row label="Distance" value={(transport?.distanceKm ?? stored.distanceKm) ? `${transport?.distanceKm ?? stored.distanceKm} km` : '—'} />
                 </dl>
