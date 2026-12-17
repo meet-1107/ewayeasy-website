@@ -59,10 +59,19 @@ describe('additional charges and cash discount', () => {
     expect(totals.total).toBe(0);
   });
 
-  it('sends only the goods to the e-way bill: charges and the discount stay on the invoice', () => {
+  it('sends the goods as items and the charges less the cash discount as other value, so the e-way bill total is the invoice total', () => {
+    // Freight ₹100 + 18% = ₹118, less ₹50 cash discount: other ₹68, invoice ₹1,248.
     const input = toEwbInput(invoiceWith({ charges: [charge('Freight', 10_000, 18)], cashDiscountPaise: 5_000 }));
-    expect(input.totals).toEqual({ taxable: 100_000, tax: 18_000, total: 118_000 });
+    expect(input.totals).toEqual({ taxable: 100_000, tax: 18_000, total: 124_800, other: 6_800 });
     expect(input.lines).toHaveLength(1);
+  });
+
+  it('sends a negative other value for a cash discount alone', () => {
+    expect(toEwbInput(invoiceWith({ cashDiscountPaise: 1_800 })).totals).toEqual({ taxable: 100_000, tax: 18_000, total: 116_200, other: -1_800 });
+  });
+
+  it('sends no other value when there are no charges or discount', () => {
+    expect(toEwbInput(invoiceWith()).totals).toEqual({ taxable: 100_000, tax: 18_000, total: 118_000 });
   });
 
   it('prints the charges, their GST and the cash discount on the invoice', () => {

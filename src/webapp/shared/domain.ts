@@ -284,7 +284,8 @@ export type EwbRecord = {
   buyerGstin: string;
   fromState: string;
   toState: string;
-  totals: { taxable: number; tax: number; total: number };
+  /** other: additional charges with their GST, less the cash discount (NIC "other value", with the round off). */
+  totals: { taxable: number; tax: number; total: number; other?: number };
   lines: { description: string; hsn: string; quantity: string; unit: string; taxablePaise: number; taxRate: number }[];
   transport: { transporterName: string; transporterId: string; vehicleNumber: string; mode: string; distanceKm: string; docNumber?: string; docDate?: string };
   history: { at: string; action: string; detail: string }[];
@@ -791,9 +792,15 @@ export function toEwbInput(invoice: Invoice) {
       docDate: invoice.transportDocDate.trim() || undefined,
       vehicleType: invoice.vehicleType,
     },
-    // The goods' value and GST, and their rounded total; the server reports the round off as "other value".
-    // Additional charges and the cash discount stay on the invoice: the e-way bill carries the goods only.
-    totals: { taxable: totals.goodsTaxable, tax: totals.goodsTax, total: Math.round((totals.goodsTaxable + totals.goodsTax) / 100) * 100 },
+    // The goods' value and GST, and the invoice's rounded total. The additional charges with their GST, less
+    // the cash discount, are "other": the server sends them, with the round off, as NIC's "other value",
+    // so the e-way bill's total matches the invoice.
+    totals: {
+      taxable: totals.goodsTaxable,
+      tax: totals.goodsTax,
+      total: totals.total,
+      ...(totals.chargesTaxable + totals.chargesTax - totals.cashDiscount ? { other: totals.chargesTaxable + totals.chargesTax - totals.cashDiscount } : {}),
+    },
   };
 }
 

@@ -124,7 +124,7 @@ export default function EwbViewPage() {
           <section className="rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-5">
             <h2 className="mb-3 text-base font-bold text-ink">Goods details</h2>
             <GoodsDetailsTable lines={ewb.lines} />
-            <p className="mt-2 text-right text-sm text-ink-soft">Taxable {formatInr(ewb.totals.taxable)} · Tax {formatInr(ewb.totals.tax)} · <span className="font-semibold text-ink">Total {formatInr(ewb.totals.total)}</span></p>
+            <p className="mt-2 text-right text-sm text-ink-soft">Taxable {formatInr(ewb.totals.taxable)} · Tax {formatInr(ewb.totals.tax)}{ewb.totals.other ? <> · Other {(ewb.totals.other > 0 ? '+' : '−') + formatInr(Math.abs(ewb.totals.other))}</> : null} · <span className="font-semibold text-ink">Total {formatInr(ewb.totals.total)}</span></p>
           </section>
           <section className="rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-5">
             <h2 className="mb-3 text-base font-bold text-ink">Transport</h2>
