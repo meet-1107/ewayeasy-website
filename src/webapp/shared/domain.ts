@@ -429,6 +429,11 @@ export function stateForGstin(gstin: string) {
 
 const GSTIN_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
+/** An Indian mobile number: 10 digits starting with 6, 7, 8 or 9 (a +91 or 0 in front is fine). */
+export function validMobile(phone?: string | null) {
+  return /^[6-9]\d{9}$/.test((phone ?? '').replace(/\D/g, '').slice(-10));
+}
+
 export function gstinProblem(raw: string): string | null {
   const gstin = raw.trim().toUpperCase();
   if (!gstin) return null;

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAuth } from '@/webapp/auth';
 import { useStore } from '@/webapp/store';
 import { useGstinVerify } from '@/webapp/useGstinVerify';
-import { businessNameOf, gstinProblem, STATES, stateForGstin, type Business } from '@/webapp/shared/domain';
+import { businessNameOf, gstinProblem, STATES, stateForGstin, validMobile, type Business } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
 import { ProgressStepper } from '@/webapp/components/Documents';
 import { FormCheckbox, FormInput, FormSelect } from '@/webapp/components/FormInput';
@@ -77,7 +77,7 @@ export default function SetupPage() {
     else if (gstin && !next.gstin && stateForGstin(gstin)?.name !== form.state) next.state = `This GSTIN is registered in ${stateForGstin(gstin)?.name}.`;
     if (form.pincode && !/^[1-9]\d{5}$/.test(form.pincode)) next.pincode = 'PIN code must be 6 digits.';
     if (!form.phone?.trim()) next.phone = 'Enter your mobile number.';
-    else if (!/^[6-9]\d{9}$/.test(form.phone.replace(/\D/g, '').slice(-10))) next.phone = 'Enter a 10-digit mobile number.';
+    else if (!validMobile(form.phone)) next.phone = 'Enter a 10-digit mobile number.';
     if (form.email && !/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email address.';
     setErrors(next);
     if (Object.keys(next).length) return;

@@ -1,6 +1,6 @@
 'use client';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { LogoMark } from '@/components/Logo';
 import { api, ApiError } from '../api';
 import { useAuth } from '../auth';
@@ -10,7 +10,8 @@ import AppHeader from '../components/AppHeader';
 import OnboardingBanner from '../components/OnboardingBanner';
 import SupportChat from '../components/SupportChat';
 import { PrimaryButton, SecondaryButton } from '../components/Buttons';
-import { FormCheckbox } from '../components/FormInput';
+import { FormCheckbox, FormInput } from '../components/FormInput';
+import { validMobile } from '../shared/domain';
 import { consentKey, LEGAL_VERSION, PENDING_CONSENT_KEY, pendingConsentFor, PRIVACY_URL, TERMS_URL } from '../shared/legal';
 import { Spinner } from '../ui';
 
@@ -57,7 +58,9 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   if (needsBusiness && pathname !== '/app/setup') return <FullScreen><Spinner className="h-6 w-6 text-ew-primary" /></FullScreen>;
   return (
     <ConsentGate>
-      <Chrome>{children}</Chrome>
+      <MobileGate>
+        <Chrome>{children}</Chrome>
+      </MobileGate>
     </ConsentGate>
   );
 }
@@ -130,6 +133,52 @@ function ConsentGate({ children }: { children: ReactNode }) {
           <SecondaryButton onClick={() => void auth.signOut()}>Sign out</SecondaryButton>
         </div>
       </div>
+    </FullScreen>
+  );
+}
+
+/**
+ * Every account needs a business mobile number. New accounts give it in setup; accounts made before it was
+ * required are asked here, once (same rule as the app's MobileGate). It saves with the business details.
+ */
+function MobileGate({ children }: { children: ReactNode }) {
+  const auth = useAuth();
+  const store = useStore();
+  const business = store.business;
+  const [phone, setPhone] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  if (!business || validMobile(business.phone)) return <>{children}</>;
+
+  const save = async (event: FormEvent) => {
+    event.preventDefault();
+    const value = phone.trim();
+    if (!value) return setError('Enter your mobile number.');
+    if (!validMobile(value)) return setError('Enter a 10-digit mobile number.');
+    setError('');
+    setBusy(true);
+    try {
+      await store.saveBusiness({ ...business, phone: value });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <FullScreen>
+      <form onSubmit={(event) => void save(event)} className="w-full max-w-lg rounded-2xl border border-ew-line bg-white p-6 text-left shadow-sm">
+        <LogoMark className="h-11 w-11" />
+        <h1 className="mt-4 text-xl font-bold text-ink">Add your mobile number</h1>
+        <p className="mt-1 text-sm text-ink-soft">A mobile number is now required for every account. Add your business mobile number once to continue.</p>
+        {business.name ? <p className="mt-2 text-sm font-semibold text-ink-soft">{business.name}</p> : null}
+        <div className="mt-4">
+          <FormInput label="Mobile number" required type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" value={phone} onChange={(event) => { setPhone(event.target.value); if (error) setError(''); }} error={error} hint="10 digits, starting with 6, 7, 8 or 9." />
+        </div>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <PrimaryButton type="submit" icon="check" loading={busy}>Save and continue</PrimaryButton>
+          <SecondaryButton onClick={() => void auth.signOut()}>Sign out</SecondaryButton>
+        </div>
+      </form>
     </FullScreen>
   );
 }
