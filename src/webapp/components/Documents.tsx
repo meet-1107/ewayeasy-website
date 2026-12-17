@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useMemo, type ReactNode } from 'react';
 import { LogoMark } from '@/components/Logo';
-import { amountInWords, ewbStatusMeta, formatDate, formatInr, formatRoundOff, hasDispatch, hasShipTo, invoiceTotals, lineTax, liveEwbStatus, type EwbRecord, type Invoice } from '../shared/domain';
+import { amountInWords, ewbStatusMeta, formatDate, formatInr, formatRoundOff, hasDispatch, hasShipTo, invoiceAccent, invoiceTotals, lineTax, liveEwbStatus, type EwbRecord, type Invoice } from '../shared/domain';
 import { code128Digits } from '../shared/code128';
 import { ewbSheet, qrPath } from '../shared/ewb-sheet';
 import { Icon, Pill, type IconName } from '../ui';
@@ -180,6 +180,7 @@ export function EWayBillPreview({ ewb, invoice, compact = false }: { ewb: EwbRec
  */
 export function InvoicePreview({ invoice }: { invoice: Invoice }) {
   const totals = invoiceTotals(invoice);
+  const accent = invoiceAccent(invoice);
   const lines = invoice.lines.filter((line) => line.description.trim() || line.taxablePaise);
   const shipTo = hasShipTo(invoice);
   const party = (title: string, name: string, gstin: string, address: string, state: string, pincode: string) => (
@@ -192,13 +193,13 @@ export function InvoicePreview({ invoice }: { invoice: Invoice }) {
     </div>
   );
   const money = (label: string, value: ReactNode, strong = false) => (
-    <div className={`flex justify-between gap-3 ${strong ? 'mt-1 border-t-2 border-ew-primary pt-2 text-base font-bold text-ink' : 'text-ink-soft'}`}><span>{label}</span><span className={strong ? '' : 'font-medium text-ink'}>{value}</span></div>
+    <div className={`flex justify-between gap-3 ${strong ? 'mt-1 border-t-2 pt-2 text-base font-bold text-ink' : 'text-ink-soft'}`} style={strong ? { borderColor: accent } : undefined}><span>{label}</span><span className={strong ? '' : 'font-medium text-ink'}>{value}</span></div>
   );
   return (
     <article className="rounded-xl border border-ew-line bg-white p-4 text-sm shadow-sm sm:p-5">
-      <header className="flex flex-wrap items-start justify-between gap-3 border-b-[3px] border-ew-primary pb-3">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b-[3px] pb-3" style={{ borderColor: accent }}>
         <div className="min-w-0 flex-1">
-          <p className="text-lg font-bold text-ew-primary">{invoice.sellerName || 'Your business'}</p>
+          <p className="text-lg font-bold" style={{ color: accent }}>{invoice.sellerName || 'Your business'}</p>
           {invoice.sellerAddress ? <p className="text-xs text-ink-soft">{invoice.sellerAddress}</p> : null}
           <p className="text-xs text-ink-soft">{invoice.sellerState} {invoice.sellerPincode}{invoice.sellerGstin.trim() ? ` · GSTIN ${invoice.sellerGstin}` : ''}</p>
           {hasDispatch(invoice) ? <p className="text-xs text-ink-soft">Dispatch from: {invoice.dispatchFrom || invoice.sellerAddress}, {invoice.dispatchState} {invoice.dispatchPincode}</p> : null}

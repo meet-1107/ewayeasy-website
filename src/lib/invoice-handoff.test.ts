@@ -56,7 +56,7 @@ describe('invoice handoff (free generator → web app)', () => {
     expect(inv.buyerPincode).toBe('411001');
     expect(inv.lines).toHaveLength(1);
     const line = inv.lines[0]!;
-    expect(line.unit).toBe('Kgs');
+    expect(line.unit).toBe('KGS');
     expect(line.unitPricePaise).toBe(20_000);
     expect(line.discountPaise).toBe(20_000); // 10% of ₹2,000
     expect(line.taxablePaise).toBe(180_000);

@@ -76,7 +76,8 @@ export default function SetupPage() {
     if (!form.state) next.state = 'Choose your state.';
     else if (gstin && !next.gstin && stateForGstin(gstin)?.name !== form.state) next.state = `This GSTIN is registered in ${stateForGstin(gstin)?.name}.`;
     if (form.pincode && !/^[1-9]\d{5}$/.test(form.pincode)) next.pincode = 'PIN code must be 6 digits.';
-    if (form.phone && !/^[6-9]\d{9}$/.test(form.phone.replace(/\D/g, '').slice(-10))) next.phone = 'Enter a 10-digit mobile number.';
+    if (!form.phone?.trim()) next.phone = 'Enter your mobile number.';
+    else if (!/^[6-9]\d{9}$/.test(form.phone.replace(/\D/g, '').slice(-10))) next.phone = 'Enter a 10-digit mobile number.';
     if (form.email && !/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email address.';
     setErrors(next);
     if (Object.keys(next).length) return;
@@ -165,7 +166,7 @@ export default function SetupPage() {
           <FormInput label="Business address" name="address" value={form.address} onChange={(event) => change('address')(event.target.value)} placeholder="Building, street, city" />
           <div className="grid gap-4 sm:grid-cols-2">
             <FormInput label="PIN code" name="pincode" inputMode="numeric" value={form.pincode ?? ''} onChange={(event) => change('pincode')(event.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="411001" error={errors.pincode} />
-            <FormInput label="Mobile number" name="phone" type="tel" value={form.phone} onChange={(event) => change('phone')(event.target.value)} placeholder="98765 43210" error={errors.phone} />
+            <FormInput label="Mobile number" name="phone" type="tel" value={form.phone} onChange={(event) => change('phone')(event.target.value)} placeholder="98765 43210" error={errors.phone} required />
           </div>
           <FormInput label="Billing email" name="email" type="email" value={form.email} onChange={(event) => change('email')(event.target.value)} placeholder="billing@business.com" error={errors.email} />
         </section>

@@ -2,10 +2,13 @@
 import { useState } from 'react';
 import { useAuth } from '@/webapp/auth';
 import { useStore } from '@/webapp/store';
-import { firmFor, relativeTime } from '@/webapp/shared/domain';
+import { firmFor, invoiceAccent, relativeTime, templates, type Business } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
 import { PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
 import AccountDanger from '@/webapp/components/AccountDanger';
+import { FormSelect } from '@/webapp/components/FormInput';
+import { InvoiceColorPicker } from '@/webapp/components/InvoiceColorPicker';
+import { useDialog } from '@/webapp/components/Dialog';
 import { Icon, Pill } from '@/webapp/ui';
 
 /** Business details, GST registrations, API logins and the account. */
@@ -13,12 +16,18 @@ export default function SettingsPage() {
   const auth = useAuth();
   const store = useStore();
   const [syncing, setSyncing] = useState(false);
+  const dialog = useDialog();
   const business = store.business;
   const registrations = business?.gstRegistrations?.length ? business.gstRegistrations : business?.gstin ? [{ gstin: business.gstin, displayName: business.name, state: business.state, isDefault: true }] : [];
   const sync = async () => {
     setSyncing(true);
     await Promise.allSettled([store.syncNow(), store.refreshEwbs({ full: true }), store.refreshWallet(), store.refreshCredentials()]);
     setSyncing(false);
+  };
+  const saveStyle = async (change: Partial<Business>, message: string) => {
+    if (!business) return;
+    await store.saveBusiness({ ...business, ...change });
+    dialog.toast(message, 'success');
   };
   const card = 'rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-5';
   return (
@@ -66,6 +75,16 @@ export default function SettingsPage() {
             </ul>
           ) : <p className="text-sm text-ink-soft">No GSTIN added. E-way bills need one: add it under Business details.</p>}
           <p className="mt-2 text-xs text-ink-faint">Another GSTIN or firm can be added in the mobile app (Account → GST registrations); it appears here after syncing.</p>
+        </section>
+
+        <section className={card}>
+          <h2 className="mb-3 text-base font-bold text-ink">Invoice style</h2>
+          {business ? (
+            <div className="grid gap-4">
+              <FormSelect id="f-default-layout" label="Default invoice layout" value={business.defaultTemplateId ?? 'classic'} options={templates.map((item) => ({ value: item.id, label: `${item.name} — ${item.note}` }))} onChange={(event) => { const template = templates.find((item) => item.id === event.target.value); if (template) void saveStyle({ defaultTemplateId: template.id }, `New invoices will use ${template.name}`); }} hint="The layout and colour apply to all your invoices, including ones you already made." />
+              <InvoiceColorPicker label="Default invoice colour" value={business.defaultAccentColor ?? ''} layoutColor={invoiceAccent({ templateId: business.defaultTemplateId ?? 'classic' })} onChange={(hex) => void saveStyle({ defaultAccentColor: hex }, hex ? 'New invoices will print in this colour' : "New invoices will use each layout's own colour")} />
+            </div>
+          ) : <p className="text-sm text-ink-soft">No business yet.</p>}
         </section>
 
         <section className={card}>

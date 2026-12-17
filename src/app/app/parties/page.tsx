@@ -2,7 +2,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/webapp/store';
-import { businessNameOf, gstinProblem, relativeTime, STATES, stateForGstin, type Party } from '@/webapp/shared/domain';
+import { businessNameOf, gstinProblem, partyGstinLine, partyOwnerName, relativeTime, STATES, stateForGstin, type Party } from '@/webapp/shared/domain';
 import { useGstinVerify } from '@/webapp/useGstinVerify';
 import PageHeader from '@/webapp/components/PageHeader';
 import { Modal, useDialog } from '@/webapp/components/Dialog';
@@ -49,8 +49,9 @@ export default function PartiesPage() {
                 <h2 className="font-semibold text-ink">{party.name}</h2>
                 {party.verified ? <Pill tone={party.verified.status.toLowerCase() === 'active' ? 'green' : 'red'}>{party.verified.status}</Pill> : null}
               </div>
-              <p className="mt-1 text-sm tracking-wide text-ink-soft">{party.gstin || 'No GSTIN'}</p>
-              <p className="mt-2 flex items-start gap-1.5 text-sm text-ink-soft"><Icon name="mapPin" className="mt-0.5 h-4 w-4 shrink-0 text-ew-secondary" />{[party.address, [party.state, party.pincode].filter(Boolean).join(' - ')].filter(Boolean).join(', ') || '—'}</p>
+              {partyOwnerName(party) ? <p className="mt-0.5 text-sm text-ink">{partyOwnerName(party)}</p> : null}
+              <p className="mt-0.5 text-sm tracking-wide text-ink-soft">{partyGstinLine(party)}</p>
+              <p className="mt-2 flex items-start gap-1.5 text-sm text-ink-soft"><Icon name="mapPin" className="mt-0.5 h-4 w-4 shrink-0 text-ew-secondary" />{[party.address, party.pincode].filter(Boolean).join(' - ') || '—'}</p>
               <div className="mt-2 flex items-center justify-between text-xs text-ink-faint">
                 <span>{party.phone || ''}</span>
                 <span>Updated {relativeTime(party.updatedAt)}</span>

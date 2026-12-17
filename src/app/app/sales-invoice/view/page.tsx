@@ -1,7 +1,7 @@
 'use client';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useStore } from '@/webapp/store';
-import { formatInr, invoiceEwbMeta, invoiceTotals, isPurchase } from '@/webapp/shared/domain';
+import { formatInr, invoiceEwbMeta, invoiceTotals, isPurchase, withInvoiceStyle } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
 import { InvoicePreview } from '@/webapp/components/Documents';
 import { DocumentActions } from '@/webapp/components/DocumentActions';
@@ -62,7 +62,7 @@ export default function InvoiceViewPage() {
           {canGenerate && invoice.ewbRequired === false ? <SecondaryButton href={`/app/eway-bill/generate?invoice=${encodeURIComponent(invoice.id)}`} icon="truck">Generate e-way bill</SecondaryButton> : null}
           {invoice.status !== 'ewb_generated' ? <button type="button" onClick={() => void remove()} className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50">Delete</button> : null}
         </div>
-        <InvoicePreview invoice={invoice} />
+        <InvoicePreview invoice={withInvoiceStyle(invoice, store.business)} />
       </div>
     </div>
   );

@@ -31,11 +31,13 @@ import {
   STATES,
   stateForGstin,
   today,
-  UNITS,
+  toUqc,
+  UNIT_OPTIONS,
   type Invoice,
   type InvoiceLine,
   type Party,
   type Product,
+  withInvoiceStyle,
 } from '../shared/domain';
 import { invoiceHtml, invoicePdfLabel } from '../shared/documents';
 import { clearHandoff, readHandoff } from '@/lib/invoice-handoff';
@@ -532,7 +534,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
                     {line.description.trim() && !knownProduct(line) ? <button type="button" onClick={(event) => { event.preventDefault(); void saveLineAsProduct(line); }} className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-ew-secondary hover:underline" aria-label={`Save ${line.description} to products`}><Icon name="bookmarkPlus" className="h-3.5 w-3.5" />Save to products</button> : null}</Cell>
                   <Cell label="HSN / SAC"><input aria-label={`Product ${index + 1} HSN`} inputMode="numeric" className={cellCls(Boolean(lineError('hsn')))} aria-invalid={Boolean(lineError('hsn'))} value={line.hsn} placeholder="9405" onChange={(event) => updateLine(line.id, { hsn: event.target.value.replace(/\D/g, '').slice(0, 8) })} /></Cell>
                   <Cell label="Qty"><input aria-label={`Product ${index + 1} quantity`} inputMode="decimal" className={`${cellCls(Boolean(lineError('quantity')))} md:text-right`} aria-invalid={Boolean(lineError('quantity'))} value={line.quantity} onChange={(event) => updateLine(line.id, { quantity: event.target.value.replace(/[^0-9.]/g, '').slice(0, 10) })} /></Cell>
-                  <Cell label="Unit"><select aria-label={`Product ${index + 1} unit`} className={cellCls()} value={line.unit} onChange={(event) => updateLine(line.id, { unit: event.target.value })}>{[...new Set([...UNITS, line.unit])].map((unit) => <option key={unit} value={unit}>{unit}</option>)}</select></Cell>
+                  <Cell label="Unit"><select aria-label={`Product ${index + 1} unit`} className={cellCls()} value={toUqc(line.unit)} onChange={(event) => updateLine(line.id, { unit: event.target.value })}>{UNIT_OPTIONS.map((unit) => <option key={unit.value} value={unit.value}>{unit.label}</option>)}</select></Cell>
                   <Cell label="Rate (₹)"><input aria-label={`Product ${index + 1} rate`} inputMode="decimal" className={`${cellCls(Boolean(lineError('taxablePaise')) || Boolean(lineError('unitPricePaise')))} md:text-right`} aria-invalid={Boolean(lineError('taxablePaise')) || Boolean(lineError('unitPricePaise'))} value={rateText[line.id] ?? paiseToInput(line.unitPricePaise ?? 0)} placeholder="0.00" onChange={(event) => { const text = event.target.value.replace(/[^0-9.,]/g, '').slice(0, 12); setRateText((current) => ({ ...current, [line.id]: text })); updateLine(line.id, { unitPricePaise: parseRupees(text) || undefined }); }} /></Cell>
                   <Cell label="GST %"><select aria-label={`Product ${index + 1} GST rate`} className={cellCls()} value={line.taxRate} disabled={invoice.documentType === 'Bill of supply'} onChange={(event) => updateLine(line.id, { taxRate: Number(event.target.value) })}>{[...new Set([...GST_RATES, line.taxRate])].map((rate) => <option key={rate} value={rate}>{rate}%</option>)}</select></Cell>
                   <Cell label="Amount (₹)"><span className="block py-2 text-sm font-semibold text-ink md:text-right">{formatInr(line.taxablePaise)}{tax ? <span className="block text-[11px] font-normal text-ink-faint">+ {formatInr(tax)} GST</span> : null}</span></Cell>
@@ -610,7 +612,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
             <h2 className="flex items-center gap-2 font-bold text-ink"><Icon name="file" className="h-5 w-5 text-ew-primary" />Invoice Preview</h2>
             <Pill tone="green"><span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-ew-secondary" />Live Preview</Pill>
           </div>
-          <div className="max-h-none overflow-auto p-3 xl:max-h-[calc(100dvh-220px)]"><InvoicePreview invoice={invoice} /></div>
+          <div className="max-h-none overflow-auto p-3 xl:max-h-[calc(100dvh-220px)]"><InvoicePreview invoice={withInvoiceStyle(invoice, store.business)} /></div>
           <div className="border-t border-ew-line p-3">
             {invoice.unsaved ? (
               <p className="text-xs text-ink-soft">Save the invoice to download it as PDF, print it or share it on WhatsApp.</p>
@@ -622,7 +624,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
       {previewing ? (
         <Modal title={`Preview · ${invoicePdfLabel(invoice)}`} subtitle="Check everything before saving. This is how it prints." onClose={() => setPreviewing(false)} size="xl"
           footer={<><SecondaryButton icon="pencil" onClick={() => setPreviewing(false)}>Edit</SecondaryButton>{mode === 'page' && !saved ? <PrimaryButton icon="save" onClick={() => { setPreviewing(false); void save(); }}>{invoice.status === 'ready' ? 'Save changes' : 'Save Invoice'}</PrimaryButton> : null}</>}>
-          <iframe title="Invoice preview" srcDoc={invoiceHtml(invoice, store.business?.signature)} className="h-[70dvh] w-full rounded-lg border border-ew-line bg-white" sandbox="allow-same-origin" />
+          <iframe title="Invoice preview" srcDoc={invoiceHtml(withInvoiceStyle(invoice, store.business), store.business?.signature)} className="h-[70dvh] w-full rounded-lg border border-ew-line bg-white" sandbox="allow-same-origin" />
         </Modal>
       ) : null}
     </div>

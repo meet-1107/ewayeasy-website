@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { useStore } from '@/webapp/store';
-import { formatInr, GST_RATES, paiseToInput, parseRupees, UNITS, type Product } from '@/webapp/shared/domain';
+import { formatInr, GST_RATES, paiseToInput, parseRupees, toUqc, UNIT_OPTIONS, type Product } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
 import { Modal, useDialog } from '@/webapp/components/Dialog';
 import { FormInput, FormSelect } from '@/webapp/components/FormInput';
@@ -9,7 +9,7 @@ import { PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
 import { Empty, Icon } from '@/webapp/ui';
 
 type Draft = Omit<Product, 'id' | 'updatedAt'> & { id?: string };
-const EMPTY: Draft = { name: '', hsn: '', unit: 'Nos', taxRate: 18, unitPricePaise: 0 };
+const EMPTY: Draft = { name: '', hsn: '', unit: 'NOS', taxRate: 18, unitPricePaise: 0 };
 
 /** Saved products (name, HSN, unit, GST rate, price): add, edit, delete and search, synced with the app. */
 export default function ProductsPage() {
@@ -97,7 +97,7 @@ function ProductDialog({ initial, onClose }: { initial: Draft; onClose: () => vo
       <div className="grid gap-3 sm:grid-cols-2">
         <FormInput id="f-product-name" label="Product name" required className="sm:col-span-2" value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} error={errors.name} />
         <FormInput id="f-product-hsn" label="HSN / SAC" required inputMode="numeric" value={draft.hsn} onChange={(event) => setDraft({ ...draft, hsn: event.target.value.replace(/\D/g, '').slice(0, 8) })} error={errors.hsn} />
-        <FormSelect id="f-product-unit" label="Unit" value={draft.unit} options={[...new Set([...UNITS, draft.unit])].map((unit) => ({ value: unit, label: unit }))} onChange={(event) => setDraft({ ...draft, unit: event.target.value })} />
+        <FormSelect id="f-product-unit" label="Unit" value={toUqc(draft.unit)} options={UNIT_OPTIONS} onChange={(event) => setDraft({ ...draft, unit: event.target.value })} />
         <FormSelect id="f-product-gst" label="GST rate" value={String(draft.taxRate)} options={[...new Set([...GST_RATES, draft.taxRate])].map((value) => ({ value: String(value), label: `${value}%` }))} onChange={(event) => setDraft({ ...draft, taxRate: Number(event.target.value) })} />
         <FormInput id="f-product-rate" label="Rate (₹, before GST)" inputMode="decimal" value={rate} placeholder="0.00" onChange={(event) => setRate(event.target.value.replace(/[^0-9.,]/g, '').slice(0, 12))} hint="Optional. Filled in on invoice lines; you can change it there." />
       </div>

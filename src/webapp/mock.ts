@@ -34,7 +34,7 @@ const business: Business = {
 };
 
 const parties: Party[] = [
-  { id: 'pa_1', name: 'Shree Ganesh Steel', gstin: '24AABZG1111B1ZE', address: 'GIDC Phase 2, Ahmedabad', state: 'Gujarat', pincode: '380025', phone: '9800000001', updatedAt: day(20) },
+  { id: 'pa_1', name: 'Shree Ganesh Steel', gstin: '24AABZG1111B1ZE', address: 'GIDC Phase 2, Ahmedabad', state: 'Gujarat', pincode: '380025', phone: '9800000001', updatedAt: day(20), verified: { legalName: 'Ramesh Kumar Patel', tradeName: 'Shree Ganesh Steel', status: 'Active', verifiedAt: day(20) } },
   { id: 'pa_2', name: 'Patel Hardware Mart', gstin: '27AABZP2222C1ZR', address: 'Lamington Road, Mumbai', state: 'Maharashtra', pincode: '400007', phone: '9800000002', updatedAt: day(12) },
   { id: 'pa_3', name: 'Om Industries', gstin: '24AABZO3333D1ZQ', address: 'Aji GIDC, Rajkot', state: 'Gujarat', pincode: '360003', phone: '', updatedAt: day(5) },
   { id: 'pa_4', name: 'Krishna Packaging', gstin: '29AABZK4444E1ZC', address: 'Peenya Industrial Area, Bengaluru', state: 'Karnataka', pincode: '560058', phone: '', updatedAt: day(3) },
@@ -44,7 +44,7 @@ const parties: Party[] = [
 const products: Product[] = [
   { id: 'pr_1', name: 'MS Round Bar 12mm', hsn: '7214', unit: 'Kgs', taxRate: 18, unitPricePaise: 6_250, updatedAt: day(25) },
   { id: 'pr_2', name: 'Brass Fittings Set', hsn: '7412', unit: 'Set', taxRate: 18, unitPricePaise: 145_000, updatedAt: day(15) },
-  { id: 'pr_3', name: 'PVC Pipe 1 inch', hsn: '3917', unit: 'Nos', taxRate: 18, unitPricePaise: 32_000, updatedAt: day(4) },
+  { id: 'pr_3', name: 'PVC Pipe 1 inch', hsn: '3917', unit: 'NOS', taxRate: 18, unitPricePaise: 32_000, updatedAt: day(4) },
 ];
 
 function invoice(n: number, party: Party, product: Product, qty: number, offset: number, status: Invoice['status']): Invoice {

@@ -71,6 +71,8 @@ export type Invoice = {
   vehicleType: 'regular' | 'odc';
   notes: string;
   templateId: string;
+  /** Colour picked for this invoice (6-digit hex). Empty: the layout's own colour. */
+  accentColor?: string;
   templateVersion: number;
   schemaVersion: number;
   createdBy?: string;
@@ -162,6 +164,8 @@ export type Business = {
   /** Old setting, no longer used: numbers continue from the last invoice (`nextInvoiceNumber`). */
   invoicePrefix?: string;
   defaultTemplateId?: string;
+  /** Colour for new invoices. Empty: each layout's own colour. */
+  defaultAccentColor?: string;
   gstRegistrations?: GstRegistration[];
   defaultGstin?: string;
   verified?: GstinVerification;
@@ -229,6 +233,16 @@ export function defaultBank(business: Business | null | undefined) {
 export type GstinVerification = { legalName: string; tradeName: string; status: string; verifiedAt: string; city?: string };
 export type Party = { id: string; name: string; gstin: string; address: string; state: string; pincode: string; phone: string; updatedAt: string; verified?: GstinVerification };
 export type Product = { id: string; name: string; hsn: string; unit: string; taxRate: number; unitPricePaise: number; updatedAt: string };
+
+/** Owner's (legal) name from GST verification, when it differs from the business name shown. */
+export function partyOwnerName(party: Pick<Party, 'name' | 'verified'>) {
+  const legal = party.verified?.legalName?.trim() ?? '';
+  return legal && legal.toLowerCase() !== party.name.trim().toLowerCase() ? legal : '';
+}
+/** "24AAACR5055K1ZD · Gujarat" for the party lists. */
+export function partyGstinLine(party: Pick<Party, 'gstin' | 'state'>) {
+  return `${party.gstin || 'Unregistered'} · ${party.state || 'State not set'}`;
+}
 export type Transporter = { id: string; name: string; transporterId: string; vehicleNumber: string; phone?: string; updatedAt: string };
 
 /** Transporter ID: a GSTIN or a 15-character TRANSIN from the e-way bill portal. */
@@ -305,6 +319,38 @@ export const templates = [
 ] as const;
 export type TemplateId = (typeof templates)[number]['id'];
 
+/** Colours an invoice can print in. An empty pick keeps the layout's own colour. */
+export const INVOICE_COLORS: { hex: string; name: string }[] = [
+  { hex: '#175b42', name: 'Green' },
+  { hex: '#0f766e', name: 'Teal' },
+  { hex: '#2d5f8a', name: 'Blue' },
+  { hex: '#1e3a8a', name: 'Navy' },
+  { hex: '#5b3f8c', name: 'Purple' },
+  { hex: '#be185d', name: 'Pink' },
+  { hex: '#b42318', name: 'Red' },
+  { hex: '#8a3b2e', name: 'Maroon' },
+  { hex: '#c2410c', name: 'Orange' },
+  { hex: '#7a4d12', name: 'Brown' },
+  { hex: '#3c4a43', name: 'Grey' },
+  { hex: '#111827', name: 'Black' },
+];
+
+/** The colour an invoice prints in: its own pick, else its layout's colour. Only a 6-digit hex is used, because it goes into the printed HTML. */
+export function invoiceAccent(invoice: { templateId: string; accentColor?: string }) {
+  const template = templates.find((item) => item.id === invoice.templateId) ?? templates[0];
+  return invoice.accentColor && /^#[0-9a-f]{6}$/i.test(invoice.accentColor) ? invoice.accentColor : template.accent;
+}
+
+/**
+ * Your sales invoices print and preview in the layout and colour chosen in Account (web: Settings → Invoice
+ * style), so changing them there changes every invoice, old ones too. Purchases are the seller's documents
+ * and keep their own look.
+ */
+export function withInvoiceStyle<T extends Invoice>(invoice: T, business?: Pick<Business, 'defaultTemplateId' | 'defaultAccentColor'> | null): T {
+  if (!business || isPurchase(invoice)) return invoice;
+  return { ...invoice, templateId: business.defaultTemplateId || invoice.templateId, accentColor: business.defaultAccentColor };
+}
+
 export const STATES: { code: string; name: string }[] = [
   { code: '01', name: 'Jammu and Kashmir' }, { code: '02', name: 'Himachal Pradesh' }, { code: '03', name: 'Punjab' },
   { code: '04', name: 'Chandigarh' }, { code: '05', name: 'Uttarakhand' }, { code: '06', name: 'Haryana' },
@@ -323,7 +369,33 @@ export const STATES: { code: string; name: string }[] = [
 
 // 40% applies from 22 Sep 2025; 12% and 28% remain for some goods.
 export const GST_RATES = [0, 3, 5, 12, 18, 28, 40];
-export const UNITS = ['Nos', 'Kgs', 'Mtr', 'Ltr', 'Box', 'Pcs', 'Set', 'Ton', 'Hrs', 'OTH'];
+/**
+ * GST unit quantity codes (UQC): all 45 units on the official e-way bill master codes list
+ * (docs.ewaybillgst.gov.in/apidocs/master-codes-list.html). The code is what is saved and sent to NIC.
+ */
+export const UQC_UNITS: { code: string; name: string }[] = [
+  { code: 'BAG', name: 'Bags' }, { code: 'BAL', name: 'Bale' }, { code: 'BDL', name: 'Bundles' }, { code: 'BKL', name: 'Buckles' }, { code: 'BOU', name: 'Billion of units' },
+  { code: 'BOX', name: 'Box' }, { code: 'BTL', name: 'Bottles' }, { code: 'BUN', name: 'Bunches' }, { code: 'CAN', name: 'Cans' }, { code: 'CBM', name: 'Cubic meters' },
+  { code: 'CCM', name: 'Cubic centimeters' }, { code: 'CMS', name: 'Centimeters' }, { code: 'CTN', name: 'Cartons' }, { code: 'DOZ', name: 'Dozens' }, { code: 'DRM', name: 'Drums' },
+  { code: 'GGK', name: 'Great gross' }, { code: 'GMS', name: 'Grammes' }, { code: 'GRS', name: 'Gross' }, { code: 'GYD', name: 'Gross yards' }, { code: 'KGS', name: 'Kilograms' },
+  { code: 'KLR', name: 'Kilolitre' }, { code: 'KME', name: 'Kilometre' }, { code: 'LTR', name: 'Litres' }, { code: 'MLT', name: 'Millilitre' }, { code: 'MTR', name: 'Meters' },
+  { code: 'MTS', name: 'Metric ton' }, { code: 'NOS', name: 'Numbers' }, { code: 'OTH', name: 'Others' }, { code: 'PAC', name: 'Packs' }, { code: 'PCS', name: 'Pieces' },
+  { code: 'PRS', name: 'Pairs' }, { code: 'QTL', name: 'Quintal' }, { code: 'ROL', name: 'Rolls' }, { code: 'SET', name: 'Sets' }, { code: 'SQF', name: 'Square feet' },
+  { code: 'SQM', name: 'Square meters' }, { code: 'SQY', name: 'Square yards' }, { code: 'TBS', name: 'Tablets' }, { code: 'TGM', name: 'Ten gross' }, { code: 'THD', name: 'Thousands' },
+  { code: 'TON', name: 'Tonnes' }, { code: 'TUB', name: 'Tubes' }, { code: 'UGS', name: 'US gallons' }, { code: 'UNT', name: 'Units' }, { code: 'YDS', name: 'Yards' },
+];
+export const UNITS = UQC_UNITS.map((unit) => unit.code);
+/** Picker options, e.g. "KGS – Kilograms". */
+export const UNIT_OPTIONS = UQC_UNITS.map((unit) => ({ value: unit.code, label: `${unit.code} – ${unit.name}` }));
+// Units saved before the full list ('Nos', 'Kgs', 'Hrs', …) and common spellings from imported invoices.
+const UNIT_ALIASES: Record<string, string> = { KG: 'KGS', MTRS: 'MTR', LTRS: 'LTR', PC: 'PCS', HRS: 'OTH' };
+/** The UQC for a unit, or undefined when it is not recognised. */
+export function matchUqc(unit: string | undefined): string | undefined {
+  const upper = (unit ?? '').trim().toUpperCase();
+  return UNITS.includes(upper) ? upper : UNIT_ALIASES[upper];
+}
+/** The UQC for a unit; anything not recognised is OTH (Others). */
+export const toUqc = (unit: string | undefined) => matchUqc(unit) ?? 'OTH';
 export const TRANSPORT_MODES = ['Road', 'Rail', 'Air', 'Ship'];
 export const CANCEL_REASONS = ['Duplicate', 'Order cancelled', 'Data entry mistake', 'Others'];
 export const VEHICLE_REASONS = ['Breakdown', 'Transhipment', 'First time', 'Others'];
@@ -366,7 +438,7 @@ export function today() {
 }
 
 export function newLine(templateId = 'classic'): InvoiceLine {
-  return { id: uid('l'), description: '', hsn: '', quantity: '1', unit: templateId === 'service' ? 'OTH' : 'Nos', taxablePaise: 0, taxRate: 18 };
+  return { id: uid('l'), description: '', hsn: '', quantity: '1', unit: templateId === 'service' ? 'OTH' : 'NOS', taxablePaise: 0, taxRate: 18 };
 }
 
 export function newInvoice(templateId = 'classic'): Invoice {
@@ -928,6 +1000,7 @@ export function draftForBusiness(business: Business, activeGstin: string, invoic
   const firm = firmFor(business, gstin);
   return {
     ...newInvoice(template),
+    ...(business.defaultAccentColor ? { accentColor: business.defaultAccentColor } : {}),
     // A past financial year open in the app: the invoice is dated in it and numbered in its series.
     invoiceDate,
     invoiceNumber: nextNumberForSeller(invoices, gstin, ewbs, 'Tax invoice', invoiceDate),

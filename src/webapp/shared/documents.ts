@@ -7,6 +7,7 @@ import {
   formatInr,
   hasDispatch,
   hasShipTo,
+  invoiceAccent,
   invoiceTotals,
   isPurchase,
   lineTax,
@@ -57,7 +58,7 @@ export function invoiceHtml(invoice: Invoice, signature?: Signature) {
   const minimal = template.id === 'minimal';
   const compact = template.id === 'compact';
   const service = template.id === 'service';
-  const accent = minimal ? '#3c4a43' : template.accent;
+  const accent = invoiceAccent(invoice);
   const totals = invoiceTotals(invoice);
   const billPaise = totals.total;
   const roundOff = totals.roundOff;

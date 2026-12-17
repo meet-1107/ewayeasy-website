@@ -2,14 +2,11 @@
 // The seller and the invoice number stay the signed-in business's own (its GSTIN and number series);
 // the buyer, items, transport and notes come from the draft. The editor's usual checks run on save.
 import type { InvoiceHandoff } from '@/lib/invoice-handoff';
-import { expectedSupplyType, lineTaxable, newLine, parseRupees, STATES, UNITS, type Invoice, type InvoiceLine } from './shared/domain';
+import { expectedSupplyType, lineTaxable, matchUqc, newLine, parseRupees, STATES, type Invoice, type InvoiceLine } from './shared/domain';
 
 const stateName = (code: string) => STATES.find((s) => s.code === code)?.name ?? '';
-const UNIT_BY_UPPER = new Map(UNITS.map((u) => [u.toUpperCase(), u]));
-const UNIT_ALIASES: Record<string, string> = { KG: 'Kgs', KGS: 'Kgs', MTR: 'Mtr', MTRS: 'Mtr', LTR: 'Ltr', LTRS: 'Ltr', NOS: 'Nos', PCS: 'Pcs', BOX: 'Box', SET: 'Set', TON: 'Ton', HRS: 'Hrs' };
 export function mapUnit(raw: string, fallback: string): string {
-  const u = raw.trim().toUpperCase();
-  return UNIT_ALIASES[u] ?? UNIT_BY_UPPER.get(u) ?? fallback;
+  return matchUqc(raw) ?? fallback;
 }
 const MODES: Record<string, string> = { road: 'Road', rail: 'Rail', air: 'Air', ship: 'Ship' };
 const num = (s: string) => {
