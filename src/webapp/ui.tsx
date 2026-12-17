@@ -66,6 +66,8 @@ import {
   Route,
   Layers,
   ListChecks,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import type { WalletPricing } from './api';
 
@@ -104,6 +106,8 @@ const ICONS = {
   pause: Pause,
   skipBack: SkipBack,
   skipForward: SkipForward,
+  volume: Volume2,
+  volumeOff: VolumeX,
   external: ExternalLink,
   clock: Clock,
   history: RotateCcw,

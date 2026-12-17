@@ -19,6 +19,10 @@ const EWB_PORTAL_URL = 'https://ewaybillgst.gov.in/Login.aspx';
 const GSP_NAME = 'Chartered Information Systems Private Limited';
 const FRAMES = Array.from({ length: 8 }, (_, index) => `/app-assets/ewb-guide/frame-${index}.png`);
 const FRAME_MS = (index: number) => (index === 0 || index === FRAMES.length - 1 ? 3000 : 2000);
+/** The Hindi voice for each frame, the same clips as the app (ElevenLabs). */
+const VOICE = Array.from({ length: 8 }, (_, index) => `/app-assets/ewb-guide/voice/frame-${index}.mp3`);
+/** With the voice on, the next frame comes this long after a clip ends. */
+const VOICE_GAP_MS = 700;
 /** The same steps as the frames (step i = frame i + 1), from the app's components/ApiLoginIntro.tsx. */
 const WORKFLOW: { title: string; text: string }[] = [
   { title: 'Log in to the e-way bill portal', text: 'ewaybillgst.gov.in → your normal e-way bill username, password and captcha → Login.' },
@@ -30,22 +34,67 @@ const WORKFLOW: { title: string; text: string }[] = [
   { title: 'Enter it in E-Way Easy', text: 'Come back here, enter the API username and password, tap Save. We verify it with the portal.' },
 ];
 
-function GuidePlayer({ frame, setFrame, playing, setPlaying }: { frame: number; setFrame: (next: number) => void; playing: boolean; setPlaying: (next: boolean) => void }) {
+function GuidePlayer({ frame, setFrame, playing, setPlaying, voice, setVoice }: { frame: number; setFrame: (next: number) => void; playing: boolean; setPlaying: (next: boolean) => void; voice: boolean; setVoice: (next: boolean) => void }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  // Browsers play sound only after a click: a frame whose clip was refused (`silentAt`) keeps the fixed
+  // timing, and every click on the player tries the voice again.
+  const [silentAt, setSilentAt] = useState(-1);
+  const speaking = voice && silentAt !== frame;
+  /** The frame whose clip played to its end. */
+  const [endedAt, setEndedAt] = useState(-1);
+  const last = FRAMES.length - 1;
+  // Without the voice: each frame for a fixed time.
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || speaking) return;
     const timer = setTimeout(() => setFrame((frame + 1) % FRAMES.length), FRAME_MS(frame));
     return () => clearTimeout(timer);
-  }, [playing, frame, setFrame]);
+  }, [playing, speaking, frame, setFrame]);
+  // With the voice: this frame's clip, from the start on a new frame, else on from where it paused.
+  useEffect(() => {
+    const element = audio.current;
+    if (!element) return;
+    if (!speaking || !playing) {
+      element.pause();
+      return;
+    }
+    const src = VOICE[frame]!;
+    if (!element.src.endsWith(src)) {
+      element.src = src;
+      setEndedAt(-1);
+    } else if (element.ended) element.currentTime = 0;
+    element.play().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === 'NotAllowedError') setSilentAt(frame);
+    });
+  }, [speaking, playing, frame]);
+  // After the clip: the next frame a moment later; after the last one, stop.
+  useEffect(() => {
+    if (endedAt !== frame || !speaking || !playing) return;
+    if (frame === last) {
+      setPlaying(false);
+      return;
+    }
+    const timer = setTimeout(() => setFrame(frame + 1), VOICE_GAP_MS);
+    return () => clearTimeout(timer);
+  }, [endedAt, frame, speaking, playing, last, setFrame, setPlaying]);
+  /** Play/pause; play again after the voiced end starts from the beginning. */
+  const toggle = () => {
+    setSilentAt(-1);
+    if (!playing && voice && frame === last && endedAt === last) setFrame(0);
+    setPlaying(!playing);
+  };
   // Load every frame once so stepping through never flashes.
   useEffect(() => {
     FRAMES.forEach((src) => { const image = new Image(); image.src = src; });
   }, []);
-  const last = FRAMES.length - 1;
-  const go = (next: number) => setFrame(Math.max(0, Math.min(last, next)));
+  const go = (next: number) => {
+    setSilentAt(-1);
+    setFrame(Math.max(0, Math.min(last, next)));
+  };
   const label = frame === 0 ? 'Intro' : frame === last ? 'Done' : `Step ${frame} of ${FRAMES.length - 2}`;
   return (
     <div className="rounded-xl border border-ew-line bg-white">
-      <button type="button" onClick={() => setPlaying(!playing)} className="relative block w-full" aria-label={`${label}. ${playing ? 'Pause' : 'Play'}`}>
+      <audio ref={audio} preload="none" onEnded={() => setEndedAt(frame)} />
+      <button type="button" onClick={toggle} className="relative block w-full" aria-label={`${label}. ${playing ? 'Pause' : 'Play'}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={FRAMES[frame]} alt={`API login guide: ${label}`} width={FRAME_W} height={FRAME_H} className="mx-auto block aspect-[4/5] h-auto max-h-[calc(100vh-330px)] min-h-[320px] w-full rounded-t-xl object-contain" />
         {!playing ? <span className="absolute left-1/2 top-12 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white"><Icon name="pause" className="h-3.5 w-3.5" />Paused · click to play</span> : null}
@@ -57,9 +106,10 @@ function GuidePlayer({ frame, setFrame, playing, setPlaying }: { frame: number; 
       </div>
       <div className="flex items-center gap-3 p-3">
         <button type="button" onClick={() => go(frame - 1)} disabled={frame === 0} className="grid h-10 w-10 place-items-center rounded-full border border-ew-line disabled:opacity-40" aria-label="Previous step"><Icon name="skipBack" className="h-4 w-4" /></button>
-        <button type="button" onClick={() => setPlaying(!playing)} className="grid h-12 w-12 place-items-center rounded-full bg-ew-primary text-white" aria-label={playing ? 'Pause' : 'Play'}><Icon name={playing ? 'pause' : 'play'} className="h-5 w-5" /></button>
+        <button type="button" onClick={toggle} className="grid h-12 w-12 place-items-center rounded-full bg-ew-primary text-white" aria-label={playing ? 'Pause' : 'Play'}><Icon name={playing ? 'pause' : 'play'} className="h-5 w-5" /></button>
         <button type="button" onClick={() => go(frame + 1)} disabled={frame === last} className="grid h-10 w-10 place-items-center rounded-full border border-ew-line disabled:opacity-40" aria-label="Next step"><Icon name="skipForward" className="h-4 w-4" /></button>
-        <span className="ml-1 text-sm font-semibold text-ink-soft">{label}</span>
+        <span className="ml-1 flex-1 text-sm font-semibold text-ink-soft">{label}</span>
+        <button type="button" onClick={() => { setSilentAt(-1); setVoice(!voice); if (!voice) setPlaying(true); }} className={`flex h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold ${voice ? 'border-ew-primary text-ew-primary' : 'border-ew-gold bg-ew-gold/20 text-ink'}`} aria-label={voice ? 'Turn off the Hindi voice' : 'Play with the Hindi voice'} aria-pressed={voice}><Icon name={voice ? 'volume' : 'volumeOff'} className="h-4 w-4" />{voice ? 'Voice on' : 'Hindi voice'}</button>
       </div>
     </div>
   );
@@ -74,6 +124,8 @@ export default function ApiLoginPage() {
   const [loadError, setLoadError] = useState('');
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(true);
+  // The Hindi voice starts only when asked for (a show-me button or the voice button), not on every visit.
+  const [voice, setVoice] = useState(false);
   /** Bumped when the portal refuses the login: the guide scrolls into view and glows. */
   const [attention, setAttention] = useState(0);
   const guideRef = useRef<HTMLElement>(null);
@@ -123,6 +175,7 @@ export default function ApiLoginPage() {
   const showGuide = (target: number) => {
     setFrame(target);
     setPlaying(target === 1);
+    setVoice(true);
     setAttention((value) => value + 1);
     requestAnimationFrame(() => guideRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
@@ -285,7 +338,7 @@ export default function ApiLoginPage() {
             <h2 className="text-lg font-bold text-ink">How to create the API login</h2>
             <p className="mt-1 text-sm text-ink-soft">One-time setup for each GSTIN, about 5 minutes. The API login is different from your normal portal login.</p>
           </div>
-          <GuidePlayer frame={frame} setFrame={setFrame} playing={playing} setPlaying={setPlaying} />
+          <GuidePlayer frame={frame} setFrame={setFrame} playing={playing} setPlaying={setPlaying} voice={voice} setVoice={setVoice} />
           <div key={`caption-${frame}`} className="guide-caption rounded-xl border border-ew-mint-strong bg-ew-mint p-4" aria-live="polite">
             {frame === 0 ? (
               <><p className="text-xs font-bold uppercase tracking-wide text-ew-secondary">Watch · 7 simple steps</p><p className="mt-1 text-base font-bold text-ink">Create a special API login on the e-way bill portal, then paste it here</p></>
