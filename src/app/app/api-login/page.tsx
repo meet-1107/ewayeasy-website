@@ -8,7 +8,7 @@ import { firmFor, formatDate, gstinProblem } from '@/webapp/shared/domain';
 /** HD guide frames: 1440 × 1800 (4:5). */
 const FRAME_W = 1440;
 const FRAME_H = 1800;
-import { credentialError, looksLikeApiUsername, passwordHint, saveEwbLogin, usernameHint } from '@/webapp/shared/ewb-credential';
+import { caMessage, credentialError, looksLikeApiUsername, passwordHint, saveEwbLogin, usernameHint, usernameProblem } from '@/webapp/shared/ewb-credential';
 import PageHeader from '@/webapp/components/PageHeader';
 import { FormInput, FormSelect } from '@/webapp/components/FormInput';
 import { GoldButton, PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
@@ -83,7 +83,9 @@ export default function ApiLoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ tone: 'success' | 'warning' | 'danger'; title: string; text: string } | null>(null);
+  const [result, setResult] = useState<{ tone: 'success' | 'warning' | 'danger'; title: string; text: string; stop?: boolean } | null>(null);
+  /** "Yes, I have a username with _API_": the form is shown. Asked first, because most failed logins were a normal portal login. */
+  const [haveLogin, setHaveLogin] = useState(false);
 
   const gstins = useMemo(() => {
     const list = new Set<string>();
@@ -117,14 +119,32 @@ export default function ApiLoginPage() {
     setPassword('');
   }, [gstin, saved]);
 
+  /** The guide at a step (frame), scrolled into view and glowing. */
+  const showGuide = (target: number) => {
+    setFrame(target);
+    setPlaying(target === 1);
+    setAttention((value) => value + 1);
+    requestAnimationFrame(() => guideRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
+  /** The steps for the CA or accountant: the device's share sheet, or WhatsApp. */
+  const shareSteps = () => {
+    const target = gstin === 'new' ? newGstin.trim().toUpperCase() : gstin;
+    const text = caMessage(target, store.business && target && !gstinProblem(target) ? firmFor(store.business, target).name : store.business?.name);
+    if (typeof navigator.share === 'function') void navigator.share({ text }).catch(() => undefined);
+    else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  };
+
   const save = async (event: FormEvent) => {
     event.preventDefault();
     const target = gstin === 'new' ? newGstin.trim().toUpperCase() : gstin;
     setResult(null);
     if (gstinProblem(target)) return setResult({ tone: 'danger', title: 'Check the GSTIN', text: gstinProblem(target)! });
     if (!username.trim() || !password) return setResult({ tone: 'danger', title: 'Missing details', text: 'Enter the API username and password.' });
-    // Only 3 portal checks every 15 minutes: ask before spending one on a username without _API_.
-    if (!looksLikeApiUsername(username) && !window.confirm(`Is this the full API username?\n\n"${username.trim()}" does not contain _API_. Every API username that worked in E-Way Easy has it: the portal shows a grey part (your login + _API_) and you add 3 letters, e.g. ABC@2020_API_XYZ.\n\nYour normal portal login or GSTIN will be refused.\n\nOK = check it anyway · Cancel = fix username`)) return;
+    // Only 3 portal checks every 15 minutes: never spend one on a username that cannot work, ask about a likely mistake.
+    const problem = usernameProblem(username);
+    if (problem?.stop) return setResult({ tone: 'danger', title: problem.title, text: problem.text, stop: true });
+    if (problem && !window.confirm(`${problem.title}\n\n${problem.text}\n\nOK = check it anyway · Cancel = fix username`)) return;
     setBusy(true);
     try {
       const response = await saveEwbLogin(target, username.trim(), password);
@@ -149,11 +169,7 @@ export default function ApiLoginPage() {
         const name = username.trim();
         // Username looks wrong (no _API_, a GSTIN, an e-mail) → step 5 "Create API username & password"; GSP hint → step 4; else from step 1.
         const usernameWrong = !looksLikeApiUsername(name) || !gstinProblem(name.toUpperCase()) || /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(name) || hints.some((hint) => hint.field === 'username');
-        const target = usernameWrong ? 5 : hints.some((hint) => hint.field === 'gsp') ? 4 : 1;
-        setFrame(target);
-        setPlaying(target === 1);
-        setAttention((value) => value + 1);
-        requestAnimationFrame(() => guideRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        showGuide(usernameWrong ? 5 : hints.some((hint) => hint.field === 'gsp') ? 4 : 1);
       }
     } finally {
       setBusy(false);
@@ -174,6 +190,7 @@ export default function ApiLoginPage() {
 
   const options = [...gstins.map((item) => ({ value: item, label: store.business ? `${item} · ${firmFor(store.business, item).name}` : item })), { value: 'new', label: 'Another GSTIN…' }];
   const current = saved.find((item) => item.gstin === gstin);
+  const ask = !haveLogin && !current;
 
   return (
     <div>
@@ -190,13 +207,27 @@ export default function ApiLoginPage() {
       <div className="mt-4 grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="grid content-start gap-5">
           <form onSubmit={save} className="grid gap-4 rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-6" noValidate>
-            <div className="rounded-xl bg-ew-mint p-4">
-              <p className="font-bold text-ink">To generate e-way bills, this one-time setup is required</p>
-              <p className="mt-1 text-sm text-ink-soft">Enter the API username and password you created on the e-way bill portal under Registration → For GSP. Not your normal portal login.</p>
-            </div>
+            {ask ? (
+              <div className="grid gap-3 rounded-xl bg-ew-mint p-4">
+                <p className="text-lg font-bold text-ink">Have you already created the API login?</p>
+                <p className="text-sm text-ink-soft">It is a new username with _API_ in it, made on the e-way bill portal under Registration → For GSP. Your normal portal login is not the API login.</p>
+                <div className="flex flex-wrap gap-3">
+                  <PrimaryButton type="button" icon="play" onClick={() => showGuide(1)}>No, show me how</PrimaryButton>
+                  <SecondaryButton type="button" icon="key" onClick={() => setHaveLogin(true)}>Yes, I have a username with _API_</SecondaryButton>
+                </div>
+                <button type="button" onClick={shareSteps} className="justify-self-start text-sm font-semibold text-ew-secondary hover:underline">My CA will make it — send the steps →</button>
+              </div>
+            ) : (
+              <div className="rounded-xl bg-ew-mint p-4">
+                <p className="font-bold text-ink">To generate e-way bills, this one-time setup is required</p>
+                <p className="mt-1 text-sm text-ink-soft">Enter the API username and password you created on the e-way bill portal under Registration → For GSP. Not your normal portal login.</p>
+                <button type="button" onClick={shareSteps} className="mt-2 text-sm font-semibold text-ew-secondary hover:underline">My CA will make it — send the steps →</button>
+              </div>
+            )}
             <FormSelect label="GSTIN" name="gstin" value={gstin} onChange={(event) => { setGstin(event.target.value); setResult(null); }} options={options} required />
             {gstin === 'new' ? <FormInput label="New GSTIN" name="newGstin" required value={newGstin} onChange={(event) => setNewGstin(event.target.value.toUpperCase().replace(/\s/g, ''))} maxLength={15} placeholder="15-character GSTIN" /> : null}
             {current ? <p className="-mt-2 text-xs text-ink-soft">Saved login: {current.username} · {current.status === 'verified' ? `verified ${formatDate(current.verifiedAt ?? current.updatedAt)}` : current.status === 'refused' ? 'refused by the portal (error 108)' : current.status === 'unchecked' ? 'saved, not verified yet' : `saved ${formatDate(current.updatedAt)}`}</p> : null}
+            {ask ? null : <>
             <div className={frame === FRAMES.length - 1 && !busy ? 'field-glow grid gap-4' : 'grid gap-4'}>
             <FormInput label="API username" name="username" required autoComplete="off" autoCapitalize="none" spellCheck={false} value={username} onChange={(event) => setUsername(event.target.value)} placeholder="e.g. ABC@2020_API_XYZ" hint={usernameHint(username)} />
             <FormInput label="API password" name="password" required type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} hint={passwordHint(password)} right={<PasswordToggle shown={showPassword} onToggle={() => setShowPassword(!showPassword)} />} />
@@ -207,6 +238,12 @@ export default function ApiLoginPage() {
                 <p className="font-semibold text-ink">{result.title}</p>
                 <p className="mt-1 whitespace-pre-line text-sm text-ink-soft">{result.text}</p>
                 {result.tone === 'success' && first ? <div className="mt-3"><PrimaryButton href="/app/dashboard" iconRight="arrowRight">Go to dashboard</PrimaryButton></div> : null}
+                {result.stop ? (
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    <PrimaryButton type="button" icon="play" onClick={() => showGuide(1)}>See how to create it</PrimaryButton>
+                    <SecondaryButton type="button" icon="send" onClick={shareSteps}>Send the steps to my CA</SecondaryButton>
+                  </div>
+                ) : null}
               </div>
             ) : null}
             <div className="flex flex-wrap gap-3">
@@ -214,6 +251,7 @@ export default function ApiLoginPage() {
               {first || !saved.length ? <SecondaryButton href="/app/dashboard" size="lg">Skip for now</SecondaryButton> : null}
             </div>
             <p className="text-xs text-ink-faint">Your API password goes only to our server, is stored encrypted and is used only to file the e-way bills you ask for.</p>
+            </>}
           </form>
 
           <section className="rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-5">
