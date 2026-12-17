@@ -3,7 +3,6 @@
 // done in the browser by ../print.ts. cewbHtml prints consolidated bills (app/app/eway-bill/consolidate).
 import {
   amountInWords,
-  chargeTax,
   formatDate,
   formatInr,
   hasDispatch,
@@ -16,6 +15,7 @@ import {
   signatureHtml,
   type Signature,
   templates,
+  taxedItems,
   type EwbRecord,
   type Invoice,
 } from './domain';
@@ -80,19 +80,15 @@ export function invoiceHtml(invoice: Invoice, signature?: Signature) {
     ${invoice.ewbNumber ? `<div style="margin-top:6px">E-way bill: <strong>${esc(invoice.ewbNumber)}</strong></div>` : ''}</div>`;
   const hsnSummary = (() => {
     const groups = new Map<string, { label: string; taxable: number; tax: number; rate: number }>();
-    for (const line of lines) {
-      const key = `${line.hsn || '—'}@${line.taxRate}`;
-      const group = groups.get(key) ?? { label: line.hsn || '—', taxable: 0, tax: 0, rate: line.taxRate };
-      group.taxable += line.taxablePaise;
-      group.tax += lineTax(line);
-      groups.set(key, group);
-    }
-    // Additional charges have no HSN: each shows under its own name, so the tax columns still add up.
-    for (const charge of charges) {
-      const key = `charge:${charge.name}@${charge.taxRate}`;
-      const group = groups.get(key) ?? { label: charge.name || 'Charges', taxable: 0, tax: 0, rate: charge.taxRate };
-      group.taxable += charge.amountPaise;
-      group.tax += chargeTax(charge);
+    // Values after the cash discount, so the columns add up to the totals. Additional charges have no HSN:
+    // each shows under its own name.
+    for (const item of taxedItems(invoice).items) {
+      if (item.kind === 'line' && !lines.includes(item.line)) continue;
+      const label = item.kind === 'line' ? item.line.hsn || '—' : item.charge.name || 'Charges';
+      const key = `${item.kind}:${label}@${item.rate}`;
+      const group = groups.get(key) ?? { label, taxable: 0, tax: 0, rate: item.rate };
+      group.taxable += item.taxable;
+      group.tax += item.tax;
       groups.set(key, group);
     }
     // The totals box halves the whole tax once; halving each group would drift by a paisa.
@@ -141,9 +137,9 @@ export function invoiceHtml(invoice: Invoice, signature?: Signature) {
     ${invoice.notes ? `<div class="label" style="margin-top:10px">Notes</div><div class="muted">${esc(invoice.notes)}</div>` : ''}</div>
     <div class="col"><table class="totals">
       ${charges.length ? `<tr><td class="muted">Goods value</td><td class="num">${formatInr(totals.goodsTaxable)}</td></tr>${charges.map((charge) => `<tr><td class="muted">${esc(charge.name || 'Charges')} (${charge.taxRate}% GST)</td><td class="num">${formatInr(charge.amountPaise)}</td></tr>`).join('')}` : ''}
+      ${totals.cashDiscount ? `<tr><td class="muted">Subtotal</td><td class="num">${formatInr(totals.subtotal)}</td></tr><tr><td class="muted">Cash discount${Number(invoice.cashDiscountPercent) > 0 ? ` (${Number(invoice.cashDiscountPercent)}%)` : ''}</td><td class="num">−${formatInr(totals.cashDiscount)}</td></tr>` : ''}
       <tr><td class="muted">Taxable value</td><td class="num">${formatInr(totals.taxable)}</td></tr>
       ${invoice.supplyType === 'intra' ? `<tr><td class="muted">CGST</td><td class="num">${formatInr(totals.cgst)}</td></tr><tr><td class="muted">SGST</td><td class="num">${formatInr(totals.sgst)}</td></tr>` : `<tr><td class="muted">IGST</td><td class="num">${formatInr(totals.igst)}</td></tr>`}
-      ${totals.cashDiscount ? `<tr><td class="muted">Total before discount</td><td class="num">${formatInr(totals.gross)}</td></tr><tr><td class="muted">Cash discount${Number(invoice.cashDiscountPercent) > 0 ? ` (${Number(invoice.cashDiscountPercent)}%)` : ''}</td><td class="num">−${formatInr(totals.cashDiscount)}</td></tr>` : ''}
       ${roundOff ? `<tr><td class="muted">Round off</td><td class="num">${roundOff > 0 ? '+' : '−'}${formatInr(Math.abs(roundOff))}</td></tr>` : ''}
       <tr class="grand"><td>Total</td><td class="num">${formatInr(billPaise)}</td></tr></table></div></div>
   ${template.id !== 'dispatch' && !minimal && (invoice.vehicleNumber || invoice.ewbNumber) ? transport : ''}

@@ -63,7 +63,7 @@ export type Invoice = {
   lines: InvoiceLine[];
   /** Freight, packing, labour… added after the products, each with its own GST rate. */
   charges?: InvoiceCharge[];
-  /** Cash discount off the final amount (after GST): this amount, or cashDiscountPercent of it when that is set. */
+  /** Cash discount off the taxable value (goods + charges) before GST: this amount, or cashDiscountPercent of it when set. */
   cashDiscountPaise?: number;
   cashDiscountPercent?: number;
   transporterName: string;
@@ -284,7 +284,7 @@ export type EwbRecord = {
   buyerGstin: string;
   fromState: string;
   toState: string;
-  /** other: additional charges with their GST, less the cash discount (NIC "other value", with the round off). */
+  /** other: additional charges (after their share of the cash discount) with their GST: NIC "other value", with the round off. */
   totals: { taxable: number; tax: number; total: number; other?: number };
   lines: { description: string; hsn: string; quantity: string; unit: string; taxablePaise: number; taxRate: number }[];
   transport: { transporterName: string; transporterId: string; vehicleNumber: string; mode: string; distanceKm: string; docNumber?: string; docDate?: string };
@@ -583,23 +583,56 @@ export function lineTax(line: InvoiceLine) {
   return Math.round((line.taxablePaise * line.taxRate) / 100);
 }
 
-export function invoiceTotals(invoice: Pick<Invoice, 'lines' | 'supplyType' | 'charges' | 'cashDiscountPaise' | 'cashDiscountPercent'>) {
-  const goodsTaxable = invoice.lines.reduce((sum, line) => sum + line.taxablePaise, 0);
-  const goodsTax = invoice.lines.reduce((sum, line) => sum + lineTax(line), 0);
-  // Additional charges are taxable supplies too: they add to the taxable value and the GST.
+/** A goods line or an additional charge, with its taxable value after its share of the cash discount and the GST on that. */
+export type TaxedItem =
+  | { kind: 'line'; line: InvoiceLine; taxable: number; tax: number; rate: number }
+  | { kind: 'charge'; charge: InvoiceCharge; taxable: number; tax: number; rate: number };
+
+/** Splits an amount over values in proportion to them; the largest remainders take the odd paise, so the shares add up. */
+function shareOut(values: number[], amount: number) {
+  const whole = values.reduce((sum, value) => sum + value, 0);
+  if (!amount || whole <= 0) return values.map(() => 0);
+  const exact = values.map((value) => (value * amount) / whole);
+  const shares = exact.map(Math.floor);
+  let left = amount - shares.reduce((sum, share) => sum + share, 0);
+  for (const index of exact.map((value, i) => i).sort((a, b) => (exact[b] - shares[b]) - (exact[a] - shares[a]))) {
+    if (left <= 0) break;
+    shares[index] += 1;
+    left -= 1;
+  }
+  return shares;
+}
+
+/**
+ * The invoice's goods lines and additional charges after the cash discount. The discount comes off the taxable
+ * value before GST (an amount, or a percent of goods + charges, never more than that), shared over the lines and
+ * charges in proportion to their value, and each one's GST is worked out on its value after the discount.
+ */
+export function taxedItems(invoice: Pick<Invoice, 'lines' | 'charges' | 'cashDiscountPaise' | 'cashDiscountPercent'>) {
   const charges = invoiceCharges(invoice);
-  const chargesTaxable = charges.reduce((sum, charge) => sum + charge.amountPaise, 0);
-  const chargesTax = charges.reduce((sum, charge) => sum + chargeTax(charge), 0);
-  const taxable = goodsTaxable + chargesTaxable;
-  const tax = goodsTax + chargesTax;
-  const halfTax = invoice.supplyType === 'intra' ? Math.round(tax / 2) : 0;
-  // The cash discount comes off the amount after GST (it does not change the tax), never below zero.
-  const gross = taxable + tax;
+  const values = [...invoice.lines.map((line) => line.taxablePaise), ...charges.map((charge) => charge.amountPaise)];
+  const subtotal = values.reduce((sum, value) => sum + value, 0);
   const percent = Number(invoice.cashDiscountPercent) || 0;
-  const wanted = percent > 0 ? Math.round((gross * Math.min(percent, 100)) / 100) : Math.round(Number(invoice.cashDiscountPaise) || 0);
-  const cashDiscount = Math.min(Math.max(wanted, 0), Math.max(gross, 0));
+  const wanted = percent > 0 ? Math.round((subtotal * Math.min(percent, 100)) / 100) : Math.round(Number(invoice.cashDiscountPaise) || 0);
+  const cashDiscount = Math.min(Math.max(wanted, 0), Math.max(subtotal, 0));
+  const shares = shareOut(values, cashDiscount);
+  const taxed = (value: number, rate: number) => ({ taxable: value, tax: Math.round((value * rate) / 100), rate });
+  const items: TaxedItem[] = [
+    ...invoice.lines.map((line, index) => ({ kind: 'line' as const, line, ...taxed(line.taxablePaise - shares[index], line.taxRate) })),
+    ...charges.map((charge, index) => ({ kind: 'charge' as const, charge, ...taxed(charge.amountPaise - shares[invoice.lines.length + index], charge.taxRate) })),
+  ];
+  return { items, subtotal, cashDiscount };
+}
+
+export function invoiceTotals(invoice: Pick<Invoice, 'lines' | 'supplyType' | 'charges' | 'cashDiscountPaise' | 'cashDiscountPercent'>) {
+  const { items, subtotal, cashDiscount } = taxedItems(invoice);
+  const sum = (kind: TaxedItem['kind'] | 'all', field: 'taxable' | 'tax') => items.reduce((total, item) => (kind === 'all' || item.kind === kind ? total + item[field] : total), 0);
+  // Additional charges are taxable supplies too; the cash discount comes off before GST.
+  const taxable = sum('all', 'taxable');
+  const tax = sum('all', 'tax');
+  const halfTax = invoice.supplyType === 'intra' ? Math.round(tax / 2) : 0;
   // Invoices, purchase bills and e-way bills total to the nearest rupee (the difference is the round off).
-  const exact = gross - cashDiscount;
+  const exact = taxable + tax;
   const total = Math.round(exact / 100) * 100;
   return {
     taxable,
@@ -610,12 +643,14 @@ export function invoiceTotals(invoice: Pick<Invoice, 'lines' | 'supplyType' | 'c
     exact,
     roundOff: total - exact,
     total,
-    goodsTaxable,
-    goodsTax,
-    chargesTaxable,
-    chargesTax,
-    gross,
+    /** Goods and additional charges before the cash discount, and their sum. */
+    goodsTaxable: invoice.lines.reduce((total, line) => total + line.taxablePaise, 0),
+    chargesTaxable: invoiceCharges(invoice).reduce((total, charge) => total + charge.amountPaise, 0),
+    subtotal,
     cashDiscount,
+    /** After the cash discount: the goods (the e-way bill's items) and the charges (its other value). */
+    goods: { taxable: sum('line', 'taxable'), tax: sum('line', 'tax') },
+    charges: { taxable: sum('charge', 'taxable'), tax: sum('charge', 'tax') },
   };
 }
 
@@ -766,6 +801,8 @@ export function transportIssues(invoice: Invoice): Issue[] {
 
 export function toEwbInput(invoice: Invoice) {
   const totals = invoiceTotals(invoice);
+  // Each line goes at its value after its share of the cash discount, so its GST matches the invoice.
+  const afterDiscount = new Map(taxedItems(invoice).items.flatMap((item) => (item.kind === 'line' ? [[item.line, item.taxable] as const] : [])));
   return {
     invoiceId: invoice.id,
     invoiceNumber: invoice.invoiceNumber.trim(),
@@ -781,7 +818,7 @@ export function toEwbInput(invoice: Invoice) {
     ...(hasShipTo(invoice) ? { shipTo: { address: invoice.shipTo.trim() || invoice.buyerAddress.trim(), state: invoice.shipToState, pincode: invoice.shipToPincode.trim() } } : {}),
     lines: invoice.lines
       .filter((line) => line.description.trim() && line.taxablePaise > 0)
-      .map(({ description, hsn, quantity, unit, taxablePaise, taxRate }) => ({ description: description.trim(), hsn: hsn.trim(), quantity, unit, taxablePaise, taxRate })),
+      .map((line) => ({ description: line.description.trim(), hsn: line.hsn.trim(), quantity: line.quantity, unit: line.unit, taxablePaise: afterDiscount.get(line) ?? line.taxablePaise, taxRate: line.taxRate })),
     transport: {
       transporterName: invoice.transporterName.trim(),
       transporterId: invoice.transporterId.trim(),
@@ -792,14 +829,14 @@ export function toEwbInput(invoice: Invoice) {
       docDate: invoice.transportDocDate.trim() || undefined,
       vehicleType: invoice.vehicleType,
     },
-    // The goods' value and GST, and the invoice's rounded total. The additional charges with their GST, less
-    // the cash discount, are "other": the server sends them, with the round off, as NIC's "other value",
-    // so the e-way bill's total matches the invoice.
+    // The goods' value and GST after the cash discount, and the invoice's rounded total. The additional charges
+    // (after their share of the discount) with their GST are "other": the server sends them, with the round off,
+    // as NIC's "other value", so the e-way bill's total matches the invoice.
     totals: {
-      taxable: totals.goodsTaxable,
-      tax: totals.goodsTax,
+      taxable: totals.goods.taxable,
+      tax: totals.goods.tax,
       total: totals.total,
-      ...(totals.chargesTaxable + totals.chargesTax - totals.cashDiscount ? { other: totals.chargesTaxable + totals.chargesTax - totals.cashDiscount } : {}),
+      ...(totals.charges.taxable + totals.charges.tax ? { other: totals.charges.taxable + totals.charges.tax } : {}),
     },
   };
 }

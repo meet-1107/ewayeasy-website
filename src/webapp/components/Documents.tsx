@@ -261,9 +261,9 @@ export function InvoicePreview({ invoice }: { invoice: Invoice }) {
         </div>
         <div className="grid content-start gap-1 rounded-lg bg-ew-bg p-3 text-[13px]">
           {charges.length ? <>{money('Goods value', formatInr(totals.goodsTaxable))}{charges.map((charge) => <div key={charge.id}>{money(`${charge.name || 'Charges'} (${charge.taxRate}% GST)`, formatInr(charge.amountPaise))}</div>)}</> : null}
+          {totals.cashDiscount ? <>{money('Subtotal', formatInr(totals.subtotal))}{money(cashPercent > 0 ? `Cash discount (${cashPercent}%)` : 'Cash discount', `−${formatInr(totals.cashDiscount)}`)}</> : null}
           {money('Taxable value', formatInr(totals.taxable))}
           {invoice.supplyType === 'intra' ? <>{money('CGST', formatInr(totals.cgst))}{money('SGST', formatInr(totals.sgst))}</> : money('IGST', formatInr(totals.igst))}
-          {totals.cashDiscount ? <>{money('Total before discount', formatInr(totals.gross))}{money(cashPercent > 0 ? `Cash discount (${cashPercent}%)` : 'Cash discount', `−${formatInr(totals.cashDiscount)}`)}</> : null}
           {totals.roundOff ? money('Round off', formatRoundOff(totals.roundOff)) : null}
           {money('Total', formatInr(totals.total), true)}
         </div>
