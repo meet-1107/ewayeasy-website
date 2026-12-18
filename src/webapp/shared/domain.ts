@@ -35,6 +35,13 @@ export type Invoice = {
   challanType?: string;
   /** Delivery challan of type Others: what it is. */
   challanDesc?: string;
+  /**
+   * Credit / debit note: the invoice (on a purchase, the bill) it is issued against. `refInvoiceId` when it
+   * was picked from the app's invoices; number and date as filled from it or typed by the user.
+   */
+  refInvoiceId?: string;
+  refInvoiceNumber?: string;
+  refInvoiceDate?: string;
   sellerName: string;
   sellerGstin: string;
   sellerAddress: string;
@@ -933,7 +940,7 @@ function seriesOf(invoiceNumber: string) {
 /** Why goods move on a delivery challan; the e-way bill portal allows a challan only for these. */
 export const CHALLAN_TYPES = ["Job work", "SKD/CKD/Lots", "For own use", "Exhibition or fairs", "Line sales", "Recipient not known", "Others"];
 
-export const DOCUMENT_TYPES = ['Tax invoice', 'Bill of supply', 'Delivery challan', 'Credit note', 'Debit note'];
+export const DOCUMENT_TYPES = ['Tax invoice', 'Bill of supply', 'Delivery challan', 'Proforma invoice', 'Credit note', 'Debit note'];
 
 /** Same document type (Tax invoice, Bill of supply, …), ignoring case; older invoices without one are tax invoices. */
 export function sameDocumentType(invoice: Pick<Invoice, 'documentType'>, documentType: string) {

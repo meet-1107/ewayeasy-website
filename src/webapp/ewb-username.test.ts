@@ -7,7 +7,7 @@ describe('usernameProblem', () => {
     expect(usernameProblem('24AAACR5055K1ZD')).toMatchObject({ stop: true, title: 'This is your GSTIN' });
     expect(usernameProblem('shop@gmail.com')).toMatchObject({ stop: true, title: 'This is an e-mail address' });
     expect(usernameProblem('98765 43210')).toMatchObject({ stop: true, title: 'This is a mobile number' });
-    expect(usernameProblem('SHREE2020')).toMatchObject({ stop: true, title: 'This is not an API username' });
+    expect(usernameProblem('SHREE2020')).toMatchObject({ stop: true, title: 'API username format is not right' });
     expect(usernameProblem('SHREE_AI_ABC')).toMatchObject({ stop: true, title: 'Check _API_ in the username' });
     expect(usernameProblem('SHREE-API-ABC')).toMatchObject({ stop: true, title: 'Check _API_ in the username' });
     expect(usernameProblem('Shree_Traders_API_')).toMatchObject({ stop: true, title: 'Add your letters after _API_' });

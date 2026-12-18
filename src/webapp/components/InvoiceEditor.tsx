@@ -475,6 +475,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
               {invoice.challanType === 'Others' ? <FormInput id="f-challan-desc" label="Describe the movement" value={invoice.challanDesc ?? ''} maxLength={20} onChange={(event) => patch({ challanDesc: event.target.value })} placeholder="e.g. Sample goods" /> : null}
             </div>
           ) : null}
+          {invoice.documentType === 'Proforma invoice' ? <p className="text-xs text-ink-soft">A proforma invoice is only a quote: it is not counted in sales, party balances or reports, and the e-way bill portal has no e-way bill for it.</p> : null}
           {['Credit note', 'Debit note'].includes(invoice.documentType) ? <p className="text-xs text-ink-soft">The e-way bill portal has no e-way bill for a {invoice.documentType.toLowerCase()}. For goods you send, use a tax invoice, bill of supply or delivery challan.</p> : null}
           <FormCheckbox checked={showDispatch} onChange={(next) => { if (!next) patch({ dispatchFrom: '', dispatchState: '', dispatchPincode: '' }); setShowDispatch(next); }}>Goods dispatch from a different place</FormCheckbox>
           {showDispatch ? (
