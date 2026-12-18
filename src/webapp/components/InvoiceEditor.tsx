@@ -20,6 +20,7 @@ import {
   invoiceIssues,
   invoiceSeriesProblem,
   invoiceTotals,
+  formatDate,
   isPurchase,
   lineTaxable,
   newLine,
@@ -194,6 +195,29 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
     if (!invoice) return;
     if (!invoice.unsaved || numberTyped.current) return patch({ documentType });
     patch({ documentType, invoiceNumber: nextNumberForSeller(store.invoices.filter((other) => other.id !== invoice.id), invoice.sellerGstin, store.ewbs, documentType, invoice.invoiceDate) });
+  };
+
+  // Credit / debit note: the invoice it is issued against. Picking one fills its number, date and party;
+  // all of them stay editable, for a note against an invoice that is not in E-Way Easy.
+  const isNote = Boolean(invoice) && /^(credit|debit) note$/i.test((invoice?.documentType || '').trim());
+  const noteSources = useMemo(() => {
+    if (!invoice || !isNote) return [];
+    const own = invoice.sellerGstin.trim().toUpperCase();
+    return store.invoices
+      .filter((other) => other.id !== invoice.id && !other.unsaved && other.status !== 'draft' && isPurchase(other) === isPurchase(invoice)
+        && !/note|challan|proforma/i.test(other.documentType || '') && (!own || !other.sellerGstin.trim() || other.sellerGstin.trim().toUpperCase() === own))
+      .sort((a, b) => b.invoiceDate.localeCompare(a.invoiceDate) || b.invoiceNumber.localeCompare(a.invoiceNumber))
+      .slice(0, 300);
+  }, [invoice, isNote, store.invoices]);
+  const pickNoteSource = (id: string) => {
+    const source = noteSources.find((other) => other.id === id);
+    if (!source) return;
+    patch({
+      refInvoiceId: source.id, refInvoiceNumber: source.invoiceNumber, refInvoiceDate: source.invoiceDate,
+      buyerName: source.buyerName, buyerGstin: source.buyerGstin, buyerAddress: source.buyerAddress, buyerState: source.buyerState, buyerPincode: source.buyerPincode,
+    });
+    // The note's place of supply is the original invoice's (after the buyer, whose state may reset it).
+    if (source.placeOfSupply) patch({ placeOfSupply: source.placeOfSupply });
   };
 
   // A full, valid buyer GSTIN fills the buyer from your parties, or from the GST network (once per GSTIN).
@@ -477,6 +501,14 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
           ) : null}
           {invoice.documentType === 'Proforma invoice' ? <p className="text-xs text-ink-soft">A proforma invoice is only a quote: it is not counted in sales, party balances or reports, and the e-way bill portal has no e-way bill for it.</p> : null}
           {['Credit note', 'Debit note'].includes(invoice.documentType) ? <p className="text-xs text-ink-soft">The e-way bill portal has no e-way bill for a {invoice.documentType.toLowerCase()}. For goods you send, use a tax invoice, bill of supply or delivery challan.</p> : null}
+          {isNote ? (
+            <div className="grid gap-3 rounded-xl border border-ew-line p-3 sm:grid-cols-2">
+              <FormSelect id="f-note-against" label="Against invoice" className="sm:col-span-2" value={invoice.refInvoiceId ?? ''} placeholder={noteSources.length ? 'Choose the invoice' : 'No saved invoices yet'} options={noteSources.map((other) => ({ value: other.id, label: `${other.invoiceNumber || 'No number'} · ${other.buyerName || 'No buyer'} · ${formatDate(other.invoiceDate)} · ${formatInr(invoiceTotals(other).total)}` }))} onChange={(event) => pickNoteSource(event.target.value)} />
+              <FormInput id="f-note-ref-no" label="Original invoice no." value={invoice.refInvoiceNumber ?? ''} maxLength={16} placeholder="e.g. INV-12" onChange={(event) => patch({ refInvoiceNumber: event.target.value.replace(/\s/g, ''), refInvoiceId: undefined })} />
+              <FormInput id="f-note-ref-date" label="Original date" type="date" value={invoice.refInvoiceDate ?? ''} max={today()} onChange={(event) => patch({ refInvoiceDate: event.target.value })} />
+              <p className="text-xs text-ink-soft sm:col-span-2">Pick the invoice to fill its number, date and party, or type them yourself. It prints under the note&apos;s number.</p>
+            </div>
+          ) : null}
           <FormCheckbox checked={showDispatch} onChange={(next) => { if (!next) patch({ dispatchFrom: '', dispatchState: '', dispatchPincode: '' }); setShowDispatch(next); }}>Goods dispatch from a different place</FormCheckbox>
           {showDispatch ? (
             <div className="grid gap-3 sm:grid-cols-[2fr_1.4fr_1fr]">

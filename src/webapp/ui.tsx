@@ -188,6 +188,17 @@ export function PageTitle({ title, subtitle, actions }: { title: string; subtitl
   );
 }
 
+/** Choices side by side on a grey track, the chosen one white (the app's Segmented). */
+export function Segmented<T extends string>({ options, value, onChange, label, className = '' }: { options: { value: T; label: ReactNode }[]; value: T; onChange: (value: T) => void; label: string; className?: string }) {
+  return (
+    <div className={`grid gap-1 rounded-xl bg-ew-bg p-1 ${className}`} style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }} role="radiogroup" aria-label={label}>
+      {options.map((option) => (
+        <button key={option.value} type="button" role="radio" aria-checked={value === option.value} onClick={() => onChange(option.value)} className={`rounded-lg px-3 py-2 text-sm font-semibold ${value === option.value ? 'bg-white text-ew-primary shadow-sm' : 'text-ink-soft hover:text-ink'}`}>{option.label}</button>
+      ))}
+    </div>
+  );
+}
+
 export function Pill({ tone = 'neutral', children }: { tone?: 'green' | 'amber' | 'red' | 'neutral'; children: ReactNode }) {
   const cls = {
     green: 'bg-brand-50 text-brand-700',

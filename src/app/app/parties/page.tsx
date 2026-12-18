@@ -2,18 +2,19 @@
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/webapp/store';
-import { businessNameOf, gstinProblem, partyGstinLine, partyOwnerName, relativeTime, STATES, stateForGstin, type Party } from '@/webapp/shared/domain';
+import { businessNameOf, gstinProblem, partyGstinLine, partyRoles, partyOwnerName, relativeTime, STATES, stateForGstin, type Party } from '@/webapp/shared/domain';
 import { useGstinVerify } from '@/webapp/useGstinVerify';
 import PageHeader from '@/webapp/components/PageHeader';
 import { Modal, useDialog } from '@/webapp/components/Dialog';
 import { FormInput, FormSelect } from '@/webapp/components/FormInput';
 import { PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
-import { Empty, Icon, Pill } from '@/webapp/ui';
+import { Empty, Icon, Pill, Segmented } from '@/webapp/ui';
 
 type Draft = Omit<Party, 'id' | 'updatedAt'> & { id?: string };
 const EMPTY: Draft = { name: '', gstin: '', address: '', state: '', pincode: '', phone: '' };
+type Side = 'customer' | 'supplier';
 
-/** Saved parties (buyers): add, edit, delete and search, the same records as the app's party list. */
+/** Saved parties, as customers and suppliers: add, edit, delete and search, the same records as the app's party list. */
 export default function PartiesPage() {
   const store = useStore();
   const dialog = useDialog();
@@ -21,12 +22,20 @@ export default function PartiesPage() {
   const [query, setQuery] = useState(initial);
   const [editing, setEditing] = useState<Draft | null>(null);
   useEffect(() => setQuery(initial), [initial]);
+  // Customers are on your sales and suppliers on your purchases (a party on both is in both), as in the app.
+  const [side, setSide] = useState<Side>('customer');
+  const roleOf = useMemo(() => partyRoles(store.invoices), [store.invoices]);
+  const counts = useMemo(() => ({
+    customer: store.parties.filter((party) => roleOf(party).customer).length,
+    supplier: store.parties.filter((party) => roleOf(party).supplier).length,
+  }), [store.parties, roleOf]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return [...store.parties]
+      .filter((party) => roleOf(party)[side])
       .filter((party) => !q || [party.name, party.gstin, party.phone, party.state].some((value) => (value ?? '').toLowerCase().includes(q)))
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [store.parties, query]);
+  }, [store.parties, query, roleOf, side]);
 
   const remove = async (party: Party) => {
     if (!(await dialog.confirm({ title: `Delete ${party.name}?`, message: 'It is removed from your saved parties on all devices. Invoices already made keep the party’s details.', confirmLabel: 'Delete', tone: 'danger' }))) return;
@@ -36,10 +45,11 @@ export default function PartiesPage() {
 
   return (
     <div>
-      <PageHeader icon="users" title="Saved Parties" subtitle={`${store.parties.length} saved · used to fill the buyer on invoices`} actions={<PrimaryButton icon="plus" onClick={() => setEditing({ ...EMPTY })}>Add party</PrimaryButton>} />
+      <PageHeader icon="users" title="Saved Parties" subtitle={`${store.parties.length} saved · used to fill the buyer on invoices`} actions={<PrimaryButton icon="plus" onClick={() => setEditing({ ...EMPTY, role: side })}>Add {side}</PrimaryButton>} />
+      <Segmented label="Customers or suppliers" className="mb-4 w-full sm:w-96" value={side} onChange={setSide} options={[{ value: 'customer', label: `Customers · ${counts.customer}` }, { value: 'supplier', label: `Suppliers · ${counts.supplier}` }]} />
       <div className="relative mb-4 w-full sm:w-80">
         <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-faint"><Icon name="search" className="h-4 w-4" /></span>
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, GSTIN, phone or state" aria-label="Search parties" className="h-10 w-full rounded-xl border border-ew-line bg-white pl-9 pr-3 text-sm focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" />
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, GSTIN, phone or state" aria-label={`Search ${side}s`} className="h-10 w-full rounded-xl border border-ew-line bg-white pl-9 pr-3 text-sm focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" />
       </div>
       {shown.length ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -64,15 +74,15 @@ export default function PartiesPage() {
           ))}
         </div>
       ) : (
-        <Empty icon="users" title={store.parties.length ? 'No parties match' : 'No saved parties yet'} body={store.parties.length ? 'Try another search.' : 'Add a party here, or it is saved when you make an invoice for it.'} action={store.parties.length ? undefined : <PrimaryButton icon="plus" onClick={() => setEditing({ ...EMPTY })}>Add party</PrimaryButton>} />
+        <Empty icon="users" title={counts[side] ? `No ${side}s match` : `No ${side}s yet`} body={counts[side] ? 'Try another search.' : side === 'supplier' ? 'Add a supplier here, or it is saved when you save a purchase bill in the app.' : 'Add a customer here, or it is saved when you make an invoice for it.'} action={counts[side] ? undefined : <PrimaryButton icon="plus" onClick={() => setEditing({ ...EMPTY, role: side })}>Add {side}</PrimaryButton>} />
       )}
-      {editing ? <PartyDialog initial={editing} onClose={() => setEditing(null)} /> : null}
+      {editing ? <PartyDialog initial={editing} side={side} onClose={() => setEditing(null)} /> : null}
     </div>
   );
 }
 
 /** Add / edit form with the app's checks (components/SavedDetails.tsx); a valid GSTIN fills the details from the GST network. */
-function PartyDialog({ initial, onClose }: { initial: Draft; onClose: () => void }) {
+function PartyDialog({ initial, side, onClose }: { initial: Draft; side: Side; onClose: () => void }) {
   const store = useStore();
   const dialog = useDialog();
   const [draft, setDraft] = useState<Draft>(initial);
@@ -111,8 +121,9 @@ function PartyDialog({ initial, onClose }: { initial: Draft; onClose: () => void
   };
 
   return (
-    <Modal title={initial.id ? 'Edit party' : 'New party'} subtitle="Saved to your parties on all devices" onClose={onClose} footer={<><SecondaryButton onClick={onClose}>Cancel</SecondaryButton><PrimaryButton icon="check" onClick={() => void save()}>Save party</PrimaryButton></>}>
+    <Modal title={`${initial.id ? 'Edit' : 'New'} ${draft.role ?? side}`} subtitle="Saved to your parties on all devices" onClose={onClose} footer={<><SecondaryButton onClick={onClose}>Cancel</SecondaryButton><PrimaryButton icon="check" onClick={() => void save()}>Save {draft.role ?? side}</PrimaryButton></>}>
       <div className="grid gap-3 sm:grid-cols-2">
+        <Segmented label="Customer or supplier" className="sm:col-span-2" value={draft.role ?? side} onChange={(role) => setDraft({ ...draft, role })} options={[{ value: 'customer', label: 'Customer' }, { value: 'supplier', label: 'Supplier' }]} />
         <FormInput id="f-party-gstin" label="GSTIN" className="sm:col-span-2" value={draft.gstin} maxLength={15} placeholder="Enter GSTIN to fill the details" onChange={(event) => { const gstin = event.target.value.toUpperCase().replace(/\s/g, '').slice(0, 15); setDraft((current) => ({ ...current, gstin, ...(gstin !== current.gstin ? { verified: undefined } : {}), ...(gstin.length === 15 && !gstinProblem(gstin) ? { state: stateForGstin(gstin)?.name ?? current.state } : {}) })); }} error={errors.gstin}
           right={canVerify && draft.gstin.length === 15 ? <button type="button" disabled={verifying} onClick={() => void fill()} className="rounded-lg border border-ew-secondary px-2 py-1 text-xs font-semibold text-ew-primary hover:bg-ew-mint disabled:opacity-50">{verifying ? '…' : draft.verified ? 'Re-check' : 'Verify'}</button> : undefined}
           hint={verifying ? 'Getting details from the GST network…' : message?.text ?? 'Leave empty if unregistered.'} />

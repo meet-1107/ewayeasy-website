@@ -1,28 +1,35 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { useStore } from '@/webapp/store';
-import { formatInr, GST_RATES, paiseToInput, parseRupees, toUqc, UNIT_OPTIONS, type Product } from '@/webapp/shared/domain';
+import { formatInr, GST_RATES, isServiceProduct, paiseToInput, parseRupees, toUqc, UNIT_OPTIONS, type Product } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
 import { Modal, useDialog } from '@/webapp/components/Dialog';
 import { FormInput, FormSelect } from '@/webapp/components/FormInput';
 import { PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
-import { Empty, Icon } from '@/webapp/ui';
+import { Empty, Icon, Segmented } from '@/webapp/ui';
 
 type Draft = Omit<Product, 'id' | 'updatedAt'> & { id?: string };
 const EMPTY: Draft = { name: '', hsn: '', unit: 'NOS', taxRate: 18, unitPricePaise: 0 };
+type Side = 'goods' | 'service';
+const blank = (side: Side): Draft => ({ ...EMPTY, kind: side, unit: side === 'service' ? 'OTH' : 'NOS' });
 
-/** Saved products (name, HSN, unit, GST rate, price): add, edit, delete and search, synced with the app. */
+/** Saved products and services (name, HSN/SAC, unit, GST rate, price): add, edit, delete and search, synced with the app. */
 export default function ProductsPage() {
   const store = useStore();
   const dialog = useDialog();
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<Draft | null>(null);
+  // Services have a SAC code (99…) or were saved as one, as in the app.
+  const [side, setSide] = useState<Side>('goods');
+  const counts = useMemo(() => ({ service: store.products.filter(isServiceProduct).length, goods: store.products.filter((product) => !isServiceProduct(product)).length }), [store.products]);
+  const word = side === 'service' ? 'service' : 'product';
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return [...store.products]
+      .filter((product) => isServiceProduct(product) === (side === 'service'))
       .filter((product) => !q || [product.name, product.hsn].some((value) => value.toLowerCase().includes(q)))
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [store.products, query]);
+  }, [store.products, query, side]);
 
   const remove = async (product: Product) => {
     if (!(await dialog.confirm({ title: `Delete ${product.name}?`, message: 'It is removed from your product list on all devices. Invoices already made keep their lines.', confirmLabel: 'Delete', tone: 'danger' }))) return;
@@ -32,18 +39,19 @@ export default function ProductsPage() {
 
   return (
     <div>
-      <PageHeader icon="box" title="Products" subtitle={`${store.products.length} saved · used to fill invoice lines`} actions={<PrimaryButton icon="plus" onClick={() => setEditing({ ...EMPTY })}>Add product</PrimaryButton>} />
+      <PageHeader icon="box" title="Products" subtitle={`${store.products.length} saved · used to fill invoice lines`} actions={<PrimaryButton icon="plus" onClick={() => setEditing(blank(side))}>Add {word}</PrimaryButton>} />
+      <Segmented label="Products or services" className="mb-4 w-full sm:w-96" value={side} onChange={setSide} options={[{ value: 'goods', label: `Products · ${counts.goods}` }, { value: 'service', label: `Services · ${counts.service}` }]} />
       <div className="relative mb-4 w-full sm:w-80">
         <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-faint"><Icon name="search" className="h-4 w-4" /></span>
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Product name or HSN" aria-label="Search products" className="h-10 w-full rounded-xl border border-ew-line bg-white pl-9 pr-3 text-sm focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" />
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={side === 'service' ? 'Service name or SAC' : 'Product name or HSN'} aria-label={`Search ${word}s`} className="h-10 w-full rounded-xl border border-ew-line bg-white pl-9 pr-3 text-sm focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" />
       </div>
       {shown.length ? (
         <div className="overflow-x-auto rounded-2xl border border-ew-line bg-white shadow-sm">
           <table className="w-full min-w-[640px] text-sm">
             <thead className="bg-ew-bg text-left text-ink-soft">
               <tr>
-                <th className="px-4 py-3 font-semibold">Product</th>
-                <th className="px-4 py-3 font-semibold">HSN</th>
+                <th className="px-4 py-3 font-semibold">{side === 'service' ? 'Service' : 'Product'}</th>
+                <th className="px-4 py-3 font-semibold">{side === 'service' ? 'SAC' : 'HSN'}</th>
                 <th className="px-4 py-3 font-semibold">Unit</th>
                 <th className="px-4 py-3 text-right font-semibold">GST</th>
                 <th className="px-4 py-3 text-right font-semibold">Rate</th>
@@ -68,7 +76,7 @@ export default function ProductsPage() {
           </table>
         </div>
       ) : (
-        <Empty icon="box" title={store.products.length ? 'No products match' : 'No saved products yet'} body={store.products.length ? 'Try another search.' : 'Add a product here, or save one from an invoice line.'} action={store.products.length ? undefined : <PrimaryButton icon="plus" onClick={() => setEditing({ ...EMPTY })}>Add product</PrimaryButton>} />
+        <Empty icon="box" title={counts[side] ? `No ${word}s match` : `No ${word}s yet`} body={counts[side] ? 'Try another search.' : side === 'service' ? 'Save services with their SAC code and GST rate to fill invoice lines in one click.' : 'Add a product here, or save one from an invoice line.'} action={counts[side] ? undefined : <PrimaryButton icon="plus" onClick={() => setEditing(blank(side))}>Add {word}</PrimaryButton>} />
       )}
       {editing ? <ProductDialog initial={editing} onClose={() => setEditing(null)} /> : null}
     </div>
@@ -82,6 +90,7 @@ function ProductDialog({ initial, onClose }: { initial: Draft; onClose: () => vo
   const [draft, setDraft] = useState<Draft>(initial);
   const [rate, setRate] = useState(paiseToInput(initial.unitPricePaise));
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const service = isServiceProduct(draft);
   const save = async () => {
     const next: Record<string, string> = {};
     if (!draft.name.trim()) next.name = 'Name is required.';
@@ -93,10 +102,11 @@ function ProductDialog({ initial, onClose }: { initial: Draft; onClose: () => vo
     onClose();
   };
   return (
-    <Modal title={initial.id ? 'Edit product' : 'New product'} subtitle="Saved to your product list on all devices" onClose={onClose} footer={<><SecondaryButton onClick={onClose}>Cancel</SecondaryButton><PrimaryButton icon="check" onClick={() => void save()}>Save product</PrimaryButton></>}>
+    <Modal title={`${initial.id ? 'Edit' : 'New'} ${service ? 'service' : 'product'}`} subtitle="Saved to your product list on all devices" onClose={onClose} footer={<><SecondaryButton onClick={onClose}>Cancel</SecondaryButton><PrimaryButton icon="check" onClick={() => void save()}>Save {service ? 'service' : 'product'}</PrimaryButton></>}>
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormInput id="f-product-name" label="Product name" required className="sm:col-span-2" value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} error={errors.name} />
-        <FormInput id="f-product-hsn" label="HSN / SAC" required inputMode="numeric" value={draft.hsn} onChange={(event) => setDraft({ ...draft, hsn: event.target.value.replace(/\D/g, '').slice(0, 8) })} error={errors.hsn} />
+        <Segmented label="Product or service" className="sm:col-span-2" value={service ? 'service' : 'goods'} onChange={(kind) => setDraft({ ...draft, kind, ...(kind === 'service' && draft.unit === 'NOS' ? { unit: 'OTH' } : kind === 'goods' && draft.unit === 'OTH' ? { unit: 'NOS' } : {}) })} options={[{ value: 'goods', label: 'Product' }, { value: 'service', label: 'Service' }]} />
+        <FormInput id="f-product-name" label={service ? 'Service name' : 'Product name'} required className="sm:col-span-2" value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} error={errors.name} />
+        <FormInput id="f-product-hsn" label={service ? 'SAC code' : 'HSN code'} required inputMode="numeric" value={draft.hsn} onChange={(event) => setDraft({ ...draft, hsn: event.target.value.replace(/\D/g, '').slice(0, 8) })} error={errors.hsn} />
         <FormSelect id="f-product-unit" label="Unit" value={toUqc(draft.unit)} options={UNIT_OPTIONS} onChange={(event) => setDraft({ ...draft, unit: event.target.value })} />
         <FormSelect id="f-product-gst" label="GST rate" value={String(draft.taxRate)} options={[...new Set([...GST_RATES, draft.taxRate])].map((value) => ({ value: String(value), label: `${value}%` }))} onChange={(event) => setDraft({ ...draft, taxRate: Number(event.target.value) })} />
         <FormInput id="f-product-rate" label="Rate (₹, before GST)" inputMode="decimal" value={rate} placeholder="0.00" onChange={(event) => setRate(event.target.value.replace(/[^0-9.,]/g, '').slice(0, 12))} hint="Optional. Filled in on invoice lines; you can change it there." />

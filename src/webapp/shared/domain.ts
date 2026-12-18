@@ -243,8 +243,10 @@ export function defaultBank(business: Business | null | undefined) {
 
 /** Summary of a GSTIN verification, kept with the saved business / buyer. */
 export type GstinVerification = { legalName: string; tradeName: string; status: string; verifiedAt: string; city?: string };
-export type Party = { id: string; name: string; gstin: string; address: string; state: string; pincode: string; phone: string; updatedAt: string; verified?: GstinVerification };
-export type Product = { id: string; name: string; hsn: string; unit: string; taxRate: number; unitPricePaise: number; updatedAt: string };
+/** `role`: what the party was added as; its sales and purchases also count (see partyRoles). */
+export type Party = { id: string; name: string; gstin: string; address: string; state: string; pincode: string; phone: string; updatedAt: string; verified?: GstinVerification; role?: 'customer' | 'supplier' };
+/** `kind`: goods or a service, when the user chose it (see isServiceProduct). */
+export type Product = { id: string; name: string; hsn: string; unit: string; taxRate: number; unitPricePaise: number; updatedAt: string; kind?: 'goods' | 'service' };
 
 /** Owner's (legal) name from GST verification, when it differs from the business name shown. */
 export function partyOwnerName(party: Pick<Party, 'name' | 'verified'>) {
@@ -254,6 +256,47 @@ export function partyOwnerName(party: Pick<Party, 'name' | 'verified'>) {
 /** "24AAACR5055K1ZD · Gujarat" for the party lists. */
 export function partyGstinLine(party: Pick<Party, 'gstin' | 'state'>) {
   return `${party.gstin || 'Unregistered'} · ${party.state || 'State not set'}`;
+}
+
+/**
+ * Credit / debit note: the invoice (on a purchase, the bill) it is issued against, as printed under the
+ * note's own number: "Against Invoice No. INV-12 dated 01 Dec 2026". Empty for other documents.
+ */
+export function noteAgainstText(invoice: Pick<Invoice, 'documentType' | 'kind' | 'refInvoiceNumber' | 'refInvoiceDate'>) {
+  const number = invoice.refInvoiceNumber?.trim();
+  if (!/note/i.test(invoice.documentType || '') || !number) return '';
+  const date = invoice.refInvoiceDate ? ` dated ${formatDate(invoice.refInvoiceDate)}` : '';
+  return `Against ${isPurchase(invoice) ? 'Bill' : 'Invoice'} No. ${number}${date}`;
+}
+
+/** A service (SAC codes all start with 99) or goods (HSN); what the user chose wins. */
+export function isServiceProduct(product: Pick<Product, 'hsn' | 'kind'>) {
+  return product.kind ? product.kind === 'service' : /^99/.test(product.hsn.trim());
+}
+
+/** Matches a party to its invoices: by GSTIN, or by name when it has none. */
+function partyMatchKey(name: string, gstin: string) {
+  const id = gstin.trim().toUpperCase();
+  return id && id !== 'URP' ? id : `name:${name.trim().toLowerCase()}`;
+}
+
+/**
+ * Customer or supplier: the buyer on your sales is a customer, the seller on your purchases a supplier,
+ * and a party on both is both. One on neither is what it was added as, else a customer.
+ */
+export function partyRoles(invoices: Invoice[]) {
+  const customers = new Set<string>();
+  const suppliers = new Set<string>();
+  for (const invoice of invoices) {
+    if (invoice.unsaved) continue;
+    if (isPurchase(invoice)) suppliers.add(partyMatchKey(invoice.sellerName, invoice.sellerGstin));
+    else customers.add(partyMatchKey(invoice.buyerName, invoice.buyerGstin));
+  }
+  return (party: Pick<Party, 'name' | 'gstin' | 'role'>) => {
+    const key = partyMatchKey(party.name, party.gstin);
+    const supplier = party.role === 'supplier' || suppliers.has(key);
+    return { customer: party.role === 'customer' || customers.has(key) || !supplier, supplier };
+  };
 }
 export type Transporter = { id: string; name: string; transporterId: string; vehicleNumber: string; phone?: string; updatedAt: string };
 

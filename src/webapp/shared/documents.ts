@@ -12,6 +12,7 @@ import {
   invoiceTotals,
   isPurchase,
   lineTax,
+  noteAgainstText,
   signatureHtml,
   type Signature,
   templates,
@@ -52,6 +53,13 @@ const baseCss = (accent: string, compact: boolean) => `
 function numberLabel(invoice: Invoice) {
   const type = (invoice.documentType || '').toLowerCase();
   return type.includes('challan') ? 'Challan No.' : type.includes('note') ? 'Note No.' : isPurchase(invoice) ? 'Bill No.' : 'Invoice No.';
+}
+
+/** Credit / debit note: the invoice (purchase: the bill) it is issued against, under the note's own number. */
+function noteAgainst(invoice: Invoice) {
+  const text = noteAgainstText(invoice);
+  // Its own line under the header, so a long reference never squeezes the seller's name.
+  return text ? `<div style="margin:-6px 0 12px;padding:6px 10px;border-radius:6px;background:#f1f2ec;font-size:11px;font-weight:600">${esc(text)}</div>` : '';
 }
 
 /** `signature`: the business's saved signature, printed above "Authorised signatory". */
@@ -119,6 +127,7 @@ export function invoiceHtml(invoice: Invoice, signature?: Signature) {
     <div style="text-align:right;flex-shrink:0"><div class="copy-label">${label}</div><span class="badge">${esc(invoice.documentType.toUpperCase())}</span>
     <div style="margin-top:8px;font-size:14px"><span class="muted" style="font-size:10px">${numberLabel(invoice)} </span><strong>${esc(invoice.invoiceNumber || 'Draft')}</strong></div>
     <div class="muted">${formatDate(invoice.invoiceDate)}</div></div></div>
+  ${noteAgainst(invoice)}
   ${template.id === 'dispatch' ? transport : ''}
   <div class="row" style="margin-top:${template.id === 'dispatch' ? 12 : 0}px">
     ${party(service ? 'Client' : 'Bill to', invoice.buyerName, invoice.buyerGstin, invoice.buyerAddress, invoice.buyerState, invoice.buyerPincode)}

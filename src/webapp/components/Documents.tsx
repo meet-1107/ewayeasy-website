@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useMemo, type ReactNode } from 'react';
 import { LogoMark } from '@/components/Logo';
-import { amountInWords, ewbStatusMeta, formatDate, formatInr, formatRoundOff, hasDispatch, hasShipTo, invoiceAccent, invoiceCharges, invoiceTotals, lineTax, liveEwbStatus, type EwbRecord, type Invoice } from '../shared/domain';
+import { amountInWords, ewbStatusMeta, formatDate, formatInr, formatRoundOff, hasDispatch, hasShipTo, invoiceAccent, invoiceCharges, invoiceTotals, lineTax, liveEwbStatus, noteAgainstText, type EwbRecord, type Invoice } from '../shared/domain';
 import { code128Digits } from '../shared/code128';
 import { ewbSheet, qrPath } from '../shared/ewb-sheet';
 import { Icon, Pill, type IconName } from '../ui';
@@ -213,6 +213,8 @@ export function InvoicePreview({ invoice }: { invoice: Invoice }) {
           <p className="text-xs text-ink-soft">{formatDate(invoice.invoiceDate)}</p>
         </div>
       </header>
+      {/* Credit / debit note: the invoice it is against, on its own line (as on the PDF). */}
+      {noteAgainstText(invoice) ? <p className="mt-2 rounded-md bg-ew-bg px-3 py-1.5 text-xs font-semibold text-ink">{noteAgainstText(invoice)}</p> : null}
       <section className="mt-3 grid gap-2 sm:grid-cols-2">
         {party('Bill to', invoice.buyerName, invoice.buyerGstin, invoice.buyerAddress, invoice.buyerState, invoice.buyerPincode)}
         {party('Ship to', (shipTo && invoice.shipToName?.trim()) || invoice.buyerName, (shipTo && invoice.shipToGstin?.trim()) || invoice.buyerGstin, shipTo ? invoice.shipTo || invoice.buyerAddress : invoice.buyerAddress, shipTo ? invoice.shipToState : invoice.buyerState, shipTo ? invoice.shipToPincode : invoice.buyerPincode)}
