@@ -43,7 +43,7 @@ updateHistory:
 
 An invoice is the document your output tax and your buyer's input tax credit rest on. If a field is missing or wrong, the buyer may not get credit, your GSTR-1 will not match, and the e-way bill built from the invoice will carry the same error. This guide sets out the rules: what must be on the invoice, when to issue it, how to number it, how many copies, and which document to use when you do not charge GST.
 
-It is a plain-language summary of the CGST Act and Rules, not the legal text. Rules change by notification, so read the current version on [CBIC GST](https://cbic-gst.gov.in/) before relying on any point. For the tax arithmetic itself, see [how to calculate GST on a sales invoice](/blog/how-to-calculate-gst-on-sales-invoice); for which tax applies, see [CGST, SGST and IGST explained](/blog/cgst-sgst-igst-explained).
+It is a plain-language summary of the CGST Act and Rules, not the legal text. Rules change by notification, so read the current version on [CBIC GST](https://cbic-gst.gov.in/) before relying on any point. For the tax arithmetic itself, see [how to calculate GST on a sales invoice](/blog/how-to-calculate-gst-on-sales-invoice); for which tax applies, see [CGST, SGST and IGST explained](/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide).
 
 ## The legal basis in one table
 

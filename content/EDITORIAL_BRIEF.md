@@ -111,7 +111,7 @@ Blog posts: /blog/<slug>
 title: "What Is an E-Way Bill? A Complete Guide for Indian Businesses"
 slug: "what-is-an-eway-bill"
 excerpt: "One or two sentences, max ~160 chars."
-category: "eway-bill"          # one of: eway-bill | gst-compliance | invoicing | business-guides | product-updates
+category: "eway-bill"          # one of: eway-bill | gst-compliance | invoicing | product-updates
 tags: ["e-way bill", "basics"]
 publishedAt: "2026-11-14"      # the real date the article is added to the site; never backdate
 updatedAt: "2026-11-14"        # >= publishedAt; change only for a real content edit

@@ -257,7 +257,7 @@ export default function InvoiceFormatExcelPage() {
               compares your state code with the place of supply to choose CGST and SGST or IGST, then rounds the total to
               the nearest rupee. For the reasoning, see{' '}
               <Link href="/blog/how-to-calculate-gst-on-sales-invoice" className={linkClass}>how to calculate GST on an invoice</Link>{' '}
-              and <Link href="/blog/cgst-sgst-igst-explained" className={linkClass}>CGST vs SGST vs IGST</Link>.
+              and <Link href="/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide" className={linkClass}>CGST vs SGST vs IGST</Link>.
             </p>
           </SectionIntro>
           <div className="mt-8 max-w-4xl">
@@ -324,7 +324,7 @@ export default function InvoiceFormatExcelPage() {
             <li>
               <strong className="text-ink">If you need e-way bills for many invoices at once, then</strong> this invoice
               sheet is not the upload format. The portal has its own bulk tools; see{' '}
-              <Link href="/blog/prepare-invoice-data-for-bulk-processing" className={linkClass}>preparing invoice data for
+              <Link href="/bulk-eway-bill-generation#spreadsheet-traps-that-change-your-data-silently" className={linkClass}>preparing invoice data for
               bulk processing</Link>.
             </li>
             <li>

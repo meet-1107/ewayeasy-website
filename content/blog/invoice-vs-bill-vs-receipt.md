@@ -30,7 +30,7 @@ faq:
     a: "A cash memo is a common retail bill format. For a registered seller making a taxable supply, it must still carry the particulars of a tax invoice. Without them, it is just an informal bill."
   - q: "Is a proforma invoice a bill?"
     a: "No. A proforma invoice is an offer or a request for advance payment, issued before the supply. It creates no GST entry for either side; the tax invoice comes at supply."
-related: ["invoice-with-gst-vs-without-gst", "delivery-challan-vs-tax-invoice", "gstin-verification-what-to-check"]
+related: ["invoice-with-gst-vs-without-gst", "delivery-challan-vs-tax-invoice"]
 ---
 > **Quick answer:** In daily business, "bill" and "invoice" mean the same thing: the seller's document listing what was sold and the amount due. A receipt is different, because it confirms money has been paid. Under GST, only a valid tax invoice lets a registered buyer claim input tax credit; receipts and vouchers record money, not the supply.
 

@@ -26,7 +26,7 @@ faq:
     a: "You get the same IRN back and are not charged again. The portal allows one IRN per document number, per GSTIN and document type."
   - q: "Can I make an e-invoice for a credit note or debit note?"
     a: "Yes. B2B tax invoices, credit notes and debit notes to GST-registered buyers can all get an IRN in the app. The buyer's GSTIN is required."
-related: ["einvoice-vs-eway-bill", "how-eway-easy-simplifies-eway-bill-workflow"]
+related: ["einvoice-vs-eway-bill", "how-to-make-gst-invoice-on-mobile"]
 ---
 > **Quick answer:** In the E-Way Easy Android app, turn e-invoice on for your GSTIN, open a saved B2B tax invoice, credit note or debit note, and tap **Generate e-invoice**. The IRN, Ack No., Ack date and signed QR come back from the official IRP and print on the invoice PDF. It costs 5 credits, or 10 with the e-way bill in the same step.
 

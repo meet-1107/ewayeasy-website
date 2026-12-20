@@ -152,7 +152,7 @@ export const INDUSTRIES: Industry[] = [
         text: 'How to group several e-way bills for one delivery vehicle.',
       },
       {
-        href: '/blog/eway-bills-for-wholesalers-and-distributors',
+        href: '/solutions/wholesalers-distributors',
         label: 'E-way bills for wholesalers and distributors',
         text: 'Practical rules for multi-buyer, multi-drop dispatch.',
       },
@@ -331,8 +331,8 @@ export const INDUSTRIES: Industry[] = [
         text: 'When goods move on a challan and when they need an invoice.',
       },
       {
-        href: '/blog/eway-bill-interstate-movement-requirements',
-        label: 'Inter-state movement requirements',
+        href: '/blog/eway-bill-intrastate-movement-considerations',
+        label: 'Inter-state vs intra-state e-way bills',
         text: 'What changes when goods cross a state border.',
       },
       {
@@ -496,7 +496,7 @@ export const INDUSTRIES: Industry[] = [
         text: 'E-way bills for returns, samples and other non-sale movements.',
       },
       {
-        href: '/blog/eway-bills-for-wholesalers-and-distributors',
+        href: '/solutions/wholesalers-distributors',
         label: 'E-way bills for distributors',
         text: 'Practical rules for distributors and stockists.',
       },
@@ -1019,8 +1019,8 @@ export const INDUSTRIES: Industry[] = [
         why: 'Check whether a bulk or B2B order crosses the e-way bill limit.',
       },
       {
-        slug: 'gst-inclusive-exclusive-calculator',
-        why: 'Split GST out of inclusive online selling prices to get the taxable value.',
+        slug: 'gst-calculator',
+        why: 'Remove GST from inclusive online selling prices to get the taxable value.',
       },
       {
         slug: 'bulk-eway-bill-data-checker',

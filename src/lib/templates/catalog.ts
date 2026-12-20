@@ -12,7 +12,6 @@ export type GuideLink = { title: string; href: string };
 /** Tool slugs that exist in src/lib/tools.ts. invoice-generator and sales-invoice-generator are retired. */
 export type RelatedToolSlug =
   | 'gst-calculator'
-  | 'gst-inclusive-exclusive-calculator'
   | 'quantity-and-tax-calculator'
   | 'multi-item-gst-calculator'
   | 'eway-bill-eligibility-checker'
@@ -191,7 +190,7 @@ export const CATEGORY_CONTENT: Record<DocumentKind, CategoryContent> = {
       { title: 'How to calculate GST on a sales invoice', href: '/blog/how-to-calculate-gst-on-sales-invoice' },
       { title: 'GST invoice rules (Rule 46)', href: '/gst-invoice-rules' },
       { title: 'Free invoice generator (with or without GST)', href: '/invoice-generator' },
-      { title: 'CGST vs SGST vs IGST explained', href: '/blog/cgst-sgst-igst-explained' },
+      { title: 'CGST + SGST or IGST: how to decide', href: '/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide' },
       { title: 'Documents required for an e-way bill', href: '/documents-required-for-eway-bill' },
     ],
   },
@@ -317,8 +316,8 @@ export const CATEGORY_CONTENT: Record<DocumentKind, CategoryContent> = {
     ],
     relatedTools: ['gst-calculator', 'multi-item-gst-calculator', 'gstin-validator', 'hsn-code-lookup', 'quotation-generator', 'invoice-number-generator', 'amount-in-words-converter'],
     relatedGuides: [
-      { title: 'How manufacturers can simplify invoice workflows', href: '/blog/how-manufacturers-can-simplify-invoice-workflows' },
-      { title: 'GSTIN verification: what to check', href: '/blog/gstin-verification-what-to-check' },
+      { title: 'E-way bills and clean invoicing for manufacturers', href: '/solutions/manufacturers' },
+      { title: 'GSTIN validator and verification checklist', href: '/tools/gstin-validator' },
       { title: 'HSN codes: a practical guide', href: '/blog/hsn-codes-practical-guide' },
       { title: 'Documents required for an e-way bill', href: '/documents-required-for-eway-bill' },
     ],
@@ -409,7 +408,7 @@ export const CATEGORY_CONTENT: Record<DocumentKind, CategoryContent> = {
     relatedTools: ['hsn-code-lookup', 'gstin-validator', 'gst-calculator', 'amount-in-words-converter', 'invoice-number-generator'],
     relatedGuides: [
       { title: 'HSN codes: a practical guide', href: '/blog/hsn-codes-practical-guide' },
-      { title: 'CGST vs SGST vs IGST explained', href: '/blog/cgst-sgst-igst-explained' },
+      { title: 'CGST + SGST or IGST: how to decide', href: '/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide' },
       { title: 'E-way bill rules in India (Rule 138)', href: '/eway-bill-rules' },
       { title: 'Documents required for an e-way bill', href: '/documents-required-for-eway-bill' },
     ],
@@ -481,7 +480,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
           'It depends on where the supply takes place compared with where you are registered. When the supplier’s location and the place of supply are in the same state, the tax is split equally between CGST and SGST (or UTGST in a union territory without a legislature). When they are in different states, the full rate is charged as IGST.',
           'The place of supply for goods is usually where the movement of goods ends for delivery to the buyer, but there are special cases, such as bill-to-ship-to deals. When in doubt, check with your tax adviser before issuing the invoice.',
         ],
-        links: [{ title: 'CGST vs SGST vs IGST explained', href: '/blog/cgst-sgst-igst-explained' }],
+        links: [{ title: 'CGST + SGST or IGST: how to decide', href: '/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide' }],
       },
       {
         heading: 'E-invoicing and e-way bills',
@@ -521,7 +520,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
     ],
     relatedTools: ['gst-calculator', 'multi-item-gst-calculator', 'gstin-validator', 'hsn-code-lookup', 'gst-state-code-list', 'einvoice-applicability-checker', 'invoice-number-generator'],
     relatedGuides: [
-      { title: 'CGST vs SGST vs IGST explained', href: '/blog/cgst-sgst-igst-explained' },
+      { title: 'CGST + SGST or IGST: how to decide', href: '/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide' },
       { title: 'How to calculate GST on a sales invoice', href: '/blog/how-to-calculate-gst-on-sales-invoice' },
       { title: 'GST invoice rules (Rule 46)', href: '/gst-invoice-rules' },
       { title: 'Free invoice generator (with or without GST)', href: '/invoice-generator' },
@@ -644,10 +643,10 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
         a: 'Yes. Put each on its own line below the items so the customer sees exactly how you reached the total. A discount shown openly is easier to explain than a quietly reduced rate.',
       },
     ],
-    relatedTools: ['amount-in-words-converter', 'invoice-number-generator', 'gst-inclusive-exclusive-calculator', 'quotation-generator'],
+    relatedTools: ['amount-in-words-converter', 'invoice-number-generator', 'gst-calculator', 'quotation-generator'],
     relatedGuides: [
       { title: 'Delivery challan vs tax invoice', href: '/blog/delivery-challan-vs-tax-invoice' },
-      { title: 'How to avoid errors in invoice and transport details', href: '/blog/avoid-errors-in-invoice-and-transport-details' },
+      { title: 'Pre-dispatch checklist to avoid e-way bill errors', href: '/eway-bill-common-errors#prevention-checklist' },
     ],
   },
 
@@ -774,10 +773,10 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
         a: 'Bill the full amount as usual. The client deducts income-tax TDS where it applies, pays you the balance and issues a TDS certificate, which you use when you file your income tax return.',
       },
     ],
-    relatedTools: ['gst-calculator', 'gst-inclusive-exclusive-calculator', 'gstin-validator', 'gst-state-code-list', 'invoice-number-generator', 'amount-in-words-converter'],
+    relatedTools: ['gst-calculator', 'gstin-validator', 'gst-state-code-list', 'invoice-number-generator', 'amount-in-words-converter'],
     relatedGuides: [
-      { title: 'CGST vs SGST vs IGST explained', href: '/blog/cgst-sgst-igst-explained' },
-      { title: 'GSTIN verification: what to check', href: '/blog/gstin-verification-what-to-check' },
+      { title: 'CGST + SGST or IGST: how to decide', href: '/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide' },
+      { title: 'GSTIN validator and verification checklist', href: '/tools/gstin-validator' },
     ],
   },
 
@@ -849,7 +848,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
         ],
         links: [
           { title: 'Documents required for an e-way bill', href: '/documents-required-for-eway-bill' },
-          { title: 'E-way bills for wholesalers and distributors', href: '/blog/eway-bills-for-wholesalers-and-distributors' },
+          { title: 'E-way bills for wholesalers and distributors', href: '/solutions/wholesalers-distributors' },
           { title: 'E-way bill Part A and Part B explained', href: '/blog/eway-bill-part-a-and-part-b-explained' },
         ],
       },
@@ -906,7 +905,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
     ],
     relatedTools: ['eway-bill-eligibility-checker', 'invoice-vs-eway-bill-checker', 'distance-calculator', 'quantity-and-tax-calculator', 'multi-item-gst-calculator', 'hsn-code-lookup'],
     relatedGuides: [
-      { title: 'E-way bills for wholesalers and distributors', href: '/blog/eway-bills-for-wholesalers-and-distributors' },
+      { title: 'E-way bills for wholesalers and distributors', href: '/solutions/wholesalers-distributors' },
       { title: 'E-way bill vs sales invoice', href: '/eway-bill-vs-sales-invoice' },
       { title: 'How to generate an e-way bill', href: '/eway-bill-generation' },
       { title: 'E-way bill validity', href: '/eway-bill-validity' },
@@ -965,7 +964,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
           'A purchase order is not a tax document, so the GST on it is your expectation, not a charge. Showing it still pays off: the approver sees the full outgo, the supplier sees the HSN and rate you expect, and your accounts team can check the supplier’s tax invoice against it.',
           'The supplier’s tax invoice decides the GST actually charged, and it is the document you claim credit on. If its rate or HSN differs from your PO, raise it with the supplier before payment.',
         ],
-        links: [{ title: 'GSTIN verification: what to check', href: '/blog/gstin-verification-what-to-check' }],
+        links: [{ title: 'GSTIN validator and verification checklist', href: '/tools/gstin-validator' }],
       },
       {
         heading: 'Field by field: what accounts checks against the supplier’s invoice',
@@ -987,7 +986,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
           'The tax split on your PO should mirror what the supplier will charge. For a typical purchase of goods delivered to you, a supplier in your own state charges CGST and SGST, and a supplier in another state charges IGST. The split depends on the supplier’s location and the place of supply.',
           'Bill-to-ship-to deals and deliveries to a third party can change the answer. Check unusual cases with your adviser before you issue the PO.',
         ],
-        links: [{ title: 'CGST vs SGST vs IGST explained', href: '/blog/cgst-sgst-igst-explained' }],
+        links: [{ title: 'CGST + SGST or IGST: how to decide', href: '/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide' }],
       },
       {
         heading: 'PO vs invoice, and a light approval routine',
@@ -1046,8 +1045,8 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
     ],
     relatedTools: ['gstin-validator', 'gst-calculator', 'multi-item-gst-calculator', 'hsn-code-lookup', 'gst-state-code-list', 'amount-in-words-converter'],
     relatedGuides: [
-      { title: 'GSTIN verification: what to check', href: '/blog/gstin-verification-what-to-check' },
-      { title: 'CGST vs SGST vs IGST explained', href: '/blog/cgst-sgst-igst-explained' },
+      { title: 'GSTIN validator and verification checklist', href: '/tools/gstin-validator' },
+      { title: 'CGST + SGST or IGST: how to decide', href: '/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide' },
       { title: 'HSN codes: a practical guide', href: '/blog/hsn-codes-practical-guide' },
     ],
   },
@@ -1190,8 +1189,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
     ],
     relatedTools: ['quantity-and-tax-calculator', 'multi-item-gst-calculator', 'hsn-code-lookup', 'gstin-validator', 'delivery-challan-generator', 'eway-bill-eligibility-checker'],
     relatedGuides: [
-      { title: 'Digital tools for Indian manufacturers', href: '/blog/digital-tools-for-indian-manufacturers' },
-      { title: 'How manufacturers can simplify invoice workflows', href: '/blog/how-manufacturers-can-simplify-invoice-workflows' },
+      { title: 'E-way bills and clean invoicing for manufacturers', href: '/solutions/manufacturers' },
       { title: 'E-way bill rules for job work', href: '/blog/eway-bill-rules-for-job-work' },
     ],
   },
@@ -1324,7 +1322,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
     relatedTools: ['hsn-code-lookup', 'gst-calculator', 'gstin-validator', 'amount-in-words-converter'],
     relatedGuides: [
       { title: 'HSN codes: a practical guide', href: '/blog/hsn-codes-practical-guide' },
-      { title: 'CGST vs SGST vs IGST explained', href: '/blog/cgst-sgst-igst-explained' },
+      { title: 'CGST + SGST or IGST: how to decide', href: '/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide' },
     ],
   },
 

@@ -30,7 +30,7 @@ faq:
     a: "Not under the general rule. The requirement applies where consignment value exceeds ₹50,000, so exactly ₹50,000 does not cross it. A state limit or a value-independent case can still apply."
   - q: "Is an e-way bill required for less than 50 km?"
     a: "Yes, if the value test says so. Distance does not change the ₹50,000 rule. What the 50 km rule changes is Part B: within the same state, a leg of up to 50 km between your place and the transporter's (or the transporter's and the buyer's) can move without vehicle details, but Part A is still needed."
-related: ["what-is-an-eway-bill", "eway-bill-intrastate-movement-considerations", "eway-bill-rules-for-job-work"]
+related: ["who-is-responsible-for-generating-eway-bill", "eway-bill-intrastate-movement-considerations", "eway-bill-rules-for-job-work"]
 ---
 > **Quick answer:** An e-way bill is generally required when consignment value exceeds ₹50,000. That value includes GST and cess but excludes exempt supplies on the same invoice. Some states have notified different intra-state limits, and some movements need one at any value, such as inter-state goods sent to a job worker.
 >
@@ -101,7 +101,7 @@ Consignment value = ₹56,840 − ₹12,000 (exempt) = **₹44,840**. That does 
 
 Taxable value ₹42,372.88 + 18% GST ₹7,627.12 = ₹50,000.00. This does not exceed ₹50,000, so no e-way bill is required under the general rule. If your loads hover at this line, generating voluntarily avoids arguments at a checkpoint.
 
-(Rates in these examples are illustrative; confirm the correct GST rate for your goods.) If you price tax-inclusive, the [GST inclusive/exclusive calculator](/tools/gst-inclusive-exclusive-calculator) splits the total for you.
+(Rates in these examples are illustrative; confirm the correct GST rate for your goods.) If you price tax-inclusive, the [GST calculator](/tools/gst-calculator) splits the total for you (choose "already includes GST").
 
 ## Is an e-way bill needed below ₹50,000?
 

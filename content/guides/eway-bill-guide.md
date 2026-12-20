@@ -3,7 +3,7 @@ title: "E-Way Bill Guide: Everything Indian Businesses Need to Know"
 slug: "eway-bill-guide"
 description: "A practical overview of the e-way bill system in India: what it is, when it is required, who generates it, how Part A and Part B work, validity, and links to every detailed guide."
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-20"
 verifiedAt: "2026-10-16"
 seoTitle: "E-Way Bill Guide for Indian Businesses (2026)"
 metaDescription: "What an e-way bill is, when it's required, who generates it, Part A vs Part B, validity, cancellation and documents. A practical hub for Indian businesses."
@@ -26,12 +26,16 @@ faq:
     a: "No. The invoice records the sale; the e-way bill records the movement of goods and is built from the invoice data. The driver carries both, and the two must match."
   - q: "Do I need an e-way bill if I deliver in my own vehicle?"
     a: "Yes, if the movement otherwise needs one. The rule depends on the goods, value and movement, not on who owns the vehicle. Enter your own vehicle number in Part B."
+  - q: "Can I edit an e-way bill after generating it?"
+    a: "No. Part A cannot be edited. If it is wrong, cancel within 24 hours and generate a fresh one. Part B (vehicle or transport document) can be updated any number of times while the bill is valid."
   - q: "Can I generate an e-way bill from my phone?"
     a: "Yes. The official system supports the web portal, SMS and an official mobile app, and authorised integrations exist too. Third-party apps can help you prepare the data, but the e-way bill itself is generated only on the official system."
   - q: "Is the e-way bill number changing in 2027?"
     a: "As reported in a GSTN advisory of 4 November 2026, e-way bill numbers move from 12 to 14 digits from 1 January 2027, and consolidated e-way bill numbers from 10 to 11 digits. The rules themselves do not change; confirm on the official portal."
 related: ["eway-bill-generation", "eway-bill-rules", "documents-required-for-eway-bill", "eway-bill-faq"]
 updateHistory:
+  - date: "2026-12-20"
+    note: "Merged in our separate 'What is an e-way bill?' article: a worked value example, the kinds of movement that count, and recent changes (180-day document limit, 360-day extension cap, two-factor login, E-Way Bill 2.0 portal)."
   - date: "2026-11-16"
     note: "Rewritten as the overview hub: direct answers per section, a lifecycle table, the 14-digit number change from January 2027, and Part A / Part B fields aligned with the official form."
   - date: "2026-11-14"
@@ -47,7 +51,7 @@ Each section links to a detailed guide. For short answers to specific questions,
 
 > **Note:** E-Way Easy is an independent app and website. It is not a government portal and is not affiliated with GSTN or NIC. Always confirm the current law on the official e-way bill portal.
 
-## What an e-way bill is
+## What is an e-way bill?
 
 An e-way bill (EWB) is an electronic document, generated in Form GST EWB-01 on the official system run by NIC, that must exist before most goods move. It records the supplier, recipient, goods, value and vehicle. The legal basis is Section 68 of the CGST Act and Rule 138 of the CGST Rules, 2017, read with Rules 138A to 138E.
 
@@ -66,11 +70,13 @@ The driver must carry the invoice, bill of supply or delivery challan, plus the 
 
 An e-way bill is generally required when goods move and the consignment value exceeds ₹50,000. Consignment value is the taxable value plus GST, excluding exempt supplies on the same invoice. Some movements need one at any value, and goods listed in the Annexure to Rule 138(14) need none.
 
-- **Above ₹50,000 consignment value:** e-way bill required.
+- **Above ₹50,000 consignment value:** e-way bill required, whether the movement is a supply (sale, transfer, barter), for reasons other than supply (job work, returns), or an inward supply from an unregistered person.
 - **Irrespective of value:** inter-state movement of goods by a principal to a job worker, and inter-state transport of specified handicraft goods by a person exempt from registration.
 - **Not required:** goods and situations in the Annexure to Rule 138(14), such as non-motorised conveyance, certain exempt goods, and goods moving from a port, airport, air cargo complex or land customs station to an ICD or CFS for customs clearance.
 
-Some states have notified a higher threshold for movement within the state. Check your state's notification before relying on any number other than ₹50,000.
+**Example (illustrative):** a Rajkot pipe manufacturer invoices PVC pipes to an Ahmedabad dealer at a taxable value of ₹44,000. With 18% GST (₹7,920), the consignment value is ₹51,920, so an e-way bill is needed. At a taxable value of ₹40,000 the total would be ₹47,200, under ₹50,000. The full value test, with more cases, is in [is the ₹50,000 limit with or without GST?](/blog/eway-bill-limit-50000-threshold-exceptions)
+
+Some states have notified a higher threshold for movement within the state. Check your state's notification before relying on any number other than ₹50,000. In the example above both places are in Gujarat, so the Gujarat notification decides.
 
 The movement does not have to be a sale. Stock transfers, job work, supply on approval, sales returns and goods sent for exhibition can also need one, usually against a delivery challan.
 
@@ -129,6 +135,16 @@ Set a reminder for the extension window. Once 8 hours after expiry have passed, 
 Moving goods without a valid e-way bill can lead to detention or seizure of the goods and the vehicle, and a penalty under Section 129 of the CGST Act. The general penalty provisions of Section 122 can also apply. The amounts can be substantial next to the few minutes it takes to generate a correct bill.
 
 "Valid" means the bill matches the movement. If the goods shift to another truck and Part B still shows the old vehicle, the bill no longer matches what is on the road, so update Part B before the switch.
+
+## Recent changes worth knowing
+
+Four portal changes from 2025 still trip people up, and a fifth arrives on 1 January 2027. Each is as reported in GSTN advisories; confirm the current position on the official portal before you rely on it.
+
+- **180-day document limit:** from 1 January 2025, an e-way bill cannot be generated for an invoice or challan dated more than 180 days before the generation date.
+- **360-day extension cap:** from 1 January 2025, extensions stop once the bill reaches 360 days from its original generation.
+- **Two-factor login:** multi-factor authentication was phased in on the portal, starting with larger taxpayers, and extended to all taxpayers from 1 April 2025. Keep the registered mobile number at hand when you log in.
+- **E-Way Bill 2.0 portal:** [ewaybill2.gst.gov.in](https://ewaybill2.gst.gov.in/) runs alongside the main portal with synchronised data, so you can keep working if one portal is down.
+- **14-digit numbers from 1 January 2027:** new e-way bill numbers move from 12 to 14 digits ([what changes](/blog/eway-bill-number-14-digits-2027)).
 
 ## Every guide in the Learning Centre
 

@@ -26,7 +26,7 @@ faq:
     a: "No. An e-way bill is needed only when goods move and the movement requires one. Services, and goods below the e-way bill threshold, need only the IRN where e-invoicing applies."
   - q: "Which should I cancel first, the e-way bill or the IRN?"
     a: "The e-way bill. The portal does not cancel an IRN while an e-way bill made with it is active. Each can be cancelled only within 24 hours of its own generation."
-related: ["what-is-an-eway-bill", "einvoice-in-eway-easy-app", "eway-bill-part-a-and-part-b-explained"]
+related: ["who-is-responsible-for-generating-eway-bill", "einvoice-in-eway-easy-app", "eway-bill-part-a-and-part-b-explained"]
 ---
 > **Quick answer:** An e-invoice registers a B2B sale on the Invoice Registration Portal (IRP) and gives it an IRN and a signed QR code. An e-way bill records goods moving on the road. A business covered by e-invoicing that ships goods above the e-way bill threshold needs both, and the e-way bill can be generated from the IRN.
 

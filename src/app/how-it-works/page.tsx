@@ -227,6 +227,32 @@ export default function HowItWorks() {
           </p>
         </section>
 
+        <section className="mt-24 grid gap-8 md:grid-cols-2" aria-labelledby="after">
+          <div>
+            <h2 id="after" className="h2">After generation: update, consolidate, cancel or extend</h2>
+            <p className="mt-3 text-ink-soft">
+              The flow does not end at the e-way bill number. From the same list you can update Part B when the vehicle or
+              transporter changes, make one consolidated e-way bill for several consignments in one vehicle, cancel a wrong
+              bill within 24 hours, and extend validity when goods are delayed. Saved transporters and vehicles make Part B
+              updates quicker. Each action goes to the official e-way bill system, so the portal&rsquo;s own time limits still
+              apply, and each costs 5 credits only if it succeeds.
+            </p>
+            <p className="mt-3 text-sm text-ink-soft">
+              See <Link className="text-brand-700 underline" href="/eway-bill-management-app">managing e-way bills in the app</Link>{' '}
+              and the <Link className="text-brand-700 underline" href="/consolidated-eway-bill">consolidated e-way bill guide</Link>.
+            </p>
+          </div>
+          <div>
+            <h2 id="mistakes" className="h2">Mistakes new users make in the first week</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-6 text-ink-soft">
+              <li>Using the buyer&rsquo;s billing PIN when the goods go to another site. Set Ship To, or the distance and validity will be wrong.</li>
+              <li>Making the first invoice before setting the invoice number series.</li>
+              <li>Saving products without checking the HSN code and GST rate; every later invoice copies the mistake.</li>
+              <li>Skipping the review screen in a hurry. Part A cannot be edited after generation, only cancelled within 24 hours.</li>
+            </ul>
+          </div>
+        </section>
+
         <section className="mt-24 grid gap-8 md:grid-cols-2" aria-labelledby="prep">
           <div>
             <h2 id="prep" className="h2">Checklist before your first e-way bill</h2>

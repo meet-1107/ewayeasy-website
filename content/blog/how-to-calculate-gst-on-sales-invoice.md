@@ -5,10 +5,10 @@ excerpt: "A worked, line-by-line method for calculating GST on a sales invoice �
 category: "invoicing"
 tags: ["gst calculation", "sales invoice", "cgst", "igst", "discount"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-20"
 verifiedAt: "2026-10-16"
 seoTitle: "How to Calculate GST on a Sales Invoice (Worked Example)"
-metaDescription: "Calculate GST on a multi-line sales invoice step by step: discounts, taxable value, CGST+SGST vs IGST, mixed rates, rounding and common mistakes."
+metaDescription: "Calculate GST on a multi-line sales invoice step by step: discounts, taxable value, CGST + SGST, UTGST or IGST, mixed rates, rounding and common mistakes."
 imageAlt: "Sales invoice with three line items, a discount column and CGST, SGST and IGST totals"
 sources:
   - title: "CBIC GST (Acts and Rules)"
@@ -24,7 +24,13 @@ faq:
     a: "Generally, yes. Incidental charges such as packing or freight that you charge on the invoice form part of the value of supply. The rate that applies to freight on a mixed-rate invoice depends on the facts, so check your case."
   - q: "How do I split GST into CGST and SGST?"
     a: "For an intra-state supply, split the rate equally, so 18% becomes 9% CGST and 9% SGST. Calculate each head on the taxable value separately. For an inter-state supply, charge the full rate as IGST."
-related: ["cgst-sgst-igst-explained", "avoid-errors-in-invoice-and-transport-details"]
+  - q: "Is IGST higher than CGST plus SGST?"
+    a: "No. For the same goods and value, IGST equals CGST plus SGST. An 18% rate is either 9% CGST + 9% SGST or 18% IGST, so the buyer pays the same total."
+  - q: "What is UTGST?"
+    a: "Union Territory GST replaces SGST for supplies within a Union Territory that has no legislature of its own. It is charged along with CGST, in the same split as SGST would be."
+  - q: "Can I use CGST credit to pay SGST?"
+    a: "No. CGST credit cannot pay SGST or UTGST, and SGST or UTGST credit cannot pay CGST. IGST credit can pay all three, and it must be used up first."
+related: ["eway-bill-intrastate-movement-considerations", "invoice-with-gst-vs-without-gst"]
 ---
 > **Quick answer:** For each line, take quantity × rate, deduct the discount shown on the invoice, and add any freight or packing you charge. Apply the GST rate to that taxable value. Within a state, split it into CGST and SGST; across states, charge IGST, then round the total once.
 
@@ -103,20 +109,32 @@ The **total tax is the same** in both cases (₹19,324). Only the split changes,
 
 The consignment value here is ₹1,50,874, above the general ₹50,000 threshold, so an e-way bill is needed. Its Part A carries the taxable value of ₹1,31,550 and the tax split: CGST/SGST for Case A, IGST for Case B. These must match the invoice exactly; see [common e-way bill errors](/eway-bill-common-errors) for what goes wrong when they do not.
 
-## Choosing CGST + SGST or IGST
+## CGST and SGST or IGST: how to decide
 
-The tax type depends on the place of supply, not on where the truck goes. If the place of supply is in your state, charge CGST + SGST at half the rate each. If it is in another state, or the buyer is an SEZ unit or developer, charge IGST at the full rate.
+The tax type depends on the place of supply, not on where the truck goes or which state is printed on the buyer's GSTIN. If the place of supply is in your state, charge CGST + SGST (or UTGST) at half the rate each. If it is in another state, or the buyer is an SEZ unit or developer, charge IGST at the full rate.
 
-The trap is a bill-to-ship-to sale. If a Gujarat buyer asks you to deliver to its customer in Maharashtra, the place of supply for goods is generally the Gujarat buyer's principal place of business (Section 10(1)(b) of the IGST Act). A Gujarat seller would then charge CGST + SGST, even though the goods cross the border.
+| Tax | Levied by | Applies to |
+|---|---|---|
+| **CGST** (Central GST) | Centre, under the CGST Act | Supplies within one state or UT, together with SGST or UTGST |
+| **SGST** (State GST) | The state, under its SGST Act | Supplies within one state |
+| **UTGST** (Union Territory GST) | Centre, under the UTGST Act | Supplies within a UT that has no legislature of its own |
+| **IGST** (Integrated GST) | Centre, shared with the destination state | Inter-state supplies, imports and supplies to SEZ |
+
+The total rate is the same either way: 18% is 9% CGST + 9% SGST, or 18% IGST. Delhi, Puducherry and Jammu & Kashmir have their own legislatures, so they use SGST, not UTGST; check which group a UT falls in before you set up the invoice template.
 
 | If… | Then… |
 |---|---|
-| Your state = place of supply | CGST + SGST |
+| Your state = place of supply | CGST + SGST (or UTGST) |
 | Your state ≠ place of supply | IGST |
 | Buyer is an SEZ unit or developer | IGST, even within your state |
-| Bill-to and ship-to differ | Use the bill-to buyer's location for goods, and check the facts |
+| Goods delivered to a third party on the buyer's direction (bill-to-ship-to) | Generally the bill-to buyer's state, under Section 10(1)(b) of the IGST Act; check the facts |
+| Export or import | IGST |
 
-The rules are explained in [CGST, SGST and IGST explained](/blog/cgst-sgst-igst-explained).
+**Example (illustrative):** a Vadodara switchgear maker sells goods worth ₹2,00,000 at 18%. To a Surat distributor: CGST ₹18,000 + SGST ₹18,000. To a Jaipur contractor: IGST ₹36,000. Now a Mumbai trading company orders the same goods but asks for delivery straight to its customer's site in Surat. The Mumbai company directed the delivery, so its state is generally the place of supply: IGST, even though the truck never leaves Gujarat. Many billing tools pick the tax type from the GSTIN state alone, so check these orders by hand.
+
+**If you charge the wrong one,** tax paid under the wrong head does not count as paid under the right one. Generally you pay the correct tax and claim a refund of the wrong one (Section 77 of the CGST Act, Section 19 of the IGST Act), so cash is tied up meanwhile, and the e-way bill usually carries the same mistake. How the tax type shows on e-way bills is in [inter-state vs intra-state e-way bills](/blog/eway-bill-intrastate-movement-considerations).
+
+**How the credit is used later.** Input tax credit sits in three ledgers, and Section 49 of the CGST Act with Rule 88A sets the order: IGST credit is used first and can pay any head; CGST credit pays CGST, then IGST, never SGST; SGST or UTGST credit pays SGST or UTGST, then IGST, never CGST. The portal suggests a set-off, but you can change it, so review it before you file.
 
 ## Working backwards from a GST-inclusive price
 
@@ -128,7 +146,7 @@ To find the taxable value inside a GST-inclusive price, divide by (100 + rate) a
 - Taxable value = 11,800 × 100 ÷ 118 = ₹10,000
 - GST = ₹1,800 (CGST ₹900 + SGST ₹900 if intra-state)
 
-Calculate the tax as inclusive price minus taxable value, not as a fresh 18% of a rounded figure. That keeps the invoice total equal to the price you quoted. Our [GST inclusive/exclusive calculator](/tools/gst-inclusive-exclusive-calculator) does this in one step.
+Calculate the tax as inclusive price minus taxable value, not as a fresh 18% of a rounded figure. That keeps the invoice total equal to the price you quoted. Our [GST calculator](/tools/gst-calculator) does this in one step when you choose "already includes GST".
 
 ## Rounding
 

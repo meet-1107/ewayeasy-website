@@ -28,7 +28,7 @@ faq:
     a: "A delivery challan, because sending goods for job work is not a sale. The e-way bill is generated against the challan, with delivery challan as the document type and job work as the reason."
   - q: "Does the return from the job worker also need an e-way bill at any value?"
     a: "Not under the 'any value' rule, which covers goods sent by a principal to a job worker across states. For the return leg, apply the normal threshold and verify the current position with your adviser."
-related: ["delivery-challan-vs-tax-invoice", "who-is-responsible-for-generating-eway-bill", "eway-bill-interstate-movement-requirements"]
+related: ["delivery-challan-vs-tax-invoice", "who-is-responsible-for-generating-eway-bill", "eway-bill-intrastate-movement-considerations"]
 ---
 > **Quick answer:** For inter-state movement from a principal to a job worker, an e-way bill is required at any value. The principal or a registered job worker generates it against a delivery challan. For job work within a state, the normal threshold applies: generally ₹50,000, or the limit your state has notified.
 

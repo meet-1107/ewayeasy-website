@@ -1,15 +1,20 @@
+import Link from 'next/link';
 import ToolPageLayout, { type Faq } from '@/components/tools/ToolPageLayout';
 import GstinValidator from '@/components/tools/GstinValidator';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
-  title: 'GSTIN Validator: Check GST Number Format and Check Digit',
+  title: 'GSTIN Validator: Check GST Number Format, Then Verify Status',
   description:
-    'Check a GSTIN’s structure and check digit, and decode its state code, PAN, holder type and entity number. Bulk check up to 500 GSTINs and download a CSV.',
+    'Check a GSTIN’s format and check digit free, decode its state, PAN and entity number, bulk-check up to 500, then verify status on the GST portal with a 7-point checklist.',
   path: '/tools/gstin-validator',
 });
 
 const faq: Faq[] = [
+  {
+    q: 'How do I verify that a GSTIN is active?',
+    a: 'Use Search Taxpayer on the GST portal (gst.gov.in), which works without logging in. It shows whether the registration is Active, Cancelled or Suspended, with the legal and trade name, taxpayer type and principal place of business. This tool checks only the format, so do both for every new party.',
+  },
   {
     q: 'Does a “valid” result mean the GSTIN is active?',
     a: 'No. This tool only checks that the GSTIN is built correctly and that its last character matches the calculated check character. A cancelled or suspended GSTIN, or one that was never issued but happens to have a correct check character, can still pass. Use Search Taxpayer on the GST portal (gst.gov.in) to see the live status and legal name.',
@@ -93,6 +98,53 @@ export default function Page() {
         <li>Treating a “valid format” result as proof that the buyer is registered. Always check live status on the GST portal for new parties.</li>
         <li>Using a GSTIN from another state for the same business. The state code must match the registration that is actually supplying or receiving the goods.</li>
       </ul>
+
+      <h2>GSTIN verification: what to check on the GST portal</h2>
+      <p>
+        A format check is step one. It proves the number is built correctly, not that the registration is active or whose
+        it is. Only the portal record shows that, so for every new buyer or supplier, follow the format check with Search
+        Taxpayer on the <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST portal</a>.
+      </p>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr><th>A format check catches</th><th>A format check misses</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Wrong length</td><td>A cancelled or suspended registration</td></tr>
+            <tr><td>Most single-character typos</td><td>A valid GSTIN of a different business</td></tr>
+            <tr><td>Letters where digits belong</td><td>A composition taxpayer charging GST</td></tr>
+            <tr><td>Hidden spaces and line breaks from copy-paste</td><td>A GSTIN from the wrong state for this order</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On Search Taxpayer, check these seven fields. Each answers a different risk:</p>
+      <ol>
+        <li><strong>Status:</strong> Active, Cancelled or Suspended. Treat only an active registration as registered for current sales.</li>
+        <li><strong>Legal name and trade name:</strong> they should match the purchase order. Put the legal name on the invoice.</li>
+        <li><strong>Date of registration</strong> and, if shown, the date of cancellation.</li>
+        <li><strong>Constitution of business:</strong> proprietorship, partnership, company and so on. It should agree with the PAN&rsquo;s 4th letter.</li>
+        <li><strong>Taxpayer type:</strong> regular or composition. A composition taxpayer cannot charge GST, so question any GST on its invoice.</li>
+        <li><strong>Principal place of business:</strong> it shows the state, which decides CGST + SGST or IGST (bill-to-ship-to orders need a closer look).</li>
+        <li><strong>Return filing status,</strong> where shown: a supplier who does not file can affect your input tax credit.</li>
+      </ol>
+      <p>
+        If the status had shown <em>Cancelled</em>, the sale is one to an unregistered person, which changes the invoice and
+        GSTR-1 reporting. Talk to the buyer before dispatch.
+      </p>
+
+      <h3>When to re-verify a GSTIN</h3>
+      <ul>
+        <li>At onboarding of every new buyer or supplier.</li>
+        <li>Every quarter for your top customers and suppliers: registrations get cancelled and suspended.</li>
+        <li>When a party changes its name, address or bank details.</li>
+        <li>When the e-way bill portal rejects a GSTIN that worked before (see <Link href="/eway-bill-common-errors#why-does-the-portal-say-the-gstin-is-invalid">why the portal says a GSTIN is invalid</Link>).</li>
+        <li>Before claiming large input tax credit from a new supplier.</li>
+      </ul>
+      <p>
+        Search Taxpayer shows public registration data only. It does not prove a transaction is genuine or that the party has
+        paid its tax, so for large relationships combine it with your usual vendor checks.
+      </p>
 
       <h2>Bulk check</h2>
       <p>

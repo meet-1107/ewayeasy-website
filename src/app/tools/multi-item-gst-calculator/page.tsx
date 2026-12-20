@@ -33,7 +33,7 @@ const faq: Faq[] = [
   },
   {
     q: 'My prices already include GST. Can I use this calculator?',
-    a: 'Not directly, because it treats every rate as before GST. First take each price back to its pre-GST value with the inclusive/exclusive GST calculator, then enter those values here.',
+    a: 'Not directly, because it treats every rate as before GST. First take each price back to its pre-GST value with the GST calculator (choose “already includes GST”), then enter those values here.',
   },
 ];
 
@@ -130,7 +130,7 @@ export default function Page() {
         does not handle cess, reverse charge or GST-inclusive prices.
       </p>
       <ul>
-        <li>Rates per unit must exclude GST. Convert inclusive prices first with the <Link href="/tools/gst-inclusive-exclusive-calculator">inclusive/exclusive GST calculator</Link>.</li>
+        <li>Rates per unit must exclude GST. Convert inclusive prices first with the <Link href="/tools/gst-calculator">GST calculator</Link> (choose “already includes GST”).</li>
         <li>Discounts are percentages per line, not flat amounts on the bill.</li>
         <li>Freight takes one GST rate that you choose; the tool does not decide it for you.</li>
         <li>Look up item codes and rates with the <Link href="/tools/hsn-code-lookup">HSN code lookup</Link>, then confirm on CBIC.</li>

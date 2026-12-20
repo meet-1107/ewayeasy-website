@@ -119,7 +119,7 @@ export default function Page() {
       <ul>
         <li>For the full 15-character check, use the <Link href="/tools/gstin-validator">GSTIN validator</Link>.</li>
         <li>For the CGST, SGST and IGST split on an amount, use the <Link href="/tools/gst-calculator">GST calculator</Link>.</li>
-        <li>For a plain explanation of the three taxes, read <Link href="/blog/cgst-sgst-igst-explained">CGST, SGST or IGST explained</Link>.</li>
+        <li>For a plain explanation of the three taxes, read <Link href="/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide">CGST, SGST or IGST explained</Link>.</li>
       </ul>
 
       <h3>Quick checklist</h3>

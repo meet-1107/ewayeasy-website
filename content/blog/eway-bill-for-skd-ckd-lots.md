@@ -28,7 +28,7 @@ faq:
     a: "The last one. Under Rule 55, each earlier lot carries its delivery challan and a duly certified copy of the invoice, and the original invoice goes with the final consignment."
   - q: "What value do I enter in the e-way bill for a lot?"
     a: "The value of the goods in that lot, as shown on its delivery challan. Across all lots the values should add up to the invoice total, so keep a lot table that reconciles."
-related: ["eway-bill-returns-and-special-transactions", "delivery-challan-vs-tax-invoice", "eway-bill-interstate-movement-requirements"]
+related: ["eway-bill-returns-and-special-transactions", "delivery-challan-vs-tax-invoice", "eway-bill-intrastate-movement-considerations"]
 ---
 > **Quick answer:** For goods sent in SKD/CKD condition or in lots, issue the **complete tax invoice before the first lot**. Move **each lot on a delivery challan** that refers to the invoice, and generate **a separate e-way bill for each lot** with that lot's value. On the portal, choose the document type **Delivery Challan** and the sub-type **SKD/CKD/Lots**. The **original invoice travels with the last lot**.
 

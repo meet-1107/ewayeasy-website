@@ -201,7 +201,7 @@ A Surat textile unit sends grey fabric worth ₹38,000 plus GST to a job worker 
 
 ## Limitations
 
-This guide summarises the general rules. Imports, exports, exhibitions, SKD/CKD supplies and e-commerce have their own nuances; see [E-Way Bill Returns and Special Transactions](/blog/eway-bill-returns-and-special-transactions) and [Inter-state Movement Requirements](/blog/eway-bill-interstate-movement-requirements). For routine sales, the [E-Way Easy e-way bill generator](/eway-bill-generator) keeps invoice and e-way bill details in one flow, which helps with the before-dispatch part; the compliance decisions remain yours.
+This guide summarises the general rules. Imports, exports, exhibitions, SKD/CKD supplies and e-commerce have their own nuances; see [E-Way Bill Returns and Special Transactions](/blog/eway-bill-returns-and-special-transactions) and [Inter-state vs Intra-state E-Way Bills](/blog/eway-bill-intrastate-movement-considerations). For routine sales, the [E-Way Easy e-way bill generator](/eway-bill-generator) keeps invoice and e-way bill details in one flow, which helps with the before-dispatch part; the compliance decisions remain yours.
 
 ## नियम 138 सरल हिंदी में (Rule 138 in Hindi)
 

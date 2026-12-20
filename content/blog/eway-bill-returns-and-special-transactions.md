@@ -30,7 +30,7 @@ faq:
     a: "If the value crosses the applicable threshold, generally yes. Movement for reasons other than supply is still covered by the e-way bill rules, and the unsold goods coming back are a separate movement."
   - q: "How do I generate an e-way bill for an exhibition in another state?"
     a: "Issue a delivery challan, then generate the e-way bill with the exhibition or fairs reason and the venue address and PIN as the place of delivery. Generate a separate e-way bill for unsold goods coming back. Inter-state exhibitions can raise registration and tax questions at the venue, so check with your adviser before you go."
-related: ["delivery-challan-vs-tax-invoice", "who-is-responsible-for-generating-eway-bill", "cgst-sgst-igst-explained"]
+related: ["delivery-challan-vs-tax-invoice", "who-is-responsible-for-generating-eway-bill", "how-to-calculate-gst-on-sales-invoice"]
 ---
 > **Quick answer:** Rule 138 covers movement of goods, not only sales, so returns, approval supplies, exhibition goods and similar cases can need an e-way bill once the threshold is crossed. Each physical movement needs its own e-way bill. Where no sale takes place, the document is usually a delivery challan.
 
@@ -92,7 +92,7 @@ The portal provides transaction type options for these deals, alongside the regu
 - Part A should show the **actual dispatch and delivery locations**, because those decide distance and validity.
 - The billing parties' GSTINs go in the portal's fields for that transaction type.
 
-The tax type is a separate question from the route. In a bill-to-ship-to deal, the place of supply can be in a different state from the delivery point; see [CGST, SGST and IGST explained](/blog/cgst-sgst-igst-explained). Read the [user documentation](https://docs.ewaybillgst.gov.in/) before your first one, because the field mapping is specific.
+The tax type is a separate question from the route. In a bill-to-ship-to deal, the place of supply can be in a different state from the delivery point; see [CGST, SGST and IGST explained](/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide). Read the [user documentation](https://docs.ewaybillgst.gov.in/) before your first one, because the field mapping is specific.
 
 ## 5. Line sales
 

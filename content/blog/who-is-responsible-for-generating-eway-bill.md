@@ -28,7 +28,7 @@ faq:
     a: "No. Either the supplier or the registered buyer can generate, but someone must do it before the truck leaves. The supplier's invoice still drives Part A, so agree in writing who generates."
   - q: "Can anyone generate an e-way bill?"
     a: "Not anyone, but more people than most expect. The official FAQ lists the registered consignor or consignee and the transporter. An unregistered transporter can enrol on the portal to generate for clients, and a person can also enrol to generate for moving goods for their own use."
-related: ["what-is-an-eway-bill", "eway-bill-part-a-and-part-b-explained", "how-to-update-vehicle-details-in-eway-bill"]
+related: ["eway-bill-part-a-and-part-b-explained", "how-to-update-vehicle-details-in-eway-bill"]
 ---
 > **Quick answer:** The registered person causing the movement, usually the supplier or the recipient, generates the e-way bill. The transporter can generate it on their behalf. If neither has generated it and the value exceeds the threshold, the transporter must do so before the goods move.
 

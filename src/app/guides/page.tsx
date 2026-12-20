@@ -17,7 +17,7 @@ export const metadata = pageMeta({
 const INVOICE_GUIDES = new Set(['gst-invoice-rules', 'einvoice-guide', 'einvoice-api-login']);
 // Posts filed under another category that belong with sales invoices here (HSN codes, e-invoice vs e-way bill).
 const INVOICE_TOPIC_POSTS = new Set(['hsn-codes-practical-guide', 'einvoice-vs-eway-bill']);
-const inB = (p: Post) => p.category === 'invoicing' || p.category === 'business-guides' || INVOICE_TOPIC_POSTS.has(p.slug);
+const inB = (p: Post) => p.category === 'invoicing' || INVOICE_TOPIC_POSTS.has(p.slug);
 const inC = (p: Post) => p.category === 'gst-compliance' && !INVOICE_TOPIC_POSTS.has(p.slug);
 
 export default function GuidesHub() {

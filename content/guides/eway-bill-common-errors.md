@@ -3,7 +3,7 @@ title: "Common E-Way Bill Errors and How to Fix Them"
 slug: "eway-bill-common-errors"
 description: "The everyday problems businesses face while generating e-way bills, explained in plain words: GSTIN issues, duplicate documents, distance rejections, tax mismatches, login trouble, expired bills and more, with practical fixes."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 verifiedAt: "2026-12-15"
 seoTitle: "E-Way Bill Error Codes and Fixes: 702, 604, 311, GSTIN"
 metaDescription: "Find your exact e-way bill error message and fix it: 702 distance too high, 721 distance not available, invalid fromGSTN, invalid consignee GSTIN, 604, 715 and more."
@@ -48,6 +48,8 @@ faq:
     a: "Generation can be blocked for taxpayers who have not filed returns for the prescribed period under Rule 138E. Filing the pending returns is the usual way to restore access."
 related: ["eway-bill-correction", "eway-bill-cancellation", "eway-bill-distance-rules", "documents-required-for-eway-bill"]
 updateHistory:
+  - date: "2026-12-20"
+    note: "Merged in our separate article on avoiding invoice and transport errors: a fixable-or-not table, what a wrong recipient GSTIN really does, and a pre-dispatch checklist split into invoice, Part A, Part B and handover."
   - date: "2026-12-15"
     note: "Added a section of exact error messages, worded as they appear, with the meaning and fix for each: distance 702, 721 and 4029, invalid fromGSTN, invalid consignee GSTIN, HSN, UQC, 604, 715, 820, 382, 390, 381 and the bulk tool message."
   - date: "2026-12-12"
@@ -80,6 +82,21 @@ Most e-way bill problems fall into a few familiar situations. This guide groups 
 | Cannot extend | 382, 821 | Outside the 8-hour window, or at the 360-day cap | Generate a fresh EWB if needed |
 | Cannot cancel | 315, 316, 728 | Over 24 hours, or verified in transit | See cancellation options |
 | Cannot log in | 101, 102, 108 | Password, OTP or account issue | Reset and check registered mobile |
+
+## Can the error be fixed after generation?
+
+An e-way bill error is fixable after generation only if it sits in Part B or the transporter field; both can be updated while the bill is valid. Anything in Part A, such as a GSTIN, the delivery PIN, document details, value, HSN or reason for transport, cannot be edited. For those, cancel within 24 hours and generate a fresh bill.
+
+| Detail | Where it sits | Can it be changed after generation? |
+|---|---|---|
+| Vehicle number, transport mode | Part B | Yes. Update Part B any number of times within validity |
+| Transporter | Assignment | Yes. The transporter can be changed |
+| Recipient GSTIN, delivery PIN | Part A | No. Cancel within 24 hours and regenerate |
+| Document number or date | Part A | No. Cancel and regenerate |
+| Value, HSN, quantity | Part A | No. Cancel and regenerate |
+| Reason for transport | Part A | No. Cancel and regenerate |
+
+A wrong recipient GSTIN does more damage than it looks: the e-way bill appears in that other business's account, and they can reject it, while your real buyer sees nothing. Step-by-step fixes are in the [e-way bill correction guide](/eway-bill-correction) and the [cancellation guide](/eway-bill-cancellation).
 
 ## Exact error messages and what they mean
 
@@ -240,7 +257,7 @@ Never share your password or OTP with anyone offering to "generate for you".
 - The usual typing confusions are 0/O, 1/I, 5/S and 8/B.
 - If the registration was cancelled, confirm the buyer's current registration. Treat the buyer as unregistered (URP) only if that genuinely reflects the supply. The tax treatment changes, so take advice.
 
-Our [GSTIN verification checklist](/blog/gstin-verification-what-to-check) covers the full process.
+Our [GSTIN verification checklist](/tools/gstin-validator) covers the full process.
 
 ### Why is my GSTIN blocked from generating e-way bills?
 
@@ -286,7 +303,7 @@ Our [GSTIN verification checklist](/blog/gstin-verification-what-to-check) cover
 
 **Why:** the portal compares the total invoice value with the taxable value plus CGST, SGST/UTGST, IGST and cess. Rounding, discounts applied differently, cess left out or a total typed from memory breaks this. A total above the sum may pass this particular check and still be wrong, so compute it either way.
 
-The free [GST calculator](/tools/gst-calculator) and [inclusive/exclusive calculator](/tools/gst-inclusive-exclusive-calculator) help check figures. For the full method see [how to calculate GST on a sales invoice](/blog/how-to-calculate-gst-on-sales-invoice).
+The free [GST calculator](/tools/gst-calculator) helps check figures, including GST-inclusive prices. For the full method see [how to calculate GST on a sales invoice](/blog/how-to-calculate-gst-on-sales-invoice).
 
 **Example (illustrative):** a Coimbatore pump dealer sells within Tamil Nadu. Taxable value is ₹84,750 at an illustrative 18% rate.
 
@@ -443,15 +460,28 @@ Sometimes the problem is on the other side: a buyer whose registration was cance
 
 ## Prevention checklist
 
-Before every generation, confirm:
+A pre-dispatch checklist takes a couple of minutes per consignment and catches the Part A errors that cannot be fixed later. Keep it at the dispatch desk and have one named person tick it before every generation. The person who made the invoice should not be the only one who checks it: a second pair of eyes catches what your own eyes skip.
 
-- Recipient GSTIN is active and the legal name matches (keep saved buyer records with verified GSTINs and PINs).
-- Invoice number and date are correct, and the document is not older than 180 days.
-- Line totals are recomputed and the tax type is right: CGST + SGST within the state, IGST across states.
-- HSN comes from your product list, not typed fresh each time.
-- Both PIN codes are correct and belong to the right states; distance is the auto-calculated figure unless the route is genuinely longer.
-- Vehicle number is typed from the plate.
-- An e-way bill register is checked to avoid duplicates.
+**Invoice**
+
+- Invoice number is the next in your series and not used before; the date is the correct dispatch date and not older than 180 days.
+- Buyer picked from saved buyers with a verified GSTIN and legal name (or URP for an unregistered buyer).
+- Billing and shipping addresses are both right; the place of supply matches the tax type: CGST + SGST within the state, IGST across states.
+- HSN code and GST rate come from your product list, not typed fresh; quantities match the packing list or weighbridge slip.
+- Taxable value plus tax equals the invoice total.
+
+**Part A**
+
+- Document type and number match the invoice exactly, and your e-way bill register shows no bill for it yet.
+- The delivery PIN is the unloading point, and both PIN codes belong to the right states.
+- Reason for transport is right (supply, job work, return and so on).
+- Distance is the auto-calculated figure unless the route is genuinely longer, and never more than 10% above it.
+
+**Part B and handover**
+
+- Vehicle number is read from the actual plate; transport mode and Transporter ID or transport document number are filled where needed.
+- Validity is enough for the expected journey.
+- The driver has the invoice or challan and the e-way bill number or printout, and the number is recorded against the invoice.
 
 Tools that pull buyer details from GSTIN, HSN from saved products and distance from PIN codes remove several of these manual steps — in the E-Way Easy app, the Review EWB step exists for exactly this final check. The responsibility for correct data still stays with you.
 

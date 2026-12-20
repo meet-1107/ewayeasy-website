@@ -1,18 +1,20 @@
 ---
-title: "E-Way Bill Considerations for Intra-state Movement"
+title: "Inter-State vs Intra-State E-Way Bill: What Changes Between the Two"
 slug: "eway-bill-intrastate-movement-considerations"
-excerpt: "Moving goods within your own state? Thresholds and local exemptions can differ by state. Here is how to work out what applies and avoid common slip-ups."
+excerpt: "When goods cross a state border, and when they stay inside one state: the ₹50,000 rule, state limits, job work at any value, IGST or CGST + SGST, the 50 km Part B relief and validity."
 category: "eway-bill"
-tags: ["e-way bill", "intra-state", "state rules", "threshold"]
+tags: ["e-way bill", "inter-state", "intra-state", "state rules", "IGST", "threshold"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-20"
 verifiedAt: "2026-10-16"
-seoTitle: "Intra-State E-Way Bill: State Limits, 50 km Rule"
-metaDescription: "Moving goods within a state? Why state limits can differ from ₹50,000, the 50 km Part B relief, one-day validity timing and same-GSTIN transfers explained."
-imageAlt: "Map of a single state with short delivery routes between a factory, transporter godown and local buyers"
+seoTitle: "E-Way Bill Requirement: Inter-State vs Intra-State Movement"
+metaDescription: "When inter-state and intra-state movement needs an e-way bill: the ₹50,000 rule, state limits, job work at any value, IGST vs CGST + SGST and the 50 km Part B relief."
+imageAlt: "Map of India with one route crossing a state border and short delivery routes inside one state"
 sources:
   - title: "E-Way Bill System (official portal)"
     url: "https://ewaybillgst.gov.in/"
+  - title: "E-Way Bill 2.0 portal"
+    url: "https://ewaybill2.gst.gov.in/"
   - title: "E-Way Bill user documentation"
     url: "https://docs.ewaybillgst.gov.in/"
   - title: "GST portal"
@@ -20,31 +22,62 @@ sources:
   - title: "CBIC GST"
     url: "https://cbic-gst.gov.in/"
 faq:
+  - q: "What is the difference between an inter-state and an intra-state e-way bill?"
+    a: "The form and the rules are the same. What differs is the limit and the tax: inter-state movement always uses the general ₹50,000 threshold and an IGST invoice, while intra-state movement may follow a different limit notified by your state and uses CGST + SGST."
+  - q: "Do state-specific higher thresholds apply to inter-state movement?"
+    a: "No. Higher thresholds notified by some states apply only to movement within that state. For inter-state movement, the general threshold under Rule 138 applies."
   - q: "Is the threshold for intra-state movement the same in every state?"
     a: "Not necessarily. The general threshold is ₹50,000, but some states have notified a different limit or exemptions for movement within the state. Check your state's current notification before relying on it."
   - q: "Can I skip Part B for local deliveries?"
     a: "Only in one case. Part B is not required where goods move within the same state up to 50 km between your place and a transporter's place, or from the transporter's place to the consignee. Part A is still required, and a direct delivery to a buyer does not qualify."
-  - q: "Do I need an e-way bill to move goods to my own warehouse in the same state?"
-    a: "If the value crosses the threshold that applies in your state and no exemption applies, yes. If the warehouse is under the same GSTIN, the document is a delivery challan."
+  - q: "Does the e-way bill need to be regenerated at the state border?"
+    a: "No. One valid e-way bill covers the whole journey, through every state on the route. Only Part B needs updating if the vehicle changes."
+  - q: "Does sending stock to my own branch in another state need an e-way bill?"
+    a: "Generally yes, if the value crosses the threshold. A branch in another state has its own GSTIN, so the transfer is usually a supply between distinct persons, with a tax invoice and IGST. Within one GSTIN in the same state, a delivery challan is used."
+  - q: "Can an unregistered buyer in another state receive goods under an e-way bill?"
+    a: "Yes. The supplier enters URP (unregistered person) in place of the recipient GSTIN, with the correct state and delivery PIN. The invoice still carries IGST, because the supply crosses a state border."
   - q: "Can I generate an e-way bill even if my state's limit is not crossed?"
     a: "Yes. The rules allow a registered person to generate one voluntarily below the threshold. Some businesses do this for loads close to the limit to avoid arguments in transit."
-related: ["eway-bill-interstate-movement-requirements", "eway-bill-limit-50000-threshold-exceptions", "delivery-challan-vs-tax-invoice"]
+related: ["eway-bill-limit-50000-threshold-exceptions", "eway-bill-rules-for-job-work", "delivery-challan-vs-tax-invoice"]
 ---
-> **Quick answer:** Movement within a state follows the same e-way bill framework, but the threshold is not always ₹50,000, because some states have notified different limits or exemptions. Check your state's current notification. Part B is not needed for same-state movement up to 50 km to or from a transporter; Part A still is.
+> **Quick answer:** Both use the same e-way bill and the same ₹50,000 starting point. **Inter-state:** the general ₹50,000 limit always applies, goods to a job worker in another state need one at any value, and the invoice carries IGST. **Intra-state:** your state may have notified a different limit, the invoice carries CGST + SGST, and Part B can be skipped for a same-state leg of up to 50 km to or from a transporter.
 
-Intra-state movement looks easy: the truck stays in the state, trips are short and the tax is CGST + SGST. Yet it is where many businesses get caught, because the rules are not identical across India. A practice that works in one state may be wrong in the next.
+Most businesses ship both ways in the same week: a local load to a dealer across town, and a long-haul load to another state. The paperwork looks identical, but the rules that decide whether you need an e-way bill, which tax goes on the invoice and how much validity the driver gets are not. This page puts the two side by side, so the dispatch desk can apply the right one.
 
-## What changes when goods stay within one state
+## Inter-state vs intra-state at a glance
 
-Intra-state movement uses the same law everywhere: Section 68 of the CGST Act and Rule 138 of the CGST Rules. What can change is the state layer: a state may notify its own value threshold, intra-city relief or goods-specific rules for movement inside it. So the national rule is your starting point, and your state's notification is the final word.
+The e-way bill form, Part A and Part B, and who can generate it are the same for both. Five things change when goods cross a state border: the value limit, the any-value cases, the tax on the invoice, the 50 km Part B relief and how long the trip usually is. The table is the short version; each row has its own section below.
 
-The national framework gives you Form GST EWB-01 with Part A and Part B, three possible generators (supplier, recipient or transporter), and the Annexure exemptions. The tax on the invoice is CGST + SGST, not IGST.
+| Question | Inter-state (goods cross a border) | Intra-state (goods stay in one state) |
+|---|---|---|
+| Value limit | General ₹50,000, always | ₹50,000 unless your state notified a different limit |
+| Needed at any value? | Goods to a job worker in another state; specified handicraft goods by a person exempt from registration | Only if your state's own rules say so for specified goods |
+| Tax on the invoice | IGST | CGST + SGST |
+| Part B relief | None | Not needed for a leg of up to 50 km to or from a transporter |
+| Typical validity | Several days on long routes | Usually one day (under 200 km) |
+| Transfer to your own branch | Different GSTIN: usually a tax invoice | Same GSTIN: delivery challan |
 
-The state layer is what this article is about. Inter-state loads ignore it completely; for those, see [inter-state e-way bill requirements](/blog/eway-bill-interstate-movement-requirements).
+The law is the same everywhere: Section 68 of the CGST Act and Rule 138 of the CGST Rules. The state layer only touches movement inside that state, which is why a habit that works at home can fail on the first inter-state order.
 
-## Thresholds and relaxations that can differ by state
+## When does inter-state movement need an e-way bill?
 
-Rule 138 lets states set conditions for movement inside their borders. In practice, four things can differ: the value threshold, relief for movement within a city, rules for specified goods, and how value is assessed. This site does not list state-wise figures, because notifications change and a stale number is worse than none.
+Inter-state movement needs an e-way bill when the consignment value exceeds ₹50,000. Consignment value is the document value including GST, excluding exempt goods on the same document. Two inter-state cases need one at any value: goods sent by a principal to a job worker, and specified handicraft goods moved by a person exempt from registration.
+
+| If the movement is… | Then an e-way bill is… |
+|---|---|
+| A sale to another state above ₹50,000 | Required |
+| A sale to another state at or below ₹50,000 | Not required under the general rule |
+| Goods to a job worker in another state, any value | Required |
+| Specified handicraft goods by a person exempt from registration | Required at any value |
+| Goods covered by the Annexure to Rule 138(14) | Not required; read the condition first |
+
+Your home state's higher limit is irrelevant once goods cross a border. The job work case catches small lots: a ₹15,000 box of parts to a job worker in the next state still needs an e-way bill. See [e-way bill rules for job work](/blog/eway-bill-rules-for-job-work).
+
+## When does intra-state movement need an e-way bill?
+
+Intra-state movement needs an e-way bill when the value crosses the threshold that applies in your state: ₹50,000 by default, or a different limit if your state has notified one. Rule 138 lets states set conditions for movement inside their borders, so your state's current notification is the final word.
+
+In practice, four things can differ by state:
 
 | What may differ | What it means for you |
 |---|---|
@@ -53,7 +86,7 @@ Rule 138 lets states set conditions for movement inside their borders. In practi
 | Specified goods | Some states require e-way bills for certain goods regardless of the general limit, or exempt others |
 | How value is assessed | States may specify whether the limit applies per invoice or to the whole consignment in a vehicle |
 
-To find your state's position, check the notifications on your state's commercial tax department website and the information on the official e-way bill portal. Note the notification reference, not just the number, so you can re-check it later.
+This site does not list state-wise figures, because notifications change and a stale number is worse than none. Check your state's commercial tax department website and the official e-way bill portal, and note the notification reference, not just the number, so you can re-check it later.
 
 Three decision rules keep this safe:
 
@@ -61,9 +94,17 @@ Three decision rules keep this safe:
 - **If** a load is near the limit, **then** generate one. Voluntary generation is allowed, while moving without one when it was required can lead to detention and penalty under Section 129.
 - **If** a supplier from another state tells you "we don't need it here", **then** check your own state's rule. Theirs does not apply to you.
 
-## The 50 km Part B relief
+## IGST or CGST + SGST: getting Part A right
 
-The 50 km relief means Part B need not be filled when goods move within the same state up to 50 km from your place to a transporter's place for onward transport, or from the transporter's place to the consignee. Part A is still generated, so this is relief for short transporter legs, not a general exemption.
+A supply is inter-state when your location and the place of supply are in different states, and it carries IGST. When both are in the same state, it carries CGST + SGST. Part A copies its data from the invoice, so the tax type, recipient state and delivery PIN must be right on the invoice first.
+
+Bill-to-ship-to is where Part A goes wrong most. The ship-to PIN drives distance and validity, while the place of supply drives the tax type, and the two can sit in different states. Check each field against the right address. The full method is in [how to calculate GST on a sales invoice](/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide).
+
+An unregistered buyer in another state is simple once you know the trick: enter URP for the recipient, but still enter the correct state and delivery PIN. The supply is still inter-state, so IGST applies.
+
+## The 50 km Part B relief (intra-state only)
+
+Part B need not be filled when goods move within the same state up to 50 km from your place to a transporter's place for onward transport, or from the transporter's place to the consignee. Part A is still generated, so this is relief for short transporter legs, not a general exemption, and it never applies across a state border.
 
 | If the trip is… | Then… |
 |---|---|
@@ -72,64 +113,89 @@ The 50 km relief means Part B need not be filled when goods move within the same
 | Your factory → buyer directly, 30 km, your own vehicle | Normal rule: fill both parts |
 | Any distance, crossing a state border | Relief does not apply |
 
-The misreading to avoid is "no e-way bill under 50 km". The relief is about Part B, and only for movement to or from a transporter. A direct local delivery in your own tempo needs both parts if the value crosses your state's limit.
+The misreading to avoid is "no e-way bill under 50 km". A direct local delivery in your own tempo needs both parts if the value crosses your state's limit. More on short distances in [is an e-way bill needed for less than 50 km?](/blog/eway-bill-limit-50000-threshold-exceptions#is-an-e-way-bill-needed-for-less-than-50-km)
 
-## Short trips and the one-day validity trap
+## Validity: short local trips and long routes
 
-Most intra-state trips are under 200 km, so the e-way bill gets one day of validity. That "day" ends at midnight of the day after validity starts, not 24 hours later. So the clock matters: an e-way bill made late in the evening gives the driver barely more than a day, and one made too early can expire before loading.
+E-way bill validity is one day for every 200 km or part of it for normal cargo, and one day per 20 km for over-dimensional cargo. Validity is counted from when Part B is first entered, and the first day ends at midnight of the day after. Local trips live and die by that midnight; long routes by the distance you enter.
 
-Generate close to the actual dispatch time, not the night before "to save time". If the truck is late the next morning, validity is already ticking. If it then misses the window, you need an extension, which the rule allows only for exceptional circumstances.
+| Distance | Normal cargo validity |
+|---|---|
+| Up to 200 km | 1 day |
+| 201–400 km | 2 days |
+| 401–600 km | 3 days |
+| 1,000 km | 5 days |
+| 1,850 km | 10 days |
 
-Two portal points help on local routes:
+**On a local trip,** generate close to the actual dispatch time, not the night before "to save time". A one-day bill made late the previous evening can expire before a delayed truck is loaded. Where dispatch and delivery PINs are the same, the portal lets you enter a distance of up to 100 km; enter a realistic figure.
 
-- **Same PIN code.** Where dispatch and delivery PINs are the same, the portal lets you enter a distance of up to 100 km. Enter a realistic figure.
-- **Validity starts with Part B.** Validity is counted from when Part B is first entered. Under the 50 km relief, the clock starts when the transporter fills Part B for the main leg.
+**On a long route,** enter the full calculated distance. The portal works out PIN-to-PIN distance, and you can enter up to 10% more, with a 4,000 km ceiling. Rounding "about 1,500" down from the real 1,620 km costs a day of validity. If goods sit at a transporter's hub before the long haul, filling Part B just before departure keeps the full window for the road.
 
-## Stock transfers and job work within the state
+If goods cannot reach in time because of an accident, a natural calamity, a law-and-order problem or a trans-shipment delay, validity can be extended within 8 hours before or after expiry, up to 360 days in total from generation (from 1 January 2025, as reported by GSTN). See [what to do when an e-way bill expires](/blog/what-to-do-when-eway-bill-expires).
 
-A transfer to your own godown under the same GSTIN is not a supply, so it moves on a delivery challan. The e-way bill rules still apply if the value crosses your state's threshold. Intra-state job work follows the same threshold; only inter-state job work needs an e-way bill at any value.
+## Vehicle changes on the way
 
-| Movement within the state | Document | E-way bill |
+One e-way bill covers the whole journey, through every state on the route; you never regenerate it at a border. When the vehicle changes, through a breakdown, trans-shipment at a hub or a switch to rail, update Part B before the goods move again. Part A stays the same.
+
+| Mode | What goes in Part B |
+|---|---|
+| Road | Vehicle number |
+| Rail | Railway receipt (RR) number and date |
+| Air | Airway bill number and date |
+| Ship | Bill of lading number and date |
+
+The common gap is timing: the new vehicle leaves the hub first and Part B is updated "once it is on the highway". If an officer stops it before that, the vehicle on the road does not match the record. Where one truck carries several consignments, the transporter can also make a [consolidated e-way bill](/consolidated-eway-bill) for the vehicle; each consignment still needs its own e-way bill underneath. Step by step: [how to update vehicle details](/blog/how-to-update-vehicle-details-in-eway-bill).
+
+## Stock transfers and job work
+
+Whether a transfer to your own premises needs a tax invoice or a delivery challan depends on the GSTIN, not on the distance. Same GSTIN means a challan; a different GSTIN, which every branch in another state has, means distinct persons and usually a tax invoice. The e-way bill threshold applies either way.
+
+| Movement | Document | E-way bill |
 |---|---|---|
-| To your godown, same GSTIN | Delivery challan | If value crosses your state's limit; reason such as own use |
+| To your godown in the same state, same GSTIN | Delivery challan | If value crosses your state's limit |
 | To your own separate registration in the same state | Tax invoice (distinct persons) | If value crosses your state's limit |
-| To a job worker | Delivery challan | If value crosses your state's limit |
+| To your own branch in another state | Tax invoice with IGST (usually) | If value crosses ₹50,000 |
+| To a job worker in the same state | Delivery challan | If value crosses your state's limit |
+| To a job worker in another state | Delivery challan | At any value |
 
-The separate-registration row surprises people. A second GSTIN in the same state, such as a separate business vertical, is a distinct person, so a challan alone is usually not enough. See [delivery challan vs tax invoice](/blog/delivery-challan-vs-tax-invoice).
+Businesses used to moving stock between same-state godowns on a challan often reuse that habit across state lines, where it generally does not fit. Confirm the valuation and treatment for your own case with your adviser. See [delivery challan vs tax invoice](/blog/delivery-challan-vs-tax-invoice).
 
-For job work, the "irrespective of value" rule applies only across states. Within the state, your normal limit applies; see [e-way bill rules for job work](/blog/eway-bill-rules-for-job-work).
+## Examples (illustrative): one local day, one long haul
 
-## Example (illustrative): one day, three dispatches in Tamil Nadu
+These two examples show the same rules applied on a normal day within one state, and on one long inter-state route. Names, GSTINs, values and distances are made up.
 
-This example shows how one business applies the state layer on a normal day. A dispatch above the limit gets a full e-way bill after checking the state notification, and a small one may need none. A long trip through a transporter uses the 50 km relief for the first leg only.
+**Within Tamil Nadu.** A Coimbatore pump manufacturer (GSTIN `33ABCDE1234F1Z5`) has three dispatches:
 
-A Coimbatore pump manufacturer (GSTIN `33ABCDE1234F1Z5`) has three dispatches, all within Tamil Nadu:
-
-1. **Pumps worth ₹85,000 incl. GST to a dealer 40 km away, by own vehicle.** This is above the general limit. The accounts team checks the current state notification first, then generates an e-way bill with Part A and Part B. The 50 km relief does not apply, because no transporter is involved.
+1. **Pumps worth ₹85,000 incl. GST to a dealer 40 km away, by own vehicle.** Above the general limit. The accounts team checks the current state notification, then generates an e-way bill with Part A and Part B. The 50 km relief does not apply, because no transporter is involved.
 2. **Spare parts worth ₹30,000 to a local mechanic.** Below the general threshold, so no e-way bill unless the state has a lower or goods-specific rule.
 3. **Pumps worth ₹3,20,000 to a buyer 300 km away, via a transporter.** The goods go by tempo to the transporter's godown 8 km away with Part A only. The transporter fills Part B with the truck number before the long leg, giving 2 days of validity.
 
+**Ludhiana to Kolkata.** A Ludhiana hosiery manufacturer (GSTIN `03ABCDE1234F1Z5`) sells knitwear worth ₹2,40,000 plus 5% IGST (₹12,000) to a Kolkata wholesaler. Place of supply is West Bengal (19). Part A carries both GSTINs, the Kolkata delivery PIN and ₹2,52,000; Part B gets the truck number just before departure. The portal calculates roughly 1,700 km, so validity is 9 days. In Uttar Pradesh the truck breaks down; the transporter updates Part B with the replacement vehicle before the goods move on. No new e-way bill is needed.
+
 ## Common mistakes
 
-Intra-state mistakes mostly come from borrowed rules and loose timing. Teams apply another state's practice, read the 50 km relief as a blanket exemption, or skip e-way bills for branch transfers because no sale happened. Others generate too early, so a one-day e-way bill expires before the goods move.
+Most mistakes come from carrying one kind of movement's habits into the other: a home-state limit applied to an inter-state load, CGST + SGST on an IGST invoice, or the 50 km relief read as a blanket exemption.
 
+- **Assuming your home state's higher limit applies to an inter-state load.** It never does.
 - **Assuming another state's rule applies to you.** A supplier's practice in a different state is not a guide to yours.
-- **Treating "under 50 km" as a blanket exemption.** The relief covers Part B for transporter legs only.
-- **IGST on an intra-state invoice.** Intra-state supplies attract CGST + SGST; see [CGST, SGST and IGST explained](/blog/cgst-sgst-igst-explained).
-- **No e-way bill for branch transfers.** Not being a sale does not take the movement outside the rule.
-- **Relying on old notifications.** Re-check at least at the start of each financial year.
-- **Generating too early.** A one-day e-way bill made the evening before a delayed dispatch can expire first.
+- **Wrong tax heads.** CGST + SGST on an inter-state invoice, or IGST on an intra-state one; the e-way bill copies the mistake.
+- **Treating "under 50 km" as a blanket exemption.** The relief covers Part B for same-state transporter legs only.
+- **Forgetting job work across states.** Inter-state lots to a job worker need an e-way bill even at low value.
+- **Moving branch stock on a challan across states.** Different GSTINs usually mean a tax invoice.
+- **Underestimating distance on long routes, or generating too early on short ones.** Both cost validity.
+- **Relying on old notifications.** Re-check your state's position at least at the start of each financial year.
 
 ## Quick action checklist
 
 1. Find your state's current e-way bill notification and record the threshold, any intra-city rule and the reference in your dispatch SOP.
-2. Set a calendar reminder to re-check it at the start of each financial year.
+2. Add a "place of supply" check to every order before the invoice is raised, and check bill-to-ship-to orders field by field.
 3. Tell the dispatch desk the exact test for the 50 km relief: same state, to or from a transporter, Part A still needed.
-4. Generate e-way bills close to the actual dispatch time, never the night before.
-5. List your godowns and registrations in the state, and mark which transfers need a challan and which need an invoice.
+4. Generate local e-way bills close to dispatch; enter the full calculated distance on long routes.
+5. Ask transporters to update Part B before any replacement vehicle moves.
+6. List your godowns, registrations and job workers, and mark which transfers need a challan and which need an invoice.
 
-Unsure about a particular load? Run it through the free [e-way bill eligibility checker](/tools/eway-bill-eligibility-checker) for a quick first check, then confirm against your state's notification.
+Unsure about a particular load? Run it through the free [e-way bill eligibility checker](/tools/eway-bill-eligibility-checker), and use the [distance calculator](/tools/distance-calculator) to see how many days of validity a route gets.
 
 ## Official sources
 
-For intra-state movement, the authoritative source is your state's current notification, read alongside the [E-Way Bill System](https://ewaybillgst.gov.in/), the [user documentation](https://docs.ewaybillgst.gov.in/), the [GST portal](https://www.gst.gov.in/) and [CBIC GST](https://cbic-gst.gov.in/).
+Confirm current rules on the [E-Way Bill System](https://ewaybillgst.gov.in/) or the [E-Way Bill 2.0 portal](https://ewaybill2.gst.gov.in/), the [user documentation](https://docs.ewaybillgst.gov.in/), the [GST portal](https://www.gst.gov.in/) and [CBIC GST](https://cbic-gst.gov.in/). For movement within a state, read these alongside your state's current notification.

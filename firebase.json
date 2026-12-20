@@ -88,6 +88,66 @@
         "source": "/solutions/traders",
         "destination": "/solutions/wholesalers-distributors",
         "type": 301
+      },
+      {
+        "source": "/blog/what-is-an-eway-bill",
+        "destination": "/eway-bill-guide",
+        "type": 301
+      },
+      {
+        "source": "/blog/how-eway-easy-simplifies-eway-bill-workflow",
+        "destination": "/how-it-works",
+        "type": 301
+      },
+      {
+        "source": "/blog/avoid-errors-in-invoice-and-transport-details",
+        "destination": "/eway-bill-common-errors",
+        "type": 301
+      },
+      {
+        "source": "/blog/eway-bill-interstate-movement-requirements",
+        "destination": "/blog/eway-bill-intrastate-movement-considerations",
+        "type": 301
+      },
+      {
+        "source": "/blog/prepare-invoice-data-for-bulk-processing",
+        "destination": "/bulk-eway-bill-generation",
+        "type": 301
+      },
+      {
+        "source": "/blog/how-manufacturers-can-simplify-invoice-workflows",
+        "destination": "/solutions/manufacturers",
+        "type": 301
+      },
+      {
+        "source": "/blog/digital-tools-for-indian-manufacturers",
+        "destination": "/solutions/manufacturers",
+        "type": 301
+      },
+      {
+        "source": "/blog/eway-bills-for-wholesalers-and-distributors",
+        "destination": "/solutions/wholesalers-distributors",
+        "type": 301
+      },
+      {
+        "source": "/blog/gstin-verification-what-to-check",
+        "destination": "/tools/gstin-validator",
+        "type": 301
+      },
+      {
+        "source": "/blog/cgst-sgst-igst-explained",
+        "destination": "/blog/how-to-calculate-gst-on-sales-invoice",
+        "type": 301
+      },
+      {
+        "source": "/tools/gst-inclusive-exclusive-calculator",
+        "destination": "/tools/gst-calculator",
+        "type": 301
+      },
+      {
+        "source": "/blog/category/business-guides",
+        "destination": "/blog",
+        "type": 301
       }
     ],
     "headers": [

@@ -28,7 +28,7 @@ faq:
     a: "SAC stands for Services Accounting Code. It is the classification used for services in place of HSN, and SAC codes begin with 99."
   - q: "Why did my HSN code lose a digit in Excel?"
     a: "Excel treats a code like 0402 as a number and drops the leading zero. Format the HSN column as text before you type or paste codes, and recheck any code from chapters 01 to 09."
-related: ["prepare-invoice-data-for-bulk-processing", "how-manufacturers-can-simplify-invoice-workflows"]
+related: ["how-to-calculate-gst-on-sales-invoice", "invoice-with-gst-vs-without-gst"]
 ---
 > **Quick answer:** An HSN code classifies a product and appears on your tax invoice, your GSTR-1 HSN summary and Part A of the e-way bill. How many digits you must report depends on your turnover, so check the current notification. Confirm the GST rate separately, because the code and the rate are not the same thing.
 
@@ -105,7 +105,7 @@ A product master stores each item once with its HSN code, unit, rate and the dat
 
 With this master, each invoice line picks up the code, unit and rate. When a rate notification changes, only the master is updated, and the "verified on" column shows when the last check was done.
 
-On a sample invoice of 1,200 hose fittings at ₹95 each, the taxable value is ₹1,14,000. The same code flows to the invoice, the e-way bill and the GSTR-1 HSN summary, so the three never disagree. For setting up masters across a factory, see [how manufacturers can simplify invoice workflows](/blog/how-manufacturers-can-simplify-invoice-workflows).
+On a sample invoice of 1,200 hose fittings at ₹95 each, the taxable value is ₹1,14,000. The same code flows to the invoice, the e-way bill and the GSTR-1 HSN summary, so the three never disagree. For setting up masters across a factory, see [four habits that keep a factory's invoices clean](/solutions/manufacturers#habits).
 
 ## Where HSN appears
 
@@ -119,7 +119,7 @@ HSN appears on every GST document that describes goods: the tax invoice, bill of
 | E-invoice | Mandatory field for each item |
 | E-way bill Part A | HSN of goods being moved |
 
-If you keep codes in a spreadsheet, format the HSN column as text. Excel turns `0402` into `402`, and codes from chapters 01 to 09 then fail validation or look like a different product. More spreadsheet traps are in [how to prepare invoice data for bulk processing](/blog/prepare-invoice-data-for-bulk-processing).
+If you keep codes in a spreadsheet, format the HSN column as text. Excel turns `0402` into `402`, and codes from chapters 01 to 09 then fail validation or look like a different product. More spreadsheet traps are in [the bulk e-way bill guide](/bulk-eway-bill-generation#spreadsheet-traps-that-change-your-data-silently).
 
 ## Common mistakes
 

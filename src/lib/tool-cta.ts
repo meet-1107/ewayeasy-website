@@ -26,11 +26,6 @@ export const TOOL_CTA: Record<string, ToolCta> = {
     text: 'E-Way Easy works out CGST/SGST or IGST on every line of your sales invoice, then makes the e-way bill from it.',
     label: 'Start free — put this amount on a GST invoice',
   },
-  'gst-inclusive-exclusive-calculator': {
-    title: 'Bill this taxable value on a GST invoice',
-    text: 'Make the GST sales invoice in E-Way Easy with taxes worked out per line, then generate the e-way bill from it.',
-    label: 'Start free — bill this value on a GST invoice',
-  },
   'multi-item-gst-calculator': {
     title: 'Turn these items into a GST invoice',
     text: 'Save the products once with HSN and GST rate, pick them on each invoice, and generate the e-way bill from it.',

@@ -29,7 +29,7 @@ faq:
     a: "Usually very little. Check anything where you type or store the number yourself: spreadsheets, dispatch registers, printed formats and any software that has a fixed 12-character field."
   - q: "Is the E-Way Easy app ready for 14-digit e-way bill numbers?"
     a: "Yes. The E-Way Easy app is ready for the 14-digit e-way bill number, so there is nothing to change in the app on your side. Check your own spreadsheets, registers and printed formats."
-related: ["what-is-an-eway-bill", "eway-bill-part-a-and-part-b-explained", "prepare-invoice-data-for-bulk-processing"]
+related: ["who-is-responsible-for-generating-eway-bill", "eway-bill-part-a-and-part-b-explained"]
 ---
 > **Quick answer:** According to a GSTN advisory dated 4 November 2026, from 1 January 2027 the e-way bill number grows from 12 digits to 14 digits and the consolidated e-way bill number from 10 digits to 11 digits, because the existing number range is running out. The rules themselves do not change. What you need to check is anywhere the number is stored, typed, validated or printed: ERP and billing software, spreadsheets and transport documents.
 

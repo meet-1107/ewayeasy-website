@@ -30,7 +30,7 @@ faq:
     a: "The E-Way Easy app is available for Android. On an iPhone or any other device, you can use the free online invoice generator in your phone's browser."
   - q: "Can the app read an invoice I already made elsewhere?"
     a: "Yes. Import PDF reads the buyer, GSTIN, items, HSN codes and totals from an existing invoice PDF. You review and correct the extracted details before generating."
-related: ["how-eway-easy-simplifies-eway-bill-workflow", "invoice-with-gst-vs-without-gst", "gstin-verification-what-to-check"]
+related: ["invoice-with-gst-vs-without-gst", "invoice-vs-bill-vs-receipt"]
 ---
 > **Quick answer:** Install the E-Way Easy Android app, add your GSTIN once, and start an invoice: the buyer's GSTIN fills their name and address, and saved products bring their HSN. The app works out CGST + SGST or IGST, and you preview, save and download the PDF. Creating invoices is free; credits are used only if you go on to an e-way bill.
 

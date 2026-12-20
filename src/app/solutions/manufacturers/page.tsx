@@ -139,6 +139,57 @@ export default function ManufacturersPage() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="habits">
+        <div className="container">
+          <SectionIntro id="habits" eyebrow="With or without software" title="Four habits that keep a factory's invoices clean">
+            <p>
+              Most invoice and e-way bill errors at a factory start before anyone opens the portal: an unchecked buyer, a
+              shared invoice series, a rushed load with nobody checking. These four habits fix that, whatever software you use.
+            </p>
+          </SectionIntro>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="card p-6">
+              <h3 className="font-display text-lg font-semibold text-ink">1. Build clean masters once</h3>
+              <p className="mt-2 text-sm leading-6 text-ink-soft">
+                Keep a buyer master (legal name, GSTIN checked once on the GST portal, billing and shipping address each with
+                its own PIN, state code) and a product master (invoice name, HSN at the digit level your turnover needs, GST
+                rate, unit). Store the ship-to PIN apart from the billing PIN: many dealers bill from an office but receive at
+                a godown, and Part A needs the delivery place. Keep scrap and by-products as separate products; they often
+                fall under a different HSN heading. Give one person the job of approving new buyers and products.
+              </p>
+            </div>
+            <div className="card p-6">
+              <h3 className="font-display text-lg font-semibold text-ink">2. Fix the invoice numbering</h3>
+              <p className="mt-2 text-sm leading-6 text-ink-soft">
+                Rule 46 of the CGST Rules asks for a consecutive number of up to 16 characters, unique in the financial year.
+                Decide the series before 1 April, give a second location under the same GSTIN its own prefix, and let the
+                software assign the next number. Count characters first: slashes and hyphens count, so{' '}
+                <code>RAJKOT-PLANT2/2026-27/00001</code> is already too long. Mark a cancelled number as cancelled; never reuse it.
+              </p>
+            </div>
+            <div className="card p-6">
+              <h3 className="font-display text-lg font-semibold text-ink">3. One person prepares, another checks</h3>
+              <p className="mt-2 text-sm leading-6 text-ink-soft">
+                The checker does not redo the work; they tick a short list against the order, packing list and weighbridge
+                slip: buyer GSTIN and place of supply, quantities, HSN and rate per line, CGST + SGST or IGST, totals, and the
+                vehicle number. Keep the check for urgent loads too; rushed loads are where wrong quantities and vehicle
+                numbers happen. The full list is in the{' '}
+                <Link href="/eway-bill-common-errors#prevention-checklist" className={linkClass}>pre-dispatch checklist</Link>.
+              </p>
+            </div>
+            <div className="card p-6">
+              <h3 className="font-display text-lg font-semibold text-ink">4. Choose software by your worst problem</h3>
+              <p className="mt-2 text-sm leading-6 text-ink-soft">
+                List the three tasks that go wrong most often, then ask of any tool: does it solve that problem; who uses it,
+                on which device (a dispatch supervisor may need a phone, the accountant a desktop); can you export your data;
+                does it file on the official systems rather than claim to be one; what does setup and training really cost;
+                and can you try it on real invoices for a week before deciding.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="free-tools" className="section scroll-mt-20" aria-labelledby="tools">
         <div className="container">
           <SectionIntro id="tools" eyebrow="Free on this website" title="Free tools for the dispatch desk">

@@ -9,7 +9,7 @@ import { TOOLS, toolHref } from '@/lib/tools';
 export const metadata = pageMeta({
   title: 'Free GST & E-Way Bill Tools — Calculators, Invoice Generator',
   description:
-    'Free GST calculator, inclusive/exclusive converter, e-way bill eligibility checker, validity calculator, HSN chapter lookup and GST invoice generator. Runs in your browser.',
+    'Free GST calculator (add or remove GST), e-way bill eligibility checker, validity calculator, HSN chapter lookup and GST invoice generator. Runs in your browser.',
   path: '/tools',
 });
 

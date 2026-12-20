@@ -30,7 +30,7 @@ faq:
     a: "No. A bill of supply carries no GST, so there is no tax for the buyer to claim. Input tax credit needs a valid tax invoice with GST shown on it."
   - q: "Is an export invoice without IGST a bill of supply?"
     a: "No. A zero-rated supply made under bond or LUT without paying IGST still goes on a tax invoice. The invoice carries an endorsement that the supply is made without payment of integrated tax."
-related: ["invoice-vs-bill-vs-receipt", "how-to-calculate-gst-on-sales-invoice", "cgst-sgst-igst-explained"]
+related: ["invoice-vs-bill-vs-receipt", "how-to-calculate-gst-on-sales-invoice"]
 ---
 > **Quick answer:** You charge GST only if you are GST-registered and the supply is taxable; that document is a tax invoice. If you are registered but the supply is exempt, or you are under the composition scheme, you issue a bill of supply with no GST. If you are not registered at all, you issue a plain bill and cannot charge GST.
 

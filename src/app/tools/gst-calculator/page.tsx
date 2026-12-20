@@ -41,7 +41,7 @@ export default function Page() {
       description="Add GST to a price or remove it from an inclusive amount, with discount and CGST/SGST or IGST split. Amounts are calculated in paise, so there are no rounding surprises."
       tool={<GstCalculator />}
       faq={faq}
-      related={['gst-inclusive-exclusive-calculator', 'quantity-and-tax-calculator', 'invoice-generator']}
+      related={['multi-item-gst-calculator', 'quantity-and-tax-calculator', 'invoice-generator']}
     >
       <h2>How the GST calculator works</h2>
       <p>
@@ -73,6 +73,19 @@ export default function Page() {
       <p>
         If the same pipes go to a buyer in Maharashtra, the tax is IGST @ 18% = ₹1,800 and the total is unchanged.
         If you only know the inclusive price of ₹11,800, “Remove GST” gives back ₹10,000 + ₹1,800.
+      </p>
+      <h3>GST inclusive to exclusive: a quote example (illustrative)</h3>
+      <p>
+        Retail prices and quotes are often given including GST, while the invoice must show the taxable value and the tax
+        separately. A Morbi tile trader quotes ₹5,250 a box including GST at 5%. Choose “already includes GST”: taxable
+        value = ₹5,250 × 100 ÷ 105 = ₹5,000, and GST = ₹250 (CGST ₹125 + SGST ₹125 within the state, or IGST ₹250 for an
+        inter-state buyer). Going the other way, ₹5,000 plus 5% GST is ₹5,250.
+      </p>
+      <h3>Common mistake: taking the rate off the inclusive price</h3>
+      <p>
+        5% of ₹5,250 is ₹262.50, which overstates the tax by ₹12.50. To remove GST, always divide by (100 + rate), never
+        multiply the inclusive price by the rate. The gap grows with the rate: at 18%, the same shortcut overstates the tax
+        on every ₹1,180 by ₹32.40.
       </p>
       <h3>About the rate presets</h3>
       <p>

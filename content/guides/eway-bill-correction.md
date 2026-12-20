@@ -107,6 +107,8 @@ Common reasons to update:
 
 Updating Part B on a bill that had none does start the validity clock. Updating it on a bill already in movement does not reset validity.
 
+For breakdowns, trans-shipment at a hub and multi-vehicle movement in more detail, see [how to update vehicle details in an e-way bill](/blog/how-to-update-vehicle-details-in-eway-bill).
+
 ### Example (illustrative): vehicle change
 
 A Ludhiana hosiery unit's goods leave on truck PB10AB1234 for Delhi. At Ambala, the truck develops a fault, and the goods are shifted to PB10CD5678. The transporter updates Part B from Ambala with the new number and reason before the second truck leaves. The original e-way bill stays valid; only the vehicle changes.

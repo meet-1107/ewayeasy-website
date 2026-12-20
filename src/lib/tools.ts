@@ -32,15 +32,7 @@ export const TOOLS: Tool[] = [
     description: 'Add or remove GST at any rate, with discount, CGST/SGST or IGST split and a printable summary.',
     icon: 'calculator',
     category: 'gst',
-    keywords: ['gst', 'cgst', 'sgst', 'igst', 'tax', 'rate', '18%', '5%'],
-  },
-  {
-    slug: 'gst-inclusive-exclusive-calculator',
-    name: 'GST Inclusive / Exclusive Calculator',
-    description: 'Convert a GST-inclusive price to the taxable value, and a taxable value to the inclusive price, side by side.',
-    icon: 'swap',
-    category: 'gst',
-    keywords: ['inclusive', 'exclusive', 'mrp', 'reverse gst', 'back calculation'],
+    keywords: ['gst', 'cgst', 'sgst', 'igst', 'tax', 'rate', '18%', '5%', 'inclusive', 'exclusive', 'mrp', 'reverse gst', 'back calculation'],
   },
   {
     slug: 'quantity-and-tax-calculator',

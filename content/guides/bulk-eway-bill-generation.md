@@ -3,7 +3,7 @@ title: "Bulk E-Way Bill Generation: Complete Guide"
 slug: "bulk-eway-bill-generation"
 description: "Generate bulk e-way bills from invoices saved in E-Way Easy, with no Excel or JSON upload, and how the official Excel-to-JSON Bulk Generation Tool compares: data checks, errors and safe retries."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 verifiedAt: "2026-12-15"
 seoTitle: "Bulk E-Way Bill Generation Tool: Multiple Bills from Invoices"
 metaDescription: "Generate bulk e-way bills from your saved invoices in one go. No Excel or JSON upload is needed. Web and Android app. Pay only ₹5 per successful bill. Free to start."
@@ -40,6 +40,8 @@ faq:
     a: "After a bulk upload the portal shows the e-way bill number for each record; download or print each bill from the portal’s print option. You may not need paper at all: the driver can carry the e-way bill number or an RFID mapping instead of a printout, so sharing the numbers is often enough."
 related: ["documents-required-for-eway-bill", "eway-bill-common-errors", "eway-bill-generation", "eway-bill-correction"]
 updateHistory:
+  - date: "2026-12-20"
+    note: "Merged in our separate article on preparing invoice data for bulk processing: spreadsheet traps that change data silently, how to find duplicates before upload, and the freeze-convert-upload-reconcile routine."
   - date: "2026-12-15"
     note: "Added the portal menu path (Tools → Bulk Generation Tools), the list of official tools with their dates, and the fix for the new version message, and quick answers on setup, old version numbers, uploading and Tally."
   - date: "2026-12-12"
@@ -155,7 +157,7 @@ Most failed rows trace back to the customer and item masters in your billing sof
 - **Use actual dispatch and delivery PIN codes**, not billing addresses.
 - **Keep date formats consistent** with what the tool expects.
 
-Our article on [preparing invoice data for bulk processing](/blog/prepare-invoice-data-for-bulk-processing) goes into this in more detail.
+Keep one row per document and one sheet per purpose (for example, sales and job work challans apart), so a filter never mixes two kinds of movement in one upload.
 
 ### Bulk upload Excel format: the common fields
 
@@ -187,6 +189,32 @@ Run these checks in your sheet before converting to JSON. Each one prevents a fa
 | **PIN codes** | Six digits, matching the state |
 | **Distance** | Within 10% above the PIN-to-PIN distance; not above 4,000 km |
 | **Transport info** | Vehicle number in the right format for road, or transport document details for rail/air/ship |
+
+### Spreadsheet traps that change your data silently
+
+Spreadsheets quietly change data they think they understand: they drop leading zeros, flip day and month, and turn long numbers into scientific notation. None of this shows as an error, so you only find out when the portal rejects a row or, worse, accepts a wrong value.
+
+| Trap | What happens | Fix |
+|---|---|---|
+| Leading zeros | HSN `0402` becomes `402`; document `0007` becomes `7` | Format code columns as text before pasting |
+| Date locale | `04-09-2026` read as 9 April on a different system setting | Use one format and check a few dates after opening |
+| CSV re-save | Re-saving as CSV strips text formatting | Keep the master in .xlsx; export a copy only for the tool |
+| Hidden spaces | `24ABCDE1234F1Z5 ` fails a match | Use `=TRIM()` on pasted columns |
+| Live formulas | Values change after checks pass | Paste as values in the upload copy |
+
+HSN codes from chapters 01 to 09 are the usual victims of the leading-zero trap; see the [HSN codes practical guide](/blog/hsn-codes-practical-guide).
+
+### Remove duplicates before every upload
+
+A duplicated row is the costliest bulk error, because it can create a second e-way bill for the same goods, which then has to be cancelled within 24 hours. Check three kinds before every upload:
+
+1. **Exact duplicates:** the same document number and supplier GSTIN twice. Review before deleting.
+2. **Near duplicates:** sort by recipient GSTIN, then value and date. Same buyer, value and date with different document numbers deserves a second look.
+3. **Already processed:** keep an "E-way bill number" column and filter out rows that already have one.
+
+### Freeze, convert, upload, reconcile
+
+Once the checks pass, save a dated copy and stop editing the source. Copy the frozen data into the official tool, generate the JSON and upload it. Then paste each e-way bill number against its source row, fix rejected rows at the source, and run the checks again before re-uploading them.
 
 ## Example (illustrative): a morning batch
 

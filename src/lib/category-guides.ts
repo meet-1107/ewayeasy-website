@@ -26,7 +26,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
     answer:
       'An e-way bill is the electronic document from the official e-way bill system that must travel with goods when the consignment value is above ₹50,000, with some exceptions. These articles cover who generates it, Part A and Part B, validity by distance, vehicle changes, job work, returns and what to do when it expires.',
     startHere: [
-      { slug: 'what-is-an-eway-bill', why: 'What an e-way bill is, when you need one and how the parts fit together.' },
+      { slug: 'eway-bill-intrastate-movement-considerations', why: 'Inter-state vs intra-state: the limit, the tax and the 50 km relief that change between the two.' },
       { slug: 'eway-bill-limit-50000-threshold-exceptions', why: 'The ₹50,000 value test, how to calculate it and the cases that need no e-way bill.' },
       { slug: 'who-is-responsible-for-generating-eway-bill', why: 'Supplier, recipient or transporter: who must generate, and who is at risk if nobody does.' },
       { slug: 'eway-bill-part-a-and-part-b-explained', why: 'What goes in each part, and why Part A alone does not let the truck move.' },
@@ -75,7 +75,6 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
       { slug: 'how-to-calculate-gst-on-sales-invoice', why: 'Line-by-line GST, discounts, round-off and the CGST/SGST or IGST split.' },
       { slug: 'delivery-challan-vs-tax-invoice', why: 'Moving goods without a sale: job work, approval, branch transfer.' },
       { slug: 'how-to-make-gst-invoice-on-mobile', why: 'Making, saving and sharing a GST invoice from your phone, step by step.' },
-      { slug: 'avoid-errors-in-invoice-and-transport-details', why: 'The small mismatches between invoice and e-way bill that cause trouble at checks.' },
     ],
     rules: [
       { when: 'You are GST-registered and the supply is taxable', then: 'Issue a tax invoice with GST shown.' },
@@ -108,9 +107,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
     answer:
       'GST compliance on a sales document comes down to three checks: the right tax head (CGST and SGST, or IGST), the right HSN code, and a valid buyer GSTIN. Above ₹5 crore turnover, B2B invoices also need an e-invoice (IRN). These articles explain each check with worked examples and the mistakes that cause mismatches.',
     startHere: [
-      { slug: 'cgst-sgst-igst-explained', why: 'How place of supply decides the tax head, and why the wrong head costs you twice.' },
       { slug: 'hsn-codes-practical-guide', why: 'How many digits you need, how to pick the code and how to keep it consistent.' },
-      { slug: 'gstin-verification-what-to-check', why: 'Format, checksum, status and name: what to check before you invoice a new buyer.' },
       { slug: 'einvoice-vs-eway-bill', why: 'Which sales need an IRN, which need an e-way bill, and how to make both from one invoice.' },
     ],
     rules: [
@@ -144,41 +141,6 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
       {
         q: 'Is an e-invoice the same as an e-way bill?',
         a: 'No. An e-invoice registers a B2B invoice on the Invoice Registration Portal and gives it an IRN. An e-way bill covers goods on the move. A covered business shipping goods above the e-way bill threshold needs both, and the e-way bill can be made from the IRN.',
-      },
-    ],
-  },
-  'business-guides': {
-    answer:
-      'Business guides cover the workflow around compliance: how invoices, dispatch data and e-way bills move through a manufacturing or wholesale business, and where time and errors creep in. Read them when the rules are clear but the daily process is slow, messy or depends on one person who knows the portal.',
-    startHere: [
-      { slug: 'how-manufacturers-can-simplify-invoice-workflows', why: 'Where invoice-to-dispatch time goes in a factory, and what to fix first.' },
-      { slug: 'prepare-invoice-data-for-bulk-processing', why: 'Cleaning spreadsheet data before a bulk upload on the portal.' },
-      { slug: 'digital-tools-for-indian-manufacturers', why: 'Which kinds of tools solve which problems, without buying more than you need.' },
-    ],
-    rules: [
-      { when: 'You raise a handful of e-way bills a day from invoices', then: 'Generating straight from the invoice on mobile saves retyping.' },
-      { when: 'You raise many a day from invoices made in the app', then: 'Tick the saved invoices and generate their e-way bills in bulk.' },
-      { when: 'You raise many a day from an ERP', then: 'The portal’s bulk upload or an API integration through your ERP fits better.' },
-      { when: 'Dispatch data lives in spreadsheets', then: 'Check and clean the file before uploading, with the bulk data checker.' },
-    ],
-    mistakes: [
-      'Keeping buyer details in several places, so GSTINs and PIN codes drift apart.',
-      'Relying on one person’s portal login and know-how, with nothing written down.',
-      'Fixing the e-way bill step while the invoice data feeding it stays messy.',
-    ],
-    tools: [
-      { href: '/tools/bulk-eway-bill-data-checker', label: 'Bulk e-way bill data checker' },
-      { href: '/bulk-eway-bill-generation', label: 'Bulk e-way bill generation on the portal' },
-      { href: '/solutions', label: 'Solutions by business type' },
-    ],
-    faq: [
-      {
-        q: 'Does E-Way Easy generate e-way bills in bulk?',
-        a: 'Yes, from invoices saved in E-Way Easy: tick them and their e-way bills are generated one after another. It has no file upload; for an Excel or ERP export use the official portal’s bulk upload, and the free bulk data checker helps you prepare the file.',
-      },
-      {
-        q: 'Who are these guides for?',
-        a: 'Owners, accounts staff and dispatch desks at manufacturers, wholesalers and distributors. They assume you know the basic rules and want a smoother daily process.',
       },
     ],
   },

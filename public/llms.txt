@@ -119,7 +119,6 @@ Sector guides with the goods movements, e-way bill rules and a dispatch checklis
 
 ## E-way bill articles
 
-- [What is an e-way bill](https://ewayeasy.in/blog/what-is-an-eway-bill)
 - [Part A and Part B of an e-way bill](https://ewayeasy.in/blog/eway-bill-part-a-and-part-b-explained)
 - [E-way bill limit of Rs 50,000 and exceptions](https://ewayeasy.in/blog/eway-bill-limit-50000-threshold-exceptions)
 - [Who is responsible for generating an e-way bill](https://ewayeasy.in/blog/who-is-responsible-for-generating-eway-bill)
@@ -128,7 +127,7 @@ Sector guides with the goods movements, e-way bill rules and a dispatch checklis
 - [E-way bills for sales returns and special transactions](https://ewayeasy.in/blog/eway-bill-returns-and-special-transactions)
 - [E-way bill for SKD/CKD and goods sent in lots](https://ewayeasy.in/blog/eway-bill-for-skd-ckd-lots)
 - [E-way bill rules for job work](https://ewayeasy.in/blog/eway-bill-rules-for-job-work)
-- [Interstate movement requirements](https://ewayeasy.in/blog/eway-bill-interstate-movement-requirements)
+- [Inter-state vs intra-state e-way bill](https://ewayeasy.in/blog/eway-bill-intrastate-movement-considerations)
 - [14-digit e-way bill number from 1 January 2027](https://ewayeasy.in/blog/eway-bill-number-14-digits-2027)
 
 ## GST invoices
@@ -138,4 +137,3 @@ Sector guides with the goods movements, e-way bill rules and a dispatch checklis
 - [Invoice vs bill vs receipt in India](https://ewayeasy.in/blog/invoice-vs-bill-vs-receipt)
 - [How to make a GST invoice on mobile](https://ewayeasy.in/blog/how-to-make-gst-invoice-on-mobile)
 - [How to calculate GST on a sales invoice](https://ewayeasy.in/blog/how-to-calculate-gst-on-sales-invoice)
-- [CGST vs SGST vs IGST](https://ewayeasy.in/blog/cgst-sgst-igst-explained)
