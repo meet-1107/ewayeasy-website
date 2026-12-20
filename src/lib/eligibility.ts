@@ -5,12 +5,12 @@
 
 import type { Paise } from './money';
 
-export const LAST_VERIFIED = '14 Oct 2026';
+export const LAST_VERIFIED = '20 Dec 2026';
 
 /** General consignment value threshold under Rule 138(1): ₹50,000 (in paise). */
 export const GENERAL_THRESHOLD_PAISE: Paise = 50_000_00;
 
-export type MovementType = 'supply' | 'sales-return' | 'job-work' | 'branch-transfer' | 'exhibition' | 'other';
+export type MovementType = 'supply' | 'sales-return' | 'unregistered-purchase' | 'job-work' | 'branch-transfer' | 'exhibition' | 'other';
 export type Scope = 'inter' | 'intra';
 export type ExemptAnswer = 'yes' | 'no' | 'not-sure';
 export type TransportMode = 'road' | 'rail' | 'air' | 'ship' | 'non-motorised';
@@ -36,6 +36,10 @@ export interface EligibilityResult {
   generalRule: string;
   exceptions: string[];
   notes: string[];
+  /** What to do about Part B, when an e-way bill is (likely) needed; null otherwise. */
+  partB: string | null;
+  /** Guides that answer the follow-up question for this case. */
+  readMore: { href: string; label: string }[];
 }
 
 export const STATUS_LABEL: Record<EligibilityStatus, string> = {
@@ -47,6 +51,7 @@ export const STATUS_LABEL: Record<EligibilityStatus, string> = {
 export const MOVEMENT_LABEL: Record<MovementType, string> = {
   supply: 'Supply (sale)',
   'sales-return': 'Sales return',
+  'unregistered-purchase': 'Purchase from an unregistered supplier',
   'job-work': 'Job work',
   'branch-transfer': 'Branch / stock transfer',
   exhibition: 'Exhibition or fair',
@@ -77,6 +82,8 @@ const BASE_EXCEPTIONS = [
 const MOVEMENT_NOTES: Partial<Record<MovementType, string>> = {
   'sales-return':
     'A sales return is a movement of goods too. The value threshold applies to the goods being returned.',
+  'unregistered-purchase':
+    'Rule 138 covers inward supply from an unregistered person. As the registered buyer, you generate the e-way bill.',
   'job-work':
     'Goods sent to a job worker usually move on a delivery challan. Inter-state movement by a principal to a job worker needs an e-way bill irrespective of value.',
   'branch-transfer':
@@ -96,7 +103,6 @@ export function checkEligibility(input: EligibilityInput): EligibilityResult {
   const movementNote = MOVEMENT_NOTES[input.movement];
   if (movementNote) notes.push(movementNote);
   if (input.scope === 'intra') notes.push(STATE_THRESHOLD_NOTE);
-  notes.push(...partBNotes(input));
 
   const done: Done = (status) => ({
     status,
@@ -105,6 +111,8 @@ export function checkEligibility(input: EligibilityInput): EligibilityResult {
     generalRule: GENERAL_RULE,
     exceptions,
     notes,
+    partB: status === 'likely-not-required' ? null : partBAdvice(input),
+    readMore: readMore(input),
   });
 
   // 1. Exemptions that apply notwithstanding the rest of Rule 138.
@@ -156,15 +164,25 @@ function withUnsure(input: EligibilityInput, reasons: string[], done: Done): Eli
   return done('likely-required');
 }
 
-function partBNotes(input: EligibilityInput): string[] {
-  const out: string[] = [];
+function partBAdvice(input: EligibilityInput): string {
   if (input.mode === 'rail' || input.mode === 'air' || input.mode === 'ship') {
-    out.push('For rail, air or ship, the supplier or recipient generates the e-way bill and the transport document number goes in Part B.');
+    return 'For rail, air or ship, the supplier or recipient generates the e-way bill and the transport document number (railway receipt, airway bill or bill of lading) goes in Part B.';
   }
   const d = input.distanceKm;
-  if (input.mode === 'road' && input.scope === 'intra' && typeof d === 'number' && d > 0 && d <= 50) {
-    out.push("Part B (vehicle details) is not required where goods move within the same state up to 50 km from the consignor's place to the transporter's place for further transport (or from the transporter to the consignee). Part A is still required.");
+  if (input.scope === 'intra' && typeof d === 'number' && d > 0 && d <= 50) {
+    return "Part B (vehicle details) can be left out for a leg of up to 50 km within the same state, from the consignor's place to the transporter's place for further transport (or from the transporter to the consignee). Part A is still required.";
   }
+  return 'Part B (the vehicle number) must be filled before the goods move: an e-way bill without Part B is not valid for movement.';
+}
+
+function readMore(input: EligibilityInput): { href: string; label: string }[] {
+  const out: { href: string; label: string }[] = [];
+  if (input.movement === 'sales-return') out.push({ href: '/blog/eway-bill-returns-and-special-transactions#1-sales-returns', label: 'E-way bill for a sales return' });
+  if (input.movement === 'job-work') out.push({ href: '/blog/eway-bill-rules-for-job-work', label: 'E-way bill rules for job work' });
+  if (input.movement === 'unregistered-purchase') out.push({ href: '/blog/who-is-responsible-for-generating-eway-bill', label: 'Who generates the e-way bill' });
+  if (input.scope === 'intra') out.push({ href: '/blog/eway-bill-intrastate-movement-considerations', label: 'Inter-state vs intra-state e-way bills' });
+  out.push({ href: '/blog/eway-bill-limit-50000-threshold-exceptions#is-the-50000-limit-with-or-without-gst', label: 'Is the ₹50,000 limit with or without GST?' });
+  out.push({ href: '/blog/eway-bill-part-a-and-part-b-explained#is-part-b-compulsory', label: 'Is Part B compulsory?' });
   return out;
 }
 

@@ -98,7 +98,7 @@ Three decision rules keep this safe:
 
 A supply is inter-state when your location and the place of supply are in different states, and it carries IGST. When both are in the same state, it carries CGST + SGST. Part A copies its data from the invoice, so the tax type, recipient state and delivery PIN must be right on the invoice first.
 
-Bill-to-ship-to is where Part A goes wrong most. The ship-to PIN drives distance and validity, while the place of supply drives the tax type, and the two can sit in different states. Check each field against the right address. The full method is in [how to calculate GST on a sales invoice](/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide).
+Bill-to-ship-to is where Part A goes wrong most. The ship-to PIN drives distance and validity, while the place of supply drives the tax type, and the two can sit in different states. Check each field against the right address. The full method is in [how to calculate GST on a sales invoice](/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide), and the free [IGST or CGST + SGST checker](/tools/igst-or-cgst-sgst-checker) works out a single order.
 
 An unregistered buyer in another state is simple once you know the trick: enter URP for the recipient, but still enter the correct state and delivery PIN. The supply is still inter-state, so IGST applies.
 

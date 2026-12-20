@@ -78,10 +78,31 @@ describe('checkEligibility', () => {
     expect(r.notes.join(' ')).toMatch(/state/i);
   });
 
-  it('adds the Part B 50 km note only for short intra-state road movement', () => {
-    expect(checkEligibility({ ...base, scope: 'intra', distanceKm: 30 }).notes.join(' ')).toMatch(/50 km/);
-    expect(checkEligibility({ ...base, scope: 'intra', distanceKm: 80 }).notes.join(' ')).not.toMatch(/50 km/);
-    expect(checkEligibility({ ...base, scope: 'inter', distanceKm: 30 }).notes.join(' ')).not.toMatch(/50 km/);
+  it('gives the Part B 50 km advice only for short intra-state road movement', () => {
+    expect(checkEligibility({ ...base, scope: 'intra', distanceKm: 30 }).partB).toMatch(/50 km/);
+    expect(checkEligibility({ ...base, scope: 'intra', distanceKm: 80 }).partB).not.toMatch(/50 km/);
+    expect(checkEligibility({ ...base, scope: 'inter', distanceKm: 30 }).partB).not.toMatch(/50 km/);
+  });
+
+  it('says Part B is needed for a normal road movement, and the transport document for rail', () => {
+    expect(checkEligibility(base).partB).toMatch(/vehicle number/);
+    expect(checkEligibility({ ...base, mode: 'rail' }).partB).toMatch(/transport document/);
+  });
+
+  it('has no Part B advice when no e-way bill is likely needed', () => {
+    expect(checkEligibility({ ...base, valuePaise: 20_000_00 }).partB).toBeNull();
+  });
+
+  it('purchase from an unregistered supplier follows the value test and says who generates', () => {
+    const r = checkEligibility({ ...base, movement: 'unregistered-purchase' });
+    expect(r.status).toBe('likely-required');
+    expect(r.notes.join(' ')).toMatch(/registered buyer/);
+  });
+
+  it('links the matching guides for the case', () => {
+    const hrefs = checkEligibility({ ...base, movement: 'sales-return', scope: 'intra' }).readMore.map((l) => l.href);
+    expect(hrefs.some((h) => h.includes('returns'))).toBe(true);
+    expect(hrefs.some((h) => h.includes('intrastate'))).toBe(true);
   });
 
   it('every result carries the general rule, exceptions and a label', () => {

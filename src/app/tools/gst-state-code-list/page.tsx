@@ -58,7 +58,9 @@ export default function Page() {
       <p>
         For goods that move, the place of supply is generally where the movement ends for delivery to the recipient.
         There are separate rules for services, bill-to-ship-to transactions, imports, exports and SEZ supplies, so check
-        the IGST Act provisions for your situation.
+        the IGST Act provisions for your situation. For a sale of goods, the{' '}
+        <Link href="/tools/igst-or-cgst-sgst-checker">IGST or CGST + SGST checker</Link> works it out from your state, the
+        buyer and the delivery.
       </p>
 
       <h2>How to use the three parts of this tool</h2>

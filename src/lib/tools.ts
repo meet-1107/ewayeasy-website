@@ -35,6 +35,14 @@ export const TOOLS: Tool[] = [
     keywords: ['gst', 'cgst', 'sgst', 'igst', 'tax', 'rate', '18%', '5%', 'inclusive', 'exclusive', 'mrp', 'reverse gst', 'back calculation'],
   },
   {
+    slug: 'igst-or-cgst-sgst-checker',
+    name: 'IGST or CGST + SGST Checker',
+    description: 'Choose your state, the buyer and the delivery to see IGST or CGST + SGST/UTGST on goods, with the place of supply and the rule.',
+    icon: 'swap',
+    category: 'gst',
+    keywords: ['igst', 'cgst', 'sgst', 'utgst', 'place of supply', 'inter-state', 'intra-state', 'bill to ship to', 'sez'],
+  },
+  {
     slug: 'quantity-and-tax-calculator',
     name: 'Quantity and Tax Calculator',
     description: 'Quantity × rate, discount and GST for a line item, plus taxable value and discount-and-tax breakdowns.',
@@ -45,10 +53,10 @@ export const TOOLS: Tool[] = [
   {
     slug: 'eway-bill-eligibility-checker',
     name: 'E-Way Bill Eligibility Checker',
-    description: 'Answer a few questions to get a preliminary view of whether an e-way bill is likely required for a movement.',
+    description: 'Check if goods need an e-way bill: the ₹50,000 limit with GST, returns, job work, unregistered suppliers and the Part B 50 km case.',
     icon: 'check',
     category: 'eway-bill',
-    keywords: ['e-way bill required', '50000', 'threshold', 'job work', 'exemption', 'rule 138'],
+    keywords: ['e-way bill required', '50000', 'including gst', 'threshold', 'sales return', 'part b', 'job work', 'exemption', 'rule 138'],
   },
   {
     slug: 'distance-calculator',

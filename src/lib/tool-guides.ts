@@ -4,6 +4,7 @@ type L = { href: string; label: string };
 const G = {
   calcGst: { href: '/blog/how-to-calculate-gst-on-sales-invoice', label: 'How to calculate GST on a sales invoice' },
   cgst: { href: '/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide', label: 'CGST + SGST or IGST: how to decide' },
+  interIntra: { href: '/blog/eway-bill-intrastate-movement-considerations', label: 'Inter-state vs intra-state e-way bills' },
   invoiceRules: { href: '/gst-invoice-rules', label: 'GST invoice rules (Rule 46)' },
   threshold: { href: '/blog/eway-bill-limit-50000-threshold-exceptions', label: 'The ₹50,000 e-way bill limit and exceptions' },
   ewbRules: { href: '/eway-bill-rules', label: 'E-way bill rules (Rule 138)' },
@@ -33,6 +34,7 @@ const A = {
 
 export const TOOL_GUIDES: Record<string, { guides: L[]; app?: L }> = {
   'gst-calculator': { guides: [G.calcGst, G.cgst], app: A.invoice },
+  'igst-or-cgst-sgst-checker': { guides: [G.cgst, G.interIntra, G.calcGst], app: A.invoice },
   'quantity-and-tax-calculator': { guides: [G.calcGst, G.invoiceRules], app: A.invoice },
   'multi-item-gst-calculator': { guides: [G.calcGst, G.cgst], app: A.invoice },
   'eway-bill-eligibility-checker': { guides: [G.threshold, G.ewbRules], app: A.generate },

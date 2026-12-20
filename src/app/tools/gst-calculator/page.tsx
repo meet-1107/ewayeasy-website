@@ -48,6 +48,8 @@ export default function Page() {
         Choose whether your amount is <strong>before GST</strong> (exclusive) or <strong>already includes GST</strong>{' '}
         (inclusive), pick the rate and the type of supply. The calculator shows the taxable value, the tax and the final
         amount, and splits the tax into CGST and SGST/UTGST for supplies within a state, or shows IGST for inter-state supplies.
+        Not sure which one applies? The <Link href="/tools/igst-or-cgst-sgst-checker">IGST or CGST + SGST checker</Link> decides
+        it from your state, the buyer and where the goods are delivered.
       </p>
       <h3>Formulas</h3>
       <ul>

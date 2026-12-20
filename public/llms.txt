@@ -86,6 +86,7 @@ Sector guides with the goods movements, e-way bill rules and a dispatch checklis
 
 - [All free tools](https://ewayeasy.in/tools)
 - [GST calculator](https://ewayeasy.in/tools/gst-calculator)
+- [IGST or CGST + SGST checker for goods (place of supply, bill-to-ship-to, SEZ, UTGST)](https://ewayeasy.in/tools/igst-or-cgst-sgst-checker)
 - [E-way bill eligibility checker](https://ewayeasy.in/tools/eway-bill-eligibility-checker)
 - [PIN to PIN distance calculator for e-way bill (road km, validity days, portal steps)](https://ewayeasy.in/tools/distance-calculator)
 - [HSN chapter lookup](https://ewayeasy.in/tools/hsn-code-lookup)
