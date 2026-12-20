@@ -9,12 +9,75 @@ import type { Doc } from '@/lib/content';
 import { formatDate } from '@/lib/content';
 import { AUTHOR } from '@/lib/site';
 import { ORG_ID, faqLd } from '@/lib/seo';
-import { OFFER_TEXT } from '@/lib/offer';
+import { OFFER_TEXT, OFFER_TEXT_HI } from '@/lib/offer';
 import { articleCta, splitForCta, type ArticleCta } from '@/lib/article-cta';
 import PlayLink from './PlayLink';
 
+/** The fixed words around an article, in English and in Hindi (for the /hi/ guides). */
+const LABELS = {
+  en: {
+    locale: 'en-IN' as const,
+    home: 'Home',
+    updated: 'Updated',
+    published: 'Published',
+    minRead: (n: number) => `${n} min read`,
+    verified: 'Last verified against official sources:',
+    aiNote: 'Drafted with AI assistance, edited and fact-checked by a person.',
+    howWeWrite: 'How we write and check our guides',
+    tocMobile: 'Table of contents',
+    tocAside: 'On this page',
+    faq: 'Frequently asked questions',
+    sources: 'Sources and references',
+    disclaimer: 'This article is general information, not tax or legal advice. GST and e-way bill requirements depend on the transaction, applicable notifications and state-specific provisions. Check the official portals before you rely on it.',
+    history: 'Editorial update history',
+    writtenBy: 'Written by',
+    firstPublished: 'First published',
+    lastUpdated: 'Last updated',
+    howWeCreate: 'How we create content',
+    authorRole: AUTHOR.role,
+    authorBio: AUTHOR.bio,
+    bannerText: 'E-Way Easy works on your desktop and your Android phone with one account. Create the GST invoice, review Part A and Part B, and generate on the official e-way bill system.',
+    android: 'Android app',
+    sideText: 'Sales invoice to e-way bill in one flow, on desktop or Android.',
+    sideButton: 'Start free',
+    sideNote: 'Invoices free · No mobile number needed',
+    sidePlay: 'Get the Android app',
+    friction: OFFER_TEXT.friction,
+  },
+  hi: {
+    locale: 'hi-IN' as const,
+    home: 'होम',
+    updated: 'अपडेट',
+    published: 'प्रकाशित',
+    minRead: (n: number) => `पढ़ने में ${n} मिनट`,
+    verified: 'आधिकारिक स्रोतों से आख़िरी बार जाँचा गया:',
+    aiNote: 'यह हिंदी पेज AI की मदद से अंग्रेज़ी गाइड से लिखा गया है। इसमें वही तथ्य हैं जो अंग्रेज़ी गाइड में हैं, जिसे एक व्यक्ति ने संपादित किया और जाँचा है।',
+    howWeWrite: 'हम गाइड कैसे लिखते और जाँचते हैं (अंग्रेज़ी में)',
+    tocMobile: 'इस पेज में',
+    tocAside: 'इस पेज में',
+    faq: 'अक्सर पूछे जाने वाले सवाल',
+    sources: 'स्रोत और संदर्भ',
+    disclaimer: 'यह लेख सामान्य जानकारी है, टैक्स या कानूनी सलाह नहीं। GST और ई-वे बिल की ज़रूरतें लेन-देन, लागू नोटिफ़िकेशन और राज्य के नियमों पर निर्भर करती हैं। इस पर भरोसा करने से पहले आधिकारिक पोर्टल देख लें।',
+    history: 'संपादन का इतिहास',
+    writtenBy: 'लेखक',
+    firstPublished: 'पहली बार प्रकाशित',
+    lastUpdated: 'आख़िरी अपडेट',
+    howWeCreate: 'हम कंटेंट कैसे बनाते हैं (अंग्रेज़ी में)',
+    authorRole: 'लेखक, E-Way Easy',
+    authorBio: `${AUTHOR.name} ई-वे बिल, GST इनवॉइस और रोज़ के कंप्लायंस काम पर E-Way Easy की गाइड लिखते और संपादित करते हैं, भारत के मैन्युफ़ैक्चरर, होलसेलर और व्यापारियों के लिए। ड्राफ़्ट AI की मदद से बनते हैं। अंग्रेज़ी गाइड के तथ्य आधिकारिक GST और ई-वे बिल स्रोतों से जाँचे जाते हैं, और हर कंप्लायंस लेख पर "आख़िरी बार जाँचा गया" की तारीख होती है।`,
+    bannerText: 'E-Way Easy आपके डेस्कटॉप और Android फ़ोन पर एक ही अकाउंट से चलता है। GST इनवॉइस बनाएँ, Part A और Part B जाँचें, और आधिकारिक ई-वे बिल सिस्टम पर जनरेट करें।',
+    android: 'Android ऐप',
+    sideText: 'सेल्स इनवॉइस से ई-वे बिल तक, एक ही फ़्लो में, डेस्कटॉप या Android पर।',
+    sideButton: 'मुफ़्त शुरू करें',
+    sideNote: 'इनवॉइस मुफ़्त · मोबाइल नंबर की ज़रूरत नहीं',
+    sidePlay: 'Android ऐप डाउनलोड करें',
+    friction: OFFER_TEXT_HI.friction,
+  },
+};
+type Lang = keyof typeof LABELS;
+
 export default function ArticleLayout({
-  doc, crumbs, category, eyebrow, placement, updateHistory, after,
+  doc, crumbs, category, eyebrow, placement, updateHistory, after, lang = 'en', cta: ctaOverride, altLang,
 }: {
   doc: Doc;
   crumbs: Crumb[];
@@ -23,12 +86,21 @@ export default function ArticleLayout({
   placement: string;
   updateHistory?: { date: string; note: string }[];
   after?: ReactNode;
+  /** 'hi' for the /hi/ guides: fixed labels, dates and sign-in wording in Hindi. */
+  lang?: Lang;
+  /** Replaces the topic-matched sign-in wording from article-cta.ts (Hindi guides bring their own). */
+  cta?: ArticleCta;
+  /** Link to the same guide in the other language, shown under the byline. */
+  altLang?: { href: string; label: string; hrefLang: string; lang: string };
 }) {
+  const L = LABELS[lang];
+  const hi = lang === 'hi';
   const mid = splitForCta(doc.html);
-  const cta = articleCta(doc.slug, category);
+  const cta = ctaOverride ?? articleCta(doc.slug, category);
   const updated = Boolean(doc.updatedAt) && doc.updatedAt !== doc.publishedAt;
+  const date = (iso: string) => formatDate(iso, L.locale);
   return (
-    <article>
+    <article lang={hi ? 'hi-IN' : undefined}>
       {doc.faq.length > 0 && <JsonLd data={faqLd(doc.faq)} />}
       {doc.video && (
         <JsonLd
@@ -48,7 +120,7 @@ export default function ArticleLayout({
       <header className="bg-white">
         <div className="container grid grid-cols-1 items-center gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div>
-            <Breadcrumbs crumbs={crumbs} />
+            <Breadcrumbs crumbs={crumbs} homeLabel={L.home} />
             <div className="mt-6">{eyebrow}</div>
             <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight text-ink md:text-[44px]">{doc.title}</h1>
             {doc.excerpt && <p className="mt-4 text-lg leading-8 text-ink-soft">{doc.excerpt}</p>}
@@ -57,27 +129,32 @@ export default function ArticleLayout({
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-700 font-display font-bold text-white" aria-hidden>BA</span>
                 <span>
                   <span className="block font-semibold text-ink hover:underline">{AUTHOR.name}</span>
-                  <span className="text-xs text-ink-faint">{AUTHOR.role}</span>
+                  <span className="text-xs text-ink-faint">{L.authorRole}</span>
                 </span>
               </Link>
               {/* One date in the byline: the last real content update (or the publication date if never updated).
                   The first-publication date is in the "Written by" box at the end and in the JSON-LD. */}
               {updated ? (
-                <span>Updated <time dateTime={doc.updatedAt}>{formatDate(doc.updatedAt)}</time></span>
+                <span>{L.updated} <time dateTime={doc.updatedAt}>{date(doc.updatedAt)}</time></span>
               ) : (
-                <span>Published <time dateTime={doc.publishedAt}>{formatDate(doc.publishedAt)}</time></span>
+                <span>{L.published} <time dateTime={doc.publishedAt}>{date(doc.publishedAt)}</time></span>
               )}
-              <span>{doc.readingMinutes} min read</span>
+              <span>{L.minRead(doc.readingMinutes)}</span>
+              {altLang && (
+                <Link href={altLang.href} hrefLang={altLang.hrefLang} lang={altLang.lang} className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 font-semibold text-brand-700 ring-1 ring-amber-300 transition hover:bg-amber-100">
+                  {altLang.label} <span aria-hidden>→</span>
+                </Link>
+              )}
             </div>
             {doc.verifiedAt && (
               <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700">
                 <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" /></svg>
-                Last verified against official sources: {formatDate(doc.verifiedAt)}
+                {L.verified} {date(doc.verifiedAt)}
               </p>
             )}
             <p className="mt-3 text-xs text-ink-faint">
-              Drafted with AI assistance, edited and fact-checked by a person.{' '}
-              <Link href="/how-we-create-content" className="underline hover:text-brand-700">How we write and check our guides</Link>
+              {L.aiNote}{' '}
+              <Link href="/how-we-create-content" className="underline hover:text-brand-700">{L.howWeWrite}</Link>
             </p>
           </div>
           <div className="overflow-hidden rounded-3xl shadow-lift">
@@ -95,7 +172,7 @@ export default function ArticleLayout({
         <div className="min-w-0 max-w-3xl">
           {doc.toc.length > 2 && (
             <details className="mb-8 rounded-2xl border border-brand-900/10 bg-white p-4 lg:hidden">
-              <summary className="cursor-pointer font-semibold">Table of contents</summary>
+              <summary className="cursor-pointer font-semibold">{L.tocMobile}</summary>
               <Toc doc={doc} />
             </details>
           )}
@@ -103,7 +180,7 @@ export default function ArticleLayout({
           {mid ? (
             <>
               <div className="prose-content" dangerouslySetInnerHTML={{ __html: mid[0] }} />
-              <MidArticleCta category={category} cta={cta} placement={`${placement}_mid`} />
+              <MidArticleCta category={category} cta={cta} placement={`${placement}_mid`} lang={lang} />
               <div className="prose-content" dangerouslySetInnerHTML={{ __html: mid[1] }} />
             </>
           ) : (
@@ -112,7 +189,7 @@ export default function ArticleLayout({
 
           {doc.faq.length > 0 && (
             <section className="mt-14" aria-labelledby="faq">
-              <h2 id="faq" className="font-display text-2xl font-bold">Frequently asked questions</h2>
+              <h2 id="faq" className="font-display text-2xl font-bold">{L.faq}</h2>
               <div className="mt-5 divide-y divide-brand-900/10 rounded-2xl border border-brand-900/10 bg-white">
                 {doc.faq.map((f) => (
                   <details key={f.q} className="group p-5">
@@ -129,7 +206,7 @@ export default function ArticleLayout({
 
           {doc.sources.length > 0 && (
             <section className="mt-12 rounded-2xl border border-brand-900/10 bg-white p-6" aria-labelledby="sources">
-              <h2 id="sources" className="font-display text-lg font-bold">Sources and references</h2>
+              <h2 id="sources" className="font-display text-lg font-bold">{L.sources}</h2>
               <ul className="mt-3 space-y-2 text-sm">
                 {doc.sources.map((s) => (
                   <li key={s.url + s.title}>
@@ -139,19 +216,18 @@ export default function ArticleLayout({
                 ))}
               </ul>
               <p className="mt-4 text-xs leading-5 text-ink-faint">
-                This article is general information, not tax or legal advice. GST and e-way bill requirements depend on the transaction,
-                applicable notifications and state-specific provisions. Check the official portals before you rely on it.
+                {L.disclaimer}
               </p>
             </section>
           )}
 
           {updateHistory && updateHistory.length > 0 && (
             <section className="mt-8 rounded-2xl border border-brand-900/10 bg-white p-6" aria-labelledby="history">
-              <h2 id="history" className="font-display text-lg font-bold">Editorial update history</h2>
+              <h2 id="history" className="font-display text-lg font-bold">{L.history}</h2>
               <ol className="mt-3 space-y-2 text-sm">
                 {updateHistory.map((h) => (
                   <li key={h.date + h.note} className="flex gap-3">
-                    <time dateTime={h.date} className="shrink-0 font-semibold text-ink">{formatDate(h.date)}</time>
+                    <time dateTime={h.date} className="shrink-0 font-semibold text-ink">{date(h.date)}</time>
                     <span className="text-ink-soft">{h.note}</span>
                   </li>
                 ))}
@@ -162,18 +238,18 @@ export default function ArticleLayout({
           <div className="mt-12 flex items-start gap-4 rounded-2xl bg-brand-50 p-6">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand-700 font-display text-lg font-bold text-white" aria-hidden>BA</span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">Written by</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">{L.writtenBy}</p>
               <Link href={`/authors/${AUTHOR.slug}`} className="font-display text-lg font-bold text-ink hover:underline">{AUTHOR.name}</Link>
-              <p className="mt-1 text-sm leading-6 text-ink-soft">{AUTHOR.bio}</p>
+              <p className="mt-1 text-sm leading-6 text-ink-soft">{L.authorBio}</p>
               <p className="mt-2 text-xs text-ink-faint">
-                First published <time dateTime={doc.publishedAt}>{formatDate(doc.publishedAt)}</time>
+                {L.firstPublished} <time dateTime={doc.publishedAt}>{date(doc.publishedAt)}</time>
                 {updated && (
                   <>
-                    {' · '}Last updated <time dateTime={doc.updatedAt}>{formatDate(doc.updatedAt)}</time>
+                    {' · '}{L.lastUpdated} <time dateTime={doc.updatedAt}>{date(doc.updatedAt)}</time>
                   </>
                 )}
               </p>
-              <Link href="/how-we-create-content" className="mt-2 inline-block text-sm font-semibold text-brand-700 underline">How we create content</Link>
+              <Link href="/how-we-create-content" className="mt-2 inline-block text-sm font-semibold text-brand-700 underline">{L.howWeCreate}</Link>
             </div>
           </div>
 
@@ -183,8 +259,9 @@ export default function ArticleLayout({
               placement={`${placement}_end`}
               title={cta.endTitle}
               label={cta.label}
-              text="E-Way Easy works on your desktop and your Android phone with one account. Create the GST invoice, review Part A and Part B, and generate on the official e-way bill system."
-              secondary={{ href: '/download', label: 'Android app' }}
+              text={L.bannerText}
+              secondary={{ href: '/download', label: L.android }}
+              lang={lang}
             />
           </div>
         </div>
@@ -193,16 +270,16 @@ export default function ArticleLayout({
           <div className="sticky top-24 space-y-6">
             {doc.toc.length > 0 && (
               <nav aria-label="Table of contents" className="rounded-2xl border border-brand-900/10 bg-white p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink-faint">On this page</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-faint">{L.tocAside}</p>
                 <Toc doc={doc} />
               </nav>
             )}
             <div className="rounded-2xl bg-brand-900 p-5 text-white">
               <p className="font-display font-bold">E-Way Easy</p>
-              <p className="mt-1 text-sm text-brand-100/80">Sales invoice to e-way bill in one flow, on desktop or Android.</p>
-              <SignInButton placement="article_sidebar" label="Start free" className="mt-4 w-full justify-center" />
-              <p className="mt-2 text-xs text-brand-100/70">Invoices free · No mobile number needed</p>
-              <PlayLink placement="article_sidebar" className="mt-3 block text-center text-xs font-semibold text-amber-300 underline">Get the Android app</PlayLink>
+              <p className="mt-1 text-sm text-brand-100/80">{L.sideText}</p>
+              <SignInButton placement={hi ? 'article_sidebar_hi' : 'article_sidebar'} label={L.sideButton} lang={lang} className="mt-4 w-full justify-center" />
+              <p className="mt-2 text-xs text-brand-100/70">{L.sideNote}</p>
+              <PlayLink placement={hi ? 'article_sidebar_hi' : 'article_sidebar'} className="mt-3 block text-center text-xs font-semibold text-amber-300 underline">{L.sidePlay}</PlayLink>
             </div>
           </div>
         </aside>
@@ -213,8 +290,9 @@ export default function ArticleLayout({
 }
 
 /** Mid-article card: a descriptive link to the matching product page plus the sign-in button. */
-function MidArticleCta({ category, cta, placement }: { category: string; cta: ArticleCta; placement: string }) {
+function MidArticleCta({ category, cta, placement, lang = 'en' }: { category: string; cta: ArticleCta; placement: string; lang?: Lang }) {
   const invoice = category === 'invoicing' || category === 'gst-compliance';
+  if (lang === 'hi') return <MidArticleCtaHi invoice={invoice} cta={cta} placement={placement} />;
   return (
     <aside className="no-print my-10 rounded-3xl border border-amber-300 bg-amber-50/70 p-5 md:p-6" aria-label="E-Way Easy">
       <p className="font-display text-lg font-bold text-ink">
@@ -232,6 +310,28 @@ function MidArticleCta({ category, cta, placement }: { category: string; cta: Ar
       ) : null}
       <div className="mt-4"><SignInButton placement={placement} label={cta.label} /></div>
       <p className="mt-2 text-xs text-ink-faint">{OFFER_TEXT.friction}</p>
+    </aside>
+  );
+}
+
+/** The same card for the /hi/ guides. It states only what the English card states; the product pages it links to are in English. */
+function MidArticleCtaHi({ invoice, cta, placement }: { invoice: boolean; cta: ArticleCta; placement: string }) {
+  const a = 'font-semibold text-brand-700 underline';
+  return (
+    <aside className="no-print my-10 rounded-3xl border border-amber-300 bg-amber-50/70 p-5 md:p-6" aria-label="E-Way Easy">
+      <p className="font-display text-lg font-bold text-ink">{cta.title}</p>
+      <p className="mt-1 text-[15px] leading-7 text-ink-soft">
+        {invoice ? (
+          <>हमारे <Link href="/invoice-generator" className={a}>मुफ़्त GST इनवॉइस जनरेटर</Link> से बिल बनाएँ, या साइन इन करके इनवॉइस, खरीदार और प्रोडक्ट सेव रखें और किसी भी इनवॉइस से <Link href="/eway-bill-generator" className={a}>E-Way Easy ई-वे बिल जनरेटर</Link> में ई-वे बिल बनाएँ।</>
+        ) : (
+          <><Link href="/eway-bill-generator" className={a}>E-Way Easy का ई-वे बिल जनरेटर</Link> आपके <Link href="/invoice-generator" className={a}>GST सेल्स इनवॉइस</Link> से Part A भरता है और PIN कोड से दूरी निकालता है, <Link href="/bulk-eway-bill-generation" className={a}>बल्क जनरेशन</Link> से एक साथ कई ई-वे बिल बनाता है, और बाद में Part B अपडेट, एक्सटेंड या कैंसिल करने देता है।</>
+        )}
+      </p>
+      {cta.feature && !['/eway-bill-generator', '/invoice-generator'].includes(cta.feature.href) ? (
+        <p className="mt-2 text-sm"><Link href={cta.feature.href} className={a}>{cta.feature.label}</Link></p>
+      ) : null}
+      <div className="mt-4"><SignInButton placement={placement} label={cta.label} lang="hi" /></div>
+      <p className="mt-2 text-xs text-ink-faint">{LABELS.hi.friction}</p>
     </aside>
   );
 }

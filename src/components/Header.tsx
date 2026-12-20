@@ -5,12 +5,41 @@ import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
 import { INDUSTRY_NAV, NAV } from '@/lib/site';
 import { signInHref, trackSignInCta } from '@/lib/signin';
+import { trackEvent } from '@/lib/analytics';
 
 const UserIcon = () => (
   <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden><path fill="currentColor" d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 9c4.4 0 8 2.2 8 5v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2c0-2.8 3.6-5 8-5Zm0 2c-3.4 0-6 1.6-6 3v1h12v-1c0-1.4-2.6-3-6-3Z"/></svg>
 );
 
-export default function Header() {
+/**
+ * English | हिंदी switch. Shown only on a page that has a version in the other language (pairs come from
+ * content/hi/guides via the root layout), so it never leads to a missing page. Below md there is no room in
+ * the header bar, so it sits at the top of the menu (the article also links to the other version under its title).
+ * From xl the nav links fill the bar, so on these pages the switch takes the place of "Start Generating Free"
+ * (article pages keep a sign-in button in the sidebar, mid-article and at the end).
+ */
+function LangSwitch({ current, other, className = '' }: { current: 'en' | 'hi'; other: string; className?: string }) {
+  const item = 'rounded-full px-2.5 py-1.5 text-[13px] font-semibold leading-none transition';
+  const on = `${item} bg-brand-700 text-white`;
+  const off = `${item} text-brand-700 hover:bg-brand-50`;
+  const go = (to: 'en' | 'hi') => () => trackEvent('language_switch', { to, from_path: typeof window === 'undefined' ? '' : window.location.pathname });
+  return (
+    <div role="group" aria-label="Language / भाषा" className={`items-center rounded-full p-0.5 ring-1 ring-brand-700/25 ${className}`}>
+      {current === 'en' ? (
+        <span aria-current="true" className={on}>English</span>
+      ) : (
+        <Link href={other} hrefLang="en-IN" lang="en-IN" onClick={go('en')} className={off}>English</Link>
+      )}
+      {current === 'hi' ? (
+        <span aria-current="true" lang="hi-IN" className={on}>हिंदी</span>
+      ) : (
+        <Link href={other} hrefLang="hi-IN" lang="hi-IN" onClick={go('hi')} className={off}>हिंदी</Link>
+      )}
+    </div>
+  );
+}
+
+export default function Header({ hindiPairs = [] }: { hindiPairs?: { en: string; hi: string }[] }) {
   const [open, setOpen] = useState(false);
   // Signed in to the web app on this browser (set by src/webapp/auth.tsx): the buttons open the dashboard.
   const [signedIn, setSignedIn] = useState(false);
@@ -47,6 +76,9 @@ export default function Header() {
     return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
   }, []);
   const home = pathname === '/';
+  const hiPage = hindiPairs.find((p) => p.hi === pathname);
+  const enPage = hiPage ? undefined : hindiPairs.find((p) => p.en === pathname);
+  const lang = hiPage ? { current: 'hi' as const, other: hiPage.en } : enPage ? { current: 'en' as const, other: enPage.hi } : null;
   const startHref = signInHref('header_start', { mode: 'register' });
   const loginHref = signInHref('header', { mode: 'login' });
 
@@ -89,6 +121,7 @@ export default function Header() {
           })}
         </nav>
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {lang && <LangSwitch {...lang} className="hidden md:flex" />}
           {signedIn ? (
             <Link href="/app/dashboard" className="btn-primary whitespace-nowrap px-4 py-2.5" aria-label="Open your E-Way Easy dashboard">
               <UserIcon /><span>Dashboard</span>
@@ -99,7 +132,7 @@ export default function Header() {
               <Link href={loginHref} onClick={() => trackSignInCta('header')} rel="nofollow" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-700/25 transition hover:bg-brand-50">
                 <UserIcon /><span>Sign In</span>
               </Link>
-              <Link href={startHref} onClick={() => trackSignInCta('header_start')} rel="nofollow" className="btn-primary cta-shine relative hidden overflow-hidden whitespace-nowrap px-4 py-2.5 shadow-sm sm:inline-flex">
+              <Link href={startHref} onClick={() => trackSignInCta('header_start')} rel="nofollow" className={`btn-primary cta-shine relative hidden overflow-hidden whitespace-nowrap px-4 py-2.5 shadow-sm sm:inline-flex ${lang ? 'xl:hidden' : ''}`}>
                 Start Generating Free
               </Link>
             </>
@@ -116,6 +149,12 @@ export default function Header() {
               </svg>
             </summary>
             <nav id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-brand-900/10 bg-white shadow-lift">
+              {lang && (
+                <div className="flex items-center justify-between gap-3 border-b border-brand-900/10 px-6 py-3 md:hidden">
+                  <span className="text-sm font-medium text-ink-soft">Language / <span lang="hi-IN">भाषा</span></span>
+                  <LangSwitch {...lang} className="flex" />
+                </div>
+              )}
               <ul className="grid gap-1 p-3">
                 {[{ label: 'Home', href: '/' }, ...NAV].map((n) => (
                   <li key={n.href}>

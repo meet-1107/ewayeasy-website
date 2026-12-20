@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleLayout from '@/components/ArticleLayout';
 import JsonLd from '@/components/JsonLd';
-import { PAGE_OWNED_GUIDES, getAllGuides, getGuide } from '@/lib/content';
+import { PAGE_OWNED_GUIDES, getAllGuides, getGuide, hindiPairs, languageAlternates } from '@/lib/content';
 import { absoluteUrl, articleLd, pageMeta } from '@/lib/seo';
 
 // Guides about GST invoices (not e-way bills) get their own breadcrumb and labels.
@@ -19,7 +19,9 @@ export async function generateMetadata({ params }: { params: Promise<{ guide: st
   const { guide } = await params;
   const g = getGuide(guide);
   if (!g) return {};
+  const hi = hindiPairs().find((p) => p.en === `/${g.slug}`);
   return pageMeta({
+    languages: hi ? languageAlternates(hi.en, hi.hi) : undefined,
     title: g.seoTitle ?? g.title,
     description: g.metaDescription ?? g.excerpt,
     path: `/${g.slug}`,
@@ -38,6 +40,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
   const all = getAllGuides();
   const related = g.related.map((s) => all.find((x) => x.slug === s)).filter(Boolean);
   const isInvoice = INVOICE_GUIDES.has(g.slug);
+  const hi = hindiPairs().find((p) => p.en === `/${g.slug}`);
   const crumbs = g.slug === 'eway-bill-guide'
     ? [{ name: 'E-Way Bill Guide', href: '/eway-bill-guide' }]
     : isInvoice
@@ -66,6 +69,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
         placement={`guide-${g.slug}`}
         crumbs={crumbs}
         updateHistory={g.updateHistory}
+        altLang={hi ? { href: hi.hi, label: 'यह गाइड हिंदी में पढ़ें', hrefLang: 'hi-IN', lang: 'hi-IN' } : undefined}
         eyebrow={<span className="chip">{isInvoice ? 'GST Invoice Guide' : 'E-Way Bill Learning Centre'}</span>}
         after={
           <section className="container pb-8">

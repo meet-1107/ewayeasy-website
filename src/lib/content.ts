@@ -64,8 +64,11 @@ function render(md: string) {
   marked.use({
     renderer: {
       heading(this: { parser: { parseInline: (t: Tokens.Generic[]) => string } }, { tokens, depth, text }: Tokens.Heading) {
-        const inner = this.parser.parseInline(tokens);
-        let id = slugify(text) || 'section';
+        // "## Heading {#some-id}" sets the anchor by hand. Hindi guides use it so each section keeps
+        // the same ASCII anchor as the matching section of the English guide.
+        const explicit = text.match(/\s*\{#([a-z0-9-]+)\}\s*$/);
+        const inner = this.parser.parseInline(tokens).replace(/\s*\{#[a-z0-9-]+\}\s*$/, '');
+        let id = explicit?.[1] ?? (slugify(text) || 'section');
         const n = used.get(id) ?? 0;
         used.set(id, n + 1);
         if (n) id = `${id}-${n}`;
@@ -154,23 +157,58 @@ export function getPost(slug: string) {
   return getAllPosts().find((p) => p.slug === slug);
 }
 
+function toGuide(data: Record<string, unknown>, body: string, file: string): Guide {
+  const doc = base(data, body, file);
+  const updateHistory = ((data.updateHistory as { date: unknown; note: string }[]) ?? []).map((h) => ({
+    date: toDateString(h.date),
+    note: String(h.note),
+  }));
+  // Guides keep their real first-publication date in the history; without an explicit publishedAt,
+  // use the oldest history entry so the visible date and datePublished are truthful.
+  const firstDate = updateHistory.map((h) => h.date).filter(Boolean).sort()[0];
+  const publishedAt = toDateString(data.publishedAt) || firstDate || doc.publishedAt;
+  return { ...doc, publishedAt, updateHistory };
+}
+
 let guidesCache: Guide[] | null = null;
 export function getAllGuides(): Guide[] {
-  if (!guidesCache) {
-    guidesCache = readDir('guides', (data, body, file) => {
-      const doc = base(data, body, file);
-      const updateHistory = ((data.updateHistory as { date: unknown; note: string }[]) ?? []).map((h) => ({
-        date: toDateString(h.date),
-        note: String(h.note),
-      }));
-      // Guides keep their real first-publication date in the history; without an explicit publishedAt,
-      // use the oldest history entry so the visible date and datePublished are truthful.
-      const firstDate = updateHistory.map((h) => h.date).filter(Boolean).sort()[0];
-      const publishedAt = toDateString(data.publishedAt) || firstDate || doc.publishedAt;
-      return { ...doc, publishedAt, updateHistory };
-    });
-  }
+  if (!guidesCache) guidesCache = readDir('guides', toGuide);
   return guidesCache;
+}
+
+/**
+ * Hindi guides (content/hi/guides/*.md), served at /hi/<slug>. Each one is written by hand from a
+ * verified English guide (englishSlug) and says nothing the English guide does not.
+ */
+export interface HindiGuide extends Guide {
+  englishSlug: string;
+  /** Hindi wording for the mid-article card and end banner (the English rules in article-cta.ts do not apply). */
+  cta?: { title: string; label: string; endTitle: string; feature?: { href: string; label: string } };
+}
+
+let hindiCache: HindiGuide[] | null = null;
+export function getHindiGuides(): HindiGuide[] {
+  if (!hindiCache) {
+    hindiCache = readDir(path.join('hi', 'guides'), (data, body, file) => ({
+      ...toGuide(data, body, file),
+      englishSlug: String(data.englishSlug ?? file),
+      cta: data.cta as HindiGuide['cta'],
+    }));
+  }
+  return hindiCache;
+}
+export function getHindiGuide(slug: string) {
+  return getHindiGuides().find((g) => g.slug === slug);
+}
+
+/** Every page that has a Hindi version: English path and Hindi path. The language selector uses this list only. */
+export function hindiPairs(): { en: string; hi: string }[] {
+  return getHindiGuides().map((g) => ({ en: `/${g.englishSlug}`, hi: `/hi/${g.slug}` }));
+}
+
+/** hreflang alternates shared by an English page and its Hindi version (English is the default). */
+export function languageAlternates(enPath: string, hiPath: string): Record<string, string> {
+  return { 'en-IN': enPath, 'hi-IN': hiPath, 'x-default': enPath };
 }
 /**
  * Guides whose markdown is rendered inside a dedicated page under src/app instead of the [guide] route
@@ -201,7 +239,7 @@ export function toSummary(p: Post) {
   };
 }
 
-export function formatDate(iso: string) {
+export function formatDate(iso: string, locale: 'en-IN' | 'hi-IN' = 'en-IN') {
   if (!iso) return '';
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: locale === 'hi-IN' ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' });
 }

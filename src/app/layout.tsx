@@ -8,6 +8,8 @@ import StickyCTA from '@/components/StickyCTA';
 import GoogleOneTap from '@/components/GoogleOneTap';
 import HideOnAppRoutes from '@/components/SiteChrome';
 import JsonLd from '@/components/JsonLd';
+import HtmlLang from '@/components/HtmlLang';
+import { hindiPairs } from '@/lib/content';
 import { FOUNDER, FOUNDER_PROFILES, GSC_VERIFICATION, PLAY_STORE_URL, SITE, SITE_URL, SOCIAL, SUPPORT_EMAIL } from '@/lib/site';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -59,7 +61,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" className={`${sans.variable} ${display.variable}`}>
       <body className="font-sans">
         <JsonLd data={orgLd} />
-        <HideOnAppRoutes><Header /></HideOnAppRoutes>
+        <HtmlLang />
+        <HideOnAppRoutes><Header hindiPairs={hindiPairs()} /></HideOnAppRoutes>
         <main id="main">{children}</main>
         <HideOnAppRoutes>
           <Footer />

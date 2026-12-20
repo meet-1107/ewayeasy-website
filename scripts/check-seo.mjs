@@ -38,6 +38,25 @@ for (const file of pages) {
   (titles.get(title) ?? titles.set(title, []).get(title)).push(url);
   (descs.get(desc) ?? descs.set(desc, []).get(desc)).push(url);
 }
+// Language versions: every hreflang link must point to a built page that links back, and the Hindi pages
+// under /hi/ must say lang="hi-IN" (set by scripts/postbuild.mjs).
+const SITE = (fs.readFileSync('.env.production', 'utf8').match(/^NEXT_PUBLIC_SITE_URL=(.+)$/m)?.[1] ?? '').trim().replace(/\/$/, '');
+const alternates = new Map();
+for (const file of pages) {
+  const html = fs.readFileSync(file, 'utf8');
+  const url = '/' + path.relative(OUT, file).split(path.sep).join('/').replace(/(index)?\.html$/, '');
+  const langs = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2].replace(SITE, '') || '/']);
+  if (langs.length) alternates.set(url, new Map(langs));
+  if (url.startsWith('/hi/') && !html.includes('<html lang="hi-IN"')) problems.push(`${url}: Hindi page without <html lang="hi-IN">`);
+}
+for (const [url, langs] of alternates) {
+  if (![...langs.values()].includes(url)) problems.push(`${url}: hreflang set does not include the page itself`);
+  for (const [code, target] of langs) {
+    if (!alternates.has(target)) problems.push(`${url}: hreflang ${code} -> ${target}, which has no hreflang links back (or is not built)`);
+    else if (alternates.get(target).get(code) !== target) problems.push(`${url}: hreflang ${code} -> ${target}, which does not list itself as ${code}`);
+  }
+}
+
 for (const [t, urls] of titles) if (urls.length > 1) problems.push(`duplicate title "${t}": ${urls.join(', ')}`);
 for (const [d, urls] of descs) if (urls.length > 1) problems.push(`duplicate description on: ${urls.join(', ')}`);
 console.log(`Checked ${pages.length} pages.`);

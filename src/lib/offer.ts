@@ -38,6 +38,11 @@ export const OFFER_TEXT = {
   friction: `Free to start · Invoices free · ₹${rupeesPerBill} only per successful e-way bill · No mobile number needed`,
 } as const;
 
+/** The same offer in Hindi, for the /hi/ pages. */
+export const OFFER_TEXT_HI = {
+  friction: `मुफ़्त शुरुआत · इनवॉइस मुफ़्त · हर सफल ई-वे बिल पर सिर्फ़ ₹${rupeesPerBill} · मोबाइल नंबर की ज़रूरत नहीं`,
+} as const;
+
 export const RUPEES_PER_EWAY_BILL = rupeesPerBill;
 
 /**
@@ -49,6 +54,7 @@ export const PROOF = { installs: '1,000+', rating: '4.7', invoices: '250+', eway
 
 /** The short social-proof line under sign-in cards; empty = none shown anywhere. */
 export const SOCIAL_PROOF: string = `${PROOF.installs} installs · Rated ${PROOF.rating}★ on Google Play`;
+export const SOCIAL_PROOF_HI: string = SOCIAL_PROOF ? `${PROOF.installs} इंस्टॉल · Google Play पर ${PROOF.rating}★ रेटिंग` : '';
 
 /** Longer line with usage figures (homepage, download page). */
 export const PROOF_STATS = [

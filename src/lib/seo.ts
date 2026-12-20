@@ -58,6 +58,7 @@ export function articleLd(o: {
   keywords?: string[];
   wordCount?: number;
   author: { name: string; url: string };
+  inLanguage?: 'en-IN' | 'hi-IN';
 }) {
   return {
     '@context': 'https://schema.org',
@@ -73,7 +74,7 @@ export function articleLd(o: {
     ...(o.section ? { articleSection: o.section } : {}),
     ...(o.keywords?.length ? { keywords: o.keywords.join(', ') } : {}),
     ...(o.wordCount ? { wordCount: o.wordCount } : {}),
-    inLanguage: 'en-IN',
+    inLanguage: o.inLanguage ?? 'en-IN',
     isAccessibleForFree: true,
   };
 }
@@ -91,6 +92,10 @@ export function pageMeta(opts: {
   noindex?: boolean;
   /** With noindex: also ask crawlers not to follow the page's links (private app and sign-in pages). */
   nofollow?: boolean;
+  /** hreflang alternates (language code -> path), for a page that has a version in another language. */
+  languages?: Record<string, string>;
+  /** Open Graph locale, e.g. hi_IN for a Hindi page (default SITE.locale). */
+  locale?: string;
 }): Metadata {
   const url = absoluteUrl(opts.path);
   const image = opts.image ?? '/images/og-default.png';
@@ -102,13 +107,17 @@ export function pageMeta(opts: {
     description: opts.description,
     ...(opts.noindex ? { robots: { index: false, follow: !opts.nofollow } } : {}),
     // Page-level alternates replace the layout's, so the feed link is repeated here.
-    alternates: { canonical: url, types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'E-Way Easy guides and articles' }] } },
+    alternates: {
+      canonical: url,
+      ...(opts.languages ? { languages: Object.fromEntries(Object.entries(opts.languages).map(([k, p]) => [k, absoluteUrl(p)])) } : {}),
+      types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'E-Way Easy guides and articles' }] },
+    },
     openGraph: {
       title: opts.title,
       description: opts.description,
       url,
       siteName: SITE.name,
-      locale: SITE.locale,
+      locale: opts.locale ?? SITE.locale,
       type: opts.type ?? 'website',
       images: [{ url: image, ...imageSize(image) }],
       ...(opts.type === 'article'
@@ -119,11 +128,11 @@ export function pageMeta(opts: {
   };
 }
 
-export function breadcrumbLd(crumbs: { name: string; href: string }[]) {
+export function breadcrumbLd(crumbs: { name: string; href: string }[], homeName = 'Home') {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+    itemListElement: [{ name: homeName, href: '/' }, ...crumbs].map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: c.name,

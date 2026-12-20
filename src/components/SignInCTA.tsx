@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
-import { OFFER_TEXT, SOCIAL_PROOF } from '@/lib/offer';
+import { OFFER_TEXT, OFFER_TEXT_HI, SOCIAL_PROOF, SOCIAL_PROOF_HI } from '@/lib/offer';
 import { isSignedInHint, signInHref, trackSignInCta, type SignInMode } from '@/lib/signin';
 
 /**
@@ -32,6 +32,8 @@ export type SignInCTAProps = {
   secondary?: { href: string; label: string };
   className?: string;
   tone?: 'light' | 'dark';
+  /** 'hi' on the /hi/ pages: the fixed wording around the button is shown in Hindi. */
+  lang?: 'en' | 'hi';
 };
 
 export function GoogleG({ className = 'h-4 w-4' }: { className?: string }) {
@@ -52,32 +54,34 @@ function useSignedIn() {
 }
 
 export function SignInButton({
-  placement, label = 'Start free — Continue with Google', mode = 'register', next, className = '', size = 'md',
-}: { placement: string; label?: string; mode?: SignInMode; next?: string; className?: string; size?: 'md' | 'lg' }) {
+  placement, label, mode = 'register', next, className = '', size = 'md', lang = 'en',
+}: { placement: string; label?: string; mode?: SignInMode; next?: string; className?: string; size?: 'md' | 'lg'; lang?: 'en' | 'hi' }) {
+  const hi = lang === 'hi';
   const signedIn = useSignedIn();
   const pad = size === 'lg' ? 'px-5 py-3.5 text-base' : 'px-4 py-3 text-[15px]';
   if (signedIn) {
     return (
       <Link href={next ?? '/app/dashboard'} className={`btn-amber ${pad} ${className}`}>
-        Open your dashboard <span aria-hidden>→</span>
+        {hi ? 'अपना डैशबोर्ड खोलें' : 'Open your dashboard'} <span aria-hidden>→</span>
       </Link>
     );
   }
   return (
     <Link href={signInHref(placement, { mode, next })} onClick={() => trackSignInCta(placement)} className={`btn-amber ${pad} ${className}`} rel="nofollow">
       <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white"><GoogleG /></span>
-      {label}
+      {label ?? (hi ? 'मुफ़्त शुरू करें — Google से जारी रखें' : 'Start free — Continue with Google')}
     </Link>
   );
 }
 
 export default function SignInCTA({
-  placement, variant = 'card', title, text, label, mode, next, hideFriction, proof, secondary, className = '', tone,
+  placement, variant = 'card', title, text, label, mode, next, hideFriction, proof, secondary, className = '', tone, lang = 'en',
 }: SignInCTAProps) {
+  const hi = lang === 'hi';
   const showProof = Boolean(SOCIAL_PROOF) && (proof ?? variant !== 'button');
-  const friction = hideFriction ? null : OFFER_TEXT.friction;
-  const proofLine = showProof ? <span className="font-semibold">{SOCIAL_PROOF}</span> : null;
-  const button = <SignInButton placement={placement} label={label} mode={mode} next={next} />;
+  const friction = hideFriction ? null : hi ? OFFER_TEXT_HI.friction : OFFER_TEXT.friction;
+  const proofLine = showProof ? <span className="font-semibold">{hi ? SOCIAL_PROOF_HI : SOCIAL_PROOF}</span> : null;
+  const button = <SignInButton placement={placement} label={label} mode={mode} next={next} lang={lang} />;
   const second = secondary ? (
     <Link href={secondary.href} className={variant === 'banner' || tone === 'dark' ? 'btn-ghost-dark' : 'btn-ghost'}>{secondary.label}</Link>
   ) : null;
@@ -96,7 +100,7 @@ export default function SignInCTA({
       <section className={`no-print relative overflow-hidden rounded-4xl bg-gradient-to-br from-brand-800 to-brand-950 p-7 text-white shadow-lift md:p-10 ${className}`}>
         <div aria-hidden className="absolute inset-0 bg-hero-grid opacity-50" />
         <div className="relative max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-400">E-Way Easy · web &amp; Android</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-400">{hi ? 'E-Way Easy · वेब और Android' : 'E-Way Easy · web & Android'}</p>
           <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">{title ?? 'Create the invoice and generate the e-way bill in one place'}</h2>
           <p className="mt-3 text-brand-100/90">{text ?? 'Sign in on your desktop or phone. GST sales invoices are free; an e-way bill uses credits only when it is generated.'}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">{button}{second}</div>
