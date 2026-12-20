@@ -54,6 +54,20 @@ const FEATURES: Feature[] = [
     ),
   },
   {
+    title: 'E-Invoice (IRN) and E-Way Bill in One Step',
+    where: 'android',
+    text: 'New: for B2B tax invoices, credit notes and debit notes, generate the e-invoice from the saved invoice. The IRN, Ack No. and signed QR code come back from the official e-invoice system and print on the invoice PDF. Add the e-way bill in the same step if you like. Your e-way bill API login usually works for e-invoices too.',
+    cta: { label: 'E-invoice in E-Way Easy', href: '/einvoice-generation' },
+    icon: (
+      <g {...S}>
+        <path d="M6 3h9l3 3v15H6V3Z" />
+        <path d="M9 8h5M9 11h3" />
+        <rect x="11.5" y="13.5" width="4" height="4" rx="0.6" />
+        <path d="M9 17.5h0.01M9 14.5h0.01" />
+      </g>
+    ),
+  },
+  {
     title: 'Import Invoice PDF',
     where: 'android',
     text: 'Already made the invoice in your billing software? Import the PDF and the app reads the buyer, GSTIN, items, HSN codes and totals. You review and correct anything it read wrongly, then generate.',
@@ -402,9 +416,10 @@ export default function FeaturesPage() {
               Government of India, GSTN or NIC.
             </p>
             <p>
-              Bulk file upload (Excel/JSON), e-invoice (IRN) generation and an iPhone app are not app features. Invoice PDF
-              import (Android app) needs your review: always check the extracted details before generating. Features can differ between
-              app versions, so check the latest version on Google Play.
+              Bulk file upload (Excel/JSON) and an iPhone app are not app features. E-invoices (IRN) are in the Android app
+              only, one invoice at a time, and are filed on the official e-invoice system (IRP) through the same GSP. Invoice
+              PDF import (Android app) needs your review: always check the extracted details before generating. Features can
+              differ between app versions, so check the latest version on Google Play.
             </p>
             <p>
               Choosing between the app, the official portal and billing software? See the{' '}

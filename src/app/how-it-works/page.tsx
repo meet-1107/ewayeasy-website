@@ -246,7 +246,7 @@ export default function HowItWorks() {
           <ComplianceNote title="What E-Way Easy is, and what it is not">
             <p>E-Way Easy is a private app, not a government portal, and is not affiliated with GSTN or NIC.</p>
             <p>E-way bills are filed on the official NIC e-way bill system through an authorised GSP. The exact steps can differ by app version.</p>
-            <p>Bulk e-way bills are made from your saved invoices, one after the other, with no file upload. E-Way Easy does not create e-invoices (IRN).</p>
+            <p>Bulk e-way bills are made from your saved invoices, one after the other, with no file upload. E-invoices (IRN) are made one invoice at a time in the Android app, on the official e-invoice system through the same GSP. See <Link className="underline" href="/einvoice-generation">e-invoice generation</Link>.</p>
             <p>Each e-way bill action costs 5 credits (₹5), taken only when it succeeds. See <Link className="underline" href="/pricing">pricing</Link> and the <Link className="underline" href="/help">help centre</Link>.</p>
           </ComplianceNote>
         </section>

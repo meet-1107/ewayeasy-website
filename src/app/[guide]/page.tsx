@@ -6,7 +6,7 @@ import { PAGE_OWNED_GUIDES, getAllGuides, getGuide } from '@/lib/content';
 import { absoluteUrl, articleLd, pageMeta } from '@/lib/seo';
 
 // Guides about GST invoices (not e-way bills) get their own breadcrumb and labels.
-const INVOICE_GUIDES = new Set(['gst-invoice-rules']);
+const INVOICE_GUIDES = new Set(['gst-invoice-rules', 'einvoice-guide', 'einvoice-api-login']);
 import { AUTHOR, SITE } from '@/lib/site';
 
 // E-way bill learning centre pages live at the site root, e.g. /eway-bill-rules.

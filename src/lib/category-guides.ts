@@ -106,27 +106,31 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
   },
   'gst-compliance': {
     answer:
-      'GST compliance on a sales document comes down to three checks: the right tax head (CGST and SGST, or IGST), the right HSN code, and a valid buyer GSTIN. These articles explain each check in plain words, with worked examples and the mistakes that cause mismatches in returns and e-way bills.',
+      'GST compliance on a sales document comes down to three checks: the right tax head (CGST and SGST, or IGST), the right HSN code, and a valid buyer GSTIN. Above ₹5 crore turnover, B2B invoices also need an e-invoice (IRN). These articles explain each check with worked examples and the mistakes that cause mismatches.',
     startHere: [
       { slug: 'cgst-sgst-igst-explained', why: 'How place of supply decides the tax head, and why the wrong head costs you twice.' },
       { slug: 'hsn-codes-practical-guide', why: 'How many digits you need, how to pick the code and how to keep it consistent.' },
       { slug: 'gstin-verification-what-to-check', why: 'Format, checksum, status and name: what to check before you invoice a new buyer.' },
+      { slug: 'einvoice-vs-eway-bill', why: 'Which sales need an IRN, which need an e-way bill, and how to make both from one invoice.' },
     ],
     rules: [
       { when: 'Your location and the place of supply are in the same state', then: 'Charge CGST + SGST (UTGST in Union Territories without a legislature).' },
       { when: 'They are in different states, or you supply to an SEZ', then: 'Charge IGST.' },
       { when: 'A buyer’s GSTIN fails the format or check-digit test', then: 'Stop and confirm it with the buyer before you raise the invoice.' },
       { when: 'You are unsure of a product’s HSN code', then: 'Check the tariff description itself, not another seller’s old invoice.' },
+      { when: 'Your aggregate turnover exceeded ₹5 crore in any year from 2017-18 and you make B2B supplies', then: 'Report each B2B invoice, credit note and debit note to the IRP for an IRN, unless your entity type is exempt.' },
     ],
     mistakes: [
       'Paying IGST where CGST + SGST was due. Tax paid under the wrong head is not automatically counted under the right one.',
       'Copying a GSTIN from an old email or purchase order without checking its status.',
       'Using different HSN codes for the same product on different invoices.',
+      'Reusing an invoice number whose IRN was cancelled. The portal never gives that number another IRN.',
     ],
     tools: [
       { href: '/tools/gstin-validator', label: 'GSTIN validator' },
       { href: '/tools/hsn-code-lookup', label: 'HSN code lookup' },
       { href: '/tools/gst-state-code-list', label: 'GST state code list' },
+      { href: '/tools/einvoice-applicability-checker', label: 'E-invoice applicability checker' },
     ],
     faq: [
       {
@@ -136,6 +140,10 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
       {
         q: 'Can a GSTIN pass the format check and still be wrong?',
         a: 'Yes. A valid format and check digit only show the number is well-formed. It can still belong to another business or be cancelled, so confirm the name and status on the GST portal.',
+      },
+      {
+        q: 'Is an e-invoice the same as an e-way bill?',
+        a: 'No. An e-invoice registers a B2B invoice on the Invoice Registration Portal and gives it an IRN. An e-way bill covers goods on the move. A covered business shipping goods above the e-way bill threshold needs both, and the e-way bill can be made from the IRN.',
       },
     ],
   },

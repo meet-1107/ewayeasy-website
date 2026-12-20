@@ -19,6 +19,8 @@ const G = {
   jobWork: { href: '/blog/eway-bill-rules-for-job-work', label: 'E-way bill rules for job work' },
   billReceipt: { href: '/blog/invoice-vs-bill-vs-receipt', label: 'Invoice vs bill vs receipt' },
   guides: { href: '/guides', label: 'All GST and e-way bill guides' },
+  einvoice: { href: '/einvoice-guide', label: 'E-invoice under GST: IRN, QR and who needs it' },
+  einvoiceVsEwb: { href: '/blog/einvoice-vs-eway-bill', label: 'E-invoice vs e-way bill' },
 } satisfies Record<string, L>;
 
 const A = {
@@ -26,6 +28,7 @@ const A = {
   generate: { href: '/eway-bill-generation', label: 'Generate the e-way bill in the app' },
   pdf: { href: '/invoice-pdf-to-eway-bill', label: 'Invoice PDF to e-way bill in the app' },
   manage: { href: '/eway-bill-management-app', label: 'Update Part B, extend or cancel in the app' },
+  einvoice: { href: '/einvoice-generation', label: 'Generate the e-invoice (IRN) in the Android app' },
 } satisfies Record<string, L>;
 
 export const TOOL_GUIDES: Record<string, { guides: L[]; app?: L }> = {
@@ -40,7 +43,7 @@ export const TOOL_GUIDES: Record<string, { guides: L[]; app?: L }> = {
   'gst-state-code-list': { guides: [G.cgst, G.invoiceRules], app: A.invoice },
   'bulk-eway-bill-data-checker': { guides: [G.bulk, G.bulkData] },
   'invoice-vs-eway-bill-checker': { guides: [G.ewbVsInvoice, G.errors], app: A.pdf },
-  'einvoice-applicability-checker': { guides: [G.invoiceRules, G.ewbVsInvoice] },
+  'einvoice-applicability-checker': { guides: [G.einvoice, G.einvoiceVsEwb, G.invoiceRules], app: A.einvoice },
   'delivery-challan-generator': { guides: [G.challan, G.jobWork] },
   'quotation-generator': { guides: [G.billReceipt, G.invoiceRules], app: A.invoice },
   'invoice-number-generator': { guides: [G.invoiceRules, G.billReceipt], app: A.invoice },

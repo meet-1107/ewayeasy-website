@@ -92,9 +92,9 @@ export const TOOL_CTA: Record<string, ToolCta> = {
     label: 'Start free — turn this quote into an invoice',
   },
   'einvoice-applicability-checker': {
-    title: 'Make the sales invoice and e-way bill',
-    text: 'E-Way Easy makes GST sales invoices and e-way bills. It does not generate e-invoices (IRN).',
-    label: 'Start free — make the invoice and e-way bill',
+    title: 'E-invoice and e-way bill from one invoice',
+    text: 'In the E-Way Easy Android app, a saved B2B invoice gets its IRN, signed QR and, if you want, the e-way bill in one step.',
+    label: 'Start free — make the invoice and e-invoice',
   },
   'gst-interest-calculator': {
     title: 'Keep every sale on record',

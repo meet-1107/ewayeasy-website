@@ -33,7 +33,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Does the app generate e-invoices (IRN)?',
-    a: 'No. E-invoice generation is not an app feature. For clients who may be covered by e-invoicing, the free e-invoice applicability checker gives a preliminary view; confirm against the latest notification.',
+    a: 'Yes, in the Android app, one invoice at a time: the IRN and signed QR for B2B tax invoices, credit notes and debit notes, with the e-way bill in the same step if needed. For clients who may be covered, the free e-invoice applicability checker gives a preliminary view; confirm against the latest notification.',
   },
   {
     q: 'When should a client use the portal’s bulk upload instead of the app?',
@@ -48,7 +48,7 @@ const FAQ: Faq[] = [
 const ROUTES = [
   {
     label: 'Covered by e-invoicing',
-    cells: ['Generate the e-way bill from the IRN on the official system or the client’s e-invoice route', 'E-Way Easy does not create IRNs, so it is not the route for these invoices'],
+    cells: ['E-Way Easy Android app: the IRN and the e-way bill from the same saved invoice, in one step', 'One invoice at a time; for large volumes from an ERP, an API integration fits better'],
   },
   {
     label: 'Owner dispatches a few times a day or week',
@@ -168,9 +168,10 @@ export default function AccountantsPage() {
         <div className="container">
           <SectionIntro id="routes" eyebrow="Decision guide" title="Which e-way bill route fits each client?">
             <p>
-              Match the route to how the client sells, not to one tool for everyone. E-invoicing clients generate from the
-              IRN, batch filers use the portal’s bulk upload, ERP-heavy clients use API filing, and owners who dispatch on
-              the go can use a phone app. Many practices end up with a mix.
+              Match the route to how the client sells, not to one tool for everyone. E-invoicing clients generate the
+              e-way bill from the IRN, batch filers use the portal’s bulk upload, ERP-heavy clients use API filing, and
+              owners who dispatch on the go can use a phone app, which can now make the IRN and the e-way bill together.
+              Many practices end up with a mix.
             </p>
           </SectionIntro>
           <div className="mt-8 max-w-4xl">
@@ -235,8 +236,8 @@ export default function AccountantsPage() {
           </SectionIntro>
           <ol className="mt-6 max-w-3xl list-decimal space-y-3 pl-6 text-ink-soft">
             <li>
-              <strong className="text-ink">A pump manufacturer covered by e-invoicing.</strong> Its e-way bills come from the
-              IRN on the official system, so the practitioner checks e-invoice data, not the app.
+              <strong className="text-ink">A pump manufacturer covered by e-invoicing.</strong> It makes the IRN and the e-way
+              bill together from each saved invoice in the Android app, so the practitioner checks one set of data.
             </li>
             <li>
               <strong className="text-ink">A hardware distributor whose owner dispatches from the shop.</strong> He uses E-Way

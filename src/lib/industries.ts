@@ -453,7 +453,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'E-Way Easy has no bulk file upload (bulk e-way bills are made from invoices saved in it), no ERP or API integration and no e-invoice (IRN) generation. Pharma companies and large C&F agents that produce many e-way bills a day should use the official portal’s bulk upload or an API/GSP integration with their ERP; see /bulk-eway-bill-generation and check upload data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller distributors, branch depots, owners, and urgent dispatches away from the billing desk.',
+      'E-Way Easy has no bulk file upload (bulk e-way bills are made from invoices saved in it) and no ERP or API integration; e-invoices (IRN) are made one invoice at a time in the Android app. Pharma companies and large C&F agents that produce many e-way bills a day should use the official portal’s bulk upload or an API/GSP integration with their ERP; see /bulk-eway-bill-generation and check upload data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller distributors, branch depots, owners, and urgent dispatches away from the billing desk.',
     checklist: [
       'Confirm whether the movement is a sale, an inter-state stock transfer, a same-state transfer or a sample movement.',
       'Use the final invoice value after discounts and schemes for the e-way bill.',
@@ -481,7 +481,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         q: 'Does E-Way Easy generate e-invoices for pharma companies?',
-        a: 'No. The app does not generate e-invoices (IRN). If your business is e-invoice-applicable, issue the e-invoice through your usual route and check with your adviser how to generate the e-way bill.',
+        a: 'Yes, in the Android app, one invoice at a time: the IRN and signed QR for B2B tax invoices, credit notes and debit notes, with the e-way bill in the same step if the goods move. Companies with many invoices a day from an ERP usually need an API integration instead.',
       },
     ],
     related: [
@@ -627,7 +627,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'E-Way Easy has no bulk file upload (bulk e-way bills are made from invoices saved in it), no ERP or API integration and no e-invoice (IRN) generation. Tier-1 suppliers with many dispatches a day usually generate e-way bills from their ERP through an API/GSP route or the official portal’s bulk upload; see /bulk-eway-bill-generation and validate files with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller tier-2 and tier-3 suppliers, owners, and urgent dispatches or vehicle changes when you are away from the desk.',
+      'E-Way Easy has no bulk file upload (bulk e-way bills are made from invoices saved in it) and no ERP or API integration; e-invoices (IRN) are made one invoice at a time in the Android app. Tier-1 suppliers with many dispatches a day usually generate e-way bills from their ERP through an API/GSP route or the official portal’s bulk upload; see /bulk-eway-bill-generation and validate files with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller tier-2 and tier-3 suppliers, owners, and urgent dispatches or vehicle changes when you are away from the desk.',
     checklist: [
       'Match invoice number, value and HSN with the OEM’s schedule before generating.',
       'Use the OEM plant address as Ship To when it differs from the billing address.',

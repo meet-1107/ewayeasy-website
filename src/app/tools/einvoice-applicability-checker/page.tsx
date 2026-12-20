@@ -155,7 +155,8 @@ export default function Page() {
       <p>
         Check the current rules on the <a href="https://einvoice1.gst.gov.in/" target="_blank" rel="noopener noreferrer">e-invoice portal</a>{' '}
         and the <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST portal</a>. E-Way Easy is
-        not a government portal and does not generate IRNs.
+        not a government portal. If e-invoicing applies to you, the E-Way Easy Android app can{' '}
+        <Link href="/einvoice-generation">generate the IRN and the e-way bill in one step</Link>.
       </p>
     </ToolPageLayout>
   );

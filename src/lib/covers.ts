@@ -42,6 +42,8 @@ export const COVERS: Record<string, CoverSpec> = {
   'invoice-vs-bill-vs-receipt': { l1: 'INVOICE', l2: 'BILL · RECEIPT', tag: 'WHAT IS THE DIFFERENCE', variant: 'person', screen: 'invoice', flip: true },
   'how-to-make-gst-invoice-on-mobile': { l1: 'GST INVOICE', l2: 'ON MOBILE', tag: 'FREE · STEP BY STEP', variant: 'phones', ribbon: 'amber' },
   'how-eway-easy-simplifies-eway-bill-workflow': { l1: 'E-WAY BILL', l2: 'IN 3 STEPS', tag: 'E-WAY EASY APP', variant: 'phones', ribbon: 'amber' },
+  'einvoice-in-eway-easy-app': { l1: 'E-INVOICE', l2: 'IRN IN APP', tag: 'NEW · ANDROID APP', variant: 'phone', screen: 'invoice', ribbon: 'red' },
+  'einvoice-vs-eway-bill': { l1: 'E-INVOICE', l2: 'VS E-WAY BILL', tag: 'WHEN YOU NEED BOTH', variant: 'truck', ribbon: 'amber' },
   // ---- Guides ----
   'eway-bill-guide': { l1: 'E-WAY BILL', l2: 'MASTER GUIDE', tag: 'EVERYTHING IN ONE', variant: 'truck' },
   'eway-bill-generation': { l1: 'HOW TO', l2: 'GENERATE', tag: 'COMPLETE PROCESS', variant: 'phones' },
@@ -58,6 +60,8 @@ export const COVERS: Record<string, CoverSpec> = {
   'eway-bill-faq': { l1: '30 FAQs', l2: 'ANSWERED', tag: 'E-WAY BILL Q&A', variant: 'person', screen: 'review', ribbon: 'amber' },
   'consolidated-eway-bill': { l1: 'CONSOLIDATED', l2: 'E-WAY BILL', tag: 'ONE VEHICLE, MANY BILLS', variant: 'truck' },
   'eway-bill-login': { l1: 'E-WAY BILL', l2: 'LOGIN', tag: 'PORTAL · API · APP', variant: 'phone', screen: 'review', ribbon: 'amber' },
+  'einvoice-guide': { l1: 'E-INVOICE', l2: 'UNDER GST', tag: 'IRN · QR · ₹5 CRORE TEST', variant: 'phone', screen: 'invoice' },
+  'einvoice-api-login': { l1: 'E-INVOICE', l2: 'API LOGIN', tag: 'USUALLY NOTHING NEW', variant: 'person', screen: 'invoice', ribbon: 'amber' },
 };
 
 export const coverPath = (slug: string) => `/images/covers/${slug}.jpg`;

@@ -3,10 +3,17 @@ title: "E-Way Bill Login: Portal Sign-In, Registration and Fixes"
 slug: "eway-bill-login"
 description: "How to log in to the official e-way bill portal, register a new user, recover a forgotten username or password, and how the portal login differs from an API login and from your E-Way Easy sign-in."
 publishedAt: "2026-12-15"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 verifiedAt: "2026-12-15"
 seoTitle: "E-Way Bill Login: Portal Steps, Registration and Fixes"
 metaDescription: "Log in to the e-way bill portal step by step, register with your GSTIN, recover forgotten credentials, and fix common login problems. Portal, API and app logins compared."
+video:
+  id: "ISzOuGTqvdk"
+  title: "How to create the e-way bill API username and password"
+  description: "A 2-minute Short in Hindi from the E-Way Easy YouTube channel: the portal screens for the API login, each step marked in red, for E-Way Easy users."
+  uploadDate: "2026-12-19T20:17:29-08:00"
+  duration: "PT2M3S"
+  caption: "2 minutes · Hindi"
 imageAlt: "A phone showing a login screen next to an e-way bill"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -30,6 +37,8 @@ faq:
     a: "No. Your E-Way Easy account is a separate sign-in for the app. E-Way Easy connects to the e-way bill system through an API login that you create on the portal, never through your main portal password."
 related: ["eway-bill-generation", "eway-bill-common-errors", "documents-required-for-eway-bill"]
 updateHistory:
+  - date: "2026-12-20"
+    note: "Added a 2-minute video (Hindi) showing how to create the e-way bill API login."
   - date: "2026-12-15"
     note: "First published. Login page fields and links checked on the live portal on 15 December 2026."
 ---

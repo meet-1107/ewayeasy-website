@@ -202,8 +202,9 @@ export default function ManufacturersPage() {
           <h2 id="limits" className="sr-only">What the app does not do</h2>
           <ComplianceNote title="Honest limits">
             <p>
-              E-Way Easy is not a government portal and is not affiliated with GSTN or NIC. Bulk e-way bill generation,
-              multi-user accounts, e-invoice (IRN) generation and an iPhone app are not app features today.
+              E-Way Easy is not a government portal and is not affiliated with GSTN or NIC. Bulk file upload, multi-user
+              accounts and an iPhone app are not app features today. E-invoices (IRN) are made in the Android app, one
+              invoice at a time.
             </p>
             <p>
               Rules can change, so check the latest position on the{' '}

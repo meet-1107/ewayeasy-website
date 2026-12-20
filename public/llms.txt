@@ -40,7 +40,7 @@ E-Way Easy is e-way bill generator software for GST-registered traders, manufact
 ## What the app does not do
 
 - No Excel or JSON bulk upload and no bulk upload of many PDFs at once (bulk generation works from invoices saved in E-Way Easy).
-- No e-invoice (IRN) generation.
+- No e-invoices in bulk or in the web app: e-invoices (IRN) are made one invoice at a time in the Android app (see https://ewayeasy.in/einvoice-generation).
 - No multi-user or team accounts.
 - No full accounting.
 - The free website tools help prepare and check data. They do not generate e-way bills.

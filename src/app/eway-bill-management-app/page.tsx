@@ -421,8 +421,8 @@ export default function EwayBillManagementAppPage() {
           <div className="mt-4">
             <ComplianceNote title="Honest limits">
               <p>
-                E-Way Easy has no bulk file upload (bulk e-way bills are made from your saved invoices), does not create e-invoices (IRN) and has no multi-user team
-                accounts. Invoice PDF import is in the Android app only. The app follows the portal’s rules: an action outside the time
+                E-Way Easy has no bulk file upload (bulk e-way bills are made from your saved invoices) and has no multi-user team
+                accounts. E-invoices (IRN) are made in the Android app, one invoice at a time. Invoice PDF import is in the Android app only. The app follows the portal’s rules: an action outside the time
                 limits, such as a late cancellation, will be rejected by the portal and your credits refunded.
               </p>
               <p>

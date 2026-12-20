@@ -8,6 +8,8 @@ import ProductShot from '@/components/ProductShot';
 import { SectionIntro, ReadingList, FaqList, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
 import { StepList, CheckList } from '@/components/feature-pages/FeatureBlocks';
 import { pageMeta, faqLd } from '@/lib/seo';
+import VideoEmbed from '@/components/VideoEmbed';
+import { API_LOGIN_VIDEO, videoLd } from '@/lib/videos';
 
 const PATH = '/eway-bill-api-setup';
 
@@ -36,6 +38,10 @@ const FAQ: Faq[] = [
     a: 'Your e-way bill system API login is stored encrypted and is used only to file the e-way bill actions you ask for in the app. You can export your data at any time.',
   },
   {
+    q: 'Do I need a separate API login for e-invoices?',
+    a: 'Usually not. If your e-way bill API login was made for our GSP, E-Way Easy uses it for e-invoices (IRN) too: NIC lets an API user made for e-way bills through a GSP make e-invoices through the same GSP. The app checks it once with the e-invoice portal and asks for a separate e-invoice API login only if that portal does not accept it.',
+  },
+  {
     q: 'Something went wrong during setup. Where can I get help?',
     a: 'Follow the guided setup in the app step by step, and use Help inside the app if a step fails. Our help page covers common problems, and the official portal’s user documentation explains API registration from its side.',
   },
@@ -45,6 +51,7 @@ export default function EwayBillApiSetupPage() {
   return (
     <>
       <JsonLd data={faqLd(FAQ)} />
+      <JsonLd data={videoLd(API_LOGIN_VIDEO)} />
       <PageHeader
         eyebrow="Setup & security"
         title="E-way bill API login setup: how E-Way Easy connects"
@@ -150,6 +157,20 @@ export default function EwayBillApiSetupPage() {
         </div>
       </section>
 
+      <section className="section pb-0" aria-labelledby="video">
+        <div className="container max-w-4xl">
+          <SectionIntro id="video" eyebrow="Watch" title="See the API login being made, step by step">
+            <p>
+              This 2-minute Short walks through the official e-way bill portal screens, with each tap marked in red: Registration,
+              For GSP, the OTP, choosing our GSP, and the API username and password. The voice is in Hindi.
+            </p>
+          </SectionIntro>
+          <div className="mt-8">
+            <VideoEmbed video={API_LOGIN_VIDEO} />
+          </div>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="security">
         <div className="container">
           <SectionIntro id="security" eyebrow="Your data" title="How your credentials and data are handled">
@@ -165,7 +186,7 @@ export default function EwayBillApiSetupPage() {
               },
               {
                 label: 'Used only when you ask',
-                text: 'It is used only for the e-way bill actions you request in the app: generate, update Part B, extend, cancel or consolidate.',
+                text: 'It is used only for the actions you request in the app: generate, update Part B, extend, cancel or consolidate an e-way bill, and generate or cancel an e-invoice (IRN).',
               },
               {
                 label: 'Sign in with email or Google',
@@ -224,7 +245,8 @@ export default function EwayBillApiSetupPage() {
             <p>
               E-Way Easy is a private app. It is not a government portal and is not affiliated with, endorsed by or
               operated by the Government of India, GSTN or NIC. E-way bills are filed on the official NIC e-way bill
-              system through an authorised GSP using your own API credentials.
+              system, and e-invoices on the official e-invoice system (IRP), through an authorised GSP using your own API
+              credentials.
             </p>
             <p>
               You can always use the{' '}

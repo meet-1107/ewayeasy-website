@@ -10,6 +10,7 @@ const GROUPS: { title: string; links: { href: string; label: string; text: strin
       { href: '/bulk-eway-bill-generation', label: 'Bulk e-way bill generation', text: 'Many bills from saved invoices, no Excel or JSON' },
       { href: '/invoice-generator', label: 'GST invoice generator', text: 'Free GST sales invoices with a live preview' },
       { href: '/eway-bill-management-app', label: 'Manage e-way bills', text: 'Update Part B, extend, cancel, consolidate' },
+      { href: '/einvoice-generation', label: 'E-invoice (IRN)', text: 'IRN, signed QR and the e-way bill in one step' },
       { href: '/download', label: 'Android app', text: 'The same account on your phone' },
       { href: '/pricing', label: 'Pricing', text: '₹5 per successful action, invoices free' },
       { href: '/compare', label: 'Compare', text: 'Official portal, E-Way Easy or accounting software' },

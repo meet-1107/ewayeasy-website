@@ -181,7 +181,8 @@ export default function ComparePage() {
               <li>Your invoices are made in an ERP and you need to upload them in large files or by integration.</li>
               <li>Your team needs multi-user accounts with separate logins.</li>
               <li>You need full accounting, not just invoices and e-way bills.</li>
-              <li>You need e-invoice (IRN) generation, or a native iPhone app (the web app works in any browser).</li>
+              <li>You need e-invoices in bulk or from the web: E-Way Easy makes them one invoice at a time in the Android app.</li>
+              <li>You need a native iPhone app (the web app works in any browser).</li>
             </ul>
           </div>
         </div>

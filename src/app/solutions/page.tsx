@@ -147,7 +147,7 @@ export default function SolutionsHubPage() {
           </p>
           <ul className="mt-5 grid gap-3 text-sm leading-6 text-ink-soft">
             <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Bulk from saved invoices, no file upload.</strong> Bulk e-way bills are made from invoices saved in E-Way Easy. For hundreds of e-way bills a day from an ERP, the portal’s <Link href="/bulk-eway-bill-generation" className="text-brand-700 underline">bulk upload</Link> or an API integration fits better.</li>
-            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">No e-invoice (IRN).</strong> IRN generation is not part of the app. If e-invoicing applies to you, generate the IRN through your usual route; check with the <Link href="/tools/einvoice-applicability-checker" className="text-brand-700 underline">e-invoice applicability checker</Link>.</li>
+            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">E-invoice (IRN) in the Android app.</strong> One invoice at a time: the IRN and signed QR for B2B invoices, with the e-way bill in the same step. See <Link href="/einvoice-generation" className="text-brand-700 underline">e-invoice generation</Link>, and check whether it applies to you with the <Link href="/tools/einvoice-applicability-checker" className="text-brand-700 underline">e-invoice applicability checker</Link>.</li>
             <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Web and Android, no iOS app.</strong> Use E-Way Easy in any desktop browser or in the Android app from Google Play (invoice PDF import is Android-only). An iOS app and team accounts are not listed features.</li>
           </ul>
 

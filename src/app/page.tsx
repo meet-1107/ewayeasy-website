@@ -102,7 +102,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Does E-Way Easy create e-invoices (IRN)?',
-    a: 'No. E-Way Easy creates GST sales invoices and e-way bills. It does not generate e-invoices (IRN) and does not have multi-user team logins.',
+    a: 'Yes, in the Android app. For B2B tax invoices, credit notes and debit notes, E-Way Easy generates the e-invoice (IRN) on the official e-invoice system, with the signed QR printed on the invoice and the e-way bill in the same step if you want it. It costs 5 credits per IRN. Multi-user team logins are not available.',
   },
 ];
 
@@ -275,7 +275,8 @@ export default function Home() {
             })}
           </ul>
           <p className="mt-6 text-sm text-ink-soft">
-            Not included: e-invoices (IRN) and multi-user team logins. See the{' '}
+            New: <Link href="/einvoice-generation" className="font-semibold text-brand-700 underline">e-invoice (IRN) with the e-way bill in one step</Link>, in the Android app.
+            Not included: multi-user team logins. See the{' '}
             <Link href="/features" className="font-semibold text-brand-700 underline">full feature list</Link>.
           </p>
         </div>

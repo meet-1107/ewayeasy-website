@@ -14,10 +14,11 @@ export const metadata = pageMeta({
 });
 
 // Topic clusters: e-way bill generation is the core subject; the other two support the same workflow.
-const HSN_SLUG = 'hsn-codes-practical-guide';
-const INVOICE_GUIDES = new Set(['gst-invoice-rules']);
-const inB = (p: Post) => p.category === 'invoicing' || p.category === 'business-guides' || p.slug === HSN_SLUG;
-const inC = (p: Post) => p.category === 'gst-compliance' && p.slug !== HSN_SLUG;
+const INVOICE_GUIDES = new Set(['gst-invoice-rules', 'einvoice-guide', 'einvoice-api-login']);
+// Posts filed under another category that belong with sales invoices here (HSN codes, e-invoice vs e-way bill).
+const INVOICE_TOPIC_POSTS = new Set(['hsn-codes-practical-guide', 'einvoice-vs-eway-bill']);
+const inB = (p: Post) => p.category === 'invoicing' || p.category === 'business-guides' || INVOICE_TOPIC_POSTS.has(p.slug);
+const inC = (p: Post) => p.category === 'gst-compliance' && !INVOICE_TOPIC_POSTS.has(p.slug);
 
 export default function GuidesHub() {
   const guides = getAllGuides();
@@ -43,7 +44,7 @@ export default function GuidesHub() {
       id: 'invoices',
       eyebrow: 'Supporting workflow',
       title: 'Sales invoices and GST',
-      intro: 'Creating GST invoices, numbering and HSN details, GST calculation, preparing invoice data and keeping the invoice consistent with the e-way bill.',
+      intro: 'Creating GST invoices, numbering and HSN details, GST calculation, e-invoices (IRN), preparing invoice data and keeping the invoice consistent with the e-way bill.',
       guides: [
         { href: '/invoice-generator', title: 'Free invoice generator (GST and non-GST)', meta: 'Free tool' },
         { href: '/invoice-format-excel', title: 'Invoice format in Excel', meta: 'Free download' },

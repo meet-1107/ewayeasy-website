@@ -66,8 +66,8 @@ export default function HowWeCreateContentPage() {
           </p>
           <p>
             <strong>We have a commercial interest.</strong> Where the app genuinely helps with the task on a page, we say so
-            and link to it. We also say what it does not do, such as bulk e-way bill generation or e-invoice (IRN)
-            generation, and we point to the official portal when it is the better route.
+            and link to it. We also say what it does not do, such as bulk file uploads, team accounts or e-invoices from
+            the web app, and we point to the official portal when it is the better route.
           </p>
 
           <h2 id="who">Who writes and checks the content</h2>

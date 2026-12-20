@@ -138,7 +138,8 @@ export default function DownloadPage() {
             ))}
           </ul>
           <p className="mt-5 text-sm text-ink-soft">
-            Not included: e-invoices (IRN) and multi-user team logins. Features can differ between app versions; update the app from Google Play.
+            New in the Android app: <Link href="/einvoice-generation" className="font-semibold text-brand-700 underline">e-invoice (IRN)</Link>, with the e-way bill in the same step.
+            Not included: multi-user team logins. Features can differ between app versions; update the app from Google Play.
           </p>
         </div>
       </section>

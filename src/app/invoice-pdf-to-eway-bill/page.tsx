@@ -324,9 +324,9 @@ export default function InvoicePdfToEwayBillPage() {
           />
           <ul className="mt-8 max-w-3xl space-y-3 text-ink-soft">
             <li>
-              <strong className="text-ink">If your business is covered by e-invoicing, then</strong> the e-way bill can be
-              generated using the IRN on the official system. E-Way Easy does not create e-invoices (IRN), so follow your
-              e-invoice route for those invoices.
+              <strong className="text-ink">If your business is covered by e-invoicing, then</strong> the e-invoice comes
+              first and the e-way bill can be generated using the IRN. In the Android app, an invoice saved from the PDF can
+              get its <Link href="/einvoice-generation" className={linkClass}>IRN and e-way bill in one step</Link>.
             </li>
             <li>
               <strong className="text-ink">If you raise dozens of e-way bills from your ERP every day, then</strong> the
@@ -376,8 +376,8 @@ export default function InvoicePdfToEwayBillPage() {
                 before generating.
               </p>
               <p>
-                The app reads only the PDF you choose. It does not create e-invoices (IRN) and does not generate e-way
-                bills in bulk.
+                The app reads only the PDF you choose, one PDF at a time. An e-invoice (IRN) is made only when you tap
+                Generate e-invoice on the saved invoice.
               </p>
               <p>
                 E-Way Easy is independent and not affiliated with GSTN or NIC. For the rules themselves, refer to the{' '}
