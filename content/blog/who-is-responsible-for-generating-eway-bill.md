@@ -1,14 +1,14 @@
 ---
-title: "Who Is Responsible for Generating an E-Way Bill?"
+title: "Who Can Generate an E-Way Bill? Seller, Buyer or Transporter"
 slug: "who-is-responsible-for-generating-eway-bill"
-excerpt: "Supplier, recipient or transporter? How responsibility for the e-way bill is split, what each party must do, and how to avoid goods leaving without one."
+excerpt: "Supplier, recipient or transporter? Who can generate the e-way bill in six common situations, when the transporter must, unregistered parties, and who can cancel or update it."
 category: "eway-bill"
 tags: ["e-way bill", "responsibility", "transporter", "supplier"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-12"
-verifiedAt: "2026-10-16"
-seoTitle: "Who Generates an E-Way Bill? Supplier, Buyer or Transporter"
-metaDescription: "Usually the supplier or recipient causing the movement; the transporter must if neither has. Unregistered parties, who updates or cancels, and 72-hour rejection."
+updatedAt: "2026-12-20"
+verifiedAt: "2026-12-20"
+seoTitle: "Who Can Generate an E-Way Bill? Seller, Buyer or Transporter"
+metaDescription: "The seller or buyer who causes the movement, or the transporter if neither has. Who generates in 6 common cases, unregistered parties, and who can cancel."
 imageAlt: "Three figures labelled supplier, recipient and transporter around a single e-way bill document"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -26,15 +26,26 @@ faq:
     a: "No. They can enrol on the e-way bill portal and get a Transporter ID (TRANSIN). That ID is named on e-way bills so they can update Part B."
   - q: "If the buyer sends their own truck, is the supplier off the hook?"
     a: "No. Either the supplier or the registered buyer can generate, but someone must do it before the truck leaves. The supplier's invoice still drives Part A, so agree in writing who generates."
+  - q: "Can anyone generate an e-way bill?"
+    a: "Not anyone, but more people than most expect. The official FAQ lists the registered consignor or consignee and the transporter. An unregistered transporter can enrol on the portal to generate for clients, and a person can also enrol to generate for moving goods for their own use."
 related: ["what-is-an-eway-bill", "eway-bill-part-a-and-part-b-explained", "how-to-update-vehicle-details-in-eway-bill"]
 ---
 > **Quick answer:** The registered person causing the movement, usually the supplier or the recipient, generates the e-way bill. The transporter can generate it on their behalf. If neither has generated it and the value exceeds the threshold, the transporter must do so before the goods move.
 
 "I thought the transporter was doing it" and "the buyer said they would generate it" are how most cases of goods moving without an e-way bill begin. Three parties can generate one, which is flexible, but it also lets everyone assume someone else did.
 
-## The short answer
+## Who can generate an e-way bill?
 
 Under Rule 138 of the CGST Rules, the registered person causing the movement generates the e-way bill, usually the supplier, or the recipient if the recipient causes the movement. A transporter can generate it from the supplier's or recipient's documents. And if neither party has generated it above the threshold, the transporter must, before the goods move.
+
+| Situation | Who generates |
+|---|---|
+| You sell and arrange the truck | You, the supplier |
+| The buyer collects in their own vehicle | Supplier or registered buyer (agree who, in advance) |
+| Goods handed to a transporter with no e-way bill | The transporter must, before moving them |
+| You buy from an unregistered supplier | You, the registered buyer, as an inward movement |
+| Transporter has no GSTIN | It enrols on the portal for a TRANSIN, then can generate and update |
+| Vehicle changes on the way | No new bill: the generator or assigned transporter updates Part B |
 
 So the rule has two layers:
 
@@ -42,6 +53,14 @@ So the rule has two layers:
 2. **Who must, as a fallback:** the transporter, where neither party has generated one and the consignment value exceeds the threshold.
 
 The fallback catches transporters off guard. A transporter who loads goods above the threshold without an e-way bill is not just helping out. The duty has landed on them.
+
+## Can a transporter generate an e-way bill?
+
+Yes. A transporter can generate the e-way bill from the invoice or challan the supplier or buyer hands over, and must do so when neither has generated one and the value is above the threshold. A transporter without a GSTIN first enrols on the portal for a Transporter ID (TRANSIN), which the official FAQ allows for generating bills for clients.
+
+- Ask for the invoice or challan before loading; the e-way bill must match it.
+- If the supplier already generated one, do not generate a second. Ask them to enter your ID on it so you can update Part B.
+- In E-Way Easy, transporters can update Part B and make a consolidated e-way bill for several consignments in one vehicle ([for transporters](/solutions/transporters)).
 
 ## Responsibility by party
 

@@ -1,20 +1,22 @@
 ---
-title: "E-Way Bill Limit and the ₹50,000 Threshold: Rules and Exceptions"
+title: "E-Way Bill Limit: Is ₹50,000 With or Without GST?"
 slug: "eway-bill-limit-50000-threshold-exceptions"
-excerpt: "How the ₹50,000 e-way bill limit is calculated, what counts in consignment value, state thresholds, cases needing an e-way bill regardless of value, and exemptions."
+excerpt: "The ₹50,000 e-way bill limit includes GST. How to work out consignment value, whether a bill is needed below ₹50,000 or under 50 km, state limits, and cases that need one at any value."
 category: "eway-bill"
 tags: ["e-way bill", "threshold", "consignment value", "exemptions"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-20"
 verifiedAt: "2026-10-16"
-seoTitle: "E-Way Bill Limit ₹50,000: GST Included? Exceptions"
-metaDescription: "Yes, the ₹50,000 test uses value including GST. How to calculate consignment value, state limits for intra-state moves and cases needing a bill at any value."
+seoTitle: "E-Way Bill Limit 2026: Is ₹50,000 With or Without GST?"
+metaDescription: "With GST: taxable value + GST + cess, minus exempt items on the same invoice. Worked examples, cases needing a bill at any value, and the 50 km rule."
 imageAlt: "Calculator showing taxable value plus GST equals consignment value, with a ₹50,000 line marked on a scale"
 sources:
   - title: "CBIC GST (CGST Rules, Rule 138)"
     url: "https://cbic-gst.gov.in/"
   - title: "E-Way Bill System (official portal)"
     url: "https://ewaybillgst.gov.in/"
+  - title: "E-Way Bill user documentation and FAQ"
+    url: "https://docs.ewaybillgst.gov.in/"
   - title: "GST portal"
     url: "https://www.gst.gov.in/"
 faq:
@@ -26,13 +28,17 @@ faq:
     a: "Yes. The rules allow voluntary generation below the threshold. Some businesses do so for loads close to the limit, to avoid arguments in transit."
   - q: "Does a consignment of exactly ₹50,000 need an e-way bill?"
     a: "Not under the general rule. The requirement applies where consignment value exceeds ₹50,000, so exactly ₹50,000 does not cross it. A state limit or a value-independent case can still apply."
+  - q: "Is an e-way bill required for less than 50 km?"
+    a: "Yes, if the value test says so. Distance does not change the ₹50,000 rule. What the 50 km rule changes is Part B: within the same state, a leg of up to 50 km between your place and the transporter's (or the transporter's and the buyer's) can move without vehicle details, but Part A is still needed."
 related: ["what-is-an-eway-bill", "eway-bill-intrastate-movement-considerations", "eway-bill-rules-for-job-work"]
 ---
 > **Quick answer:** An e-way bill is generally required when consignment value exceeds ₹50,000. That value includes GST and cess but excludes exempt supplies on the same invoice. Some states have notified different intra-state limits, and some movements need one at any value, such as inter-state goods sent to a job worker.
+>
+> **In numbers:** ₹48,000 taxable + ₹2,400 GST = ₹50,400 → e-way bill needed, even though the taxable value is under ₹50,000.
 
-"Above ₹50,000, you need an e-way bill" is the rule everyone remembers. What gets missed is the detail: which value you compare, whether GST counts, and what exempt items do. Then there are the cases where value does not matter at all.
+"Above ₹50,000, you need an e-way bill" is the rule everyone remembers. What gets missed is the detail: which value you compare, whether GST counts, and what exempt items do. Then there are the cases where value does not matter at all. To test a real load, enter its value and route in the free [e-way bill eligibility checker](/tools/eway-bill-eligibility-checker).
 
-## The rule in one line
+## What is the e-way bill limit?
 
 The e-way bill limit is the value above which goods in movement generally need an e-way bill: under Rule 138 of the CGST Rules, 2017, a consignment value exceeding ₹50,000. "Exceeds" matters: exactly ₹50,000 does not cross the general threshold. State limits and value-independent cases sit on top of this rule.
 
@@ -43,9 +49,17 @@ Use this order of checks for any load:
 3. Is it intra-state? If yes, check your state's limit.
 4. Otherwise, compare consignment value with ₹50,000.
 
-## What counts in consignment value
+## Is the ₹50,000 limit with or without GST?
 
-Consignment value is the value of goods under Section 15 of the CGST Act, as declared in the invoice, bill of supply or delivery challan. It includes the taxable value, GST and any cess, but excludes the value of exempt supplies on the same invoice. In short, you test the invoice total with tax, minus exempt lines.
+With GST. Consignment value is the value of goods under Section 15 of the CGST Act, as declared in the invoice, bill of supply or delivery challan. It includes the taxable value, GST and any cess, but excludes the value of exempt supplies on the same invoice. In short, you test the invoice total with tax, minus exempt lines.
+
+| Step | What to take | Example (illustrative) |
+|---|---|---|
+| 1 | Taxable value of the goods | ₹48,000 |
+| 2 | Add CGST + SGST, or IGST | + ₹2,400 |
+| 3 | Add cess, where applicable | + ₹0 |
+| 4 | Subtract exempt lines on the same invoice | − ₹0 |
+| 5 | Compare with ₹50,000 | ₹50,400 exceeds it: e-way bill needed |
 
 | Included | Excluded |
 |---|---|
@@ -88,6 +102,26 @@ Consignment value = ₹56,840 − ₹12,000 (exempt) = **₹44,840**. That does 
 Taxable value ₹42,372.88 + 18% GST ₹7,627.12 = ₹50,000.00. This does not exceed ₹50,000, so no e-way bill is required under the general rule. If your loads hover at this line, generating voluntarily avoids arguments at a checkpoint.
 
 (Rates in these examples are illustrative; confirm the correct GST rate for your goods.) If you price tax-inclusive, the [GST inclusive/exclusive calculator](/tools/gst-inclusive-exclusive-calculator) splits the total for you.
+
+## Is an e-way bill needed below ₹50,000?
+
+Usually not, but check three things first. Inter-state goods sent to a job worker and specified handicraft goods need one at any value. Your state may use a different limit for movement inside it. And you may still generate one voluntarily below the limit, which many dispatch desks do for loads close to the line.
+
+| If the consignment is under ₹50,000 and… | Then… |
+|---|---|
+| It is an ordinary sale, inter-state | No e-way bill under the general rule |
+| It goes inter-state to a job worker | E-way bill needed at any value |
+| It is specified handicraft goods, inter-state, by a person exempt from registration | E-way bill needed at any value |
+| It moves within one state | Check that state's notified limit |
+| It is close to the limit and you want no argument at a check | Generate one voluntarily |
+
+## Is an e-way bill needed for less than 50 km?
+
+Distance does not change the value test. If the consignment value exceeds ₹50,000, an e-way bill is needed for a 10 km trip too. What the 50 km rule changes is Part B: within the same state, a leg of up to 50 km between your place and the transporter's, or the transporter's and the buyer's, can move without vehicle details.
+
+- Part A is still filled for that leg; only the vehicle details can wait.
+- The official e-way bill FAQ also notes that goods taken up to 20 km to a weighbridge and back, within the state, need no e-way bill if they move with a delivery challan.
+- For anything else, run the value test as usual. Part A and Part B are explained in [Part A and Part B of an e-way bill](/blog/eway-bill-part-a-and-part-b-explained).
 
 ## State thresholds for intra-state movement
 

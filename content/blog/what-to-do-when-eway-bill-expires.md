@@ -1,14 +1,14 @@
 ---
-title: "What to Do When an E-Way Bill Expires"
+title: "E-Way Bill Expired? What to Do in Transit or After 8 Hours"
 slug: "what-to-do-when-eway-bill-expires"
-excerpt: "Goods stuck on the road and the e-way bill about to lapse? Learn the 8-hour extension window, how validity is recalculated and what to avoid."
+excerpt: "Expired before dispatch, on the road, in a warehouse, or past the 8-hour window? What to do in each case, how to extend on the portal, how many times, and the 360-day cap."
 category: "eway-bill"
 tags: ["e-way bill", "validity", "extension", "transporter"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-12"
-verifiedAt: "2026-10-16"
-seoTitle: "E-Way Bill Expired? You May Still Have 8 Hours to Extend"
-metaDescription: "Extend within 8 hours before or after expiry if a genuine delay stopped the goods. How to extend, the reason and distance to enter, who can, and what if it is too late."
+updatedAt: "2026-12-20"
+verifiedAt: "2026-12-20"
+seoTitle: "E-Way Bill Expired? What to Do (In Transit, After 8 Hours)"
+metaDescription: "Expired before dispatch, on the road, or past the 8-hour window? What to do in each case, how to extend on the portal, how many times, and the 360-day cap."
 imageAlt: "Truck stopped on a highway with a countdown timer over an e-way bill"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -30,11 +30,26 @@ faq:
     a: "It can no longer be extended, because extension works only from 8 hours before to 8 hours after expiry. Stop moving the goods on it, collect evidence of the delay, check your options on the portal and speak to your tax consultant. Moving goods without a valid e-way bill risks detention and a penalty under Section 129."
   - q: "How do I extend an e-way bill after the expiry date?"
     a: "Within 8 hours after expiry, use the extend option on the portal or in the E-Way Easy app, and give the reason and the remaining distance. Once those 8 hours pass, extension is no longer possible. Total validity is capped at 360 days from generation."
+  - q: "How many times can an e-way bill be extended?"
+    a: "The rules do not fix a small number. Each extension has to be made inside the 8-hour window around that expiry, for a genuine reason, and all extensions together are capped at 360 days from the original generation date (GSTN, from 1 January 2025)."
+  - q: "The goods are in a warehouse and the e-way bill is expiring. Can I extend it?"
+    a: "Yes. The official FAQ says to use the extension option, mark the consignment as in transit, and enter the warehouse's address and PIN code. The portal then gives validity for the remaining distance."
 related: ["how-to-update-vehicle-details-in-eway-bill", "eway-bill-part-a-and-part-b-explained"]
 ---
 > **Quick answer:** Extend it within 8 hours before or 8 hours after expiry, if exceptional circumstances stopped the goods reaching in time. The generator or the assigned transporter can do this, up to 360 days in total from generation. Goods moving on an expired bill risk detention, seizure and penalty under Section 129.
 
 An e-way bill has a fixed life. Once it expires, goods still on the road are treated as moving without a valid e-way bill, and that can lead to detention, seizure and penalty under Section 129 of the CGST Act. The good news is that the rules give a defined window to extend validity when genuine delays happen. The bad news is that the window is short and easy to miss.
+
+## Which case are you in?
+
+What you can do depends on two things: where the goods are, and how long ago the bill expired. Inside the window from 8 hours before to 8 hours after expiry, extend it. Past that window, stop and take advice. Goods that never left need a different answer from goods already on the road.
+
+| Your situation | What to do now |
+|---|---|
+| Expiring soon, or expired less than 8 hours ago, goods on a vehicle | Extend now, choosing "in movement" and the current vehicle ([steps below](#how-extension-works-on-the-portal)) |
+| Same timing, goods unloaded in a warehouse or hub | Extend, choosing "in transit" and the warehouse address and PIN |
+| Expired more than 8 hours ago, goods on the road | Stop moving them on this bill, collect evidence of the delay, take advice ([details](#if-the-e-way-bill-has-already-expired-and-the-window-is-gone)) |
+| Expired before the goods ever left | Do not dispatch on it. Check on the portal what is possible for that document, and ask your tax consultant |
 
 ## First, know exactly when your e-way bill expires
 
@@ -63,6 +78,10 @@ Outside this 16-hour band, the portal will not allow extension.
 
 There is also an overall cap. As reported in GSTN advisories, from 1 January 2025 an e-way bill can be extended only up to a total of **360 days from its original generation date**. This mainly affects goods stuck for long periods, but it is worth knowing.
 
+## How many times can an e-way bill be extended?
+
+The rules do not set a small fixed number. Each extension must be made inside the 8-hour window around that expiry, for a genuine reason such as an accident or a road closure, and with the remaining distance. All extensions together stop at 360 days from the original generation date, as reported by GSTN from 1 January 2025.
+
 ## How extension works on the portal
 
 Broadly, the steps are:
@@ -70,9 +89,12 @@ Broadly, the steps are:
 1. Log in to the e-way bill portal (or the E-Way Bill 2.0 portal).
 2. Choose the **extend validity** option and enter the e-way bill number.
 3. Confirm you want to extend and select the **reason** (accident, natural calamity, law and order, trans-shipment, others).
-4. Enter the **current location** of the goods — place and PIN code — and the **remaining distance** to the destination.
-5. Update the **vehicle number** or transport details if they have changed.
-6. Submit. The portal calculates fresh validity based on the remaining distance you entered.
+4. Say where the consignment is: **in movement** on a vehicle, or **in transit** in a warehouse or hub (then enter its address).
+5. Enter the **current location** of the goods — place and PIN code — and the **remaining distance** to the destination.
+6. Update the **vehicle number** or transport details if they have changed.
+7. Submit. The portal calculates fresh validity based on the remaining distance you entered.
+
+Part A details cannot be changed during an extension; only the place, distance and Part B details are entered.
 
 The important point is that the new validity is based on the **remaining distance from the current location**, not the original full distance.
 

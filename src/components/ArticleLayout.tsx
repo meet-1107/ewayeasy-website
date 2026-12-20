@@ -26,6 +26,7 @@ export default function ArticleLayout({
 }) {
   const mid = splitForCta(doc.html);
   const cta = articleCta(doc.slug, category);
+  const updated = Boolean(doc.updatedAt) && doc.updatedAt !== doc.publishedAt;
   return (
     <article>
       {doc.faq.length > 0 && <JsonLd data={faqLd(doc.faq)} />}
@@ -59,9 +60,12 @@ export default function ArticleLayout({
                   <span className="text-xs text-ink-faint">{AUTHOR.role}</span>
                 </span>
               </Link>
-              <span>Published <time dateTime={doc.publishedAt}>{formatDate(doc.publishedAt)}</time></span>
-              {doc.updatedAt && doc.updatedAt !== doc.publishedAt && (
+              {/* One date in the byline: the last real content update (or the publication date if never updated).
+                  The first-publication date is in the "Written by" box at the end and in the JSON-LD. */}
+              {updated ? (
                 <span>Updated <time dateTime={doc.updatedAt}>{formatDate(doc.updatedAt)}</time></span>
+              ) : (
+                <span>Published <time dateTime={doc.publishedAt}>{formatDate(doc.publishedAt)}</time></span>
               )}
               <span>{doc.readingMinutes} min read</span>
             </div>
@@ -161,6 +165,14 @@ export default function ArticleLayout({
               <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">Written by</p>
               <Link href={`/authors/${AUTHOR.slug}`} className="font-display text-lg font-bold text-ink hover:underline">{AUTHOR.name}</Link>
               <p className="mt-1 text-sm leading-6 text-ink-soft">{AUTHOR.bio}</p>
+              <p className="mt-2 text-xs text-ink-faint">
+                First published <time dateTime={doc.publishedAt}>{formatDate(doc.publishedAt)}</time>
+                {updated && (
+                  <>
+                    {' · '}Last updated <time dateTime={doc.updatedAt}>{formatDate(doc.updatedAt)}</time>
+                  </>
+                )}
+              </p>
               <Link href="/how-we-create-content" className="mt-2 inline-block text-sm font-semibold text-brand-700 underline">How we create content</Link>
             </div>
           </div>

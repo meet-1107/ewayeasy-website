@@ -7,6 +7,7 @@ import JsonLd from '@/components/JsonLd';
 import ProductShot from '@/components/ProductShot';
 import { SectionIntro, ReadingList, FaqList, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
 import { StepList, CheckList } from '@/components/feature-pages/FeatureBlocks';
+import SignInCTA from '@/components/SignInCTA';
 import { pageMeta, faqLd } from '@/lib/seo';
 import VideoEmbed from '@/components/VideoEmbed';
 import { API_LOGIN_VIDEO, videoLd } from '@/lib/videos';
@@ -14,13 +15,21 @@ import { API_LOGIN_VIDEO, videoLd } from '@/lib/videos';
 const PATH = '/eway-bill-api-setup';
 
 export const metadata = pageMeta({
-  title: 'E-Way Bill API Login Setup: Connect E-Way Easy Safely',
+  title: 'E-Way Bill API Login: Create API Username and Password',
   description:
-    'How to connect your e-way bill API login to E-Way Easy: what the API login is, how bills are filed via an authorised GSP, and how your credentials are stored.',
+    'Create the e-way bill API login on the official portal in 5 steps (Registration → For GSP), see what the username looks like, then connect E-Way Easy.',
   path: PATH,
 });
 
 const FAQ: Faq[] = [
+  {
+    q: 'How to generate an API ID for e-way bill?',
+    a: 'Log in at ewaybillgst.gov.in with your normal e-way bill login, open Registration → For GSP, verify with the OTP sent to your registered mobile, choose Add/New, pick the GSP, and set a username and password. The portal shows a grey first part; you add a few letters after it. The finished username looks like ABC@2020_API_XYZ.',
+  },
+  {
+    q: 'What does an e-way bill API username look like?',
+    a: 'It has three parts: the grey part the portal shows, then _API_, then the letters you chose, for example ABC@2020_API_XYZ. Type all of it, exactly as created; it is case-sensitive. If what you have has no _API_ in it, it is not an API username.',
+  },
   {
     q: 'What is an e-way bill API login?',
     a: 'It is a separate username and password, created by a registered taxpayer on the official e-way bill portal, for filing e-way bills through a GST Suvidha Provider (GSP) instead of the portal’s own screens. It is different from your normal portal login.',
@@ -54,8 +63,8 @@ export default function EwayBillApiSetupPage() {
       <JsonLd data={videoLd(API_LOGIN_VIDEO)} />
       <PageHeader
         eyebrow="Setup & security"
-        title="E-way bill API login setup: how E-Way Easy connects"
-        description="To file e-way bills from your phone, E-Way Easy uses an e-way bill API login that you create on the official portal. Here is what that means, how it is set up and how your credentials are handled."
+        title="E-way bill API login: create the API username and password"
+        description="To file e-way bills from your phone, E-Way Easy uses an e-way bill API login that you create once on the official portal, under Registration → For GSP. Here are the 5 portal steps, what the username looks like, and how your credentials are handled."
         crumbs={[
           { name: 'Features', href: '/features' },
           { name: 'E-way bill API setup', href: PATH },
@@ -63,7 +72,7 @@ export default function EwayBillApiSetupPage() {
       >
         <div className="flex flex-wrap items-center gap-4">
           <PlayBadge placement="api-setup-hero" />
-          <a href="#setup" className="btn-ghost-dark">See the 4 setup steps</a>
+          <a href="#create" className="btn-ghost-dark">Create the API login: 5 steps</a>
         </div>
       </PageHeader>
 
@@ -111,7 +120,96 @@ export default function EwayBillApiSetupPage() {
         </div>
       </section>
 
-      <section id="setup" className="section scroll-mt-20 bg-white" aria-labelledby="setup-heading">
+      <section id="create" className="section scroll-mt-20 bg-white" aria-labelledby="create-heading">
+        <div className="container">
+          <SectionIntro id="create-heading" eyebrow="On the official portal" title="How to create the e-way bill API login (5 steps)">
+            <p>
+              You make the API login yourself on the official e-way bill portal, once per GSTIN. It takes a few minutes and
+              needs the OTP sent to the mobile number registered on the portal. Your CA or accountant can make it for you if
+              they have the normal e-way bill login.
+            </p>
+          </SectionIntro>
+          <StepList
+            steps={[
+              {
+                title: 'Log in to the e-way bill portal',
+                text: (
+                  <>
+                    Open{' '}
+                    <a href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      ewaybillgst.gov.in
+                    </a>{' '}
+                    and log in with your normal e-way bill username and password.
+                  </>
+                ),
+              },
+              {
+                title: 'Registration → For GSP',
+                text: 'In the menu, open Registration, then For GSP. Tap Send OTP and enter the OTP that comes to your registered mobile.',
+              },
+              {
+                title: 'Add a new GSP',
+                text: 'Choose Add/New, then GSP, and pick “Chartered Information Systems Private Limited” from the list. This is the GSP E-Way Easy files through.',
+              },
+              {
+                title: 'Set the API username and password',
+                text: 'The username box already shows a grey first part. Type a few letters after it (for example XYZ). Set a password of up to 15 characters and note it exactly as typed: capital and small letters count.',
+              },
+              {
+                title: 'Tap Add and keep both safe',
+                text: 'The API login is ready. Your full username looks like ABC@2020_API_XYZ. You will type the username and password into E-Way Easy once.',
+              },
+            ]}
+          />
+          <p className="mt-6 text-sm text-ink-soft">
+            Menu names can change on the portal. If a screen looks different, check the{' '}
+            <a href="https://docs.ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer" className={linkClass}>
+              official user documentation
+            </a>{' '}
+            or watch the Short below.
+          </p>
+
+          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+            <div>
+              <h3 className="font-display text-xl font-semibold text-ink">What the API username looks like</h3>
+              <p className="mt-3 text-ink-soft">
+                An e-way bill API username always has <strong className="text-ink">_API_</strong> in the middle. It is the
+                grey part the portal shows, then <code>_API_</code>, then your own letters:
+              </p>
+              <p className="mt-4 rounded-2xl border border-brand-900/10 bg-brand-50 p-4 text-center font-mono text-lg text-ink">
+                ABC@2020<strong>_API_</strong>XYZ
+              </p>
+              <p className="mt-3 text-sm text-ink-soft">
+                This is only an example; yours has your own grey part and letters. Type the whole username, exactly as
+                created. It is case-sensitive.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-display text-xl font-semibold text-ink">Common mistakes when entering it</h3>
+              <ul className="mt-4 space-y-3 text-ink-soft">
+                {[
+                  'Typing the GSTIN instead of the API username.',
+                  'Typing an e-mail address or mobile number.',
+                  'Typing the normal e-way bill or GST portal login. Those do not work for GSP filing.',
+                  'Leaving out the grey part, or the letters after _API_.',
+                ].map((t) => (
+                  <li key={t} className="flex gap-3">
+                    <span aria-hidden className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-red-600 text-[11px] font-bold text-white">✕</span>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-ink-soft">
+                If your CA makes the login, the API login screen in the E-Way Easy web app has a{' '}
+                <strong className="text-ink">My CA will make it — send the steps</strong> link that shares these steps,
+                with your GSTIN, from your own WhatsApp or share menu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="setup" className="section scroll-mt-20" aria-labelledby="setup-heading">
         <div className="container grid items-start gap-12 lg:grid-cols-[1fr_auto]">
           <div>
             <SectionIntro id="setup-heading" eyebrow="Setup" title="Four steps from install to your first e-way bill">
@@ -125,7 +223,12 @@ export default function EwayBillApiSetupPage() {
                 },
                 {
                   title: 'Connect your e-way bill API login',
-                  text: 'Create the API login on the official portal if you do not have one, then enter it in the app. The guided setup takes you through it.',
+                  text: (
+                    <>
+                      Enter the API username and password you made in the{' '}
+                      <a href="#create" className={linkClass}>5 portal steps above</a>, and pick the GSTIN it was made for.
+                    </>
+                  ),
                 },
                 {
                   title: 'Create or import an invoice',
@@ -157,7 +260,7 @@ export default function EwayBillApiSetupPage() {
         </div>
       </section>
 
-      <section className="section pb-0" aria-labelledby="video">
+      <section className="section bg-white pb-0" aria-labelledby="video">
         <div className="container max-w-4xl">
           <SectionIntro id="video" eyebrow="Watch" title="See the API login being made, step by step">
             <p>
@@ -291,6 +394,17 @@ export default function EwayBillApiSetupPage() {
       </section>
 
       <FaqList id="faq" faq={FAQ} />
+
+      <div className="container pt-16 md:pt-24">
+        <SignInCTA
+          variant="banner"
+          placement="api_setup_footer"
+          next="/app/api-login"
+          title="Already have the API username? Add it in E-Way Easy"
+          text="Sign in with Google or email, add your GSTIN, then enter the API username and password once. After that, e-way bills are filed from your invoices."
+          secondary={{ href: '/pricing', label: 'See pricing' }}
+        />
+      </div>
 
       <div className="container py-16 md:py-24">
         <DownloadCTA

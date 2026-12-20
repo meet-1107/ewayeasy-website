@@ -96,8 +96,8 @@ export default function HowWeCreateContentPage() {
 
           <h2 id="dates">What the dates mean</h2>
           <ul>
-            <li><strong>Published</strong>: the day the article first appeared on this website. We never backdate.</li>
-            <li><strong>Updated</strong>: changes only when the content itself changes in a meaningful way, not to look fresh.</li>
+            <li><strong>Published</strong>: the day the article first appeared on this website. We never backdate. It is shown at the end of the article, in the author box.</li>
+            <li><strong>Updated</strong>: changes only when the content itself changes in a meaningful way, not to look fresh. It is the date shown under the title; an article that was never updated shows its published date there.</li>
             <li><strong>Last verified</strong>: the last day we re-checked the article’s facts against official sources.</li>
           </ul>
 

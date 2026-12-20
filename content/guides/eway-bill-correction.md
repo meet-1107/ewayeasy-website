@@ -1,12 +1,12 @@
 ---
-title: "E-Way Bill Correction: What Can and Cannot Be Changed"
+title: "E-Way Bill Correction: Can You Edit an E-Way Bill?"
 slug: "eway-bill-correction"
-description: "An e-way bill cannot be edited, but some details can be updated. This guide shows what you can change (Part B, transporter, validity), what you cannot (Part A), and how to fix each kind of mistake."
+description: "An e-way bill cannot be edited, but some details can be updated. Find your mistake in the fix table, update Part B on the portal step by step, and see what to do when Part A is wrong, within 24 hours or after."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-12"
-verifiedAt: "2026-10-16"
-seoTitle: "How to Edit an E-Way Bill: What You Can Change (2026)"
-metaDescription: "There is no edit button. Update Part B (vehicle), the transporter or validity; if Part A is wrong, cancel within 24 hours and generate a new e-way bill."
+updatedAt: "2026-12-20"
+verifiedAt: "2026-12-20"
+seoTitle: "E-Way Bill Correction: Edit Part B, Fix Part A Mistakes"
+metaDescription: "Can an e-way bill be edited? Only Part B, the transporter and validity. Wrong Part A? Cancel within 24 hours and generate again. Steps and a fix table."
 imageAlt: "Two columns labelled can update and cannot edit, listing e-way bill fields"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -32,8 +32,14 @@ faq:
     a: "The ship-to address and PIN are part of Part A, so they cannot be changed. Cancel within 24 hours and generate a new e-way bill with the correct delivery address; the new PIN also resets the distance and validity. If only the vehicle changes on the way, update Part B instead."
   - q: "How do I change the document date in an e-way bill?"
     a: "You cannot change it. The document type, number and date are Part A details, so cancel within 24 hours and generate again with the date printed on the invoice. The two must match exactly, and the portal blocks documents dated more than 180 days before generation."
+  - q: "What happens if a wrong e-way bill is generated?"
+    a: "It stays as it is, because it cannot be edited. Cancel it within 24 hours (if no officer has verified it) and generate a correct one before the goods move. Goods moving on a materially wrong e-way bill can be detained at a check, as if they had no valid bill."
+  - q: "Can I cancel an e-way bill after 2 days to correct it?"
+    a: "No. Cancellation is allowed only within 24 hours of generation. After that, a wrong recipient can reject it within 72 hours of generation or before delivery, whichever is earlier, and other mistakes are fixed in your records, not on the portal."
 related: ["eway-bill-cancellation", "eway-bill-common-errors", "eway-bill-validity"]
 updateHistory:
+  - date: "2026-12-20"
+    note: "Fix table moved to the top, portal steps for updating Part B, answers for mistakes found after 24 hours, Hindi summary. Rules re-checked against the official e-way bill FAQ."
   - date: "2026-12-12"
     note: "Sharper title and description; links to the E-Way Easy pages that do each step."
   - date: "2026-11-21"
@@ -45,7 +51,11 @@ updateHistory:
 
 People often search for an "edit e-way bill" button. There is none. The system is designed so that the commercial details in Part A are fixed once the e-way bill is generated. What you can change is the transport side — the vehicle, the transporter and, in limited cases, the validity.
 
-## The short answer
+In E-Way Easy, Update Part-B, Extend validity and Cancel are buttons on each e-way bill. Each costs 5 credits and is refunded automatically if the portal refuses it ([managing e-way bills](/eway-bill-management-app)).
+
+## Can an e-way bill be edited?
+
+No. Once generated, an e-way bill cannot be edited or modified; the official FAQ says only Part B can be updated. You can also reassign the transporter and extend validity in the 8-hour window. Anything in Part A, such as a GSTIN, value, HSN or PIN code, needs cancellation within 24 hours and a fresh bill.
 
 | Can be changed | Cannot be changed |
 |---|---|
@@ -58,17 +68,42 @@ People often search for an "edit e-way bill" button. There is none. The system i
 
 If something in the right-hand column is wrong, the route is: **cancel within 24 hours and generate a new e-way bill**.
 
-## Updating Part B
+## Which mistake, which fix
 
-Part B can be updated any number of times while the e-way bill is valid. Common reasons:
+Find your mistake in the left column. If the 24-hour window from generation is still open, use the middle column; otherwise the right one. Vehicle, transporter and validity problems can be fixed at any time while the bill is valid. Part A mistakes can only be fixed by cancelling and generating again.
+
+| Mistake | Within 24 hours | After 24 hours |
+|---|---|---|
+| Vehicle number typo | Update Part B | Update Part B (while valid) |
+| Wrong transporter | Change Transporter ID | Change Transporter ID |
+| Wrong recipient GSTIN | Cancel and regenerate | Recipient rejects; take advice |
+| Wrong invoice number or date | Cancel and regenerate | Keep records; take advice |
+| Wrong HSN or quantity | Cancel and regenerate | Take advice |
+| Wrong value or tax | Cancel and regenerate | Take advice |
+| Wrong ship-to PIN or distance | Cancel and regenerate | Take advice |
+| Wrong transport mode | Update Part B | Update Part B (while valid) |
+| Bill about to expire | Extend in window | Extend in window |
+
+> **Rule of thumb:** if the goods have not left yet and you are inside 24 hours, cancel and generate a clean bill. It takes a minute and avoids questions at a check.
+
+## How to update Part B on the portal
+
+Part B can be updated any number of times while the e-way bill is valid, by the generator or the transporter assigned to the bill. The portal calls this option Update Vehicle Number. Use it when the vehicle changes, goods are trans-shipped, the mode changes, or Part B was left blank at generation.
+
+1. Log in to the [official e-way bill portal](https://ewaybillgst.gov.in/) with your username, password and OTP.
+2. Under e-Waybill, open **Update Vehicle No.** (Update Part-B).
+3. Enter the e-way bill number. A transporter can also search by the generator's GSTIN.
+4. Choose the mode, then enter the new vehicle number, or the transport document number and date for rail, air or ship.
+5. Enter the place of change (the town and state where goods move to the new vehicle) and the reason, such as breakdown or trans-shipment.
+6. Submit, and check that the bill now shows the new vehicle.
+
+Common reasons to update:
 
 - The original truck broke down and the goods moved to another vehicle.
 - Trans-shipment at a hub onto a different vehicle.
 - The vehicle number was mistyped.
 - Mode changed, for example road to rail for part of the journey.
 - Part B was left blank at generation and is now being filled.
-
-**How:** log in to the [official portal](https://ewaybillgst.gov.in/), choose the option to update Part B / vehicle, enter the EWB number, then enter the new vehicle number or transport document details, the place of change, and the reason. Submit.
 
 Updating Part B on a bill that had none does start the validity clock. Updating it on a bill already in movement does not reset validity.
 
@@ -97,27 +132,13 @@ If the goods cannot reach on time due to exceptional circumstances, the validity
 2. Generate a new one with the correct details.
 3. Give the driver the new e-way bill and withdraw the old printout.
 
-### After 24 hours
+### What if the mistake is found after 24 hours?
 
-You cannot cancel on the portal. Options are limited:
+You cannot cancel on the portal any more, and you cannot edit. Options are limited:
 
-- If the recipient GSTIN is wrong, the wrong recipient can reject it within 72 hours or before delivery.
-- If the goods have not moved, keep records showing why.
+- If the recipient GSTIN is wrong, the wrong recipient can reject it within 72 hours of generation or before delivery, whichever is earlier.
+- If the goods have not moved, keep records showing why, and do not move them on that bill.
 - If goods are moving with a materially wrong e-way bill, take professional advice — an incorrect bill can be treated like an invalid one at a checkpoint.
-
-## Decision table for common mistakes
-
-| Mistake | Within 24 hours | After 24 hours |
-|---|---|---|
-| Vehicle number typo | Update Part B | Update Part B (while valid) |
-| Wrong transporter | Change Transporter ID | Change Transporter ID |
-| Wrong recipient GSTIN | Cancel and regenerate | Recipient rejects; take advice |
-| Wrong invoice number or date | Cancel and regenerate | Keep records; take advice |
-| Wrong HSN or quantity | Cancel and regenerate | Take advice |
-| Wrong value or tax | Cancel and regenerate | Take advice |
-| Wrong ship-to PIN or distance | Cancel and regenerate | Take advice |
-| Wrong transport mode | Update Part B | Update Part B (while valid) |
-| Bill about to expire | Extend in window | Extend in window |
 
 ## Example (illustrative): HSN wrong
 
@@ -158,6 +179,10 @@ A Pune auto-parts supplier ships 500 units, but the invoice and e-way bill show 
 In the E-Way Easy app, the **Review EWB** step shows the e-way bill details pulled from your invoice before they are completed, and HSN fills from your saved products. That review step is the cheapest place to catch errors. The free [HSN code lookup](/tools/hsn-code-lookup) helps keep product codes right.
 
 If a mistake does slip through, the fixes above are on the e-way bill screen in E-Way Easy: Update Part-B, Extend validity and Cancel bill, each filed on the official system ([managing e-way bills](/eway-bill-management-app)). To regenerate after cancelling, correct the invoice and generate again with the [e-way bill generator](/eway-bill-generator).
+
+## ई-वे बिल में सुधार कैसे करें (हिंदी में सार)
+
+ई-वे बिल बनने के बाद उसे एडिट नहीं किया जा सकता। गाड़ी नंबर या ट्रांसपोर्ट डॉक्यूमेंट (Part B) पोर्टल के Update Vehicle No. विकल्प से कितनी भी बार बदल सकते हैं, जब तक बिल वैध है। GSTIN, वैल्यू, HSN, इनवॉइस नंबर या PIN कोड (Part A) गलत हो तो 24 घंटे के भीतर बिल कैंसिल करें और सही जानकारी के साथ नया ई-वे बिल बनाएं। 24 घंटे के बाद कैंसिल नहीं होता; गलत प्राप्तकर्ता 72 घंटे के भीतर उसे रिजेक्ट कर सकता है।
 
 ## Official sources
 

@@ -1,14 +1,14 @@
 ---
-title: "E-Way Bill Part A and Part B Explained"
+title: "E-Way Bill Part A and Part B: Meaning, Fields and Example"
 slug: "eway-bill-part-a-and-part-b-explained"
-excerpt: "What goes into Part A and Part B of Form GST EWB-01, who fills each part, when Part B can be skipped, and how to correct mistakes in either part."
+excerpt: "What goes into Part A and Part B of Form GST EWB-01, side by side. Is Part B compulsory, what a Part-A slip is, who fills each part, and how to update Part B."
 category: "eway-bill"
 tags: ["e-way bill", "Part A", "Part B", "EWB-01"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-12"
-verifiedAt: "2026-10-16"
-seoTitle: "Part A and Part B of E-Way Bill: Who Fills What, When"
-metaDescription: "Part A holds the invoice, GSTINs, HSN, value and PIN codes; Part B the vehicle or transport document. Who fills each, when Part B can wait, and how to update it."
+updatedAt: "2026-12-20"
+verifiedAt: "2026-12-20"
+seoTitle: "E-Way Bill Part A and Part B: Meaning, Fields, Example"
+metaDescription: "Part A holds the invoice, GSTINs, PIN codes, HSN and value; Part B the vehicle or LR number. Is Part B compulsory, who fills each, and how to update it."
 imageAlt: "E-way bill form split into two halves, Part A with consignment details and Part B with a truck and vehicle number"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -24,11 +24,28 @@ faq:
     a: "Part B can be updated any number of times during the validity of the e-way bill, for example on change of vehicle or trans-shipment."
   - q: "Can I edit the invoice value in Part A?"
     a: "No. Part A cannot be edited. Cancel the e-way bill within 24 hours and generate a new one with correct details."
+  - q: "What is a Part-A slip?"
+    a: "A temporary number the portal gives when Part A is filled but Part B is not. It is not an e-way bill yet. When the vehicle or transport document is known, you or the transporter enter Part B against it, and that turns it into the e-way bill."
+  - q: "Who fills Part B of an e-way bill?"
+    a: "Whoever knows the vehicle: the supplier, the recipient, or the transporter whose ID was entered on the bill. Once a bill is assigned to a transporter, that transporter can update Part B, and so can the person who generated the bill."
 related: ["how-to-update-vehicle-details-in-eway-bill", "who-is-responsible-for-generating-eway-bill"]
 ---
 > **Quick answer:** Part A of Form GST EWB-01 holds the consignment details: GSTINs, document, value, HSN and places of dispatch and delivery. Part B holds the vehicle number or transport document. Part A cannot be edited, while Part B can be updated any number of times during validity.
 
 Form GST EWB-01, the e-way bill form, is split into two parts. The split is not arbitrary: **Part A** describes the consignment — what is moving, from whom, to whom, for how much — and **Part B** describes the conveyance — which vehicle or transport document is carrying it. Different people often know these two sets of facts at different times, which is exactly why the form separates them.
+
+## Part A vs Part B at a glance
+
+Part A answers "what is moving, between whom, for how much"; Part B answers "in which vehicle or under which transport document". Part A comes from the invoice and is fixed once the bill is generated. Part B comes from the transporter and can change as often as the vehicle does.
+
+| | Part A | Part B |
+|---|---|---|
+| Meaning | The consignment | The conveyance |
+| Main fields | GSTINs, dispatch and delivery PIN, document number and date, value, HSN, reason | Mode, vehicle number, or LR / RR / airway bill / bill of lading number and date |
+| Comes from | Invoice, bill of supply or delivery challan | Transporter or whoever arranges the vehicle |
+| Usually filled by | Supplier (or recipient) | Supplier, recipient or assigned transporter |
+| Can it change later? | No: cancel within 24 hours and generate again | Yes, any number of times while the bill is valid |
+| Needed to move goods? | Always | Yes, except the 50 km intra-state leg to or from the transporter |
 
 ## Part A: the consignment
 
@@ -71,6 +88,18 @@ A common arrangement: the supplier generates Part A in the morning when invoicin
 
 > Note: Part A details entered without Part B remain on the portal for a limited period, after which they can no longer be used. Don't generate Part A too far ahead of dispatch. Check the current time limit in the user documentation.
 
+## Is Part B compulsory?
+
+Yes, for almost every movement. The official FAQ says an e-way bill is complete only when Part B is entered; a printout without it is not valid for moving goods. The one exception is a leg of up to 50 km inside the same state between your place and the transporter's, or the transporter's and the buyer's.
+
+## How to fill only Part A (the Part-A slip)
+
+Fill Part A on the portal and leave the vehicle details blank: the portal then gives a Part-A slip instead of an e-way bill. The slip is a temporary number. It helps when the invoice is ready but the vehicle is not. When the vehicle is known, you or the transporter enter Part B against the slip, and that turns it into the e-way bill.
+
+- Put the transporter's ID on Part A if the transporter will fill Part B, so they can find and complete it.
+- If you move the goods yourself, the official FAQ says you can enter your own GSTIN as the transporter ID and fill Part B later.
+- Do not hand a Part-A slip to the driver as if it were an e-way bill.
+
 ## The Part B exemption: 50 km within a state
 
 Part B is **not required** where goods move within the same state or UT for up to **50 km**:
@@ -92,7 +121,11 @@ If the truck is changed at Nagpur due to a breakdown, the transporter updates Pa
 
 (Distance is illustrative; the actual figure comes from the portal's PIN-to-PIN calculation.)
 
-## Updating and correcting each part
+## How to update Part B (and fix Part A)
+
+Part B is updated on the portal with the Update Vehicle Number option: enter the e-way bill number, the new vehicle or transport document, the place of change and the reason. The generator or the assigned transporter can do it, any number of times while the bill is valid. Part A cannot be updated at all.
+
+The full portal steps are in [how to update Part B on the portal](/eway-bill-correction#how-to-update-part-b-on-the-portal). In the E-Way Easy app, Update Part-B is a button on the e-way bill (5 credits, refunded if the portal refuses).
 
 | Action | Part A | Part B |
 |---|---|---|

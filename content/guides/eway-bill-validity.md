@@ -3,7 +3,7 @@ title: "E-Way Bill Validity: Calculation, Extension and Expiry"
 slug: "eway-bill-validity"
 description: "How e-way bill validity is calculated for normal and over-dimensional cargo, when the clock starts and ends, how to extend an expiring bill, and what to do if it expires, with timestamped examples."
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-25"
+updatedAt: "2026-12-20"
 verifiedAt: "2026-10-16"
 seoTitle: "E-Way Bill Validity: 1 Day per 200 km, With Examples"
 metaDescription: "Validity is 1 day per 200 km (1 day per 20 km for ODC), ending at midnight. Timestamped examples, the 8-hour extension window and the 360-day cap."
@@ -34,6 +34,8 @@ faq:
     a: "Validity is counted from when the e-way bill becomes valid for movement, which is when Part B is first entered. If Part B is filled at generation, both are the same time."
 related: ["eway-bill-distance-rules", "eway-bill-rules", "eway-bill-correction"]
 updateHistory:
+  - date: "2026-12-20"
+    note: "The expiry section now points to the four expiry cases and no longer suggests generating a second bill without advice."
   - date: "2026-11-25"
     note: "Added direct answers for 1,000 km and 500 km, and a link to the PIN to PIN distance estimate."
   - date: "2026-11-14"
@@ -177,9 +179,11 @@ If the window is missed, the extension option closes. Check the portal for the e
 
 ## What happens when it expires
 
+An expired e-way bill cannot be used to move goods, and once the 8-hour window after expiry has passed it cannot be extended either. What to do next depends on where the goods are and how late you are. The four common cases, each with its next step, are in [e-way bill expired: which case are you in?](/blog/what-to-do-when-eway-bill-expires#which-case-are-you-in)
+
 - An expired e-way bill cannot be used for movement.
 - You cannot extend it once the 8-hour post-expiry window has passed.
-- The goods in transit need a fresh e-way bill before moving further. The old one cannot be cancelled after 24 hours from generation, so keep records explaining why a second bill was generated.
+- Do not move the goods further on it. The old bill cannot be cancelled after 24 hours from generation, so check on the portal what is possible for that document and take advice before generating anything new.
 - Goods moving on an expired bill can be detained and a penalty levied under Section 129.
 
 ## Validity for different modes and situations

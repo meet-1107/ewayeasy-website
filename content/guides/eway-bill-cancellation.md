@@ -1,12 +1,12 @@
 ---
-title: "How to Cancel an E-Way Bill (24-Hour Rule)"
+title: "E-Way Bill Cancellation: 24-Hour Time Limit and Steps"
 slug: "eway-bill-cancellation"
-description: "When and how to cancel an e-way bill on the official portal, the 24-hour limit, why cancellation is blocked after verification, what happens to the invoice, and what to do after 24 hours."
+description: "The e-way bill cancellation time limit, who can cancel, the portal steps, why cancellation is blocked after verification, what happens to the invoice, and what to do if you forgot to cancel within 24 hours."
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-21"
-verifiedAt: "2026-10-16"
-seoTitle: "How to Cancel an E-Way Bill: 24-Hour Rule and After"
-metaDescription: "Cancel within 24 hours of generation if goods have not moved and it is not verified. After that, only the recipient can reject it. Steps and options inside."
+updatedAt: "2026-12-20"
+verifiedAt: "2026-12-20"
+seoTitle: "E-Way Bill Cancellation: Time Limit, Steps, After 24 Hours"
+metaDescription: "Cancel within 24 hours of generation if the goods have not moved and it is not verified. Portal steps, who can cancel, and what to do after 24 hours."
 imageAlt: "An e-way bill marked cancelled with a 24-hour clock beside it"
 sources:
   - title: "E-Way Bill System (official portal)"
@@ -30,8 +30,12 @@ faq:
     a: "Generally yes, a new e-way bill can be generated against the same document after the earlier one is cancelled. The cancelled e-way bill number itself cannot be used again. Check the portal's current behaviour if you face a duplicate warning."
   - q: "Can I cancel an e-way bill after 10 days?"
     a: "No. Cancellation works only within 24 hours of generation, whether the bill is 2 days or 10 days old. After that only the recipient can reject it, within 72 hours or before delivery. If the goods never moved, keep records that show why, such as the cancelled order, and check with your tax adviser."
+  - q: "What happens if I forget to cancel an e-way bill?"
+    a: "Nothing happens on the portal: the bill stays active until its validity ends and then lapses. It still sits in the e-way bill data that is compared with your returns, so keep records showing the goods never moved, and ask the buyer to reject it if they are still within 72 hours."
 related: ["eway-bill-correction", "eway-bill-common-errors", "eway-bill-rules"]
 updateHistory:
+  - date: "2026-12-20"
+    note: "Time limit and the after-24-hours answer moved to the top; new section on forgetting to cancel. Rules re-checked against the official e-way bill FAQ."
   - date: "2026-11-21"
     note: "Added an answer on cancelling an older e-way bill (for example after 10 days)."
   - date: "2026-10-22"
@@ -43,7 +47,11 @@ updateHistory:
 
 Cancellation is the only real undo button in the e-way bill system, and it works for just 24 hours. Use it when the goods will not move, or when Part A details are wrong. Miss the window and your options shrink quickly.
 
-## The rule in short
+In E-Way Easy, Cancel is a button on each e-way bill: 5 credits, taken only if the portal accepts the cancellation ([managing e-way bills](/eway-bill-management-app)).
+
+## E-way bill cancellation time limit
+
+The time limit is 24 hours from the moment the e-way bill was generated, not from midnight and not from dispatch. Only the person who generated it can cancel, only if the goods did not move or did not move as per its details, and never after an officer has verified it in transit.
 
 Under Rule 138(9) of the CGST Rules:
 
@@ -58,6 +66,10 @@ Before you cancel, run through three quick checks:
 3. Has the e-way bill not yet been verified by an officer?
 
 If all three are true, you can cancel.
+
+## Can you cancel an e-way bill after 24 hours?
+
+No. After 24 hours the portal does not allow cancellation, whether the bill is two days or ten days old. The recipient can still reject it within 72 hours or before delivery, whichever is earlier. If nobody does, keep records that the goods never moved. The full options are in [Forgot to cancel?](#forgot-to-cancel-what-to-do-after-24-hours) below.
 
 ## When you should cancel
 
@@ -99,7 +111,7 @@ The e-way bill can also be cancelled through other official modes such as SMS or
 
 ### Cancelling from the E-Way Easy app
 
-If you generated the e-way bill through the E-Way Easy app, you can cancel it from the app as well, within the same 24-hour window. A cancellation costs 5 credits from the wallet, and the credits are taken only if the cancellation succeeds; if the portal rejects it (for example because the window has closed), they are refunded automatically. See [features](/features).
+If you generated the e-way bill through the E-Way Easy app, you can cancel it from the app as well, within the same 24-hour window. A cancellation costs 5 credits from the wallet, and the credits are taken only if the cancellation succeeds; if the portal rejects it (for example because the window has closed), they are refunded automatically. See [managing e-way bills in E-Way Easy](/eway-bill-management-app).
 
 ## Example (illustrative): wrong buyer GSTIN
 
@@ -173,7 +185,9 @@ Keep a short note for each cancellation in your e-way bill register:
 
 This takes a minute and saves a lot of explanation later, especially when e-way bill data is compared with GSTR-1.
 
-## After the 24-hour window
+## Forgot to cancel? What to do after 24 hours
+
+If you forgot to cancel, the bill stays active until its validity runs out, then lapses on its own. The unused bill still stays in the e-way bill data that is compared with your returns. So act on the options below while they still work, starting with the buyer's 72-hour rejection.
 
 The portal will not let you cancel. What remains:
 
