@@ -15,10 +15,8 @@
 
   var STATES = [['01', 'Jammu and Kashmir'], ['02', 'Himachal Pradesh'], ['03', 'Punjab'], ['04', 'Chandigarh'], ['05', 'Uttarakhand'], ['06', 'Haryana'], ['07', 'Delhi'], ['08', 'Rajasthan'], ['09', 'Uttar Pradesh'], ['10', 'Bihar'], ['11', 'Sikkim'], ['12', 'Arunachal Pradesh'], ['13', 'Nagaland'], ['14', 'Manipur'], ['15', 'Mizoram'], ['16', 'Tripura'], ['17', 'Meghalaya'], ['18', 'Assam'], ['19', 'West Bengal'], ['20', 'Jharkhand'], ['21', 'Odisha'], ['22', 'Chhattisgarh'], ['23', 'Madhya Pradesh'], ['24', 'Gujarat'], ['26', 'Dadra and Nagar Haveli and Daman and Diu'], ['27', 'Maharashtra'], ['29', 'Karnataka'], ['30', 'Goa'], ['31', 'Lakshadweep'], ['32', 'Kerala'], ['33', 'Tamil Nadu'], ['34', 'Puducherry'], ['35', 'Andaman and Nicobar Islands'], ['36', 'Telangana'], ['37', 'Andhra Pradesh'], ['38', 'Ladakh'], ['97', 'Other Territory']];
   var GSTIN_SHAPE = /^[0-9]{2}[A-Z0-9]{10}[0-9A-Z]Z[0-9A-Z]$/;
-  // The app this page comes from: the Play Store on Android, the download page anywhere else.
-  var APP_LINK = /Android/i.test(navigator.userAgent)
-    ? 'https://play.google.com/store/apps/details?id=com.ewayeasy.app&referrer=utm_source%3Dcatalogue_link'
-    : '/download';
+  // The app this page comes from, on the Play Store.
+  var APP_LINK = 'https://play.google.com/store/apps/details?id=com.ewayeasy.app&referrer=utm_source%3Dcatalogue_link';
 
   /* ---------- Small helpers ---------- */
 
@@ -152,7 +150,7 @@
     return h('footer', { class: 'footer' },
       h('a', { class: 'brand', href: '/' }, h('img', { src: '/favicon.svg', alt: '', width: '28', height: '28' }), h('span', { text: 'E-Way Easy' })),
       h('p', { text: 'This catalogue is made with E-Way Easy' }),
-      h('a', { class: 'get', href: APP_LINK, target: '_blank', rel: 'noopener' }, 'Download E-Way Easy \u2013 E-way bill generator'));
+      h('a', { class: 'get', href: APP_LINK, target: '_blank', rel: 'noopener' }, 'Download E-Way Easy on Play Store'));
   }
 
   function showClosed(message) {
