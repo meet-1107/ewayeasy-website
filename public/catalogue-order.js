@@ -477,9 +477,12 @@
   }
 
   var fieldCount = 0;
-  function field(label, input, hint, optional) {
+  /** `mark`: 'req' for a required field (a red *), true for an optional one. */
+  function field(label, input, hint, mark) {
     if (!input.id) input.id = 'field-' + (fieldCount += 1);
-    return h('div', { class: 'field' }, h('label', { for: input.id }, label, optional ? h('span', { class: 'opt', text: ' (optional)' }) : null), input, hint || null);
+    if (mark === 'req') { input.required = true; input.setAttribute('aria-required', 'true'); }
+    return h('div', { class: 'field' }, h('label', { for: input.id }, label,
+      mark === 'req' ? h('span', { class: 'req', text: ' *', 'aria-hidden': 'true' }) : mark ? h('span', { class: 'opt', text: ' (optional)' }) : null), input, hint || null);
   }
 
   function detailsForm() {
@@ -526,13 +529,36 @@
     var send = h('button', { class: 'primary block', type: 'button' }, 'Send order');
     var rememberBox = h('input', { type: 'checkbox', checked: remember, onchange: function (event) { remember = event.target.checked; } });
 
+    var lastMend = null;
     send.addEventListener('click', function () {
       clear(error);
-      var problem = !mobileOf(form.mobile) ? 'Enter your 10-digit mobile number.'
-        : (form.name || '').trim().length < 2 ? 'Enter your name.'
-          : form.gstin && !GSTIN_SHAPE.test(form.gstin.trim().toUpperCase()) ? 'The GSTIN does not look right. Check it, or leave it empty.'
-            : form.pincode && !/^\d{6}$/.test(form.pincode.trim()) ? 'PIN code is 6 digits.' : '';
-      if (problem) { error.appendChild(h('div', { class: 'error', text: problem })); error.scrollIntoView({ block: 'center' }); return; }
+      if (lastMend) lastMend();
+      // Mobile, name, firm, address, state and PIN are required; the GSTIN only has to look right when given.
+      var text = function (key) { return String(form[key] || '').trim(); };
+      var checks = [
+        ['mobile', !mobileOf(form.mobile), 'Enter your 10-digit mobile number.'],
+        ['gstin', text('gstin') && !GSTIN_SHAPE.test(text('gstin').toUpperCase()), 'The GSTIN does not look right. Check it, or leave it empty.'],
+        ['name', text('name').length < 2, 'Enter your name.'],
+        ['firmName', text('firmName').length < 2, 'Enter your firm name.'],
+        ['address', text('address').length < 3, 'Enter your address.'],
+        ['state', !text('state'), 'Choose your state.'],
+        ['pincode', !/^\d{6}$/.test(text('pincode')), 'Enter your 6-digit PIN code.'],
+      ];
+      var failed = checks.filter(function (check) { return check[1]; })[0];
+      if (failed) {
+        // The message goes under the field that needs it, and that field gets a red border until it is changed.
+        var bad = inputs[failed[0]];
+        var note = h('div', { class: 'hint bad', role: 'alert', text: failed[2] });
+        bad.parentNode.appendChild(note);
+        bad.classList.add('missing');
+        var mend = function () { bad.classList.remove('missing'); if (note.parentNode) note.parentNode.removeChild(note); bad.removeEventListener('input', mend); bad.removeEventListener('change', mend); };
+        lastMend = mend;
+        bad.addEventListener('input', mend);
+        bad.addEventListener('change', mend);
+        bad.scrollIntoView({ block: 'center' });
+        try { bad.focus({ preventScroll: true }); } catch (e) { bad.focus(); }
+        return;
+      }
       send.disabled = true;
       send.textContent = 'Sending\u2026';
       var customer = { name: form.name.trim(), mobile: mobileOf(form.mobile) };
@@ -556,13 +582,14 @@
       });
     });
 
-    box.appendChild(h('h2', { style: 'font-size:17px;margin:0 0 12px', text: 'Your details' }));
-    box.appendChild(field('Mobile number', mobile));
+    box.appendChild(h('h2', { style: 'font-size:17px;margin:0 0 4px', text: 'Your details' }));
+    box.appendChild(h('div', { class: 'note', style: 'margin:0 0 12px', text: 'Fields marked * are required.' }));
+    box.appendChild(field('Mobile number', mobile, null, 'req'));
     box.appendChild(field('GSTIN', gstin, gstHint, true));
-    box.appendChild(field('Your name', input('name', { autocomplete: 'name', maxlength: '80', placeholder: 'Name' })));
-    box.appendChild(field('Firm name', input('firmName', { autocomplete: 'organization', maxlength: '120', placeholder: 'Shop or company' }), null, true));
-    box.appendChild(field('Address', input('address', { tag: 'textarea', maxlength: '300', autocomplete: 'street-address', placeholder: 'Delivery address' }), null, true));
-    box.appendChild(h('div', { class: 'two' }, field('State', stateSelect, null, true), field('PIN code', input('pincode', { inputmode: 'numeric', maxlength: '6', autocomplete: 'postal-code', placeholder: '6 digits' }), null, true)));
+    box.appendChild(field('Your name', input('name', { autocomplete: 'name', maxlength: '80', placeholder: 'Name' }), null, 'req'));
+    box.appendChild(field('Firm name', input('firmName', { autocomplete: 'organization', maxlength: '120', placeholder: 'Shop or company' }), null, 'req'));
+    box.appendChild(field('Address', input('address', { tag: 'textarea', maxlength: '300', autocomplete: 'street-address', placeholder: 'Delivery address' }), null, 'req'));
+    box.appendChild(h('div', { class: 'two' }, field('State', stateSelect, null, 'req'), field('PIN code', input('pincode', { inputmode: 'numeric', maxlength: '6', autocomplete: 'postal-code', placeholder: '6 digits' }), null, 'req')));
     box.appendChild(field('Note for the seller', input('note', { tag: 'textarea', maxlength: '500', placeholder: 'Delivery date, transport, anything else' }), null, true));
     box.appendChild(h('label', { class: 'check' }, rememberBox, 'Remember my details on this phone'));
     box.appendChild(error);
