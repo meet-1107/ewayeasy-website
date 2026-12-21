@@ -69,8 +69,11 @@ a { color: var(--accent); }
 .add { flex: none; border: 1.5px solid var(--accent); color: var(--accent); background: var(--card); border-radius: 10px; padding: 7px 12px; font-weight: 700; font-size: 14px; min-width: 64px; }
 .add.in { background: var(--accent); color: var(--on-accent); }
 .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
-.footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 26px 0 120px; }
-.footer a { color: var(--muted); }
+.footer { text-align: center; color: var(--muted); font-size: 13px; padding: 28px 16px 120px; margin-top: 12px; border-top: 1px solid var(--line); }
+.footer p { margin: 4px 0 14px; }
+.footer .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 700; font-size: 17px; text-decoration: none; }
+.footer .brand img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+.footer .get { display: inline-block; border: 1.5px solid var(--accent); color: var(--accent); background: var(--card); border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: 14px; text-decoration: none; }
 
 /* Order bar */
 .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--card); border-top: 1px solid var(--line); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06); }
@@ -125,7 +128,8 @@ a { color: var(--accent); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .error { background: #fdecea; color: var(--danger); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 10px 0; }
 .check { display: flex; gap: 8px; align-items: center; font-size: 13.5px; color: var(--muted); }
-.done { text-align: center; padding: 40px 0 120px; }
+.done { text-align: center; padding: 40px 0 8px; }
+.done + .footer { padding-bottom: 40px; }
 .done .tick { width: 64px; height: 64px; border-radius: 50%; background: color-mix(in srgb, var(--ok) 14%, #fff); color: var(--ok); display: grid; place-items: center; font-size: 34px; margin: 0 auto 12px; }
 .done h1 { font-size: 22px; margin: 0 0 6px; }
 .done .buttons { display: grid; gap: 10px; max-width: 360px; margin: 20px auto 0; }
