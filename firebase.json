@@ -150,6 +150,12 @@
         "type": 301
       }
     ],
+    "rewrites": [
+      {
+        "source": "/c/**",
+        "destination": "/catalogue-order.html"
+      }
+    ],
     "headers": [
       {
         "source": "**",
