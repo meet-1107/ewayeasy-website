@@ -2,6 +2,9 @@
  * The shared catalogue page, opened from a seller's link: https://ewayeasy.in/c/<token>.
  * Shows the seller's products (from the E-Way Easy app), lets the customer pick quantities by pack,
  * box pack or unit, and sends the order with their mobile and GSTIN to the seller's app.
+ * Who may order (data.orders): through a firm's link the seller's saved customers ("parties", matched by mobile or
+ * GSTIN), or nobody ("personal": the link shows the catalogue). A customer's own link (data.party) fills in their
+ * details and takes only their mobile. The server decides; this page says so up front.
  * Plain browser JavaScript, no build step; every text from the server goes in as text, never as HTML.
  */
 (function () {
@@ -87,6 +90,8 @@
   var category = '';
   var query = '';
   var photos = {};
+  /** False on a firm's link that takes orders only through customers' own links: the catalogue shows, without Add. */
+  var canOrder = true;
 
   function variantOf(product, id) {
     var list = product.variants || [];
@@ -175,6 +180,12 @@
       });
       cart = cleanCart(save.get(CART, []));
       storeCart();
+      canOrder = !(data.orders === 'personal' && !data.party);
+      // A customer's own link: their firm details as the seller saved them (they type their mobile to order).
+      if (data.party) {
+        if (data.party.name) form.firmName = data.party.name;
+        ['gstin', 'address', 'state', 'pincode'].forEach(function (key) { if (data.party[key]) form[key] = data.party[key]; });
+      }
       if (data.firm.accent && data.firm.accent.toLowerCase() !== '#ffffff') document.documentElement.style.setProperty('--accent', data.firm.accent);
       document.title = data.firm.name + ' \u00b7 Catalogue';
       showCatalogue();
@@ -199,6 +210,13 @@
       firm.phone ? h('div', { class: 'actions' },
         h('a', { class: 'chipbtn', href: 'tel:' + (mobile ? '+91' + mobile : firm.phone.replace(/[^\d+]/g, '')) }, '\u260e Call ' + (mobile ? '+91 ' + mobile.slice(0, 5) + ' ' + mobile.slice(5) : firm.phone)),
         mobile ? h('a', { class: 'chipbtn', href: 'https://wa.me/91' + mobile, target: '_blank', rel: 'noopener' }, 'WhatsApp') : null) : null));
+  }
+
+  /** Who may order here, said once over the catalogue. */
+  function whoBanner() {
+    if (data.party) return h('div', { class: 'banner' }, h('div', { class: 'wrap' }, h('b', { text: 'Your order link' }), ' \u00b7 for ' + data.party.name));
+    if (!canOrder) return h('div', { class: 'banner' }, h('div', { class: 'wrap', text: 'To order, ask ' + data.firm.name + ' to send you your own order link.' }));
+    return null;
   }
 
   function categoriesOf() {
@@ -239,6 +257,7 @@
     listBox = h('main', { class: 'wrap' });
     barBox = h('div');
     root.appendChild(firmHeader());
+    append(root, whoBanner());
     root.appendChild(h('div', { class: 'tools' }, h('div', { class: 'wrap' }, search, chipRow)));
     root.appendChild(listBox);
     root.appendChild(brandFooter());
@@ -303,6 +322,7 @@
     return h('span', null, h('span', { class: 'rate', text: rupees(rate) }), h('span', { class: 'gst', text: ' / ' + product.unit + (gstNote(product) ? ' \u00b7 ' + gstNote(product) : '') }));
   }
   function addButton(product, variant) {
+    if (!canOrder) return null;
     var lines = findLine(product.id, variant ? variant.id : '');
     var label = lines.length ? lines.map(function (line) { return amount(line.count) + ' ' + (line.pack || product.unit); }).join(', ') : 'Add';
     return h('button', { class: 'add' + (lines.length ? ' in' : ''), 'aria-label': (lines.length ? 'Change ' : 'Add ') + product.name + (variant ? ' ' + variant.name : ''), onclick: function () { openQuantity(product, variant, lines[0]); } }, label);
@@ -353,7 +373,7 @@
 
   function drawBar() {
     clear(barBox);
-    if (!cart.length) return;
+    if (!cart.length || !canOrder) return;
     var sum = totals();
     var units = Object.keys(sum.units).map(function (unit) { return amount(sum.units[unit]) + ' ' + unit; }).join(' + ');
     barBox.appendChild(h('div', { class: 'bar' }, h('div', { class: 'wrap' },
@@ -455,7 +475,7 @@
 
   function showOrder() {
     screen = 'order';
-    if (!cart.length) { screen = 'catalogue'; return showCatalogue(); }
+    if (!cart.length || !canOrder) { screen = 'catalogue'; return showCatalogue(); }
     clear(root);
     window.scrollTo(0, 0);
     var sum = totals();
@@ -577,14 +597,15 @@
         send.textContent = 'Send order';
         if (failure.status === 404) return showClosed(failure.message);
         error.appendChild(h('div', { class: 'error', text: failure.message }));
-        if (failure.code === 'item_gone') { setTimeout(load, 2500); }
+        if (failure.code === 'item_gone' || failure.code === 'personal_only') { setTimeout(load, 2500); }
         error.scrollIntoView({ block: 'center' });
       });
     });
 
     box.appendChild(h('h2', { style: 'font-size:17px;margin:0 0 4px', text: 'Your details' }));
     box.appendChild(h('div', { class: 'note', style: 'margin:0 0 12px', text: 'Fields marked * are required.' }));
-    box.appendChild(field('Mobile number', mobile, null, 'req'));
+    var mobileHint = data.party ? 'The mobile number ' + data.firm.name + ' has for you.' : data.orders === 'parties' ? data.firm.name + ' takes orders from their saved customers: use the mobile number or GSTIN they have for you.' : '';
+    box.appendChild(field('Mobile number', mobile, mobileHint ? h('div', { class: 'hint', text: mobileHint }) : null, 'req'));
     box.appendChild(field('GSTIN', gstin, gstHint, true));
     box.appendChild(field('Your name', input('name', { autocomplete: 'name', maxlength: '80', placeholder: 'Name' }), null, 'req'));
     box.appendChild(field('Firm name', input('firmName', { autocomplete: 'organization', maxlength: '120', placeholder: 'Shop or company' }), null, 'req'));
