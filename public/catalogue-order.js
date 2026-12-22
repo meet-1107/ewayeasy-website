@@ -3,7 +3,7 @@
  * Shows the seller's products (from the E-Way Easy app), lets the customer pick quantities by pack,
  * box pack or unit, and sends the order with their mobile and GSTIN to the seller's app.
  * Who may order (data.orders): through a firm's link the seller's saved customers ("parties", matched by mobile or
- * GSTIN), or nobody ("personal": the link shows the catalogue). A customer's own link (data.party) fills in their
+ * GSTIN), anyone ("anyone"), or nobody ("personal": the link shows the catalogue). A customer's own link (data.party) fills in their
  * details and takes only their mobile. The server decides; this page says so up front.
  * Plain browser JavaScript, no build step; every text from the server goes in as text, never as HTML.
  */
