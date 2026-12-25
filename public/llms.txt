@@ -10,7 +10,7 @@ E-Way Easy is e-way bill generator software for GST-registered traders, manufact
 - Actions that use credits: generate, update Part B (vehicle), consolidated e-way bill, cancel, extend validity.
 - Credit packs: 50 credits (₹50), 100 credits (₹100), 250 credits (₹250), 500 credits (₹500), 1,000 credits (₹1,000), or any other amount.
 - Credits are taken only when an action succeeds. If the portal rejects it, they return to the wallet automatically. Credits never expire. Example: 20 e-way bills × ₹5 = ₹100.
-- Verifying a new party GSTIN: the first 20 lookups are free, then 1 credit each; a GSTIN verified before is free.
+- Verifying a party GSTIN (filling the name and address): free, no credits used.
 - Payment: from the wallet; Google Play's official billing in the Android app, UPI in the web app. Purchased credits are not refundable; if a payment goes through but credits are not added, the credits are added or the payment is refunded.
 - Filing route: e-way bills are filed on the official NIC e-way bill system (ewaybillgst.gov.in) through an authorised GST Suvidha Provider (GSP), using the user's own e-way bill API login. The API login is created once per GSTIN on the portal (Registration → For GSP, GSP: Chartered Information Systems Private Limited) and is separate from the normal portal login. It is stored encrypted and used only for the bills the user asks for.
 - Independence: E-Way Easy is a private product. It is not a government portal and is not affiliated with or endorsed by the Government of India, GSTN or NIC.

@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: 'Does looking up a buyer’s GSTIN cost anything?',
-    a: 'Verifying a new party GSTIN (filling the name and address from the GSTIN) is free for the first 20 lookups on your account, then 1 credit each. A GSTIN you have verified before is always free. The wallet shows how many free lookups are left.',
+    a: 'Verifying a new party GSTIN (filling the name and address from the GSTIN) is free and uses no credits, however many parties you add.',
   },
   {
     q: 'Are sales invoices free?',
@@ -120,7 +120,7 @@ function Glance() {
       : []),
     { label: 'Subscription', cells: ['None, no yearly subscription'] },
     { label: 'Credits expire', cells: ['Never; one wallet for web and Android'] },
-    { label: 'New party GSTIN lookup', cells: ['First 20 free, then 1 credit each; a GSTIN verified before is free'] },
+    { label: 'New party GSTIN lookup', cells: ['Free, no credits used'] },
     { label: 'Rejected by portal', cells: ['₹0, credits are returned to your wallet automatically'] },
     { label: 'Payment', cells: ['UPI in the web app; Google Play billing in the Android app'] },
     { label: 'Sales invoices', cells: ['Free, no credits used'] },
@@ -261,9 +261,8 @@ export default function PricingPage() {
 
             <h2>Other charges</h2>
             <p>
-              Verifying a new party&rsquo;s GSTIN (to fill their name and address) is free for the first 20 lookups on your
-              account, then 1 credit each; a GSTIN you verified before is always free. Saving parties and products, printing
-              and sharing PDFs, reports and the API login setup cost nothing.
+              Verifying a new party&rsquo;s GSTIN (to fill their name and address) is free, however many parties you add.
+              Saving parties and products, printing and sharing PDFs, reports and the API login setup cost nothing either.
             </p>
 
             <h2>Free on this website</h2>

@@ -140,9 +140,14 @@ export default function WalletPage() {
                   <dt className="text-ink-soft">Verify a new party GSTIN (first {wallet.gstLookups.free} free · {Math.max(0, wallet.gstLookups.free - wallet.gstLookups.used)} left)</dt>
                   <dd className="shrink-0 font-semibold text-ink">{wallet.costs.gst_verify ? `${wallet.costs.gst_verify} credit${wallet.costs.gst_verify === 1 ? '' : 's'}` : 'Free'}</dd>
                 </div>
+              ) : wallet ? (
+                <div className="flex items-center justify-between gap-3 py-2.5 text-sm">
+                  <dt className="text-ink-soft">Verify a party GSTIN</dt>
+                  <dd className="shrink-0 font-semibold text-ink">Free</dd>
+                </div>
               ) : null}
             </dl>
-            <p className="mt-2 text-xs text-ink-faint">Credits are taken only when the action succeeds. If the government portal rejects it, they are refunded automatically. A GSTIN verified before is always free.</p>
+            <p className="mt-2 text-xs text-ink-faint">Credits are taken only when the action succeeds. If the government portal rejects it, they are refunded automatically.</p>
           </section>
 
           {upi ? <UpiPayments wallet={wallet} rupees={rupees} reloadKey={reloadKey} /> : null}

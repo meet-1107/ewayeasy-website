@@ -136,7 +136,6 @@ const wallet: WalletSummary = {
   ledgerMore: false,
   historyMonths: [],
   pricing: { creditPricePaise: 100, packs: [50, 100, 250, 500, 1000], min: 10, max: 100_000, payments: 'off', upi: { id: 'sample@upi', name: 'E-Way Easy' }, playBilling: null },
-  gstLookups: { free: 20, used: 2 },
 };
 
 let notices: Notice[] = [

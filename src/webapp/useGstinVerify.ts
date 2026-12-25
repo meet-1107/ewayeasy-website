@@ -37,7 +37,7 @@ export function useGstinVerify() {
       }
       const { gstin: details, stale, charged, freeLeft } = result;
       if (charged) void store.refreshWallet();
-      const paidNote = charged ? ` · ${charged} credit${charged === 1 ? '' : 's'} used` : freeLeft !== undefined && freeLeft <= 5 ? ` · ${freeLeft} free verification${freeLeft === 1 ? '' : 's'} left` : '';
+      const paidNote = charged ? ` · ${charged} credit${charged === 1 ? '' : 's'} used` : typeof freeLeft === 'number' && freeLeft <= 5 ? ` · ${freeLeft} free verification${freeLeft === 1 ? '' : 's'} left` : '';
       if (details.status.toLowerCase() !== 'active') {
         setMessage({ text: `GSTIN is ${details.status}: ${details.legalName} is not active on the GST network${details.cancellationDate ? ` (cancelled ${details.cancellationDate})` : ''}. E-way bills may be rejected.`, tone: 'warning' });
       } else if (stale) {
