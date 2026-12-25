@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: 'Does looking up a buyer’s GSTIN cost anything?',
-    a: 'Verifying a new party GSTIN (filling the name and address from the GSTIN) is free and uses no credits, however many parties you add.',
+    a: 'Verifying a new party GSTIN (filling the name and address from the GSTIN) is free and uses no credits, for up to 100 new parties and 100 new transporters a day. Past that, type the details yourself or fetch them the next day.',
   },
   {
     q: 'Are sales invoices free?',
@@ -261,7 +261,7 @@ export default function PricingPage() {
 
             <h2>Other charges</h2>
             <p>
-              Verifying a new party&rsquo;s GSTIN (to fill their name and address) is free, however many parties you add.
+              Verifying a new party&rsquo;s GSTIN (to fill their name and address) is free, for up to 100 new parties and 100 new transporters a day.
               Saving parties and products, printing and sharing PDFs, reports and the API login setup cost nothing either.
             </p>
 

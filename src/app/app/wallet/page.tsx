@@ -142,7 +142,7 @@ export default function WalletPage() {
                 </div>
               ) : wallet ? (
                 <div className="flex items-center justify-between gap-3 py-2.5 text-sm">
-                  <dt className="text-ink-soft">Verify a party GSTIN</dt>
+                  <dt className="text-ink-soft">{wallet.gstPerDay ? `Fetch GST details (up to ${wallet.gstPerDay} new parties and ${wallet.gstPerDay} new transporters a day)` : 'Verify a party GSTIN'}</dt>
                   <dd className="shrink-0 font-semibold text-ink">Free</dd>
                 </div>
               ) : null}
