@@ -150,6 +150,12 @@
     clear(root);
     root.appendChild(h('div', { class: 'loading' }, h('div', null, h('div', { class: 'spinner' }), 'Opening the catalogue\u2026')));
   }
+  /** E-Way Easy's mark, at the foot of the catalogue and the sent page. No app download link: the user took it out. */
+  function brandFooter() {
+    return h('footer', { class: 'footer' },
+      h('a', { class: 'brand', href: '/' }, h('img', { src: '/favicon.svg', alt: '', width: '28', height: '28' }), h('span', { text: 'E-Way Easy' })),
+      h('p', { text: 'This catalogue is made with E-Way Easy' }));
+  }
 
   function showClosed(message) {
     clear(root);
@@ -253,6 +259,7 @@
     append(root, whoBanner());
     root.appendChild(h('div', { class: 'tools' }, h('div', { class: 'wrap' }, search, chipRow)));
     root.appendChild(listBox);
+    root.appendChild(brandFooter());
     root.appendChild(barBox);
     drawChips();
     drawList();
@@ -625,6 +632,7 @@
       h('div', { class: 'buttons' },
         mobile ? h('a', { class: 'primary', href: 'https://wa.me/91' + mobile + '?text=' + encodeURIComponent(message), target: '_blank', rel: 'noopener' }, 'Tell them on WhatsApp') : null,
         h('button', { class: 'ghost', type: 'button', onclick: function () { screen = 'catalogue'; showCatalogue(); } }, 'Back to catalogue'))));
+    root.appendChild(brandFooter());
   }
 
   load();
