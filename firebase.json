@@ -256,6 +256,24 @@
         ]
       },
       {
+        "source": "/c/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/catalogue-order.@(js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
         "source": "/_next/static/**",
         "headers": [
           {
