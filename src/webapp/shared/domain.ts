@@ -21,6 +21,11 @@ export type InvoiceLine = {
   taxablePaise: number;
   /** Taxable value printed on the PDF this line was read from (kept over quantity × rate when within ₹1). */
   printedTaxablePaise?: number;
+  /**
+   * The rate with GST included, as entered: the taxable value is worked out from it, so quantity × this rate
+   * (less the discount) is the line's total. `unitPricePaise` then holds the rate without GST, to the paisa.
+   */
+  rateWithTaxPaise?: number;
   taxRate: number;
 };
 
@@ -245,8 +250,21 @@ export function defaultBank(business: Business | null | undefined) {
 export type GstinVerification = { legalName: string; tradeName: string; status: string; verifiedAt: string; city?: string };
 /** `role`: what the party was added as; its sales and purchases also count (see partyRoles). */
 export type Party = { id: string; name: string; gstin: string; address: string; state: string; pincode: string; phone: string; updatedAt: string; verified?: GstinVerification; role?: 'customer' | 'supplier' };
-/** `kind`: goods or a service, when the user chose it (see isServiceProduct). */
-export type Product = { id: string; name: string; hsn: string; unit: string; taxRate: number; unitPricePaise: number; updatedAt: string; kind?: 'goods' | 'service' };
+/**
+ * `kind`: goods or a service, when the user chose it (see isServiceProduct). `unitPricePaise` is with GST included
+ * when `rateIncludesTax`. Products saved in the app carry more than this (variants, discount, packs, stock…).
+ */
+export type Product = { id: string; name: string; hsn: string; unit: string; taxRate: number; unitPricePaise: number; updatedAt: string; kind?: 'goods' | 'service'; rateIncludesTax?: boolean };
+
+/** A rate without GST: a rate saved with GST included has the GST taken out (to the paisa). */
+export function rateWithoutTax(paise: number, taxRate: number, includesTax?: boolean) {
+  return includesTax ? Math.round((paise * 100) / (100 + taxRate)) : paise;
+}
+
+/** A rate with GST added (to the paisa). */
+export function rateWithTax(paise: number, taxRate: number) {
+  return Math.round((paise * (100 + taxRate)) / 100);
+}
 
 /** Owner's (legal) name from GST verification, when it differs from the business name shown. */
 export function partyOwnerName(party: Pick<Party, 'name' | 'verified'>) {
@@ -613,9 +631,15 @@ export function relativeTime(iso: string) {
   return days > 0 ? `${days} d ago` : `in ${-days} d`;
 }
 
+/**
+ * Rounds to the paisa, half a paisa up. The computer holds 71.71 × 350 as 25098.499999999996, which rounds down
+ * where 25098.5 rounds up: the noise after 15 digits is dropped first.
+ */
+export const roundPaise = (value: number) => Math.round(Number(value.toPrecision(15)));
+
 /** Taxable value of quantity × rate less the discount (never below zero). */
 export function lineTaxable(quantity: string, unitPricePaise: number, discountPaise = 0) {
-  return Math.max(0, Math.round((Number(quantity) || 0) * unitPricePaise) - discountPaise);
+  return Math.max(0, roundPaise((Number(quantity) || 0) * unitPricePaise) - discountPaise);
 }
 
 /** Has the user filled any part of a "dispatch from" / "ship to" place? */
@@ -668,7 +692,7 @@ export function taxedItems(invoice: Pick<Invoice, 'lines' | 'charges' | 'cashDis
   const values = [...invoice.lines.map((line) => line.taxablePaise), ...charges.map((charge) => charge.amountPaise)];
   const subtotal = values.reduce((sum, value) => sum + value, 0);
   const percent = Number(invoice.cashDiscountPercent) || 0;
-  const wanted = percent > 0 ? Math.round((subtotal * Math.min(percent, 100)) / 100) : Math.round(Number(invoice.cashDiscountPaise) || 0);
+  const wanted = percent > 0 ? roundPaise((subtotal * Math.min(percent, 100)) / 100) : Math.round(Number(invoice.cashDiscountPaise) || 0);
   const cashDiscount = Math.min(Math.max(wanted, 0), Math.max(subtotal, 0));
   const shares = shareOut(values, cashDiscount);
   const taxed = (value: number, rate: number) => ({ taxable: value, tax: Math.round((value * rate) / 100), rate });

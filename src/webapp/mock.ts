@@ -45,6 +45,7 @@ const products: Product[] = [
   { id: 'pr_1', name: 'MS Round Bar 12mm', hsn: '7214', unit: 'Kgs', taxRate: 18, unitPricePaise: 6_250, updatedAt: day(25) },
   { id: 'pr_2', name: 'Brass Fittings Set', hsn: '7412', unit: 'Set', taxRate: 18, unitPricePaise: 145_000, updatedAt: day(15) },
   { id: 'pr_3', name: 'PVC Pipe 1 inch', hsn: '3917', unit: 'NOS', taxRate: 18, unitPricePaise: 32_000, updatedAt: day(4) },
+  { id: 'pr_4', name: 'Ceiling Fan 48 inch', hsn: '8414', unit: 'NOS', taxRate: 18, unitPricePaise: 10_000, rateIncludesTax: true, updatedAt: day(3) },
 ];
 
 function invoice(n: number, party: Party, product: Product, qty: number, offset: number, status: Invoice['status']): Invoice {

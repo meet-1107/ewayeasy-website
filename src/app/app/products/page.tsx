@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { useStore } from '@/webapp/store';
-import { formatInr, GST_RATES, isServiceProduct, paiseToInput, parseRupees, toUqc, UNIT_OPTIONS, type Product } from '@/webapp/shared/domain';
+import { formatInr, GST_RATES, isServiceProduct, paiseToInput, parseRupees, rateWithoutTax, rateWithTax, toUqc, UNIT_OPTIONS, type Product } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
 import { Modal, useDialog } from '@/webapp/components/Dialog';
 import { FormInput, FormSelect } from '@/webapp/components/FormInput';
@@ -65,7 +65,7 @@ export default function ProductsPage() {
                   <td className="px-4 py-3 text-ink-soft">{product.hsn || '—'}</td>
                   <td className="px-4 py-3">{product.unit}</td>
                   <td className="px-4 py-3 text-right">{product.taxRate}%</td>
-                  <td className="px-4 py-3 text-right font-medium">{product.unitPricePaise ? formatInr(product.unitPricePaise) : '—'}</td>
+                  <td className="px-4 py-3 text-right font-medium">{product.unitPricePaise ? <>{formatInr(product.unitPricePaise)}<span className="block text-[11px] font-normal text-ink-faint">{product.rateIncludesTax ? 'Inclusive GST' : 'Exclusive GST'}</span></> : '—'}</td>
                   <td className="whitespace-nowrap px-4 py-2 text-right">
                     <button type="button" onClick={() => setEditing({ ...product })} className="rounded-lg p-2 text-ew-primary hover:bg-ew-mint" aria-label={`Edit ${product.name}`}><Icon name="pencil" className="h-4 w-4" /></button>
                     <button type="button" onClick={() => void remove(product)} className="rounded-lg p-2 text-red-700 hover:bg-red-50" aria-label={`Delete ${product.name}`}><Icon name="trash" className="h-4 w-4" /></button>
@@ -91,13 +91,19 @@ function ProductDialog({ initial, onClose }: { initial: Draft; onClose: () => vo
   const [rate, setRate] = useState(paiseToInput(initial.unitPricePaise));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const service = isServiceProduct(draft);
+  const ratePaise = parseRupees(rate);
+  const gstHint = draft.rateIncludesTax ? `${formatInr(rateWithoutTax(ratePaise, draft.taxRate, true))} + GST ${draft.taxRate}%` : `${formatInr(rateWithTax(ratePaise, draft.taxRate))} incl. GST ${draft.taxRate}%`;
   const save = async () => {
     const next: Record<string, string> = {};
     if (!draft.name.trim()) next.name = 'Name is required.';
     if (!/^\d{4}(\d{2})?(\d{2})?$/.test(draft.hsn.trim())) next.hsn = 'HSN/SAC must be 4, 6 or 8 digits.';
     setErrors(next);
     if (Object.keys(next).length) return;
-    await store.saveProduct({ ...draft, name: draft.name.trim(), hsn: draft.hsn.trim(), unitPricePaise: parseRupees(rate) });
+    // Only what this form shows is changed: the rest of the product (variants, discount, packs, stock…) stays as it is
+    // now, also when the app changed it while the form was open.
+    const current = store.products.find((product) => product.id === draft.id);
+    const { kind, unit, taxRate, rateIncludesTax } = draft;
+    await store.saveProduct({ ...(current ?? draft), kind, name: draft.name.trim(), hsn: draft.hsn.trim(), unit, taxRate, unitPricePaise: ratePaise, rateIncludesTax: rateIncludesTax || undefined });
     dialog.toast(`${draft.name.trim()} saved`, 'success');
     onClose();
   };
@@ -109,7 +115,8 @@ function ProductDialog({ initial, onClose }: { initial: Draft; onClose: () => vo
         <FormInput id="f-product-hsn" label={service ? 'SAC code' : 'HSN code'} required inputMode="numeric" value={draft.hsn} onChange={(event) => setDraft({ ...draft, hsn: event.target.value.replace(/\D/g, '').slice(0, 8) })} error={errors.hsn} />
         <FormSelect id="f-product-unit" label="Unit" value={toUqc(draft.unit)} options={UNIT_OPTIONS} onChange={(event) => setDraft({ ...draft, unit: event.target.value })} />
         <FormSelect id="f-product-gst" label="GST rate" value={String(draft.taxRate)} options={[...new Set([...GST_RATES, draft.taxRate])].map((value) => ({ value: String(value), label: `${value}%` }))} onChange={(event) => setDraft({ ...draft, taxRate: Number(event.target.value) })} />
-        <FormInput id="f-product-rate" label="Rate (₹, before GST)" inputMode="decimal" value={rate} placeholder="0.00" onChange={(event) => setRate(event.target.value.replace(/[^0-9.,]/g, '').slice(0, 12))} hint="Optional. Filled in on invoice lines; you can change it there." />
+        <FormInput id="f-product-rate" label={draft.rateIncludesTax ? 'Rate (₹, incl. GST)' : 'Rate (₹)'} inputMode="decimal" value={rate} placeholder="0.00" onChange={(event) => setRate(event.target.value.replace(/[^0-9.,]/g, '').slice(0, 12))} hint={ratePaise ? gstHint : 'Optional. Filled in on invoice lines; you can change it there.'} />
+        <Segmented label="The rate is" className="sm:col-span-2" value={draft.rateIncludesTax ? 'inclusive' : 'exclusive'} onChange={(value) => setDraft({ ...draft, rateIncludesTax: value === 'inclusive' })} options={[{ value: 'exclusive', label: 'Exclusive GST' }, { value: 'inclusive', label: 'Inclusive GST' }]} />
       </div>
     </Modal>
   );

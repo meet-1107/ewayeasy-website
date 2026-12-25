@@ -22,7 +22,6 @@ import {
   invoiceTotals,
   formatDate,
   isPurchase,
-  lineTaxable,
   newLine,
   nextNumberForSeller,
   paiseToInput,
@@ -43,6 +42,7 @@ import {
 import { invoiceHtml, invoicePdfLabel } from '../shared/documents';
 import { clearHandoff, readHandoff } from '@/lib/invoice-handoff';
 import { applyHandoff } from '../handoff';
+import { changeLine, enteredDiscount, enteredRate, productFromLine, withProduct, type LineChange } from '../lines';
 import { useStore } from '../store';
 import { useGstinVerify } from '../useGstinVerify';
 import { Icon, Notice, Pill } from '../ui';
@@ -91,6 +91,11 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
   const [showDispatch, setShowDispatch] = useState(false);
   const [showShipTo, setShowShipTo] = useState(false);
   const [rateText, setRateText] = useState<Record<string, string>>({});
+  /** Exclusive / Inclusive GST as chosen on a line: kept while its rate is empty, when the line itself cannot tell. */
+  const [inclusiveText, setInclusiveText] = useState<Record<string, boolean>>({});
+  /** Each line's discount as it was opened: an empty quantity box would lose it. */
+  const discounts = useRef<Record<string, number>>({});
+  const discountOf = (line: InvoiceLine) => (discounts.current[line.id] ??= enteredDiscount(line));
   const [previewing, setPreviewing] = useState(false);
   const [importedNote, setImportedNote] = useState(false);
   const loaded = useRef(false);
@@ -167,7 +172,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
         if (expected) next.supplyType = expected;
       }
       if ((next.documentType || '').trim().toLowerCase() === 'bill of supply' && next.lines.some((line) => line.taxRate !== 0)) {
-        next.lines = next.lines.map((line) => (line.taxRate === 0 ? line : { ...line, taxRate: 0 }));
+        next.lines = next.lines.map((line) => (line.taxRate === 0 ? line : changeLine(line, { taxRate: 0 }, discountOf(line))));
       }
       return next;
     });
@@ -254,22 +259,23 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
     });
   };
 
-  // Products (the app's InvoiceProducts as table rows): quantity × rate − discount = taxable value.
+  // Products (the app's InvoiceProducts as table rows): quantity × rate − discount = taxable value, less the GST inside an inclusive rate.
   const setLines = (lines: InvoiceLine[]) => patch({ lines });
-  const updateLine = (id: string, changes: Partial<InvoiceLine>) => {
+  const updateLine = (id: string, changes: Partial<InvoiceLine> | ((line: InvoiceLine) => InvoiceLine)) => {
     if (!invoice) return;
-    setLines(invoice.lines.map((line) => {
-      if (line.id !== id) return line;
-      const next = { ...line, ...changes };
-      if ('quantity' in changes || 'unitPricePaise' in changes) next.taxablePaise = lineTaxable(next.quantity, next.unitPricePaise ?? 0, next.discountPaise ?? 0);
-      return next;
-    }));
+    setLines(invoice.lines.map((line) => (line.id !== id ? line : typeof changes === 'function' ? changes(line) : { ...line, ...changes })));
   };
-  const fromProduct = (product: Product): Partial<InvoiceLine> => ({ description: product.name, hsn: product.hsn, unit: product.unit, taxRate: product.taxRate, unitPricePaise: product.unitPricePaise || undefined });
+  const isInclusive = (line: InvoiceLine) => inclusiveText[line.id] ?? Boolean(line.rateWithTaxPaise);
+  /** Remembers the choice, so a rate that is cleared and typed again stays inclusive (or exclusive). */
+  const keepInclusive = (id: string, inclusive: boolean) => setInclusiveText((current) => ({ ...current, [id]: inclusive }));
+  /** A new quantity, rate or GST: the line's amount is worked out again. */
+  const recalculate = (id: string, change: LineChange) => updateLine(id, (line) => changeLine(line, { inclusive: isInclusive(line), ...change }, discountOf(line)));
+  /** A bill of supply carries no GST: the product's rate is what the buyer pays. */
+  const taxRateOf = (product: Product) => (invoice && sameDocumentType(invoice, 'Bill of supply') ? 0 : product.taxRate);
   const addLine = (product?: Product) => {
     if (!invoice) return;
     const base = newLine(invoice.templateId);
-    const line: InvoiceLine = product ? { ...base, ...fromProduct(product), quantity: '1', taxablePaise: lineTaxable('1', product.unitPricePaise) } : base;
+    const line = product ? withProduct({ ...base, quantity: '1' }, product, taxRateOf(product)) : base;
     setLines([...invoice.lines.filter((item) => !isBlank(item) || !product), line]);
   };
   const removeLine = (id: string) => {
@@ -280,16 +286,16 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
   const pickProductByName = (id: string, name: string) => {
     const product = store.products.find((item) => item.name.trim().toLowerCase() === name.trim().toLowerCase());
     if (!product || !invoice) return updateLine(id, { description: name });
-    const line = invoice.lines.find((item) => item.id === id);
-    updateLine(id, { ...fromProduct(product), quantity: line?.quantity || '1' });
+    updateLine(id, (line) => withProduct(line, product, taxRateOf(product), discountOf(line)));
     setRateText((current) => { const next = { ...current }; delete next[id]; return next; });
+    setInclusiveText((current) => { const next = { ...current }; delete next[id]; return next; });
   };
   const saveLineAsProduct = async (line: InvoiceLine) => {
     if (!line.description.trim() || !/^\d{4}(\d{2})?(\d{2})?$/.test(line.hsn.trim())) {
       dialog.toast('Add the product name and a 4, 6 or 8 digit HSN first', 'warning');
       return;
     }
-    await store.saveProduct({ name: line.description.trim(), hsn: line.hsn.trim(), unit: line.unit, taxRate: line.taxRate, unitPricePaise: line.unitPricePaise ?? 0 });
+    await store.saveProduct(productFromLine(line));
     dialog.toast(`${line.description.trim()} saved to your products`, 'success');
   };
 
@@ -448,6 +454,8 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
     setShowDispatch(false);
     setShowShipTo(false);
     setRateText({});
+    setInclusiveText({});
+    discounts.current = {};
     setInvoice(draftForBusiness(business, store.activeGstin, store.invoices, undefined, store.ewbs, today()));
     if (invoiceId) router.replace('/app/sales-invoice/create');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -553,25 +561,26 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
         <Block n={3} title="Items / Products">
           {errorFor('lines') ? <p className="text-sm text-red-600">{errorFor('lines')}</p> : null}
           <datalist id={listId}>{productNames.map((name) => <option key={name} value={name} />)}</datalist>
-          <div className="-mx-1 overflow-x-auto px-1"><div className="grid gap-2 md:min-w-[610px]">
-            <div className="hidden grid-cols-[16px_minmax(120px,2fr)_64px_52px_64px_78px_58px_84px_32px] gap-1.5 rounded-lg bg-ew-bg px-1 py-2 text-xs font-semibold text-ink-soft md:grid">
+          <div className="-mx-1 overflow-x-auto px-1"><div className="grid gap-2 md:min-w-[636px]">
+            <div className="hidden grid-cols-[16px_minmax(120px,2fr)_64px_52px_64px_104px_58px_84px_32px] gap-1.5 rounded-lg bg-ew-bg px-1 py-2 text-xs font-semibold text-ink-soft md:grid">
               <span>#</span><span>Item / product name</span><span>HSN / SAC</span><span className="text-right">Qty</span><span>Unit</span><span className="text-right">Rate (₹)</span><span>GST %</span><span className="text-right">Amount (₹)</span><span />
             </div>
             {invoice.lines.map((line, index) => {
               const lineError = (key: string) => errorFor(`line.${line.id}.${key}`);
               const tax = Math.round((line.taxablePaise * line.taxRate) / 100);
               return (
-                <div key={line.id} className="grid grid-cols-2 gap-2 rounded-xl border border-ew-line p-3 md:gap-1.5 md:grid-cols-[16px_minmax(120px,2fr)_64px_52px_64px_78px_58px_84px_32px] md:items-center md:rounded-none md:border-0 md:border-b md:px-1 md:py-1.5">
-                  <span className="col-span-2 text-xs font-semibold text-ink-soft md:col-span-1 md:text-sm md:font-normal">{index + 1}<span className="md:hidden">. Product</span></span>
+                <div key={line.id} className="grid grid-cols-2 gap-2 rounded-xl border border-ew-line p-3 md:gap-1.5 md:grid-cols-[16px_minmax(120px,2fr)_64px_52px_64px_104px_58px_84px_32px] md:items-start md:rounded-none md:border-0 md:border-b md:px-1 md:py-1.5">
+                  <span className="col-span-2 text-xs font-semibold text-ink-soft md:col-span-1 md:pt-2.5 md:text-sm md:font-normal">{index + 1}<span className="md:hidden">. Product</span></span>
                   <Cell label="Item / product name" className="col-span-2 md:col-span-1"><input list={listId} aria-label={`Product ${index + 1} name`} className={cellCls(Boolean(lineError('description')))} aria-invalid={Boolean(lineError('description'))} value={line.description} placeholder={store.products.length ? 'Type or pick a saved product' : 'Product name'} onChange={(event) => pickProductByName(line.id, event.target.value)} />
                     {line.description.trim() && !knownProduct(line) ? <button type="button" onClick={(event) => { event.preventDefault(); void saveLineAsProduct(line); }} className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-ew-secondary hover:underline" aria-label={`Save ${line.description} to products`}><Icon name="bookmarkPlus" className="h-3.5 w-3.5" />Save to products</button> : null}</Cell>
                   <Cell label="HSN / SAC"><input aria-label={`Product ${index + 1} HSN`} inputMode="numeric" className={cellCls(Boolean(lineError('hsn')))} aria-invalid={Boolean(lineError('hsn'))} value={line.hsn} placeholder="9405" onChange={(event) => updateLine(line.id, { hsn: event.target.value.replace(/\D/g, '').slice(0, 8) })} /></Cell>
-                  <Cell label="Qty"><input aria-label={`Product ${index + 1} quantity`} inputMode="decimal" className={`${cellCls(Boolean(lineError('quantity')))} md:text-right`} aria-invalid={Boolean(lineError('quantity'))} value={line.quantity} onChange={(event) => updateLine(line.id, { quantity: event.target.value.replace(/[^0-9.]/g, '').slice(0, 10) })} /></Cell>
+                  <Cell label="Qty"><input aria-label={`Product ${index + 1} quantity`} inputMode="decimal" className={`${cellCls(Boolean(lineError('quantity')))} md:text-right`} aria-invalid={Boolean(lineError('quantity'))} value={line.quantity} onChange={(event) => recalculate(line.id, { quantity: event.target.value.replace(/[^0-9.]/g, '').slice(0, 10) })} /></Cell>
                   <Cell label="Unit"><select aria-label={`Product ${index + 1} unit`} className={cellCls()} value={toUqc(line.unit)} onChange={(event) => updateLine(line.id, { unit: event.target.value })}>{UNIT_OPTIONS.map((unit) => <option key={unit.value} value={unit.value}>{unit.label}</option>)}</select></Cell>
-                  <Cell label="Rate (₹)"><input aria-label={`Product ${index + 1} rate`} inputMode="decimal" className={`${cellCls(Boolean(lineError('taxablePaise')) || Boolean(lineError('unitPricePaise')))} md:text-right`} aria-invalid={Boolean(lineError('taxablePaise')) || Boolean(lineError('unitPricePaise'))} value={rateText[line.id] ?? paiseToInput(line.unitPricePaise ?? 0)} placeholder="0.00" onChange={(event) => { const text = event.target.value.replace(/[^0-9.,]/g, '').slice(0, 12); setRateText((current) => ({ ...current, [line.id]: text })); updateLine(line.id, { unitPricePaise: parseRupees(text) || undefined }); }} /></Cell>
-                  <Cell label="GST %"><select aria-label={`Product ${index + 1} GST rate`} className={cellCls()} value={line.taxRate} disabled={invoice.documentType === 'Bill of supply'} onChange={(event) => updateLine(line.id, { taxRate: Number(event.target.value) })}>{[...new Set([...GST_RATES, line.taxRate])].map((rate) => <option key={rate} value={rate}>{rate}%</option>)}</select></Cell>
+                  <Cell label="Rate (₹)"><input aria-label={`Product ${index + 1} rate`} inputMode="decimal" className={`${cellCls(Boolean(lineError('taxablePaise')) || Boolean(lineError('unitPricePaise')))} md:text-right`} aria-invalid={Boolean(lineError('taxablePaise')) || Boolean(lineError('unitPricePaise'))} value={rateText[line.id] ?? paiseToInput(enteredRate(line))} placeholder="0.00" onChange={(event) => { const text = event.target.value.replace(/[^0-9.,]/g, '').slice(0, 12); setRateText((current) => ({ ...current, [line.id]: text })); keepInclusive(line.id, isInclusive(line)); recalculate(line.id, { ratePaise: parseRupees(text) }); }} />
+                    <select aria-label={`Product ${index + 1} rate is`} className="mt-1 h-7 w-full rounded-lg border border-ew-line bg-white px-1 text-[11px] text-ink-soft focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" value={isInclusive(line) ? 'inclusive' : 'exclusive'} disabled={invoice.documentType === 'Bill of supply'} onChange={(event) => { const inclusive = event.target.value === 'inclusive'; keepInclusive(line.id, inclusive); recalculate(line.id, { inclusive }); }}><option value="exclusive">Exclusive GST</option><option value="inclusive">Inclusive GST</option></select></Cell>
+                  <Cell label="GST %"><select aria-label={`Product ${index + 1} GST rate`} className={cellCls()} value={line.taxRate} disabled={invoice.documentType === 'Bill of supply'} onChange={(event) => recalculate(line.id, { taxRate: Number(event.target.value) })}>{[...new Set([...GST_RATES, line.taxRate])].map((rate) => <option key={rate} value={rate}>{rate}%</option>)}</select></Cell>
                   <Cell label="Amount (₹)"><span className="block py-2 text-sm font-semibold text-ink md:text-right">{formatInr(line.taxablePaise)}{tax ? <span className="block text-[11px] font-normal text-ink-faint">+ {formatInr(tax)} GST</span> : null}</span></Cell>
-                  <div className="col-span-2 flex items-center justify-end gap-1 md:col-span-1">
+                  <div className="col-span-2 flex items-center justify-end gap-1 md:col-span-1 md:pt-1.5">
                     <button type="button" onClick={() => removeLine(line.id)} className="rounded-lg p-1.5 text-red-600 hover:bg-red-50" aria-label={`Remove product ${index + 1}`} title="Remove"><Icon name="trash" className="h-4 w-4" /></button>
                   </div>
                   {lineError('description') || lineError('hsn') || lineError('quantity') || lineError('taxablePaise') || lineError('unitPricePaise') ? <p className="col-span-2 text-xs text-red-600 md:col-span-9">{lineError('description') || lineError('hsn') || lineError('quantity') || lineError('taxablePaise') || lineError('unitPricePaise')}</p> : null}
@@ -579,12 +588,12 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
               );
             })}
           </div></div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <button type="button" onClick={() => addLine()} className="inline-flex items-center gap-1.5 rounded-xl border border-ew-secondary px-3.5 py-2 text-sm font-semibold text-ew-primary hover:bg-ew-mint"><Icon name="plus" className="h-4 w-4" />Add item</button>
             {store.products.length ? (
-              <select aria-label="Add a saved product" value="" onChange={(event) => { const product = store.products.find((item) => item.id === event.target.value); if (product) addLine(product); }} className="h-10 rounded-xl border border-ew-line bg-white px-3 text-sm text-ink">
+              <select aria-label="Add a saved product" value="" onChange={(event) => { const product = store.products.find((item) => item.id === event.target.value); if (product) addLine(product); }} className="h-10 max-w-full rounded-xl border border-ew-line bg-white px-3 text-sm text-ink">
                 <option value="">+ Add from saved products…</option>
-                {[...store.products].sort((a, b) => a.name.localeCompare(b.name)).map((product) => <option key={product.id} value={product.id}>{product.name} · HSN {product.hsn}{product.unitPricePaise ? ` · ${formatInr(product.unitPricePaise)}` : ''}</option>)}
+                {[...store.products].sort((a, b) => a.name.localeCompare(b.name)).map((product) => <option key={product.id} value={product.id}>{product.name} · HSN {product.hsn}{product.unitPricePaise ? ` · ${formatInr(product.unitPricePaise)}${product.rateIncludesTax ? ' incl. GST' : ''}` : ''}</option>)}
               </select>
             ) : null}
           </div>
