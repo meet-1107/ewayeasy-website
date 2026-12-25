@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { formatInr, invoiceTotals, newInvoice, newLine, taxedItems, toEwbInput, type Invoice, type InvoiceCharge } from './shared/domain';
 import { invoiceHtml } from './shared/documents';
+import { reportHtml } from './shared/reports';
 
 const charge = (name: string, amountPaise: number, taxRate: number): InvoiceCharge => ({ id: `c-${name}`, name, amountPaise, taxRate });
 
@@ -116,5 +117,14 @@ describe('printed invoice', () => {
     expect(summary).toContain('<td>7306</td>');
     expect(summary).toContain(formatInr(98_000));
     expect(summary).toContain(formatInr(9_800));
+  });
+
+  it('reports GST by rate with the charges, after the cash discount', () => {
+    // ₹1,000 of goods and ₹100 freight at 18%, less 10%: ₹990 taxable, ₹178.20 GST.
+    const invoice = invoiceWith({ status: 'ready', invoiceDate: '2026-12-20', charges: [charge('Freight', 10_000, 18)], cashDiscountPercent: 10 });
+    const html = reportHtml(null, [invoice], [], { from: '2026-12-01', to: '2026-12-31', party: '', documentType: '', kind: 'sales' }, 'December');
+    const row = /<tr><td>18%<\/td>.*?<\/tr>/.exec(html)?.[0] ?? '';
+    expect(row).toContain(formatInr(99_000));
+    expect(row).toContain(formatInr(17_820));
   });
 });

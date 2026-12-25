@@ -120,6 +120,8 @@
   function findLine(productId, variantId) {
     return cart.filter(function (line) { return line.productId === productId && (line.variantId || '') === (variantId || ''); });
   }
+  /** Rounds to the paisa as the app does: 71.71 × 350 is held as 25098.499999999996, and must round up. */
+  function roundPaise(value) { return Math.round(Number(value.toPrecision(15))); }
   /** Units, amount without GST and GST of one cart line (amounts only when rates are shown). */
   function lineMoney(line) {
     var product = byId[line.productId];
@@ -127,7 +129,7 @@
     var units = line.count * perPack(line);
     var rate = rateFor(product, variant);
     if (!data.rates || !rate) return { units: units, taxable: 0, tax: 0, priced: false };
-    var gross = Math.round(units * rate);
+    var gross = roundPaise(units * rate);
     var taxable = product.rateIncludesTax ? Math.round(gross * 100 / (100 + product.taxRate)) : gross;
     return { units: units, taxable: taxable, tax: product.rateIncludesTax ? gross - taxable : Math.round(taxable * product.taxRate / 100), priced: true };
   }
@@ -388,7 +390,7 @@
       if (!valid()) { equals.appendChild(h('span', { class: 'danger', text: chosen.pack ? 'Enter how many ' + chosen.pack + 's (whole number).' : 'Enter the quantity.' })); return; }
       var units = count * chosen.per;
       var rate = data.rates ? rateFor(product, variant) : 0;
-      equals.appendChild(h('span', null, chosen.pack ? '= ' : '', h('b', { text: amount(units) + ' ' + product.unit }), rate ? ' \u00b7 ' + rupees(Math.round(units * rate)) + (product.taxRate ? ' ' + gstNote(product) : '') : ''));
+      equals.appendChild(h('span', null, chosen.pack ? '= ' : '', h('b', { text: amount(units) + ' ' + product.unit }), rate ? ' \u00b7 ' + rupees(roundPaise(units * rate)) + (product.taxRate ? ' ' + gstNote(product) : '') : ''));
     }
     function drawSegment() {
       clear(segment);
