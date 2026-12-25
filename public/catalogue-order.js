@@ -18,8 +18,6 @@
 
   var STATES = [['01', 'Jammu and Kashmir'], ['02', 'Himachal Pradesh'], ['03', 'Punjab'], ['04', 'Chandigarh'], ['05', 'Uttarakhand'], ['06', 'Haryana'], ['07', 'Delhi'], ['08', 'Rajasthan'], ['09', 'Uttar Pradesh'], ['10', 'Bihar'], ['11', 'Sikkim'], ['12', 'Arunachal Pradesh'], ['13', 'Nagaland'], ['14', 'Manipur'], ['15', 'Mizoram'], ['16', 'Tripura'], ['17', 'Meghalaya'], ['18', 'Assam'], ['19', 'West Bengal'], ['20', 'Jharkhand'], ['21', 'Odisha'], ['22', 'Chhattisgarh'], ['23', 'Madhya Pradesh'], ['24', 'Gujarat'], ['26', 'Dadra and Nagar Haveli and Daman and Diu'], ['27', 'Maharashtra'], ['29', 'Karnataka'], ['30', 'Goa'], ['31', 'Lakshadweep'], ['32', 'Kerala'], ['33', 'Tamil Nadu'], ['34', 'Puducherry'], ['35', 'Andaman and Nicobar Islands'], ['36', 'Telangana'], ['37', 'Andhra Pradesh'], ['38', 'Ladakh'], ['97', 'Other Territory']];
   var GSTIN_SHAPE = /^[0-9]{2}[A-Z0-9]{10}[0-9A-Z]Z[0-9A-Z]$/;
-  // The app this page comes from, on the Play Store.
-  var APP_LINK = 'https://play.google.com/store/apps/details?id=com.ewayeasy.app&referrer=utm_source%3Dcatalogue_link';
 
   /* ---------- Small helpers ---------- */
 
@@ -150,13 +148,6 @@
     clear(root);
     root.appendChild(h('div', { class: 'loading' }, h('div', null, h('div', { class: 'spinner' }), 'Opening the catalogue\u2026')));
   }
-  /** E-Way Easy's mark and a link to get the app, at the foot of the catalogue and the sent page. */
-  function brandFooter() {
-    return h('footer', { class: 'footer' },
-      h('a', { class: 'brand', href: '/' }, h('img', { src: '/favicon.svg', alt: '', width: '28', height: '28' }), h('span', { text: 'E-Way Easy' })),
-      h('p', { text: 'This catalogue is made with E-Way Easy' }),
-      h('a', { class: 'get', href: APP_LINK, target: '_blank', rel: 'noopener' }, 'Download E-Way Easy on Play Store'));
-  }
 
   function showClosed(message) {
     clear(root);
@@ -260,7 +251,6 @@
     append(root, whoBanner());
     root.appendChild(h('div', { class: 'tools' }, h('div', { class: 'wrap' }, search, chipRow)));
     root.appendChild(listBox);
-    root.appendChild(brandFooter());
     root.appendChild(barBox);
     drawChips();
     drawList();
@@ -633,7 +623,6 @@
       h('div', { class: 'buttons' },
         mobile ? h('a', { class: 'primary', href: 'https://wa.me/91' + mobile + '?text=' + encodeURIComponent(message), target: '_blank', rel: 'noopener' }, 'Tell them on WhatsApp') : null,
         h('button', { class: 'ghost', type: 'button', onclick: function () { screen = 'catalogue'; showCatalogue(); } }, 'Back to catalogue'))));
-    root.appendChild(brandFooter());
   }
 
   load();
