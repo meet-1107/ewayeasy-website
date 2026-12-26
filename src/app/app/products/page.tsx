@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useStore } from '@/webapp/store';
 import { formatInr, GST_RATES, isServiceProduct, paiseToInput, parseRupees, rateWithoutTax, rateWithTax, toUqc, UNIT_OPTIONS, type Product } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
+import ProductImport, { rateText } from '@/webapp/components/ProductImport';
 import { Modal, useDialog } from '@/webapp/components/Dialog';
 import { FormInput, FormSelect } from '@/webapp/components/FormInput';
 import { PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
@@ -11,6 +12,8 @@ import { Empty, Icon, Segmented } from '@/webapp/ui';
 type Draft = Omit<Product, 'id' | 'updatedAt'> & { id?: string };
 const EMPTY: Draft = { name: '', hsn: '', unit: 'NOS', taxRate: 18, unitPricePaise: 0 };
 type Side = 'goods' | 'service';
+/** Variants are made in the phone app or read from a CSV file; each has its own rate. */
+const variantsOf = (product: Product) => (product as { variants?: { unitPricePaise?: number }[] }).variants ?? [];
 const blank = (side: Side): Draft => ({ ...EMPTY, kind: side, unit: side === 'service' ? 'OTH' : 'NOS' });
 
 /** Saved products and services (name, HSN/SAC, unit, GST rate, price): add, edit, delete and search, synced with the app. */
@@ -19,6 +22,7 @@ export default function ProductsPage() {
   const dialog = useDialog();
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<Draft | null>(null);
+  const [importing, setImporting] = useState(false);
   // Services have a SAC code (99…) or were saved as one, as in the app.
   const [side, setSide] = useState<Side>('goods');
   const counts = useMemo(() => ({ service: store.products.filter(isServiceProduct).length, goods: store.products.filter((product) => !isServiceProduct(product)).length }), [store.products]);
@@ -39,7 +43,7 @@ export default function ProductsPage() {
 
   return (
     <div>
-      <PageHeader icon="box" title="Products" subtitle={`${store.products.length} saved · used to fill invoice lines`} actions={<PrimaryButton icon="plus" onClick={() => setEditing(blank(side))}>Add {word}</PrimaryButton>} />
+      <PageHeader icon="box" title="Products" subtitle={`${store.products.length} saved · used to fill invoice lines`} actions={<><SecondaryButton icon="upload" onClick={() => setImporting(true)}>Import CSV</SecondaryButton><PrimaryButton icon="plus" onClick={() => setEditing(blank(side))}>Add {word}</PrimaryButton></>} />
       <Segmented label="Products or services" className="mb-4 w-full sm:w-96" value={side} onChange={setSide} options={[{ value: 'goods', label: `Products · ${counts.goods}` }, { value: 'service', label: `Services · ${counts.service}` }]} />
       <div className="relative mb-4 w-full sm:w-80">
         <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-faint"><Icon name="search" className="h-4 w-4" /></span>
@@ -61,11 +65,11 @@ export default function ProductsPage() {
             <tbody>
               {shown.map((product) => (
                 <tr key={product.id} className="border-t border-ew-line">
-                  <td className="px-4 py-3 font-medium text-ink">{product.name}</td>
+                  <td className="px-4 py-3 font-medium text-ink">{product.name}{variantsOf(product).length ? <span className="block text-xs font-normal text-ink-faint">{variantsOf(product).length} variant{variantsOf(product).length === 1 ? '' : 's'}</span> : null}</td>
                   <td className="px-4 py-3 text-ink-soft">{product.hsn || '—'}</td>
                   <td className="px-4 py-3">{product.unit}</td>
                   <td className="px-4 py-3 text-right">{product.taxRate}%</td>
-                  <td className="px-4 py-3 text-right font-medium">{product.unitPricePaise ? <>{formatInr(product.unitPricePaise)}<span className="block text-[11px] font-normal text-ink-faint">{product.rateIncludesTax ? 'Inclusive GST' : 'Exclusive GST'}</span></> : '—'}</td>
+                  <td className="px-4 py-3 text-right font-medium">{product.unitPricePaise || variantsOf(product).length ? <>{rateText({ ...product, variants: variantsOf(product) })}<span className="block text-[11px] font-normal text-ink-faint">{product.rateIncludesTax ? 'Inclusive GST' : 'Exclusive GST'}</span></> : '—'}</td>
                   <td className="whitespace-nowrap px-4 py-2 text-right">
                     <button type="button" onClick={() => setEditing({ ...product })} className="rounded-lg p-2 text-ew-primary hover:bg-ew-mint" aria-label={`Edit ${product.name}`}><Icon name="pencil" className="h-4 w-4" /></button>
                     <button type="button" onClick={() => void remove(product)} className="rounded-lg p-2 text-red-700 hover:bg-red-50" aria-label={`Delete ${product.name}`}><Icon name="trash" className="h-4 w-4" /></button>
@@ -76,9 +80,10 @@ export default function ProductsPage() {
           </table>
         </div>
       ) : (
-        <Empty icon="box" title={counts[side] ? `No ${word}s match` : `No ${word}s yet`} body={counts[side] ? 'Try another search.' : side === 'service' ? 'Save services with their SAC code and GST rate to fill invoice lines in one click.' : 'Add a product here, or save one from an invoice line.'} action={counts[side] ? undefined : <PrimaryButton icon="plus" onClick={() => setEditing(blank(side))}>Add {word}</PrimaryButton>} />
+        <Empty icon="box" title={counts[side] ? `No ${word}s match` : `No ${word}s yet`} body={counts[side] ? 'Try another search.' : side === 'service' ? 'Save services with their SAC code and GST rate to fill invoice lines in one click.' : 'Add a product here, import many from a CSV file, or save one from an invoice line.'} action={counts[side] ? undefined : <PrimaryButton icon="plus" onClick={() => setEditing(blank(side))}>Add {word}</PrimaryButton>} />
       )}
       {editing ? <ProductDialog initial={editing} onClose={() => setEditing(null)} /> : null}
+      {importing ? <ProductImport onClose={() => setImporting(false)} /> : null}
     </div>
   );
 }

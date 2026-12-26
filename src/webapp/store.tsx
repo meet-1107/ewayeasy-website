@@ -63,6 +63,10 @@ type StoreValue = Omit<Persisted, 'tombstones'> & {
   saveParty: (party: Omit<Party, 'id' | 'updatedAt'> & { id?: string }) => Promise<Party>;
   removeParty: (id: string) => Promise<void>;
   saveProduct: (product: Omit<Product, 'id' | 'updatedAt'> & { id?: string }) => Promise<Product>;
+  /** Saves many products at once (a CSV file): resolves when they are in the store, ready for syncNow. */
+  saveProducts: (products: Product[]) => Promise<void>;
+  /** Puts a product's photo in the account; false when it could not be sent. */
+  saveProductPhoto: (productId: string, uri: string) => Promise<boolean>;
   removeProduct: (id: string) => Promise<void>;
   saveTransporter: (transporter: Omit<Transporter, 'id' | 'updatedAt'> & { id?: string }) => Promise<Transporter>;
   removeTransporter: (id: string) => Promise<void>;
@@ -76,6 +80,8 @@ type StoreValue = Omit<Persisted, 'tombstones'> & {
 
 const StoreContext = createContext<StoreValue | null>(null);
 const STORE_PREFIX = 'ewayeasy-web-v1:';
+/** Now, or just after `was` when that is later (saved on a device whose clock is ahead): the newer one wins. */
+const after = (was?: string) => new Date(Math.max(Date.now(), was ? Date.parse(was) + 1 : 0)).toISOString();
 const PULL_EVERY_MS = 60_000;
 const OPEN_GAP_MS = 30 * 60_000;
 const EMPTY: Persisted = {
@@ -418,6 +424,28 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     update((state) => ({ ...state, products: [saved, ...state.products.filter((existing) => existing.id !== saved.id)] }));
     return saved;
   }, [update]);
+  const saveProducts = useCallback(async (items: Product[]) => {
+    if (!items.length) return;
+    const before = dataRef.current;
+    const was = new Map(before.products.map((item) => [item.id, item.updatedAt]));
+    const saved = items.map((item) => ({ ...item, updatedAt: after(was.get(item.id)) }));
+    const ids = new Set(saved.map((item) => item.id));
+    update((state) => ({ ...state, products: [...saved, ...state.products.filter((item) => !ids.has(item.id))] }));
+    for (let wait = 0; wait < 40 && dataRef.current === before; wait += 1) await new Promise((resolve) => setTimeout(resolve, 50));
+  }, [update]);
+  // Photos are not kept in this browser: one goes straight to the account, and the product says when it changed (photoAt).
+  const saveProductPhoto = useCallback(async (productId: string, uri: string) => {
+    const photoOf = (product: Product | undefined) => (product as { photoAt?: string } | undefined)?.photoAt;
+    const at = after(photoOf(dataRef.current.products.find((item) => item.id === productId)));
+    try {
+      await api.sync(at, { photos: [{ id: productId, updatedAt: at, data: { uri } }] });
+    } catch (error) {
+      handleError(error);
+      return false;
+    }
+    update((state) => ({ ...state, products: state.products.map((item) => (item.id === productId ? { ...item, photoAt: at, updatedAt: after(item.updatedAt) } : item)) }));
+    return true;
+  }, [handleError, update]);
   const saveTransporter = useCallback(async (item: Omit<Transporter, 'id' | 'updatedAt'> & { id?: string }) => {
     const saved: Transporter = { ...item, id: item.id ?? uid('tr_'), updatedAt: new Date().toISOString() };
     update((state) => ({ ...state, transporters: [saved, ...state.transporters.filter((existing) => existing.id !== saved.id)] }));
@@ -473,6 +501,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     saveParty,
     removeParty,
     saveProduct,
+    saveProducts,
+    saveProductPhoto,
     removeProduct,
     saveTransporter,
     removeTransporter,
@@ -482,7 +512,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     refreshWallet,
     setWalletBalance,
     syncNow,
-  }), [data, scope, hydratedScope, storageError, workspaceId, online, syncState, config, wallet, credentials, refreshCredentials, saveBusiness, setActiveGstin, saveInvoice, removeInvoice, saveParty, removeParty, saveProduct, removeProduct, saveTransporter, removeTransporter, upsertEwb, refreshEwbs, refreshServices, refreshWallet, setWalletBalance, syncNow]);
+  }), [data, scope, hydratedScope, storageError, workspaceId, online, syncState, config, wallet, credentials, refreshCredentials, saveBusiness, setActiveGstin, saveInvoice, removeInvoice, saveParty, removeParty, saveProduct, saveProducts, saveProductPhoto, removeProduct, saveTransporter, removeTransporter, upsertEwb, refreshEwbs, refreshServices, refreshWallet, setWalletBalance, syncNow]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
