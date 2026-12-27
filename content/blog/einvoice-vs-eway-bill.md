@@ -77,7 +77,7 @@ When an e-invoice exists, the e-way bill can be generated using the IRN instead 
 - **Retyping is where mismatches start.** Typing Part A by hand when the IRN already holds the data invites a wrong digit in the GSTIN or value.
 - **Cancel in order.** Cancel the e-way bill first, then the IRN, each within its own 24 hours.
 
-In the E-Way Easy Android app, the e-way bill can be made in the same step as the IRN, and it then appears with your other e-way bills. The steps and the plans are in [e-invoice (IRN) in the E-Way Easy app](/blog/einvoice-in-eway-easy-app).
+In the EwayEasy Android app, the e-way bill can be made in the same step as the IRN, and it then appears with your other e-way bills. The steps and the plans are in [e-invoice (IRN) in the EwayEasy app](/blog/einvoice-in-eway-easy-app).
 
 ## Corrections: why the order matters
 

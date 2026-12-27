@@ -19,8 +19,8 @@ export const metadata = pageMeta({
 
 const FAQ: Faq[] = [
   {
-    q: 'Can E-Way Easy generate many e-way bills at once for our factory?',
-    a: 'Yes, from your saved invoices. Tick the day’s invoices and E-Way Easy generates their e-way bills one after another, each checked like a single bill and counted in your plan only when it is generated. There is no Excel or JSON file upload; if your ERP produces the data, the official portal’s bulk upload is the other route, and our free bulk e-way bill data checker helps you clean that file.',
+    q: 'Can EwayEasy generate many e-way bills at once for our factory?',
+    a: 'Yes, from your saved invoices. Tick the day’s invoices and EwayEasy generates their e-way bills one after another, each checked like a single bill and counted in your plan only when it is generated. There is no Excel or JSON file upload; if your ERP produces the data, the official portal’s bulk upload is the other route, and our free bulk e-way bill data checker helps you clean that file.',
   },
   {
     q: 'Do we still need to make a separate sales invoice?',
@@ -47,7 +47,7 @@ export default function ManufacturersPage() {
       <PageHeader
         eyebrow="Solutions · Manufacturers"
         title="E-way bills for manufacturers who dispatch every day"
-        description="When the truck is loaded and waiting, you need the invoice and e-way bill details right the first time. E-Way Easy puts both in one flow, on your desktop or Android phone."
+        description="When the truck is loaded and waiting, you need the invoice and e-way bill details right the first time. EwayEasy puts both in one flow, on your desktop or Android phone."
         crumbs={[
           { name: 'Solutions', href: '/solutions' },
           { name: 'Manufacturers', href: '/solutions/manufacturers' },
@@ -95,7 +95,7 @@ export default function ManufacturersPage() {
         <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <SectionIntro id="workflow" eyebrow="How the app helps" title="One flow: Invoice → Review EWB → Generated">
-              <p>Here is how each dispatch-day problem maps to what E-Way Easy (web app and Android app) actually does.</p>
+              <p>Here is how each dispatch-day problem maps to what EwayEasy (web app and Android app) actually does.</p>
             </SectionIntro>
             <WorkflowMap
               rows={[
@@ -126,14 +126,14 @@ export default function ManufacturersPage() {
               ]}
             />
             <p className="mt-6 text-sm text-ink-soft">
-              Want the full walkthrough? <Link href="/how-it-works" className={linkClass}>See how E-Way Easy works step by step</Link> or
+              Want the full walkthrough? <Link href="/how-it-works" className={linkClass}>See how EwayEasy works step by step</Link> or
               browse <Link href="/features" className={linkClass}>all app features</Link>.
             </p>
           </div>
           <div className="w-full lg:sticky lg:top-28">
             <ProductShot
               name="generate"
-              alt="E-Way Easy generate e-way bill screen: transport mode, vehicle number, distance from PIN codes and the bill summary from the invoice (sample data)"
+              alt="EwayEasy generate e-way bill screen: transport mode, vehicle number, distance from PIN codes and the bill summary from the invoice (sample data)"
             />
           </div>
         </div>
@@ -253,7 +253,7 @@ export default function ManufacturersPage() {
           <h2 id="limits" className="sr-only">What the app does not do</h2>
           <ComplianceNote title="Honest limits">
             <p>
-              E-Way Easy is not a government portal and is not affiliated with GSTN or NIC. Bulk file upload, multi-user
+              EwayEasy is not a government portal and is not affiliated with GSTN or NIC. Bulk file upload, multi-user
               accounts and an iPhone app are not app features today. E-invoices (IRN) are made in the Android app, one
               invoice at a time.
             </p>

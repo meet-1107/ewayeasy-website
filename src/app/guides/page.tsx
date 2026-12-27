@@ -71,7 +71,7 @@ export default function GuidesHub() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'E-Way Easy guides',
+          name: 'EwayEasy guides',
           url: absoluteUrl('/guides'),
           hasPart: clusters.flatMap((c) => c.guides.slice(0, 20).map((g) => ({ '@type': 'Article', name: g.title, url: absoluteUrl(g.href) }))),
         }}

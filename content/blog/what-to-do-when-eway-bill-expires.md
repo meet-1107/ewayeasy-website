@@ -29,7 +29,7 @@ faq:
   - q: "What should I do if the e-way bill expired more than 24 hours ago?"
     a: "It can no longer be extended, because extension works only from 8 hours before to 8 hours after expiry. Stop moving the goods on it, collect evidence of the delay, check your options on the portal and speak to your tax consultant. Moving goods without a valid e-way bill risks detention and a penalty under Section 129."
   - q: "How do I extend an e-way bill after the expiry date?"
-    a: "Within 8 hours after expiry, use the extend option on the portal or in the E-Way Easy app, and give the reason and the remaining distance. Once those 8 hours pass, extension is no longer possible. Total validity is capped at 360 days from generation."
+    a: "Within 8 hours after expiry, use the extend option on the portal or in the EwayEasy app, and give the reason and the remaining distance. Once those 8 hours pass, extension is no longer possible. Total validity is capped at 360 days from generation."
   - q: "How many times can an e-way bill be extended?"
     a: "The rules do not fix a small number. Each extension has to be made inside the 8-hour window around that expiry, for a genuine reason, and all extensions together are capped at 360 days from the original generation date (GSTN, from 1 January 2025)."
   - q: "The goods are in a warehouse and the e-way bill is expiring. Can I extend it?"
@@ -148,7 +148,7 @@ This is the situation to avoid, because the options are limited:
 
 ## A note on tools
 
-E-Way Easy fills the distance from PIN codes (editable if your route differs), so you see the expected validity before you generate, and each bill shows its valid-until time. When a genuine delay happens, the extension can be filed from the bill in E-Way Easy within the same 8-hour window; it goes to the official system, with no extra charge ([managing e-way bills](/eway-bill-management-app)). The rules above apply whichever tool you use.
+EwayEasy fills the distance from PIN codes (editable if your route differs), so you see the expected validity before you generate, and each bill shows its valid-until time. When a genuine delay happens, the extension can be filed from the bill in EwayEasy within the same 8-hour window; it goes to the official system, with no extra charge ([managing e-way bills](/eway-bill-management-app)). The rules above apply whichever tool you use.
 
 ## Official sources
 

@@ -51,7 +51,7 @@ export default function Page() {
           This tool checks GSTIN structure and the check character only. It does not confirm registration, status or the
           holder’s identity. Verify on the{' '}
           <a className="underline" href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST portal</a>{' '}
-          using Search Taxpayer. E-Way Easy is not a government portal and is not affiliated with GSTN or NIC.
+          using Search Taxpayer. EwayEasy is not a government portal and is not affiliated with GSTN or NIC.
         </p>
       }
     >
@@ -153,7 +153,7 @@ export default function Page() {
         Download the result as CSV to fix your customer master before filing returns.
       </p>
       <p>
-        In the E-Way Easy app, entering a buyer’s GSTIN fills in the buyer name, address, state and PIN automatically,
+        In the EwayEasy app, entering a buyer’s GSTIN fills in the buyer name, address, state and PIN automatically,
         which avoids most typing errors in the first place.
       </p>
     </ToolPageLayout>

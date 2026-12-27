@@ -55,7 +55,7 @@ export default function Page() {
           This checker applies the general rules in sections 7, 8 and 10 of the IGST Act, 2017 to supplies of goods. It does
           not cover services, imports, supplies to tourists or every special case, and it is not advice for your transaction.
           Check the Act on <a className="underline" href="https://taxinformation.cbic.gov.in/" target="_blank" rel="noopener noreferrer">CBIC</a>{' '}
-          or with your tax adviser. E-Way Easy is not affiliated with GSTN, CBIC or NIC.
+          or with your tax adviser. EwayEasy is not affiliated with GSTN, CBIC or NIC.
         </p>
       }
     >

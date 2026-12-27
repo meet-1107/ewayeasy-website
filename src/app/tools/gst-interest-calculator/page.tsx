@@ -156,7 +156,7 @@ export default function Page() {
       <p>
         Interest rates and the way they apply are set by notification. Check the current position on{' '}
         <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">CBIC GST</a> and the{' '}
-        <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST portal</a>. E-Way Easy is not a
+        <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST portal</a>. EwayEasy is not a
         government portal.
       </p>
     </ToolPageLayout>

@@ -15,14 +15,14 @@ import { EWB_PLAN, FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 // price, rating or features, so any named comparison must wait until that data exists, with its
 // sources and the date it was checked shown on the page. Keep that column to "varies by product".
 
-// 12 Dec 2026: updated for the web app and bulk generation; columns in the order portal, E-Way Easy, software.
+// 12 Dec 2026: updated for the web app and bulk generation; columns in the order portal, EwayEasy, software.
 // Before: "E-Way Bill App vs Portal vs Billing Software".
 const PATH = '/compare';
 const DESCRIPTION =
-  'Compare the official e-way bill portal, E-Way Easy (web and Android) and full accounting software on cost, devices, invoices, bulk generation and setup.';
+  'Compare the official e-way bill portal, EwayEasy (web and Android) and full accounting software on cost, devices, invoices, bulk generation and setup.';
 
 export const metadata = pageMeta({
-  title: 'E-Way Bill Portal vs E-Way Easy vs Accounting Software',
+  title: 'E-Way Bill Portal vs EwayEasy vs Accounting Software',
   description: DESCRIPTION,
   path: PATH,
 });
@@ -61,7 +61,7 @@ const COMPARISON = [
   },
   {
     label: 'Invoice from other software',
-    cells: ['Enter the details, or use the bulk tool', 'Make the same invoice in E-Way Easy, from saved buyers and products', VARIES],
+    cells: ['Enter the details, or use the bulk tool', 'Make the same invoice in EwayEasy, from saved buyers and products', VARIES],
   },
   {
     label: 'Part B, extend, cancel, consolidate',
@@ -92,19 +92,19 @@ const COMPARISON = [
 const FAQ: Faq[] = [
   {
     q: 'Does the official e-way bill portal charge for use?',
-    a: `There is no charge for using the official portal at ewaybillgst.gov.in. E-Way Easy is a separate private app, free for 1 month and then sold as a plan: plans with e-way bills start at ${EWB_PLAN.price} a month.`,
+    a: `There is no charge for using the official portal at ewaybillgst.gov.in. EwayEasy is a separate private app, free for 1 month and then sold as a plan: plans with e-way bills start at ${EWB_PLAN.price} a month.`,
   },
   {
-    q: 'Does E-Way Easy replace the official e-way bill portal?',
-    a: 'No. E-Way Easy files on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), using your own e-way bill API login, and the e-way bill number comes from that system. It is independent and not affiliated with the Government of India, GSTN or NIC.',
+    q: 'Does EwayEasy replace the official e-way bill portal?',
+    a: 'No. EwayEasy files on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), using your own e-way bill API login, and the e-way bill number comes from that system. It is independent and not affiliated with the Government of India, GSTN or NIC.',
   },
   {
-    q: 'Can E-Way Easy generate e-way bills in bulk?',
-    a: 'Yes, from invoices saved in E-Way Easy, on the web and in the Android app. Tick the invoices and their e-way bills are generated one after the other, each counted in your plan only if it is generated. It does not take Excel or JSON files; for data exported from an ERP, the official bulk tool is the better route.',
+    q: 'Can EwayEasy generate e-way bills in bulk?',
+    a: 'Yes, from invoices saved in EwayEasy, on the web and in the Android app. Tick the invoices and their e-way bills are generated one after the other, each counted in your plan only if it is generated. It does not take Excel or JSON files; for data exported from an ERP, the official bulk tool is the better route.',
   },
   {
-    q: 'Do I need billing software if I use E-Way Easy?',
-    a: 'Not to create the invoice for a dispatch, because E-Way Easy makes the GST invoice as part of the e-way bill flow. It is not accounting software, though. If you need full accounts, keep your billing software, and make the same invoice in E-Way Easy when a dispatch needs an e-way bill.',
+    q: 'Do I need billing software if I use EwayEasy?',
+    a: 'Not to create the invoice for a dispatch, because EwayEasy makes the GST invoice as part of the e-way bill flow. It is not accounting software, though. If you need full accounts, keep your billing software, and make the same invoice in EwayEasy when a dispatch needs an e-way bill.',
   },
 ];
 
@@ -114,7 +114,7 @@ export default function ComparePage() {
       <JsonLd data={faqLd(FAQ)} />
       <PageHeader
         eyebrow="Compare"
-        title="Official Portal, E-Way Easy or Accounting Software: Which Fits?"
+        title="Official Portal, EwayEasy or Accounting Software: Which Fits?"
         description="Three ways to handle e-way bills, what each one does, what it costs and when it is the wrong choice."
         crumbs={[{ name: 'Compare', href: PATH }]}
       />
@@ -125,7 +125,7 @@ export default function ComparePage() {
             <h2 id="quick-answer" className="h2">Quick answer</h2>
             <p className="mt-4 text-lg leading-8 text-ink-soft">
               Use the official portal if you want to work directly on the government system at no charge, or upload large
-              files from an ERP with its bulk tool. Use E-Way Easy if you want to make the invoice and generate the e-way bill
+              files from an ERP with its bulk tool. Use EwayEasy if you want to make the invoice and generate the e-way bill
               from it, one at a time or in bulk, on a computer or Android phone, for one plan price
               after a free month. Use full accounting software if you need invoicing, accounts and inventory in one system; how it
               handles e-way bills varies by product, so check with the vendor.
@@ -134,8 +134,8 @@ export default function ComparePage() {
 
           <h2 id="comparison" className="h2 mb-8 mt-12">Side-by-side comparison</h2>
           <DataTable
-            caption="The official e-way bill portal compared with E-Way Easy and full accounting software"
-            columns={['What to compare', 'Official e-way bill portal (ewaybillgst.gov.in)', 'E-Way Easy (web + Android)', 'Full accounting software']}
+            caption="The official e-way bill portal compared with EwayEasy and full accounting software"
+            columns={['What to compare', 'Official e-way bill portal (ewaybillgst.gov.in)', 'EwayEasy (web + Android)', 'Full accounting software']}
             rows={COMPARISON}
             width="wide"
           />
@@ -160,12 +160,12 @@ export default function ComparePage() {
               <li>You want to work on the government system directly, with nothing in between.</li>
             </ul>
 
-            <h3>E-Way Easy fits when</h3>
+            <h3>EwayEasy fits when</h3>
             <ul>
               <li>You want the invoice and e-way bill in one flow, so nothing is typed twice.</li>
               <li>You dispatch several invoices a day and want their e-way bills <Link href="/bulk-eway-bill-generation">in bulk without a file upload</Link>.</li>
               <li>You work at a desk and on the road: the web app and Android app share one account.</li>
-              <li>You prefer paying per successful bill to a yearly plan.</li>
+              <li>You want one price a month for invoices and e-way bills, with no charge per bill.</li>
             </ul>
 
             <h3>Billing or accounting software fits when</h3>
@@ -174,12 +174,12 @@ export default function ComparePage() {
               <li>Several staff work on the same books. Check how e-way bills are handled and what the plan costs before you buy.</li>
             </ul>
 
-            <h3>E-Way Easy is not the right choice when</h3>
+            <h3>EwayEasy is not the right choice when</h3>
             <ul>
               <li>Your invoices are made in an ERP and you need to upload them in large files or by integration.</li>
               <li>Your team needs multi-user accounts with separate logins.</li>
               <li>You need full accounting, not just invoices and e-way bills.</li>
-              <li>You need e-invoices in bulk or from the web: E-Way Easy makes them one invoice at a time in the Android app.</li>
+              <li>You need e-invoices in bulk or from the web: EwayEasy makes them one invoice at a time in the Android app.</li>
               <li>You need a native iPhone app (the web app works in any browser).</li>
             </ul>
           </div>
@@ -193,13 +193,13 @@ export default function ComparePage() {
             items={[
               {
                 href: '/pricing',
-                label: 'E-Way Easy pricing',
+                label: 'EwayEasy pricing',
                 text: 'The free month, every plan side by side, and how to buy one.',
               },
               {
                 href: '/bulk-eway-bill-generation',
                 label: 'Bulk e-way bill generation',
-                text: 'Bulk from saved invoices in E-Way Easy, and the official Excel → JSON tool.',
+                text: 'Bulk from saved invoices in EwayEasy, and the official Excel → JSON tool.',
               },
               {
                 href: '/eway-bill-api-setup',
@@ -211,7 +211,7 @@ export default function ComparePage() {
           <div className="mx-auto mt-12 max-w-3xl">
             <ComplianceNote title="Not a government service">
               <p>
-                E-Way Easy is independent and not affiliated with the Government of India, GSTN or NIC. The e-way bill number is
+                EwayEasy is independent and not affiliated with the Government of India, GSTN or NIC. The e-way bill number is
                 issued by the official e-way bill system, and you remain responsible for the accuracy of what you file.
               </p>
             </ComplianceNote>
@@ -226,7 +226,7 @@ export default function ComparePage() {
           <div aria-hidden className="absolute inset-0 bg-hero-grid opacity-60" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
             <div>
-              <h2 className="font-display text-3xl font-bold leading-tight">Try E-Way Easy on your next dispatch</h2>
+              <h2 className="font-display text-3xl font-bold leading-tight">Try EwayEasy on your next dispatch</h2>
               <p className="mt-3 max-w-xl text-brand-50/90">The first month is free, with {OFFER_TEXT.trialHas}.</p>
             </div>
             <div className="flex flex-wrap items-center gap-3 lg:justify-end">

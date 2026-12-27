@@ -36,7 +36,7 @@ export default function GstinAutofillGraphic() {
           <span className="ee-pulse h-2 w-2 rounded-full bg-brand-500" /> Filled automatically from the GSTIN
         </p>
       </div>
-      <figcaption className="mt-3 text-center text-xs text-ink-faint">Illustration with sample data. In the E-Way Easy Android app.</figcaption>
+      <figcaption className="mt-3 text-center text-xs text-ink-faint">Illustration with sample data. In the EwayEasy Android app.</figcaption>
     </figure>
   );
 }

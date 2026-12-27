@@ -164,7 +164,7 @@ Special-case mistakes usually come from treating every movement like a normal sa
 4. For SKD/CKD orders, keep a lot table that reconciles to the invoice total.
 5. Read the official user documentation once before your first bill-to-ship-to e-way bill.
 
-Most of these movements start with a challan. The free [delivery challan generator](/tools/delivery-challan-generator) creates a numbered challan for job work, transfers and approval that you can print or save as PDF. In the E-Way Easy web app, a delivery challan can be the base document with the portal's reasons, including SKD/CKD/Lots, Line sales, Exhibition or fairs and Job work, and the e-way bill is then generated from it like any invoice ([e-way bill generator](/eway-bill-generator)).
+Most of these movements start with a challan. The free [delivery challan generator](/tools/delivery-challan-generator) creates a numbered challan for job work, transfers and approval that you can print or save as PDF. In the EwayEasy web app, a delivery challan can be the base document with the portal's reasons, including SKD/CKD/Lots, Line sales, Exhibition or fairs and Job work, and the e-way bill is then generated from it like any invoice ([e-way bill generator](/eway-bill-generator)).
 
 ## Official sources
 

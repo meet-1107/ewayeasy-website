@@ -1,4 +1,4 @@
-# E-Way Easy: marketing and education website
+# EwayEasy: marketing and education website
 
 Next.js 15 (App Router) + TypeScript + Tailwind CSS. The whole site is **statically generated** (`output: 'export'`), so it can be hosted on any static host (Vercel, Netlify, Cloudflare Pages, S3/CloudFront, or plain Nginx) with no server, database or API keys.
 
@@ -48,14 +48,14 @@ vercel.json             same security headers for Vercel
 
 **New article:** add `content/blog/<slug>.md` using the frontmatter format in `content/EDITORIAL_BRIEF.md`, then rebuild. The article page, category pages, pagination, search index, sitemap, BlogPosting schema, table of contents (from `##`/`###` headings), reading time and related articles are all generated automatically. The author is always Bhavesh Akabari (`src/lib/site.ts → AUTHOR`).
 
-**Cover images (thumbnail style):** every article and guide has a 1280×720 cover in `public/images/covers/<slug>.jpg`. Each one has a headline, a ribbon, the E-Way Easy badge and app or photo artwork, and it doubles as the Open Graph share image. To add or change one:
+**Cover images (thumbnail style):** every article and guide has a 1280×720 cover in `public/images/covers/<slug>.jpg`. Each one has a headline, a ribbon, the EwayEasy badge and app or photo artwork, and it doubles as the Open Graph share image. To add or change one:
 
 1. Add or edit its entry in `src/lib/covers.ts` (`l1`, `l2`, `tag`, `variant`: `person` | `truck` | `phone` | `phones`).
 2. `KEEP_COVERS=1 npm run build` (on Windows PowerShell: `$env:KEEP_COVERS='1'; npm run build`), then `npm start`.
 3. In a second terminal: `npm run covers -- http://localhost:4321 <slug>` (omit the slug to recapture all of them).
 4. Run a normal `npm run build`. The post-build step removes the internal `/cover/*` pages from `out/`.
 
-The person and truck photos are cropped from the E-Way Easy promo creative (`public/images/covers/src/`). To use more people photos, add them to that folder and reference them in `src/app/cover/[slug]/page.tsx`.
+The person and truck photos are cropped from the EwayEasy promo creative (`public/images/covers/src/`). To use more people photos, add them to that folder and reference them in `src/app/cover/[slug]/page.tsx`.
 
 **Pricing:** `src/lib/plans.ts` holds the free month and the plans (a copy of the server's list in the app repository, `artifacts/api-server/src/lib/plans.ts`; change both together), and `src/lib/offer.ts` the wording every page uses for the offer. Plans are bought in the Android app through Google Play. The articles in `content/` and `public/llms.txt` quote prices in plain text: search them for `₹` when a price changes.
 

@@ -27,7 +27,7 @@ faq:
   - q: "Can the recipient correct an e-way bill?"
     a: "No. The recipient can accept or reject it within 72 hours or before delivery, whichever is earlier, but cannot change its contents."
   - q: "How do I edit Part A of an e-way bill?"
-    a: "You cannot. Part A is fixed once the e-way bill is generated. If a Part A detail is wrong, cancel the e-way bill within 24 hours (if it has not been verified in transit) and generate a new one with the right details. You can do both in the E-Way Easy app."
+    a: "You cannot. Part A is fixed once the e-way bill is generated. If a Part A detail is wrong, cancel the e-way bill within 24 hours (if it has not been verified in transit) and generate a new one with the right details. You can do both in the EwayEasy app."
   - q: "How do I change the ship-to address or place of delivery in an e-way bill?"
     a: "The ship-to address and PIN are part of Part A, so they cannot be changed. Cancel within 24 hours and generate a new e-way bill with the correct delivery address; the new PIN also resets the distance and validity. If only the vehicle changes on the way, update Part B instead."
   - q: "How do I change the document date in an e-way bill?"
@@ -41,7 +41,7 @@ updateHistory:
   - date: "2026-12-20"
     note: "Fix table moved to the top, portal steps for updating Part B, answers for mistakes found after 24 hours, Hindi summary. Rules re-checked against the official e-way bill FAQ."
   - date: "2026-12-12"
-    note: "Sharper title and description; links to the E-Way Easy pages that do each step."
+    note: "Sharper title and description; links to the EwayEasy pages that do each step."
   - date: "2026-11-21"
     note: "Added answers on editing Part A, ship-to address, place of delivery and document date."
   - date: "2026-10-16"
@@ -51,7 +51,7 @@ updateHistory:
 
 People often search for an "edit e-way bill" button. There is none. The system is designed so that the commercial details in Part A are fixed once the e-way bill is generated. What you can change is the transport side — the vehicle, the transporter and, in limited cases, the validity.
 
-In E-Way Easy, Update Part-B, Extend validity and Cancel are buttons on each e-way bill. All three are included in every plan with e-way bills ([managing e-way bills](/eway-bill-management-app)).
+In EwayEasy, Update Part-B, Extend validity and Cancel are buttons on each e-way bill. All three are included in every plan with e-way bills ([managing e-way bills](/eway-bill-management-app)).
 
 ## Can an e-way bill be edited?
 
@@ -178,9 +178,9 @@ A Pune auto-parts supplier ships 500 units, but the invoice and e-way bill show 
 - Check PIN codes, especially when ship-to differs from bill-to.
 - Review every bill before submission.
 
-In the E-Way Easy app, the **Review EWB** step shows the e-way bill details pulled from your invoice before they are completed, and HSN fills from your saved products. That review step is the cheapest place to catch errors. The free [HSN code lookup](/tools/hsn-code-lookup) helps keep product codes right.
+In the EwayEasy app, the **Review EWB** step shows the e-way bill details pulled from your invoice before they are completed, and HSN fills from your saved products. That review step is the cheapest place to catch errors. The free [HSN code lookup](/tools/hsn-code-lookup) helps keep product codes right.
 
-If a mistake does slip through, the fixes above are on the e-way bill screen in E-Way Easy: Update Part-B, Extend validity and Cancel bill, each filed on the official system ([managing e-way bills](/eway-bill-management-app)). To regenerate after cancelling, correct the invoice and generate again with the [e-way bill generator](/eway-bill-generator).
+If a mistake does slip through, the fixes above are on the e-way bill screen in EwayEasy: Update Part-B, Extend validity and Cancel bill, each filed on the official system ([managing e-way bills](/eway-bill-management-app)). To regenerate after cancelling, correct the invoice and generate again with the [e-way bill generator](/eway-bill-generator).
 
 ## ई-वे बिल में सुधार कैसे करें (हिंदी में सार)
 

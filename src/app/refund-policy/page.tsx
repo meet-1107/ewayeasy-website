@@ -7,7 +7,7 @@ import { SITE, SUPPORT_EMAIL } from '@/lib/site';
 export const metadata = pageMeta({
   title: 'Refund Policy: Plans and Cancellation',
   description:
-    'How to cancel an E-Way Easy plan, when a payment is refunded, what happens if you paid but the plan is not active, and what becomes of credits bought earlier.',
+    'How to cancel an EwayEasy plan, when a payment is refunded, what happens if you paid but the plan is not active, and what becomes of credits bought earlier.',
   path: '/refund-policy',
 });
 

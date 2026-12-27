@@ -33,7 +33,7 @@ faq:
 related: ["eway-bill-generation", "eway-bill-common-errors", "eway-bill-vs-sales-invoice"]
 updateHistory:
   - date: "2026-12-12"
-    note: "Sharper title and description; links to the E-Way Easy pages that do each step."
+    note: "Sharper title and description; links to the EwayEasy pages that do each step."
   - date: "2026-10-22"
     note: "Merged our separate article on documents required for e-way bill generation into this guide"
   - date: "2026-10-16"
@@ -188,9 +188,9 @@ Validity runs from the time Part B is first entered. For 620 km, it is 4 days (6
 
 The lists above cover standard movements. Imports, exports, SKD/CKD supplies, exhibitions and supplies through e-commerce operators have their own document conventions. When a situation is unusual, check the official user documentation or consult your tax adviser.
 
-## Where E-Way Easy can help
+## Where EwayEasy can help
 
-In the E-Way Easy app, saved buyers and products cut down re-typing: the buyer's address, state and PIN fill from the GSTIN, the HSN fills from the product, and distance is calculated from PIN codes, with manual edits allowed. Invoice numbers follow your own series, and the invoice and e-way bill details are reviewed together before saving — a good moment to catch mismatches. With these details saved, the [e-way bill generator](/eway-bill-generator) builds Part A from the invoice, and [bulk generation](/bulk-eway-bill-generation) does the same for many invoices at once. You still need to check that the details match the goods actually being moved. The free [HSN code lookup](/tools/hsn-code-lookup) and [distance calculator](/tools/distance-calculator) help with individual fields; check a buyer's GSTIN with our [GSTIN verification checklist](/tools/gstin-validator), and see [the pre-dispatch checklist](/eway-bill-common-errors#prevention-checklist).
+In the EwayEasy app, saved buyers and products cut down re-typing: the buyer's address, state and PIN fill from the GSTIN, the HSN fills from the product, and distance is calculated from PIN codes, with manual edits allowed. Invoice numbers follow your own series, and the invoice and e-way bill details are reviewed together before saving — a good moment to catch mismatches. With these details saved, the [e-way bill generator](/eway-bill-generator) builds Part A from the invoice, and [bulk generation](/bulk-eway-bill-generation) does the same for many invoices at once. You still need to check that the details match the goods actually being moved. The free [HSN code lookup](/tools/hsn-code-lookup) and [distance calculator](/tools/distance-calculator) help with individual fields; check a buyer's GSTIN with our [GSTIN verification checklist](/tools/gstin-validator), and see [the pre-dispatch checklist](/eway-bill-common-errors#prevention-checklist).
 
 ## Official sources
 

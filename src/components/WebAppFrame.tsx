@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { PLAY_STORE_URL, WEBAPP_URL } from '@/lib/site';
 
 /**
- * The E-Way Easy app on the web. The app itself (the same code as the Android app, exported for
+ * The EwayEasy app on the web. The app itself (the same code as the Android app, exported for
  * the web) runs at WEBAPP_URL and is shown in a frame here, so it keeps its own phone-sized layout.
  * Desktop: a guide panel on the left and the app beside it. Phones: the app fills the screen.
  */
@@ -19,10 +19,10 @@ export default function WebAppFrame() {
       <div className="mx-auto flex h-[calc(100dvh-4rem)] max-w-[1400px] gap-8 lg:px-8 lg:py-6">
         <aside className="hidden w-[340px] shrink-0 flex-col justify-between overflow-y-auto lg:flex">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-600">E-Way Easy on the web</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-600">EwayEasy on the web</p>
             <h1 className="mt-2 font-display text-3xl font-bold leading-tight text-ink">Generate e-way bills from your desktop</h1>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              The same E-Way Easy you use on your phone. Everything you create here appears in the app, and the other way round.
+              The same EwayEasy you use on your phone. Everything you create here appears in the app, and the other way round.
             </p>
             <ol className="mt-6 grid gap-4">
               {STEPS.map((step, index) => (
@@ -46,7 +46,7 @@ export default function WebAppFrame() {
         <div className="flex min-w-0 flex-1 justify-center">
           <iframe
             src={WEBAPP_URL}
-            title="E-Way Easy app"
+            title="EwayEasy app"
             className="h-full w-full border-0 bg-[#f6f5ef] lg:max-w-[860px] lg:rounded-3xl lg:border lg:border-brand-900/10 lg:shadow-lift"
             allow="clipboard-write; clipboard-read; fullscreen"
           />

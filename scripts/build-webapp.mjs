@@ -1,4 +1,4 @@
-// Builds the E-Way Easy app's own web version (Expo / React Native Web) into webapp/dist.
+// Builds the EwayEasy app's own web version (Expo / React Native Web) into webapp/dist.
 // It is hosted on its own address (WEBAPP_URL, e.g. https://app.ewayeasy.in) and shown inside
 // the website's /app page. The app's code is never changed: the export runs on the app as it is
 // (APP_DIR, default the build copy D:/ewbb/artifacts/ewb-vendor-app) with only build-time settings.

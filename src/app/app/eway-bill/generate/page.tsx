@@ -347,7 +347,7 @@ export default function GenerateEwbPage() {
                 {usage ? (
                   <div className="rounded-xl border border-ew-line bg-ew-bg p-4">
                     <p className="font-bold text-ink">{usage}</p>
-                    <p className="text-xs text-ink-faint">A bill that the portal rejects is not counted.</p>
+                    <p className="text-xs text-ink-faint">{plan.blockOf('ewb') ? 'Choose a plan to generate this bill. Your invoice is saved.' : 'A bill that the portal rejects is not counted.'}</p>
                   </div>
                 ) : null}
 

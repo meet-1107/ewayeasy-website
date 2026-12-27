@@ -6,7 +6,7 @@ import { SITE, SUPPORT_EMAIL } from '@/lib/site';
 export const metadata = pageMeta({
   title: 'Privacy Policy',
   description:
-    'How the E-Way Easy website handles your data: free tools run in your browser, drafts stay on your device, and Clarity analytics never records typed text.',
+    'How the EwayEasy website handles your data: free tools run in your browser, drafts stay on your device, and Clarity analytics never records typed text.',
   path: '/privacy-policy',
 });
 

@@ -26,19 +26,19 @@ export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path:
 const BULK_NEXT = '/app/eway-bill/bulk';
 
 const STEPS = [
-  { title: 'Save your invoices', text: 'Create the GST sales invoices in E-Way Easy as usual, on the web or your phone. Add the vehicle or transporter on each.' },
+  { title: 'Save your invoices', text: 'Create the GST sales invoices in EwayEasy as usual, on the web or your phone. Add the vehicle or transporter on each.' },
   { title: 'Open Bulk E-Way Bill', text: 'Every saved invoice without an e-way bill is listed. Ready ones can be ticked; an invoice with missing details shows what is missing and a Fix link.' },
   { title: 'Tick and generate', text: 'Tick the invoices and press Generate. Before anything is sent the app checks that your plan has enough e-way bills left this month.' },
   { title: 'Bills are generated one after the other', text: 'Each invoice goes to the official NIC system as its own request, with the same checks and duplicate protection as a single bill. Each row shows its e-way bill number, or the reason it was refused.' },
 ];
 
 const COMPARE: { row: string; easy: string; official: string }[] = [
-  { row: 'What you start from', easy: 'Invoices already saved in E-Way Easy (web or Android)', official: 'The official Excel template, filled from your billing data' },
+  { row: 'What you start from', easy: 'Invoices already saved in EwayEasy (web or Android)', official: 'The official Excel template, filled from your billing data' },
   { row: 'File to prepare', easy: 'None: no Excel, no JSON', official: 'Fill the sheet, validate it and convert it to a JSON file with the tool' },
   { row: 'How bills are sent', easy: 'One request per invoice, one after the other, with your API login', official: 'One JSON file uploaded on the portal, processed record by record' },
   { row: 'Missing or wrong details', easy: 'Shown per invoice before you generate; fix the invoice, then tick it', official: 'Reported per record after upload; fix the rows and upload again' },
   { row: 'Avoiding duplicates', easy: 'Each invoice carries its own duplicate protection, so a retry does not create a second bill', official: 'Remove generated rows before re-uploading; the portal rejects repeated documents' },
-  { row: 'Data from Tally or an ERP', easy: 'Not imported; create the invoices in E-Way Easy, from saved buyers and products', official: 'Suited to it: export your data into the template' },
+  { row: 'Data from Tally or an ERP', easy: 'Not imported; create the invoices in EwayEasy, from saved buyers and products', official: 'Suited to it: export your data into the template' },
   { row: 'Where it works', easy: 'Browser on any computer, and the Android app', official: 'A computer with Excel, then the portal in a browser' },
   { row: 'Cost', easy: `Part of the plan: ${EWB_PLAN.count} e-way bills a month from ${EWB_PLAN.price}; a refused bill does not count`, official: 'Free (government tool)' },
 ];
@@ -47,12 +47,12 @@ const largest = PLANS[PLANS.length - 1]!;
 
 const PRODUCT_FAQ: { q: string; a: string }[] = [
   {
-    q: 'How does bulk generation work in E-Way Easy?',
-    a: 'Open Bulk E-Way Bill, tick the saved invoices that are ready and press Generate. E-Way Easy sends each invoice to the official NIC e-way bill system as its own request, one after the other, using your e-way bill API login. Each row then shows its e-way bill number or the reason the portal refused it.',
+    q: 'How does bulk generation work in EwayEasy?',
+    a: 'Open Bulk E-Way Bill, tick the saved invoices that are ready and press Generate. EwayEasy sends each invoice to the official NIC e-way bill system as its own request, one after the other, using your e-way bill API login. Each row then shows its e-way bill number or the reason the portal refused it.',
   },
   {
     q: 'Do I need to upload an Excel or JSON file?',
-    a: 'No. Bulk generation in E-Way Easy works from invoices you have saved in it. There is no template to fill and no JSON file to make or upload. For data that only exists in an ERP export, the official Excel-to-JSON tool described on this page is the better route.',
+    a: 'No. Bulk generation in EwayEasy works from invoices you have saved in it. There is no template to fill and no JSON file to make or upload. For data that only exists in an ERP export, the official Excel-to-JSON tool described on this page is the better route.',
   },
   {
     q: 'What does bulk generation cost?',
@@ -73,7 +73,7 @@ export default function BulkPage() {
   if (!g) notFound();
   // The guide's own headings sit one level below this page's section heading.
   const html = g.html.replace(/<(\/?)h3/g, '<$1h4').replace(/<(\/?)h2/g, '<$1h3');
-  const faq = [...PRODUCT_FAQ, ...g.faq.filter((f) => !/E-Way Easy/.test(f.q))];
+  const faq = [...PRODUCT_FAQ, ...g.faq.filter((f) => !/EwayEasy/.test(f.q))];
   const crumbs = [{ name: 'Bulk E-Way Bill Generation', href: PATH }];
 
   return (
@@ -88,7 +88,7 @@ export default function BulkPage() {
             published: g.publishedAt,
             modified: g.updatedAt,
             image: '/images/product/bulk-1600.webp',
-            imageAlt: 'Bulk E-Way Bill screen in the E-Way Easy web app with four ready invoices ticked (sample data)',
+            imageAlt: 'Bulk E-Way Bill screen in the EwayEasy web app with four ready invoices ticked (sample data)',
             section: 'E-way bills',
             author: { name: AUTHOR.name, url: absoluteUrl(`/authors/${AUTHOR.slug}`) },
           }),
@@ -102,7 +102,7 @@ export default function BulkPage() {
         title="Bulk E-Way Bill Generation from Your Invoices"
         intro={
           <p>
-            Tick your saved invoices and E-Way Easy generates their e-way bills on the official NIC system, one after the other. No
+            Tick your saved invoices and EwayEasy generates their e-way bills on the official NIC system, one after the other. No
             template to fill, no JSON to upload. Bulk is part of every plan with e-way bills.
           </p>
         }
@@ -119,7 +119,7 @@ export default function BulkPage() {
             priority
             dark
             sizes="(min-width: 1200px) 620px, (min-width: 1024px) 52vw, 100vw"
-            alt="Bulk E-Way Bill screen in the E-Way Easy web app: four ready invoices ticked with buyer, vehicle and value, and a Generate 4 e-way bills button (sample data)"
+            alt="Bulk E-Way Bill screen in the EwayEasy web app: four ready invoices ticked with buyer, vehicle and value, and a Generate 4 e-way bills button (sample data)"
           />
         }
       />
@@ -134,7 +134,7 @@ export default function BulkPage() {
           <p className="eyebrow">How it works</p>
           <h2 id="how-h" className="h2 mt-2 max-w-3xl">Individual requests, one after the other, not one big upload</h2>
           <p className="mt-4 max-w-3xl text-ink-soft">
-            Bulk generation in E-Way Easy is the single-bill flow repeated for every invoice you tick. Each bill is checked,
+            Bulk generation in EwayEasy is the single-bill flow repeated for every invoice you tick. Each bill is checked,
             charged and protected against duplicates on its own, so one bad invoice never holds up the rest.
           </p>
           <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -169,18 +169,18 @@ export default function BulkPage() {
       <section className="section bg-white" aria-labelledby="compare-h">
         <div className="container">
           <p className="eyebrow">Compared fairly</p>
-          <h2 id="compare-h" className="h2 mt-2 max-w-3xl">E-Way Easy bulk vs the official Excel → JSON tool</h2>
+          <h2 id="compare-h" className="h2 mt-2 max-w-3xl">EwayEasy bulk vs the official Excel → JSON tool</h2>
           <p className="mt-4 max-w-3xl text-ink-soft">
-            Both produce real e-way bills on the official system. They suit different starting points: invoices you make in E-Way
-            Easy, or data exported from your own billing software or ERP.
+            Both produce real e-way bills on the official system. They suit different starting points: invoices you make in EwayEasy
+            , or data exported from your own billing software or ERP.
           </p>
           <div className="mt-8 overflow-x-auto rounded-2xl border border-brand-900/10">
             <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
-              <caption className="sr-only">Comparison of bulk e-way bill generation in E-Way Easy and the official Bulk Generation Tool</caption>
+              <caption className="sr-only">Comparison of bulk e-way bill generation in EwayEasy and the official Bulk Generation Tool</caption>
               <thead>
                 <tr className="bg-brand-700 text-white">
                   <th scope="col" className="w-1/4 px-4 py-3 font-semibold"> </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">E-Way Easy bulk generation</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">EwayEasy bulk generation</th>
                   <th scope="col" className="px-4 py-3 font-semibold">Official Bulk Generation Tool</th>
                 </tr>
               </thead>
@@ -197,7 +197,7 @@ export default function BulkPage() {
           </div>
           <p className="mt-4 text-sm text-ink-soft">
             <strong className="text-ink">Choose the official tool</strong> if your invoices are made in an ERP and you upload large
-            files from one desk. <strong className="text-ink">Choose E-Way Easy</strong> if you make your invoices in it, want to see
+            files from one desk. <strong className="text-ink">Choose EwayEasy</strong> if you make your invoices in it, want to see
             problems before submitting, or dispatch from a phone as well as a computer.
           </p>
         </div>

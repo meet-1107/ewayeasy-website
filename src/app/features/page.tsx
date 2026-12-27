@@ -10,13 +10,13 @@ import PlayLink from '@/components/PlayLink';
 import { FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 
 export const metadata = pageMeta({
-  title: 'E-Way Easy Features: Invoice to E-Way Bill, Web & Android',
+  title: 'EwayEasy Features: Invoice to E-Way Bill, Web & Android',
   description:
-    'E-Way Easy features on the web and Android: GST invoice to e-way bill in 3 steps, Part B updates, extend, cancel, plus e-invoice, catalogue, orders and stock on Android.',
+    'EwayEasy features on the web and Android: GST invoice to e-way bill in 3 steps, Part B updates, extend, cancel, plus e-invoice, catalogue, orders and stock on Android.',
   path: '/features',
 });
 
-type Where = 'app' | 'android' | 'web';
+type Where = 'app' | 'android';
 
 interface Feature {
   title: string;
@@ -58,7 +58,7 @@ const FEATURES: Feature[] = [
     title: 'E-Invoice (IRN) and E-Way Bill in One Step',
     where: 'android',
     text: 'New: for B2B tax invoices, credit notes and debit notes, generate the e-invoice from the saved invoice. The IRN, Ack No. and signed QR code come back from the official e-invoice system and print on the invoice PDF. Add the e-way bill in the same step if you like. Your e-way bill API login usually works for e-invoices too.',
-    cta: { label: 'E-invoice in E-Way Easy', href: '/einvoice-generation' },
+    cta: { label: 'E-invoice in EwayEasy', href: '/einvoice-generation' },
     icon: (
       <g {...S}>
         <path d="M6 3h9l3 3v15H6V3Z" />
@@ -278,7 +278,7 @@ const FEATURES: Feature[] = [
   {
     title: 'Desktop and Mobile',
     where: 'app',
-    text: 'Use E-Way Easy in any desktop browser at ewayeasy.in or in the Android app, with one account and the same data: make invoices at the desk and update the vehicle from the road. Help is available inside the app.',
+    text: 'Use EwayEasy in any desktop browser at ewayeasy.in or in the Android app, with one account and the same data: make invoices at the desk and update the vehicle from the road. Help is available inside the app.',
     cta: { label: 'Get the Android app', href: '/download' },
     icon: (
       <g {...S}>
@@ -290,9 +290,8 @@ const FEATURES: Feature[] = [
 ];
 
 const TAG: Record<Where, { label: string; className: string }> = {
-  app: { label: 'In the app', className: 'bg-brand-50 text-brand-700 ring-brand-500/20' },
-  android: { label: 'Android app', className: 'bg-brand-50 text-brand-700 ring-brand-500/20' },
-  web: { label: 'On this website', className: 'bg-amber-300/25 text-amber-600 ring-amber-500/30' },
+  app: { label: 'Web + Android', className: 'bg-brand-50 text-brand-700 ring-brand-500/20' },
+  android: { label: 'Android app', className: 'bg-amber-300/25 text-amber-600 ring-amber-500/30' },
 };
 
 function FeatureCard({ f, index }: { f: Feature; index: number }) {
@@ -302,9 +301,7 @@ function FeatureCard({ f, index }: { f: Feature; index: number }) {
     <article aria-labelledby={id} className="card group flex h-full flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
       <div className="flex items-start justify-between gap-3">
         <span
-          className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${
-            f.where !== 'web' ? 'bg-brand-700 text-white' : 'bg-amber-500 text-brand-950'
-          }`}
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-700 text-white"
           aria-hidden
         >
           <svg viewBox="0 0 24 24" className="h-6 w-6">{f.icon}</svg>
@@ -325,14 +322,14 @@ function FeatureCard({ f, index }: { f: Feature; index: number }) {
 }
 
 export default function FeaturesPage() {
-  const appCount = FEATURES.filter((f) => f.where !== 'web').length;
+  const androidCount = FEATURES.filter((f) => f.where === 'android').length;
   return (
     <>
       <JsonLd data={softwareAppLd()} />
       <PageHeader
         eyebrow="Features"
-        title="Everything E-Way Easy does — and what it doesn’t"
-        description="From the sales invoice to a generated e-way bill in three steps, in your desktop browser or on your Android phone. Each feature is tagged: in the app (web and Android unless marked Android app), or free on this website."
+        title="Everything EwayEasy does — and what it doesn’t"
+        description="From the sales invoice to a generated e-way bill in three steps, in your desktop browser or on your Android phone. Each feature is tagged: on the web and Android, or in the Android app only."
         crumbs={[{ name: 'Features', href: '/features' }]}
       >
         <div className="flex flex-wrap gap-3">
@@ -355,8 +352,8 @@ export default function FeaturesPage() {
           </div>
           <ol className="mt-10 grid gap-8 lg:grid-cols-3">
             {[
-              { n: 1, t: 'Sales invoice', shot: 'invoice' as const, alt: 'E-Way Easy sales invoice screen with buyer GSTIN verified, address filled and a live invoice preview (sample data)' },
-              { n: 2, t: 'Review e-way bill', shot: 'generate' as const, alt: 'E-Way Easy generate e-way bill screen with transport mode, vehicle, distance and the bill summary (sample data)' },
+              { n: 1, t: 'Sales invoice', shot: 'invoice' as const, alt: 'EwayEasy sales invoice screen with buyer GSTIN verified, address filled and a live invoice preview (sample data)' },
+              { n: 2, t: 'Review e-way bill', shot: 'generate' as const, alt: 'EwayEasy generate e-way bill screen with transport mode, vehicle, distance and the bill summary (sample data)' },
               { n: 3, t: 'Generated', shot: 'ewb-view' as const, alt: 'Generated e-way bill with its number, validity, Download PDF, Print and Share on WhatsApp (sample data)' },
             ].map((x) => (
               <li key={x.n}>
@@ -381,10 +378,10 @@ export default function FeaturesPage() {
             </div>
             <ul className="flex flex-wrap gap-2 text-xs" aria-label="Legend">
               <li className="rounded-full bg-brand-50 px-3 py-1 font-semibold text-brand-700 ring-1 ring-inset ring-brand-500/20">
-                In the app · {appCount}
+                Web + Android · {FEATURES.length - androidCount}
               </li>
               <li className="rounded-full bg-amber-300/25 px-3 py-1 font-semibold text-amber-600 ring-1 ring-inset ring-amber-500/30">
-                On this website · {FEATURES.length - appCount}
+                Android app only · {androidCount}
               </li>
             </ul>
           </div>
@@ -418,7 +415,7 @@ export default function FeaturesPage() {
                 </span>
               </li>
             </ul>
-            <p className="mt-6 text-xs text-ink-faint">Real Android app screens · business details blurred. The same account works in the web app.</p>
+            <p className="mt-6 text-xs text-ink-faint">Real Android app screens · sample data. The same account works in the web app.</p>
             <p className="mt-3 text-sm text-ink-faint">
               {OFFER_TEXT.trial}, then plans from {FROM_PRICE} a month. No charge per e-way bill. See <a className="underline" href="/pricing">pricing</a>.
             </p>
@@ -427,13 +424,13 @@ export default function FeaturesPage() {
             <div aria-hidden className="absolute inset-x-4 top-10 bottom-0 rounded-[3rem] bg-gradient-to-br from-amber-400/30 via-brand-400/25 to-transparent blur-2xl" />
             <ProductShot
               name="android-dashboard"
-              alt="E-Way Easy Android app dashboard with total sales for the financial year, Create invoice, and invoice and e-way bill counts (business details blurred)"
+              alt="EwayEasy Android app dashboard with total sales for the financial year, Sales entry, and invoice and e-way bill counts (sample data)"
               className="relative w-[210px]"
               caption={false}
             />
             <ProductShot
               name="android-invoice"
-              alt="E-Way Easy Android app new invoice screen with the 3-step progress bar, seller details and buyer GSTIN auto-fill (business details blurred)"
+              alt="EwayEasy Android app new invoice screen with the 3-step progress bar, seller details and buyer GSTIN auto-fill (sample data)"
               className="relative mt-12 hidden w-[210px] sm:block"
               caption={false}
             />
@@ -448,7 +445,7 @@ export default function FeaturesPage() {
           <ComplianceNote title="Honest limits">
             <p>
               E-way bills are filed on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP),
-              using your own e-way bill API login. E-Way Easy is not a government portal and is not affiliated with the
+              using your own e-way bill API login. EwayEasy is not a government portal and is not affiliated with the
               Government of India, GSTN or NIC.
             </p>
             <p>

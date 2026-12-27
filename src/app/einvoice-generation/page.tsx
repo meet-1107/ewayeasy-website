@@ -15,7 +15,7 @@ const PATH = '/einvoice-generation';
 export const metadata = pageMeta({
   title: 'E-Invoice (IRN) Generation App: IRN, QR and E-Way Bill',
   description:
-    'Generate the e-invoice (IRN) for B2B invoices, credit and debit notes in the E-Way Easy Android app, with the signed QR on the PDF and the e-way bill in the same step.',
+    'Generate the e-invoice (IRN) for B2B invoices, credit and debit notes in the EwayEasy Android app, with the signed QR on the PDF and the e-way bill in the same step.',
   path: PATH,
 });
 
@@ -26,7 +26,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Do I need a new API login for e-invoices?',
-    a: 'Usually not. If your e-way bill API login was made for our GSP, E-Way Easy uses it for e-invoices too. The app checks it once with the e-invoice portal and asks for a separate e-invoice API login only if that portal does not accept it.',
+    a: 'Usually not. If your e-way bill API login was made for our GSP, EwayEasy uses it for e-invoices too. The app checks it once with the e-invoice portal and asks for a separate e-invoice API login only if that portal does not accept it.',
   },
   {
     q: 'What does an e-invoice cost?',
@@ -38,7 +38,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Is the e-invoice made in the web app too?',
-    a: 'No. E-invoices are generated in the E-Way Easy Android app. The web app shares the same account and invoices, so an invoice made at the desk can get its IRN from your phone.',
+    a: 'No. E-invoices are generated in the EwayEasy Android app. The web app shares the same account and invoices, so an invoice made at the desk can get its IRN from your phone.',
   },
   {
     q: 'What if I tap Generate twice?',
@@ -53,7 +53,7 @@ export default function EinvoiceGenerationPage() {
       <PageHeader
         eyebrow="New · Android app"
         title="E-invoice (IRN) from your phone, with the e-way bill in the same step"
-        description="Turn a saved B2B invoice into an e-invoice in E-Way Easy. The IRN, Ack No. and signed QR code come back from the official e-invoice system and print on your invoice PDF. Add the e-way bill in the same step if the goods are moving."
+        description="Turn a saved B2B invoice into an e-invoice in EwayEasy. The IRN, Ack No. and signed QR code come back from the official e-invoice system and print on your invoice PDF. Add the e-way bill in the same step if the goods are moving."
         crumbs={[
           { name: 'Features', href: '/features' },
           { name: 'E-invoice generation', href: PATH },
@@ -70,7 +70,7 @@ export default function EinvoiceGenerationPage() {
           <SectionIntro id="what" eyebrow="What you get" title="One tap from a saved invoice to its IRN">
             <p>
               An e-invoice is a B2B invoice reported to the official Invoice Registration Portal (IRP), which returns an
-              Invoice Reference Number (IRN) and a signed QR code. E-Way Easy sends the invoice you already saved, so nothing
+              Invoice Reference Number (IRN) and a signed QR code. EwayEasy sends the invoice you already saved, so nothing
               is typed twice.
             </p>
           </SectionIntro>
@@ -108,13 +108,13 @@ export default function EinvoiceGenerationPage() {
       <section id="steps" className="section scroll-mt-20 bg-white" aria-labelledby="steps-heading">
         <div className="container">
           <SectionIntro id="steps-heading" eyebrow="Setup" title="Turn it on once, then generate from any saved invoice">
-            <p>Setup is a one-time step per GSTIN. Most users who already file e-way bills in E-Way Easy need nothing new.</p>
+            <p>Setup is a one-time step per GSTIN. Most users who already file e-way bills in EwayEasy need nothing new.</p>
           </SectionIntro>
           <StepList
             steps={[
               {
                 title: 'Update the app',
-                text: 'Install the latest E-Way Easy version from Google Play. E-invoices are in the Android app.',
+                text: 'Install the latest EwayEasy version from Google Play. E-invoices are in the Android app.',
               },
               {
                 title: 'Switch e-invoice on for your GSTIN',
@@ -203,10 +203,10 @@ export default function EinvoiceGenerationPage() {
       <section className="container py-12" aria-labelledby="independence">
         <div className="mx-auto max-w-3xl">
           <h2 id="independence" className="sr-only">Independence disclaimer</h2>
-          <ComplianceNote title="E-Way Easy is independent">
+          <ComplianceNote title="EwayEasy is independent">
             <p>
               E-invoices are filed on the official e-invoice system (IRP) through an authorised GST Suvidha Provider (GSP),
-              using your own API login. E-Way Easy is a private app, not an IRP or a government portal, and is not affiliated
+              using your own API login. EwayEasy is a private app, not an IRP or a government portal, and is not affiliated
               with the Government of India, GSTN or NIC.
             </p>
             <p>
@@ -241,7 +241,7 @@ export default function EinvoiceGenerationPage() {
         <DownloadCTA
           placement="einvoice-footer"
           title="E-invoice and e-way bill from one invoice"
-          text="Update E-Way Easy on your Android phone, switch e-invoice on for your GSTIN and generate the IRN from any saved B2B invoice."
+          text="Update EwayEasy on your Android phone, switch e-invoice on for your GSTIN and generate the IRN from any saved B2B invoice."
         />
       </div>
     </>

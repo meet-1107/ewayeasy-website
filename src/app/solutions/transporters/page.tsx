@@ -20,7 +20,7 @@ export const metadata = pageMeta({
 
 const FAQ: Faq[] = [
   {
-    q: 'Can a transporter use E-Way Easy?',
+    q: 'Can a transporter use EwayEasy?',
     a: 'Yes. Transporters are among the businesses the app is built for. You sign up, add your GSTIN and connect your own e-way bill system API login once. After that you can generate e-way bills where you are responsible for them, update Part B, extend, cancel and make consolidated e-way bills from your phone.',
   },
   {
@@ -37,7 +37,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'We are not registered under GST. Can we still work with e-way bills?',
-    a: 'Unregistered transporters can enrol on the official e-way bill portal to get a Transporter ID. E-Way Easy setup starts with a business GSTIN, so check whether the app fits your case in the free month before you buy a plan; the official portal is always available.',
+    a: 'Unregistered transporters can enrol on the official e-way bill portal to get a Transporter ID. EwayEasy setup starts with a business GSTIN, so check whether the app fits your case in the free month before you buy a plan; the official portal is always available.',
   },
 ];
 
@@ -48,7 +48,7 @@ export default function TransportersPage() {
       <PageHeader
         eyebrow="Solutions · Transporters"
         title="E-way bills for transporters, managed from the road"
-        description="Vehicles change, loads get combined and trips run late. E-Way Easy lets transporters and logistics firms handle Part B updates and extensions from the web app or an Android phone, and consolidation too."
+        description="Vehicles change, loads get combined and trips run late. EwayEasy lets transporters and logistics firms handle Part B updates and extensions from the web app or an Android phone, and consolidation too."
         crumbs={[
           { name: 'Solutions', href: '/solutions' },
           { name: 'Transporters', href: '/solutions/transporters' },
@@ -159,7 +159,7 @@ export default function TransportersPage() {
           <div className="w-full lg:sticky lg:top-28">
             <ProductShot
               name="ewb-view"
-              alt="E-Way Easy e-way bill screen: e-way bill number and validity, Download PDF, Print and Share on WhatsApp for the driver, plus Update Part-B, Extend and Cancel (sample data)"
+              alt="EwayEasy e-way bill screen: e-way bill number and validity, Download PDF, Print and Share on WhatsApp for the driver, plus Update Part-B, Extend and Cancel (sample data)"
             />
           </div>
         </div>
@@ -256,7 +256,7 @@ export default function TransportersPage() {
           <h2 id="limits" className="sr-only">What the app does not do</h2>
           <ComplianceNote title="Honest limits">
             <p>
-              E-Way Easy is not a government portal and is not affiliated with GSTN or NIC. Bulk e-way bill generation,
+              EwayEasy is not a government portal and is not affiliated with GSTN or NIC. Bulk e-way bill generation,
               multi-user accounts for staff or drivers, offline use and an iPhone app are not available today.
             </p>
             <p>

@@ -125,7 +125,7 @@ If the truck is changed at Nagpur due to a breakdown, the transporter updates Pa
 
 Part B is updated on the portal with the Update Vehicle Number option: enter the e-way bill number, the new vehicle or transport document, the place of change and the reason. The generator or the assigned transporter can do it, any number of times while the bill is valid. Part A cannot be updated at all.
 
-The full portal steps are in [how to update Part B on the portal](/eway-bill-correction#how-to-update-part-b-on-the-portal). In the E-Way Easy app, Update Part-B is a button on the e-way bill, with no extra charge.
+The full portal steps are in [how to update Part B on the portal](/eway-bill-correction#how-to-update-part-b-on-the-portal). In the EwayEasy app, Update Part-B is a button on the e-way bill, with no extra charge.
 
 | Action | Part A | Part B |
 |---|---|---|
@@ -162,7 +162,7 @@ Where a transporter carries multiple consignments, each with its own e-way bill,
 
 ## Getting Part A right at the source
 
-Since Part A can't be edited, the place to prevent errors is invoicing. In the E-Way Easy app, the sales invoice and e-way bill details are reviewed together before saving: your seller details are stored, the buyer's address, state and PIN fill from their GSTIN, HSN comes from your saved products, and distance is calculated from PIN codes. It's an independent app, not a government portal — the review step is there so you can catch mistakes before they become a cancel-and-regenerate job. See how the [e-way bill generator](/eway-bill-generator) fills Part A from the invoice, and how Part B is [updated later](/eway-bill-management-app) when the vehicle changes.
+Since Part A can't be edited, the place to prevent errors is invoicing. In the EwayEasy app, the sales invoice and e-way bill details are reviewed together before saving: your seller details are stored, the buyer's address, state and PIN fill from their GSTIN, HSN comes from your saved products, and distance is calculated from PIN codes. It's an independent app, not a government portal — the review step is there so you can catch mistakes before they become a cancel-and-regenerate job. See how the [e-way bill generator](/eway-bill-generator) fills Part A from the invoice, and how Part B is [updated later](/eway-bill-management-app) when the vehicle changes.
 
 ## Official sources
 

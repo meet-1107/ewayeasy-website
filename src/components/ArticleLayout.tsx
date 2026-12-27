@@ -36,7 +36,7 @@ const LABELS = {
     howWeCreate: 'How we create content',
     authorRole: AUTHOR.role,
     authorBio: AUTHOR.bio,
-    bannerText: 'E-Way Easy works on your desktop and your Android phone with one account. Create the GST invoice, review Part A and Part B, and generate on the official e-way bill system.',
+    bannerText: 'EwayEasy works on your desktop and your Android phone with one account. Create the GST invoice, review Part A and Part B, and generate on the official e-way bill system.',
     android: 'Android app',
     sideText: 'Sales invoice to e-way bill in one flow, on desktop or Android.',
     sideButton: 'Start free',
@@ -63,9 +63,9 @@ const LABELS = {
     firstPublished: 'पहली बार प्रकाशित',
     lastUpdated: 'आख़िरी अपडेट',
     howWeCreate: 'हम कंटेंट कैसे बनाते हैं (अंग्रेज़ी में)',
-    authorRole: 'लेखक, E-Way Easy',
-    authorBio: `${AUTHOR.name} ई-वे बिल, GST इनवॉइस और रोज़ के कंप्लायंस काम पर E-Way Easy की गाइड लिखते और संपादित करते हैं, भारत के मैन्युफ़ैक्चरर, होलसेलर और व्यापारियों के लिए। ड्राफ़्ट AI की मदद से बनते हैं। अंग्रेज़ी गाइड के तथ्य आधिकारिक GST और ई-वे बिल स्रोतों से जाँचे जाते हैं, और हर कंप्लायंस लेख पर "आख़िरी बार जाँचा गया" की तारीख होती है।`,
-    bannerText: 'E-Way Easy आपके डेस्कटॉप और Android फ़ोन पर एक ही अकाउंट से चलता है। GST इनवॉइस बनाएँ, Part A और Part B जाँचें, और आधिकारिक ई-वे बिल सिस्टम पर जनरेट करें।',
+    authorRole: 'लेखक, EwayEasy',
+    authorBio: `${AUTHOR.name} ई-वे बिल, GST इनवॉइस और रोज़ के कंप्लायंस काम पर EwayEasy की गाइड लिखते और संपादित करते हैं, भारत के मैन्युफ़ैक्चरर, होलसेलर और व्यापारियों के लिए। ड्राफ़्ट AI की मदद से बनते हैं। अंग्रेज़ी गाइड के तथ्य आधिकारिक GST और ई-वे बिल स्रोतों से जाँचे जाते हैं, और हर कंप्लायंस लेख पर "आख़िरी बार जाँचा गया" की तारीख होती है।`,
+    bannerText: 'EwayEasy आपके डेस्कटॉप और Android फ़ोन पर एक ही अकाउंट से चलता है। GST इनवॉइस बनाएँ, Part A और Part B जाँचें, और आधिकारिक ई-वे बिल सिस्टम पर जनरेट करें।',
     android: 'Android ऐप',
     sideText: 'सेल्स इनवॉइस से ई-वे बिल तक, एक ही फ़्लो में, डेस्कटॉप या Android पर।',
     sideButton: 'मुफ़्त शुरू करें',
@@ -275,7 +275,7 @@ export default function ArticleLayout({
               </nav>
             )}
             <div className="rounded-2xl bg-brand-900 p-5 text-white">
-              <p className="font-display font-bold">E-Way Easy</p>
+              <p className="font-display font-bold">EwayEasy</p>
               <p className="mt-1 text-sm text-brand-100/80">{L.sideText}</p>
               <SignInButton placement={hi ? 'article_sidebar_hi' : 'article_sidebar'} label={L.sideButton} lang={lang} className="mt-4 w-full justify-center" />
               <p className="mt-2 text-xs text-brand-100/70">{L.sideNote}</p>
@@ -294,15 +294,15 @@ function MidArticleCta({ category, cta, placement, lang = 'en' }: { category: st
   const invoice = category === 'invoicing' || category === 'gst-compliance';
   if (lang === 'hi') return <MidArticleCtaHi invoice={invoice} cta={cta} placement={placement} />;
   return (
-    <aside className="no-print my-10 rounded-3xl border border-amber-300 bg-amber-50/70 p-5 md:p-6" aria-label="E-Way Easy">
+    <aside className="no-print my-10 rounded-3xl border border-amber-300 bg-amber-50/70 p-5 md:p-6" aria-label="EwayEasy">
       <p className="font-display text-lg font-bold text-ink">
         {cta.title}
       </p>
       <p className="mt-1 text-[15px] leading-7 text-ink-soft">
         {invoice ? (
-          <>Make the bill with our <Link href="/invoice-generator" className="font-semibold text-brand-700 underline">free GST invoice generator</Link>, or sign in to keep invoices, buyers and products and turn any invoice into an e-way bill with the <Link href="/eway-bill-generator" className="font-semibold text-brand-700 underline">E-Way Easy e-way bill generator</Link>.</>
+          <>Make the bill with our <Link href="/invoice-generator" className="font-semibold text-brand-700 underline">free GST invoice generator</Link>, or sign in to keep invoices, buyers and products and turn any invoice into an e-way bill with the <Link href="/eway-bill-generator" className="font-semibold text-brand-700 underline">EwayEasy e-way bill generator</Link>.</>
         ) : (
-          <>The <Link href="/eway-bill-generator" className="font-semibold text-brand-700 underline">E-Way Easy e-way bill generator</Link> fills Part A from your <Link href="/invoice-generator" className="font-semibold text-brand-700 underline">GST sales invoice</Link> and the distance from the PIN codes, generates many at once with <Link href="/bulk-eway-bill-generation" className="font-semibold text-brand-700 underline">bulk generation</Link>, and lets you update Part B, extend or cancel later.</>
+          <>The <Link href="/eway-bill-generator" className="font-semibold text-brand-700 underline">EwayEasy e-way bill generator</Link> fills Part A from your <Link href="/invoice-generator" className="font-semibold text-brand-700 underline">GST sales invoice</Link> and the distance from the PIN codes, generates many at once with <Link href="/bulk-eway-bill-generation" className="font-semibold text-brand-700 underline">bulk generation</Link>, and lets you update Part B, extend or cancel later.</>
         )}
       </p>
       {cta.feature && !['/eway-bill-generator', '/invoice-generator'].includes(cta.feature.href) ? (
@@ -318,13 +318,13 @@ function MidArticleCta({ category, cta, placement, lang = 'en' }: { category: st
 function MidArticleCtaHi({ invoice, cta, placement }: { invoice: boolean; cta: ArticleCta; placement: string }) {
   const a = 'font-semibold text-brand-700 underline';
   return (
-    <aside className="no-print my-10 rounded-3xl border border-amber-300 bg-amber-50/70 p-5 md:p-6" aria-label="E-Way Easy">
+    <aside className="no-print my-10 rounded-3xl border border-amber-300 bg-amber-50/70 p-5 md:p-6" aria-label="EwayEasy">
       <p className="font-display text-lg font-bold text-ink">{cta.title}</p>
       <p className="mt-1 text-[15px] leading-7 text-ink-soft">
         {invoice ? (
-          <>हमारे <Link href="/invoice-generator" className={a}>मुफ़्त GST इनवॉइस जनरेटर</Link> से बिल बनाएँ, या साइन इन करके इनवॉइस, खरीदार और प्रोडक्ट सेव रखें और किसी भी इनवॉइस से <Link href="/eway-bill-generator" className={a}>E-Way Easy ई-वे बिल जनरेटर</Link> में ई-वे बिल बनाएँ।</>
+          <>हमारे <Link href="/invoice-generator" className={a}>मुफ़्त GST इनवॉइस जनरेटर</Link> से बिल बनाएँ, या साइन इन करके इनवॉइस, खरीदार और प्रोडक्ट सेव रखें और किसी भी इनवॉइस से <Link href="/eway-bill-generator" className={a}>EwayEasy ई-वे बिल जनरेटर</Link> में ई-वे बिल बनाएँ।</>
         ) : (
-          <><Link href="/eway-bill-generator" className={a}>E-Way Easy का ई-वे बिल जनरेटर</Link> आपके <Link href="/invoice-generator" className={a}>GST सेल्स इनवॉइस</Link> से Part A भरता है और PIN कोड से दूरी निकालता है, <Link href="/bulk-eway-bill-generation" className={a}>बल्क जनरेशन</Link> से एक साथ कई ई-वे बिल बनाता है, और बाद में Part B अपडेट, एक्सटेंड या कैंसिल करने देता है।</>
+          <><Link href="/eway-bill-generator" className={a}>EwayEasy का ई-वे बिल जनरेटर</Link> आपके <Link href="/invoice-generator" className={a}>GST सेल्स इनवॉइस</Link> से Part A भरता है और PIN कोड से दूरी निकालता है, <Link href="/bulk-eway-bill-generation" className={a}>बल्क जनरेशन</Link> से एक साथ कई ई-वे बिल बनाता है, और बाद में Part B अपडेट, एक्सटेंड या कैंसिल करने देता है।</>
         )}
       </p>
       {cta.feature && !['/eway-bill-generator', '/invoice-generator'].includes(cta.feature.href) ? (

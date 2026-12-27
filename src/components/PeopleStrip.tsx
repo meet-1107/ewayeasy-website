@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 /**
  * "Who we build for" photo cards (Swipe-style). These are licensed stock photos (Unsplash License)
- * of the kinds of people E-Way Easy serves — captions describe the work, never a quote or a claim
+ * of the kinds of people EwayEasy serves — captions describe the work, never a quote or a claim
  * that the person uses the app. Real customer reviews live in ReviewsSection.
  */
 const PEOPLE = [
@@ -39,7 +39,7 @@ export default function PeopleStrip() {
         <p className="eyebrow">Who we build for</p>
         <h2 id="people-h" className="h2 mt-2 max-w-2xl">Made for the people who keep India&rsquo;s goods moving</h2>
         <p className="mt-3 max-w-2xl text-ink-soft">
-          Shop owners, factory teams and transporters do the real work. E-Way Easy just takes the paperwork off their hands.
+          Shop owners, factory teams and transporters do the real work. EwayEasy just takes the paperwork off their hands.
         </p>
         <div className="-mx-4 mt-8 overflow-x-auto px-4 pb-3 md:mx-0 md:overflow-visible md:px-0">
           <ul className="flex snap-x snap-mandatory gap-4 md:grid md:grid-cols-4">
@@ -66,7 +66,7 @@ export default function PeopleStrip() {
           </ul>
         </div>
         <p className="mt-4 text-xs text-ink-faint">
-          Photos: atelierbyvineeth, EqualStock and Amar Preet Singh on Unsplash. Illustrative photos, not E-Way Easy customers.
+          Photos: atelierbyvineeth, EqualStock and Amar Preet Singh on Unsplash. Illustrative photos, not EwayEasy customers.
         </p>
       </div>
     </section>

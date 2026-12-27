@@ -44,7 +44,7 @@ export default function MadeInIndia() {
           </h2>
           <Tricolour className="mt-5 max-w-[180px]" />
           <p className="mt-5 max-w-xl leading-8 text-ink-soft">
-            E-Way Easy was built from a small village in Gujarat by{' '}
+            EwayEasy was built from a small village in Gujarat by{' '}
             <Link href="/about" className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-2">Meet Akabari</Link>,
             for the shop owners, factories, wholesalers and transporters who send goods across the country every day.
             Indian rules, Indian payments, priced in rupees.

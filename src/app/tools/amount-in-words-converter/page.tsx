@@ -49,7 +49,7 @@ export default function Page() {
       disclaimer={
         <p>
           This tool converts numbers to words only. Check the final amount against your invoice or cheque before
-          using it. E-Way Easy is not a government portal and is not affiliated with GSTN or NIC.
+          using it. EwayEasy is not a government portal and is not affiliated with GSTN or NIC.
         </p>
       }
     >

@@ -7,7 +7,7 @@ import { AUTHOR, FOUNDER, OFFICIAL_SOURCES, SUPPORT_EMAIL } from '@/lib/site';
 
 const PATH = '/how-we-create-content';
 const DESCRIPTION =
-  'Who writes the E-Way Easy guides, how they are researched, drafted with AI assistance and checked against official GST sources, how dates work and how to report a mistake.';
+  'Who writes the EwayEasy guides, how they are researched, drafted with AI assistance and checked against official GST sources, how dates work and how to report a mistake.';
 
 export const metadata = pageMeta({ title: 'How We Create Our Guides and Tools', description: DESCRIPTION, path: PATH });
 
@@ -59,7 +59,7 @@ export default function HowWeCreateContentPage() {
         <div className="prose-content mx-auto max-w-3xl">
           <h2 id="why">Why we publish</h2>
           <p>
-            E-Way Easy makes an Android app that turns a GST sales invoice into an e-way bill. Our customers and the
+            EwayEasy makes an Android app that turns a GST sales invoice into an e-way bill. Our customers and the
             businesses around them ask the same questions every day, so we answer them here, in plain English, whether or
             not you use our app. The guides and free tools are meant to be useful to someone who arrives directly, not to
             chase search traffic.
@@ -128,7 +128,7 @@ export default function HowWeCreateContentPage() {
 
           <h2 id="not-advice">Independence and limits</h2>
           <p>
-            E-Way Easy is a private company. It is not a government portal and is not affiliated with GSTN, NIC or CBIC.
+            EwayEasy is a private company. It is not a government portal and is not affiliated with GSTN, NIC or CBIC.
             Our content is general information, not tax or legal advice; for decisions about your business, check the
             official source or ask your tax adviser.
           </p>

@@ -25,7 +25,7 @@ export default function BlogListing({
 
   return (
     <>
-      <PageHeader eyebrow="E-Way Easy blog" title={title} description={description} crumbs={crumbs} />
+      <PageHeader eyebrow="EwayEasy blog" title={title} description={description} crumbs={crumbs} />
       <div className="container py-12">
         {intro}
         <BlogExplorer all={all.map(toSummary)} activeCategory={category}>

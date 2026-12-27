@@ -1,14 +1,14 @@
 ---
-title: "E-Invoice (IRN) Is Now in the E-Way Easy App"
+title: "E-Invoice (IRN) Is Now in the EwayEasy App"
 slug: "einvoice-in-eway-easy-app"
-excerpt: "The E-Way Easy Android app now generates e-invoices for B2B invoices, credit notes and debit notes, with the e-way bill in the same step if you need it."
+excerpt: "The EwayEasy Android app now generates e-invoices for B2B invoices, credit notes and debit notes, with the e-way bill in the same step if you need it."
 category: "product-updates"
-tags: ["E-Way Easy", "e-invoice", "IRN", "app update"]
+tags: ["EwayEasy", "e-invoice", "IRN", "app update"]
 publishedAt: "2026-12-20"
 updatedAt: "2026-12-27"
 verifiedAt: "2026-12-20"
-seoTitle: "E-Invoice (IRN) Now in the E-Way Easy Android App"
-metaDescription: "Generate the IRN and signed QR for B2B invoices, credit and debit notes in the E-Way Easy Android app, with the e-way bill in the same step if the goods move."
+seoTitle: "E-Invoice (IRN) Now in the EwayEasy Android App"
+metaDescription: "Generate the IRN and signed QR for B2B invoices, credit and debit notes in the EwayEasy Android app, with the e-way bill in the same step if the goods move."
 imageAlt: "A phone showing a B2B tax invoice with its IRN, acknowledgement number and signed QR code"
 sources:
   - title: "E-Invoice System (IRP, official portal)"
@@ -18,23 +18,23 @@ sources:
   - title: "GST portal"
     url: "https://www.gst.gov.in/"
 faq:
-  - q: "Can I make e-invoices in the E-Way Easy web app?"
+  - q: "Can I make e-invoices in the EwayEasy web app?"
     a: "No. E-invoices are generated in the Android app. The web app uses the same account and invoices, so an invoice saved on the web can get its IRN from the Android app."
-  - q: "Does E-Way Easy generate the IRN itself?"
-    a: "No. The IRN comes from the official e-invoice system (IRP). E-Way Easy sends your invoice there through an authorised GSP, using your own API login, and shows what the IRP returns."
+  - q: "Does EwayEasy generate the IRN itself?"
+    a: "No. The IRN comes from the official e-invoice system (IRP). EwayEasy sends your invoice there through an authorised GSP, using your own API login, and shows what the IRP returns."
   - q: "What happens if I tap Generate e-invoice twice?"
     a: "You get the same IRN back and it is not counted again. The portal allows one IRN per document number, per GSTIN and document type."
   - q: "Can I make an e-invoice for a credit note or debit note?"
     a: "Yes. B2B tax invoices, credit notes and debit notes to GST-registered buyers can all get an IRN in the app. The buyer's GSTIN is required."
 related: ["einvoice-vs-eway-bill", "how-to-make-gst-invoice-on-mobile"]
 ---
-> **Quick answer:** In the E-Way Easy Android app, turn e-invoice on for your GSTIN, open a saved B2B tax invoice, credit note or debit note, and tap **Generate e-invoice**. The IRN, Ack No., Ack date and signed QR come back from the official IRP and print on the invoice PDF. E-invoices are part of the free month and of plans from ₹299 a month.
+> **Quick answer:** In the EwayEasy Android app, turn e-invoice on for your GSTIN, open a saved B2B tax invoice, credit note or debit note, and tap **Generate e-invoice**. The IRN, Ack No., Ack date and signed QR come back from the official IRP and print on the invoice PDF. E-invoices are part of the free month and of plans from ₹299 a month.
 
-If your business is covered by e-invoicing, each B2B invoice needs an IRN before it is a valid tax invoice. Until now that meant a second system next to E-Way Easy. The Android app now does it from the invoice you already saved.
+If your business is covered by e-invoicing, each B2B invoice needs an IRN before it is a valid tax invoice. Until now that meant a second system next to EwayEasy. The Android app now does it from the invoice you already saved.
 
 E-invoice is live in the latest version of the app on Google Play. The web app at ewayeasy.in does not make e-invoices.
 
-> **Note:** E-Way Easy is independent. It is not an IRP or a government portal and is not affiliated with GSTN or NIC. E-invoices are filed on the official e-invoice system (einvoice1.gst.gov.in) through an authorised GST Suvidha Provider (GSP), using your own API login.
+> **Note:** EwayEasy is independent. It is not an IRP or a government portal and is not affiliated with GSTN or NIC. E-invoices are filed on the official e-invoice system (einvoice1.gst.gov.in) through an authorised GST Suvidha Provider (GSP), using your own API login.
 
 ## What the e-invoice feature does
 
@@ -52,7 +52,7 @@ Sales to consumers (B2C) do not need an IRN, so they stay ordinary invoices.
 
 Setup is a one-time step per GSTIN. Update the app from Google Play, open the E-invoice tab and turn e-invoice on for the GSTIN, but only if that business is covered. Your e-way bill API login made for our GSP usually works for e-invoices, so most users add nothing new.
 
-1. **Update E-Way Easy** to the latest version from Google Play.
+1. **Update EwayEasy** to the latest version from Google Play.
 2. **Check that e-invoicing applies.** The free [e-invoice applicability checker](/tools/einvoice-applicability-checker) gives a first answer; confirm it against the notification.
 3. **Open the E-invoice tab** and turn e-invoice on for that GSTIN.
 4. **Let the app check your API login.** It tries your e-way bill API login once with the e-invoice portal and asks for a separate e-invoice API login only if the portal refuses it.
@@ -113,12 +113,12 @@ If the app does ask for a separate login, it takes about ten short steps on the 
 ## Quick action checklist
 
 1. Check whether e-invoicing applies to your GSTIN, using your highest turnover across every GSTIN under your PAN.
-2. Update E-Way Easy from Google Play.
+2. Update EwayEasy from Google Play.
 3. Turn e-invoice on for that GSTIN in the E-invoice tab.
 4. Generate the e-invoice for your next B2B invoice, with the e-way bill if the goods move.
 5. Check the IRN, Ack No. and QR on the PDF the same day, while cancellation is still possible.
 
-**Next step:** see every step and portal rule on one page in [e-invoice generation in E-Way Easy](/einvoice-generation). Keep it open beside the app for your first live e-invoice.
+**Next step:** see every step and portal rule on one page in [e-invoice generation in EwayEasy](/einvoice-generation). Keep it open beside the app for your first live e-invoice.
 
 ## Official sources
 

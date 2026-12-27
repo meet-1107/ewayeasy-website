@@ -9,9 +9,9 @@ import { FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 import { absoluteUrl, faqLd, pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
-  title: 'How E-Way Easy Works: Sales Invoice to E-Way Bill',
+  title: 'How EwayEasy Works: Sales Invoice to E-Way Bill',
   description:
-    'See how E-Way Easy turns a sales invoice into an e-way bill in three steps, on the web or Android: invoice, review e-way bill details, generated.',
+    'See how EwayEasy turns a sales invoice into an e-way bill in three steps, on the web or Android: invoice, review e-way bill details, generated.',
   path: '/how-it-works',
 });
 
@@ -28,11 +28,11 @@ const STEPS: {
   {
     n: 1,
     shot: 'invoice',
-    title: 'Create or import the sales invoice',
+    title: 'Create the sales invoice',
     answer:
-      'Step 1 builds the sales invoice that the e-way bill is made from. You either type it in the app or import an invoice PDF from your billing software. Every detail you enter here flows into Part A of the e-way bill, so this is where most errors start or stop.',
+      'Step 1 builds the sales invoice that the e-way bill is made from. You make it in EwayEasy, on the web or your phone, or pick one you saved. Every detail you enter here flows into Part A of the e-way bill, so this is where most errors start or stop.',
     points: [
-      'Create the invoice in the app, or import an invoice PDF from your billing software and review what the app read from it.',
+      'Create the invoice on the web or your phone, or open one you saved earlier.',
       'Your seller details are saved once and reused.',
       'Enter the buyer’s GSTIN and the name, address, state and PIN fill in automatically. Leave it empty for an unregistered buyer.',
       'Pick products from your saved list. The HSN code comes with the product and can be edited.',
@@ -42,7 +42,7 @@ const STEPS: {
       'The buyer name that fills from the GSTIN is the business you are billing. The HSN on each line is right for that item. The invoice date is today’s, or at least within the last 180 days.',
     wrong:
       'One wrong GSTIN character fills a different business. An HSN saved wrongly on a product repeats on every invoice. Base documents dated more than 180 days before generation cannot be used for an e-way bill.',
-    alt: 'Step 1: E-Way Easy sales invoice screen with the buyer GSTIN verified, address filled and a live invoice preview (sample data)',
+    alt: 'Step 1: EwayEasy sales invoice screen with the buyer GSTIN verified, address filled and a live invoice preview (sample data)',
   },
   {
     n: 2,
@@ -60,7 +60,7 @@ const STEPS: {
       'The delivery PIN is where the goods actually go, not just the billing address. The distance matches your real route. The vehicle number is typed exactly as on the plate.',
     wrong:
       'A wrong PIN gives a wrong distance and a wrong validity. The portal accepts an actual distance only up to 10% more than its own PIN-to-PIN figure. Without Part B, the e-way bill is not valid for movement, except in the short-distance case the rules allow.',
-    alt: 'Step 2: E-Way Easy generate e-way bill screen with transport mode, vehicle number, distance and the bill summary (sample data)',
+    alt: 'Step 2: EwayEasy generate e-way bill screen with transport mode, vehicle number, distance and the bill summary (sample data)',
   },
   {
     n: 3,
@@ -91,7 +91,7 @@ const ROUTES = [
 ];
 
 const FAQ = [
-  { q: 'Is E-Way Easy a government app?', a: 'No. E-Way Easy is an independent private app, not affiliated with the Government of India, GSTN or NIC. E-way bills are filed on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), using your own e-way bill API login.' },
+  { q: 'Is EwayEasy a government app?', a: 'No. EwayEasy is an independent private app, not affiliated with the Government of India, GSTN or NIC. E-way bills are filed on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), using your own e-way bill API login.' },
   { q: 'What is the one-time setup?', a: 'Sign up with email or Google, add your business GSTIN, and connect your e-way bill system API login once. The app guides you through it, and the login is stored encrypted. After that, you only create or import invoices and generate.' },
   { q: 'Do I need to make the sales invoice separately?', a: 'No. The sales invoice is the first step of the same flow, so the invoice and the e-way bill are built from the same details. You can also save, download and share an invoice on its own, without generating an e-way bill.' },
   { q: 'What do I need before I start?', a: 'A computer with a browser or an Android phone, your business GSTIN and your e-way bill system API login. Keep your buyers’ GSTINs, your product list with HSN codes and transport details ready too.' },
@@ -107,14 +107,14 @@ export default function HowItWorks() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'HowTo',
-          name: 'How to create an e-way bill from a sales invoice with E-Way Easy',
+          name: 'How to create an e-way bill from a sales invoice with EwayEasy',
           step: STEPS.map((s) => ({ '@type': 'HowToStep', position: s.n, name: s.title, text: s.points.join(' '), url: absoluteUrl(`/how-it-works#step-${s.n}`) })),
         }}
       />
       <PageHeader
         eyebrow="How it works"
         title="From sales invoice to e-way bill in three steps"
-        description="E-Way Easy follows one flow on the web and on Android: Invoice → Review EWB → Generated. Here is what happens at each step, what can go wrong, and what you must check."
+        description="EwayEasy follows one flow on the web and on Android: Invoice → Review EWB → Generated. Here is what happens at each step, what can go wrong, and what you must check."
         crumbs={[{ name: 'How it works', href: '/how-it-works' }]}
       />
 
@@ -187,7 +187,7 @@ export default function HowItWorks() {
           </p>
           <div className="mt-8 max-w-4xl">
             <DataTable
-              caption="Which path through the E-Way Easy flow fits each kind of dispatch"
+              caption="Which path through the EwayEasy flow fits each kind of dispatch"
               columns={['If this is true…', 'Then do this']}
               rows={ROUTES}
               width="fit"
@@ -270,8 +270,8 @@ export default function HowItWorks() {
               <li>Your API login works: finish the guided connection and keep the username and password somewhere safe.</li>
             </ul>
           </div>
-          <ComplianceNote title="What E-Way Easy is, and what it is not">
-            <p>E-Way Easy is a private app, not a government portal, and is not affiliated with GSTN or NIC.</p>
+          <ComplianceNote title="What EwayEasy is, and what it is not">
+            <p>EwayEasy is a private app, not a government portal, and is not affiliated with GSTN or NIC.</p>
             <p>E-way bills are filed on the official NIC e-way bill system through an authorised GSP. The exact steps can differ by app version.</p>
             <p>Bulk e-way bills are made from your saved invoices, one after the other, with no file upload. E-invoices (IRN) are made one invoice at a time in the Android app, on the official e-invoice system through the same GSP. See <Link className="underline" href="/einvoice-generation">e-invoice generation</Link>.</p>
             <p>{OFFER_TEXT.trial}, then plans from {FROM_PRICE} a month, with no charge per e-way bill. See <Link className="underline" href="/pricing">pricing</Link> and the <Link className="underline" href="/help">help centre</Link>.</p>
@@ -281,7 +281,7 @@ export default function HowItWorks() {
         <section className="mt-20" aria-labelledby="faq">
           <h2 id="faq" className="h2">Questions</h2>
           <p className="mt-3 max-w-3xl text-ink-soft">
-            These are the questions people ask before they try the flow for the first time. They cover what E-Way Easy is,
+            These are the questions people ask before they try the flow for the first time. They cover what EwayEasy is,
             what the one-time setup involves, what to keep ready, and what happens when something is wrong after an e-way
             bill has already been generated.
           </p>

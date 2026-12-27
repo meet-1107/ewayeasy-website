@@ -62,13 +62,13 @@ export function HeroVisual() {
         <Phone
           screen="invoice"
           width={220}
-          alt="E-Way Easy new invoice screen: buyer GSTIN entered and name, address, state and PIN filled automatically"
+          alt="EwayEasy new invoice screen: buyer GSTIN entered and name, address, state and PIN filled automatically"
           className="absolute left-0 top-[44px] hidden -rotate-6 opacity-95 sm:block"
         />
         <Phone
           screen="review"
           width={262}
-          alt="E-Way Easy review e-way bill screen: Rajkot to Delhi, distance 1,142 km calculated automatically, HSN from product, vehicle number"
+          alt="EwayEasy review e-way bill screen: Rajkot to Delhi, distance 1,142 km calculated automatically, HSN from product, vehicle number"
           className="relative z-10"
         />
       </div>
@@ -200,7 +200,7 @@ export function RouteIllustration({ className = '' }: { className?: string }) {
       <g transform="translate(250 168)">
         <rect x="0" y="0" width="84" height="38" rx="5" fill="#F6F5F0" />
         <rect x="6" y="8" width="72" height="22" rx="3" fill="#D6EADF" />
-        <text x="42" y="24" textAnchor="middle" fontSize="11" fontWeight="700" fill="#174F39" fontFamily="Arial, sans-serif">E-WAY EASY</text>
+        <text x="42" y="24" textAnchor="middle" fontSize="11" fontWeight="700" fill="#174F39" fontFamily="Arial, sans-serif">EWAYEASY</text>
         <path d="M84 12h20l14 14v12H84z" fill="#E5A243" />
         <rect x="92" y="16" width="12" height="9" rx="2" fill="#123F2E" />
         <circle cx="22" cy="40" r="8" fill="#071C15" /><circle cx="22" cy="40" r="3" fill="#7DB99A" />

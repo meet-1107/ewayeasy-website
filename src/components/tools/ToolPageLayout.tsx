@@ -78,7 +78,7 @@ export default function ToolPageLayout({
         <ToolUsageTracker slug={slug}>{tool}</ToolUsageTracker>
       </div>
 
-      {/* Next step after the result: how it is used in E-Way Easy, with the sign-in button. */}
+      {/* Next step after the result: how it is used in EwayEasy, with the sign-in button. */}
       <div className="no-print container -mt-4 pb-10 md:-mt-6">
         <SignInCTA placement={`tool_${slug.replace(/-/g, '_')}`.slice(0, 48)} variant="tool" title={cta.title} text={cta.links ? <>{cta.text}{" "}{cta.links.map((l, i) => <span key={l.href}>{i ? " · " : ""}<Link href={l.href} className="font-semibold text-brand-700 underline underline-offset-2">{l.label}</Link></span>)}</> : cta.text} label={cta.label} next={cta.next} />
       </div>
@@ -110,7 +110,7 @@ export default function ToolPageLayout({
                   classification for your transaction. Check the current law and notifications on the{' '}
                   <a className="underline" href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST portal</a>{' '}
                   and <a className="underline" href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">CBIC GST</a>, or ask
-                  your tax adviser. E-Way Easy is not affiliated with GSTN or NIC.
+                  your tax adviser. EwayEasy is not affiliated with GSTN or NIC.
                 </p>
               )}
             </ComplianceNote>

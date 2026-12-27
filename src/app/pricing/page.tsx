@@ -17,7 +17,7 @@ import { SITE, SUPPORT_EMAIL } from '@/lib/site';
 export const metadata = pageMeta({
   title: `Pricing: Plans from ${FROM_PRICE} a Month, 1 Month Free`,
   description:
-    `E-Way Easy pricing: 1 month free, then plans from ${FROM_PRICE} a month with unlimited GST invoices. E-way bills from ${EWB_PLAN.price} a month. Monthly, 6-month and yearly plans.`,
+    `EwayEasy pricing: 1 month free, then plans from ${FROM_PRICE} a month with unlimited GST invoices. E-way bills from ${EWB_PLAN.price} a month. Monthly, 6-month and yearly plans.`,
   path: '/pricing',
 });
 
@@ -29,7 +29,7 @@ const FAQ = [
     a: `Yes. Every new account gets 1 free month with ${OFFER_TEXT.trialHas}, up to ${TRIAL.limits.parties} customers and suppliers and ${TRIAL.limits.products} products. It starts by itself when you sign up, and you do not enter any payment details.`,
   },
   {
-    q: 'What does E-Way Easy cost after the free month?',
+    q: 'What does EwayEasy cost after the free month?',
     a: `Plans start at ${FROM_PRICE} a month. The ${EWB_PLAN.name} plan, at ${EWB_PLAN.price} a month, is the lowest one with e-way bills (${EWB_PLAN.count} a month), and ${EINVOICE_PLAN.name}, at ${EINVOICE_PLAN.price} a month, adds ${EINVOICE_PLAN.count} e-invoices a month, customer orders and stock. Paying for 6 months or a year costs less than paying month by month.`,
   },
   {
@@ -42,7 +42,7 @@ const FAQ = [
   },
   {
     q: 'How do I buy a plan?',
-    a: 'In the E-Way Easy Android app, through Google Play. Open Subscription in the app, choose the plan and the period, and pay with any method Google Play offers you. The plan works at once in the web app too, on the same account. The website itself does not take payments.',
+    a: 'In the EwayEasy Android app, through Google Play. Open Subscription in the app, choose the plan and the period, and pay with any method Google Play offers you. The plan works at once in the web app too, on the same account. The website itself does not take payments.',
   },
   {
     q: 'Does the plan renew by itself?',
@@ -96,7 +96,7 @@ function Compare() {
   return (
     <section aria-labelledby="compare-heading">
       <h2 id="compare-heading" className="mb-5 font-display text-2xl font-bold text-ink">Compare the plans</h2>
-      <DataTable caption="E-Way Easy plans compared: prices and what each plan has" columns={['', 'Free month', ...PLANS.map((plan) => plan.name)]} rows={rows} width="wide" />
+      <DataTable caption="EwayEasy plans compared: prices and what each plan has" columns={['', 'Free month', ...PLANS.map((plan) => plan.name)]} rows={rows} width="wide" />
       <p className="mt-4 text-sm text-ink-faint">
         E-invoices, the product catalogue, customer orders and stock are used in the Android app. If Google Play shows a
         different price when you buy, the price in Google Play applies.

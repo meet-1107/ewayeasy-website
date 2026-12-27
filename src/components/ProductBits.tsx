@@ -16,7 +16,7 @@ export function WhereBadge({ where }: { where: Where }) {
   return <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ${cls}`}>{label}</span>;
 }
 
-/** E-Way Easy is not a government site; NIC issues the bill through an authorised GSP. */
+/** EwayEasy is not a government site; NIC issues the bill through an authorised GSP. */
 export function IndependenceNote({ className = '', dark = false }: { className?: string; dark?: boolean }) {
   return (
     <p className={`text-sm leading-6 ${dark ? 'text-brand-100/85' : 'text-ink-soft'} ${className}`}>
@@ -31,7 +31,7 @@ const API_STEPS: ReactNode[] = [
   <>Log in to <span className="whitespace-nowrap">ewaybillgst.gov.in</span> with your normal e-way bill login and open <strong>Registration → For GSP</strong>.</>,
   <>Verify with the OTP sent to your registered mobile, then choose the GSP <strong>Chartered Information Systems Private Limited</strong>.</>,
   <>Create the API username: the portal shows a grey part, you add any 3 letters or digits (for example <code className="rounded bg-brand-50 px-1 font-semibold text-brand-800">ABC@2020_API_XYZ</code>). Set a password of up to 15 letters and digits.</>,
-  <>Enter that username and password once in E-Way Easy. It is checked with the portal straight away and shows <strong>Verified</strong>.</>,
+  <>Enter that username and password once in EwayEasy. It is checked with the portal straight away and shows <strong>Verified</strong>.</>,
 ];
 
 /** The one-time e-way bill API login, per GSTIN. Separate from the normal portal login. */

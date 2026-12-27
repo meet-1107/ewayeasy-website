@@ -17,11 +17,11 @@ const CTA_COPY: Record<DocumentKind, { title?: string; text?: string }> = {
   'sales-invoice': {},
   'purchase-order': {
     title: 'Selling goods within India too?',
-    text: 'E-Way Easy helps you create the sales invoice, review the e-way bill details and generate it, all from your phone.',
+    text: 'EwayEasy helps you create the sales invoice, review the e-way bill details and generate it, all from your phone.',
   },
   'commercial-invoice': {
     title: 'Moving goods by road within India?',
-    text: 'For domestic dispatches, E-Way Easy helps you create the sales invoice, review the e-way bill details and generate it from your phone.',
+    text: 'For domestic dispatches, EwayEasy helps you create the sales invoice, review the e-way bill details and generate it from your phone.',
   },
 };
 
@@ -119,7 +119,7 @@ export default function TemplateLanding({ id }: { id: TemplateId }) {
                 {isCustoms
                   ? 'Always check the destination country’s customs requirements and confirm with your freight forwarder, courier or customs broker.'
                   : 'Check current rules on the GST portal or with your tax adviser.'}{' '}
-                E-Way Easy is not a government portal and is not affiliated with GSTN, NIC or CBIC.
+                EwayEasy is not a government portal and is not affiliated with GSTN, NIC or CBIC.
               </p>
             </ComplianceNote>
           </div>

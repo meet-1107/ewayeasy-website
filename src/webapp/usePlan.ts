@@ -3,7 +3,7 @@ import { useRouter } from 'next/navigation';
 import { ApiError } from './api';
 import { useDialog } from './components/Dialog';
 import { sameDocumentType, type Invoice } from './shared/domain';
-import { isGstInvoice, planBlock, planLimit, planUsed, type PlanBlock, type PlanNeed } from './shared/plan';
+import { isGstInvoice, planBlock, planLimit, planStateNow, planUsed, type PlanBlock, type PlanNeed } from './shared/plan';
 import { useStore } from './store';
 
 /** Where the plans open; `back`: the page with what was filled in, which the plan page leads back to. */
@@ -57,10 +57,11 @@ export function usePlan() {
     return blockOf(need) ? need : null;
   };
 
-  /** "3 of 10 e-way bills used this month", or null when the plan has no limit on them. */
+  /** "3 of 10 e-way bills used this month", or null when the plan has no limit on them. After its end: that it has ended, or the credits still left. */
   const usageText = (need: 'ewb' | 'einvoice') => {
     const limit = info ? planLimit(info.plan.limits, need) : null;
     if (!info || !limit) return null;
+    if (planStateNow(info) === 'ended') return blockOf(need)?.title ?? `${info.oldCredits} credits left from before`;
     const used = Math.min(limit, planUsed(info, need, counts));
     const what = need === 'ewb' ? 'e-way bills' : 'e-invoices';
     return info.plan.id === 'trial' ? `${used} of ${limit} ${what} used in your free trial` : `${used} of ${limit} ${what} used this month`;

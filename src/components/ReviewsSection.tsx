@@ -18,8 +18,8 @@ export default function ReviewsSection() {
         </h2>
         <p className="mt-3 max-w-2xl text-ink-soft">
           {has
-            ? 'Real words from traders, manufacturers, wholesalers and transporters who use E-Way Easy.'
-            : 'E-Way Easy is new, so we won’t show made-up reviews. Every review here will be a real customer’s own words, shared with their permission.'}
+            ? 'Real words from traders, manufacturers, wholesalers and transporters who use EwayEasy.'
+            : 'EwayEasy is new, so we won’t show made-up reviews. Every review here will be a real customer’s own words, shared with their permission.'}
         </p>
 
         {has ? (
@@ -48,7 +48,7 @@ export default function ReviewsSection() {
         ) : (
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             <div className="rounded-3xl border-2 border-dashed border-brand-300 bg-white p-6 md:col-span-2">
-              <p className="font-display text-xl font-bold text-ink">Used E-Way Easy for a dispatch?</p>
+              <p className="font-display text-xl font-bold text-ink">Used EwayEasy for a dispatch?</p>
               <p className="mt-2 leading-7 text-ink-soft">
                 Tell us how it went: what was easy, what wasn&rsquo;t. With your permission, we&rsquo;ll feature your words, your
                 photo and your business here, like the shop and factory owners we built this for.

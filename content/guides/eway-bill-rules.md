@@ -33,7 +33,7 @@ faq:
 related: ["eway-bill-guide", "eway-bill-validity", "eway-bill-distance-rules", "eway-bill-cancellation"]
 updateHistory:
   - date: "2026-12-12"
-    note: "Sharper title and description; links to the E-Way Easy pages that do each step."
+    note: "Sharper title and description; links to the EwayEasy pages that do each step."
   - date: "2026-11-25"
     note: "Added a Rule 138(12) answer and a short summary in Hindi."
   - date: "2026-10-22"
@@ -201,7 +201,7 @@ A Surat textile unit sends grey fabric worth ₹38,000 plus GST to a job worker 
 
 ## Limitations
 
-This guide summarises the general rules. Imports, exports, exhibitions, SKD/CKD supplies and e-commerce have their own nuances; see [E-Way Bill Returns and Special Transactions](/blog/eway-bill-returns-and-special-transactions) and [Inter-state vs Intra-state E-Way Bills](/blog/eway-bill-intrastate-movement-considerations). For routine sales, the [E-Way Easy e-way bill generator](/eway-bill-generator) keeps invoice and e-way bill details in one flow, which helps with the before-dispatch part; the compliance decisions remain yours.
+This guide summarises the general rules. Imports, exports, exhibitions, SKD/CKD supplies and e-commerce have their own nuances; see [E-Way Bill Returns and Special Transactions](/blog/eway-bill-returns-and-special-transactions) and [Inter-state vs Intra-state E-Way Bills](/blog/eway-bill-intrastate-movement-considerations). For routine sales, the [EwayEasy e-way bill generator](/eway-bill-generator) keeps invoice and e-way bill details in one flow, which helps with the before-dispatch part; the compliance decisions remain yours.
 
 ## नियम 138 सरल हिंदी में (Rule 138 in Hindi)
 

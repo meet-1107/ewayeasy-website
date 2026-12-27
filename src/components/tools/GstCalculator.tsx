@@ -149,7 +149,7 @@ export default function GstCalculator() {
       </form>
 
       <section className="card print-area p-5 md:p-7" aria-labelledby="gst-result-heading">
-        <p className="hidden text-sm text-ink-soft print:block">E-Way Easy — GST calculation summary</p>
+        <p className="hidden text-sm text-ink-soft print:block">EwayEasy — GST calculation summary</p>
         <h2 id="gst-result-heading" className="font-display text-xl font-bold text-ink">Result</h2>
         <div aria-live="polite" aria-atomic="true">
           {res ? (

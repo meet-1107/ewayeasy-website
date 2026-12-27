@@ -58,7 +58,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
       },
       {
         q: 'Are these articles official guidance?',
-        a: 'No. E-Way Easy is independent and not affiliated with GSTN or NIC. Each compliance article lists its official sources and a last-verified date, so check the e-way bill portal before you act.',
+        a: 'No. EwayEasy is independent and not affiliated with GSTN or NIC. Each compliance article lists its official sources and a last-verified date, so check the e-way bill portal before you act.',
       },
       {
         q: 'Does the e-way bill number change in 2027?',
@@ -95,7 +95,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
     faq: [
       {
         q: 'Can I make GST invoices for free?',
-        a: 'Yes. The online invoice generator on this site is free, with no sign-up and no limit. The E-Way Easy app, which also saves your buyers and products and makes the e-way bill, is free for 1 month and then has plans.',
+        a: 'Yes. The online invoice generator on this site is free, with no sign-up and no limit. The EwayEasy app, which also saves your buyers and products and makes the e-way bill, is free for 1 month and then has plans.',
       },
       {
         q: 'Which article should I read first?',

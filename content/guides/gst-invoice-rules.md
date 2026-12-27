@@ -245,11 +245,11 @@ The footer carries the amount in words, bank details and the authorised signator
 - **Editing an issued invoice** instead of issuing a credit or debit note.
 - **Confusing the invoice with other documents.** A delivery challan moves goods without a sale (see [delivery challan vs tax invoice](/blog/delivery-challan-vs-tax-invoice)), and an e-way bill records movement, not the sale (see [e-way bill vs sales invoice](/eway-bill-vs-sales-invoice)).
 
-## Where E-Way Easy fits
+## Where EwayEasy fits
 
 If you just need to prepare an invoice, the free [online invoice generator](/invoice-generator) on this site works without sign-up, with or without GST, and downloads a PDF. Ready layouts are in the [sales invoice templates](/sales-invoice-templates), including a [GST tax invoice format](/sales-invoice-templates/gst-tax-invoice) and a [simple sales invoice](/sales-invoice-templates/simple-sales-invoice) for businesses that do not charge GST. If you prefer working in a spreadsheet, see the [Excel invoice formats](/invoice-format-excel). None of these generate an IRN.
 
-For goods that move, the E-Way Easy Android app creates the sales invoice as part of the e-way bill workflow. Enter the buyer's GSTIN and their name, address, state and PIN fill in automatically; the road distance between PIN codes is filled for you; invoice numbers follow your own series; and the same invoice becomes the e-way bill after you review it. E-Way Easy is independent and not affiliated with the Government of India, GSTN or NIC.
+For goods that move, the EwayEasy Android app creates the sales invoice as part of the e-way bill workflow. Enter the buyer's GSTIN and their name, address, state and PIN fill in automatically; the road distance between PIN codes is filled for you; invoice numbers follow your own series; and the same invoice becomes the e-way bill after you review it. EwayEasy is independent and not affiliated with the Government of India, GSTN or NIC.
 
 ## Official sources
 

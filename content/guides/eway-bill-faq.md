@@ -197,13 +197,13 @@ Goods and the vehicle can be detained or seized, and a penalty imposed under Sec
 
 Yes. Under Rule 138E, generation can be blocked for taxpayers who have not filed returns for the prescribed period. Filing the pending returns is the usual way to get access back, once the system updates.
 
-## Using E-Way Easy
+## Using EwayEasy
 
-E-Way Easy is an independent web and Android app, not a government portal, that prepares the invoice and e-way bill in one flow and files on the official system through an authorised GSP. E-way bills are made from invoices, one by one or in bulk from saved invoices. The first month is free; after it, plans with e-way bills start at ₹149 a month, and a bill the portal rejects does not count.
+EwayEasy is an independent web and Android app, not a government portal, that prepares the invoice and e-way bill in one flow and files on the official system through an authorised GSP. E-way bills are made from invoices, one by one or in bulk from saved invoices. The first month is free; after it, plans with e-way bills start at ₹149 a month, and a bill the portal rejects does not count.
 
-### 30. How does the E-Way Easy app help?
+### 30. How does the EwayEasy app help?
 
-It follows a three-step workflow, Invoice → Review EWB → Generated, with saved buyers and products, buyer address from GSTIN, HSN from your product list, and distance from PIN codes (all editable). The app is ready for the 14-digit e-way bill numbers. Many invoices can be generated at once with [bulk generation](/bulk-eway-bill-generation), from invoices saved in E-Way Easy; see [features](/features).
+It follows a three-step workflow, Invoice → Review EWB → Generated, with saved buyers and products, buyer address from GSTIN, HSN from your product list, and distance from PIN codes (all editable). The app is ready for the 14-digit e-way bill numbers. Many invoices can be generated at once with [bulk generation](/bulk-eway-bill-generation), from invoices saved in EwayEasy; see [features](/features).
 
 ## Quick action checklist
 

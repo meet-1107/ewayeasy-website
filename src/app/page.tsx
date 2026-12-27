@@ -12,7 +12,7 @@ import { pageMeta, softwareAppLd, websiteLd } from '@/lib/seo';
 import { INDUSTRY_NAV } from '@/lib/site';
 
 // Redesign of 12 Dec 2026 (docs/seo/2026-12-redesign.md). Before: "E-Way Bill & GST Invoice Generator
-// Software Online | E-Way Easy" (positioning of 6 Dec 2026, docs/seo/2026-12-positioning-and-signin.md).
+// Software Online | EwayEasy" (positioning of 6 Dec 2026, docs/seo/2026-12-positioning-and-signin.md).
 export const metadata = pageMeta({
   title: 'E-Way Bill Generator Software Online | Web + Android App',
   description:
@@ -24,7 +24,7 @@ export const metadata = pageMeta({
 const STEPS = [
   {
     title: 'Create the invoice',
-    text: 'Make the GST sales invoice in E-Way Easy, or pick one you saved. Saved parties and products fill in the GSTIN, address, HSN and tax.',
+    text: 'Make the GST sales invoice in EwayEasy, or pick one you saved. Saved parties and products fill in the GSTIN, address, HSN and tax.',
   },
   {
     title: 'Review the e-way bill',
@@ -32,7 +32,7 @@ const STEPS = [
   },
   {
     title: 'Generate it on the official system',
-    text: 'E-Way Easy sends the request with your own API login, through an authorised GSP, to the NIC e-way bill system, which issues the e-way bill number.',
+    text: 'EwayEasy sends the request with your own API login, through an authorised GSP, to the NIC e-way bill system, which issues the e-way bill number.',
   },
   {
     title: 'Download, share and manage',
@@ -62,7 +62,7 @@ const WHY = [
   { title: 'Bulk without Excel or JSON', text: 'Pick saved invoices and generate their e-way bills in one go. Nothing to fill in a template or upload.' },
   { title: 'Desk and phone', text: 'Make invoices on the computer and update the vehicle from your phone. One account, the same data.' },
   { title: 'Unlimited GST invoices', text: 'In every paid plan, with unlimited customers, suppliers and products. What you saved stays, even without a plan.' },
-  { title: 'Your own API login', text: 'Bills are filed under your GSTIN with the API login you create. E-Way Easy never asks for your normal portal password.' },
+  { title: 'Your own API login', text: 'Bills are filed under your GSTIN with the API login you create. EwayEasy never asks for your normal portal password.' },
 ];
 
 const AUDIENCES = [
@@ -74,12 +74,12 @@ const AUDIENCES = [
 
 const FAQ: { q: string; a: string }[] = [
   {
-    q: 'What is E-Way Easy?',
-    a: 'E-Way Easy is e-way bill generator software for Indian businesses. You make GST sales invoices and generate e-way bills from them, one at a time or in bulk, in your browser at ewayeasy.in or in the Android app, with one account and the same data on both.',
+    q: 'What is EwayEasy?',
+    a: 'EwayEasy is e-way bill generator software for Indian businesses. You make GST sales invoices and generate e-way bills from them, one at a time or in bulk, in your browser at ewayeasy.in or in the Android app, with one account and the same data on both.',
   },
   {
-    q: 'Is E-Way Easy the government e-way bill portal?',
-    a: 'No. E-Way Easy is independent software. E-way bills are generated on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), using your own e-way bill API login. The government portal is ewaybillgst.gov.in.',
+    q: 'Is EwayEasy the government e-way bill portal?',
+    a: 'No. EwayEasy is independent software. E-way bills are generated on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), using your own e-way bill API login. The government portal is ewaybillgst.gov.in.',
   },
   {
     q: 'How much does it cost?',
@@ -87,11 +87,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'What is the e-way bill API login and why do I need it?',
-    a: 'It is a separate username and password that you create once per GSTIN on the e-way bill portal (Registration → For GSP), for filing through software. It is not your normal portal login. You enter it in E-Way Easy once and it is verified straight away. The app shows each portal step.',
+    a: 'It is a separate username and password that you create once per GSTIN on the e-way bill portal (Registration → For GSP), for filing through software. It is not your normal portal login. You enter it in EwayEasy once and it is verified straight away. The app shows each portal step.',
   },
   {
     q: 'Can I generate e-way bills in bulk?',
-    a: 'Yes, on the web and in the Android app. Tick your saved invoices and E-Way Easy generates their e-way bills one after the other, each checked like a single bill and counted in your plan only when it is generated. There is no Excel or JSON file to prepare or upload.',
+    a: 'Yes, on the web and in the Android app. Tick your saved invoices and EwayEasy generates their e-way bills one after the other, each checked like a single bill and counted in your plan only when it is generated. There is no Excel or JSON file to prepare or upload.',
   },
   {
     q: 'Can I use it on my computer and my phone?',
@@ -102,8 +102,8 @@ const FAQ: { q: string; a: string }[] = [
     a: `Yes. Your first month is free, with ${OFFER_TEXT.trialHas}, and you do not enter any payment details. The GST tools, templates and online invoice generator on this website are free too, without signing up.`,
   },
   {
-    q: 'Does E-Way Easy create e-invoices (IRN)?',
-    a: `Yes, in the Android app. For B2B tax invoices, credit notes and debit notes, E-Way Easy generates the e-invoice (IRN) on the official e-invoice system, with the signed QR printed on the invoice and the e-way bill in the same step if you want it. The free month has ${TRIAL.limits.einvoice} e-invoices, and plans from ${EINVOICE_PLAN.price} a month include them. Multi-user team logins are not available.`,
+    q: 'Does EwayEasy create e-invoices (IRN)?',
+    a: `Yes, in the Android app. For B2B tax invoices, credit notes and debit notes, EwayEasy generates the e-invoice (IRN) on the official e-invoice system, with the signed QR printed on the invoice and the e-way bill in the same step if you want it. The free month has ${TRIAL.limits.einvoice} e-invoices, and plans from ${EINVOICE_PLAN.price} a month include them. Multi-user team logins are not available.`,
   },
 ];
 
@@ -171,7 +171,7 @@ export default function Home() {
             priority
             dark
             sizes="(min-width: 1200px) 640px, (min-width: 1024px) 52vw, 100vw"
-            alt="E-Way Easy web app dashboard: invoice and e-way bill totals, Generate E-Way Bill and Create Sales Invoice buttons, and the latest e-way bill with its number, validity and Part A details (sample data)"
+            alt="EwayEasy web app dashboard: invoice and e-way bill totals, Generate E-Way Bill and Create Sales Invoice buttons, and the latest e-way bill with its number, validity and Part A details (sample data)"
           />
         </div>
       </section>
@@ -191,15 +191,15 @@ export default function Home() {
             <p className="eyebrow">Product overview</p>
             <h2 id="overview-h" className="h2 mt-3">Invoice, e-way bill and bulk generation in one place</h2>
             <p className="mt-4 text-ink-soft">
-              The truck is waiting and the e-way bill still means retyping the invoice into the portal. E-Way Easy makes the e-way
+              The truck is waiting and the e-way bill still means retyping the invoice into the portal. EwayEasy makes the e-way
               bill from the invoice you already saved.
             </p>
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {[
-              { shot: 'invoice' as const, tag: 'GST sales invoice', title: 'Create the invoice', text: 'Pick the buyer and products; tax, totals and amount in words update in the live preview.', href: '/invoice-generator', cta: 'GST invoice generator', alt: 'Create Sales Invoice screen in the E-Way Easy web app with buyer, items and a live invoice preview (sample data)' },
-              { shot: 'generate' as const, tag: 'E-way bill generator', title: 'Generate the e-way bill', text: 'Part A from the invoice, distance from PIN codes, vehicle for Part B. Then generate on the official system.', href: '/eway-bill-generator', cta: 'E-way bill generator', alt: 'Generate E-Way Bill screen in the E-Way Easy web app showing the transport details step with distance and vehicle number (sample data)' },
-              { shot: 'bulk' as const, tag: 'Bulk generation', title: 'Many bills from saved invoices', text: 'Tick ready invoices and generate their e-way bills one after the other. No Excel, no JSON.', href: '/bulk-eway-bill-generation', cta: 'Bulk e-way bill generation', alt: 'Bulk E-Way Bill screen in the E-Way Easy web app with four ready invoices ticked and a Generate 4 e-way bills button (sample data)' },
+              { shot: 'invoice' as const, tag: 'GST sales invoice', title: 'Create the invoice', text: 'Pick the buyer and products; tax, totals and amount in words update in the live preview.', href: '/invoice-generator', cta: 'GST invoice generator', alt: 'Create Sales Invoice screen in the EwayEasy web app with buyer, items and a live invoice preview (sample data)' },
+              { shot: 'generate' as const, tag: 'E-way bill generator', title: 'Generate the e-way bill', text: 'Part A from the invoice, distance from PIN codes, vehicle for Part B. Then generate on the official system.', href: '/eway-bill-generator', cta: 'E-way bill generator', alt: 'Generate E-Way Bill screen in the EwayEasy web app showing the transport details step with distance and vehicle number (sample data)' },
+              { shot: 'bulk' as const, tag: 'Bulk generation', title: 'Many bills from saved invoices', text: 'Tick ready invoices and generate their e-way bills one after the other. No Excel, no JSON.', href: '/bulk-eway-bill-generation', cta: 'Bulk e-way bill generation', alt: 'Bulk E-Way Bill screen in the EwayEasy web app with four ready invoices ticked and a Generate 4 e-way bills button (sample data)' },
             ].map((c) => (
               <article key={c.tag} className="flex flex-col rounded-[1.75rem] border border-brand-900/10 bg-white p-4 shadow-card">
                 <ProductShot name={c.shot} alt={c.alt} caption={false} sizes="(min-width: 1024px) 380px, 100vw" />
@@ -216,7 +216,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="mt-4 text-center text-xs text-ink-faint">Real E-Way Easy web app screens, shown with sample data.</p>
+          <p className="mt-4 text-center text-xs text-ink-faint">Real EwayEasy web app screens, shown with sample data.</p>
         </div>
       </section>
 
@@ -307,9 +307,9 @@ export default function Home() {
             </div>
           </div>
           <div className="grid grid-cols-[1fr_auto] items-end gap-4 sm:gap-6">
-            <ProductShot name="invoices" dark caption={false} sizes="(min-width: 1024px) 520px, 70vw" alt="My Invoices list in the E-Way Easy web app with invoice numbers, buyers, amounts and e-way bill status (sample data)" />
-            <ProductShot name="android-invoice" dark caption={false} className="w-[118px] sm:w-[170px]" sizes="170px" alt="New invoice screen in the E-Way Easy Android app (business details blurred)" />
-            <p className="col-span-2 text-center text-xs text-brand-100/75">Real screens: web app with sample data; Android app with business details blurred.</p>
+            <ProductShot name="invoices" dark caption={false} sizes="(min-width: 1024px) 520px, 70vw" alt="My Invoices list in the EwayEasy web app with invoice numbers, buyers, amounts and e-way bill status (sample data)" />
+            <ProductShot name="android-invoice" dark caption={false} className="w-[118px] sm:w-[170px]" sizes="170px" alt="New invoice screen in the EwayEasy Android app (sample data)" />
+            <p className="col-span-2 text-center text-xs text-brand-100/75">Real web and Android app screens, shown with sample data.</p>
           </div>
         </div>
       </section>
@@ -435,7 +435,7 @@ export default function Home() {
       <section className="section" aria-labelledby="faq-h">
         <div className="container max-w-4xl">
           <p className="eyebrow">FAQ</p>
-          <h2 id="faq-h" className="h2 mt-2">Questions about E-Way Easy</h2>
+          <h2 id="faq-h" className="h2 mt-2">Questions about EwayEasy</h2>
           <FaqList items={FAQ} className="mt-8" />
         </div>
       </section>

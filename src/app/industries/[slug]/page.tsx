@@ -82,7 +82,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                 <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" priority />
                 <span className="absolute left-4 top-4 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-brand-950">{i.shortName}</span>
               </div>
-              <figcaption className="mt-2 text-xs text-ink-faint">Photo: {photo.credit} on Unsplash. Illustrative, not an E-Way Easy customer.</figcaption>
+              <figcaption className="mt-2 text-xs text-ink-faint">Photo: {photo.credit} on Unsplash. Illustrative, not an EwayEasy customer.</figcaption>
             </figure>
           )}
           <div>
@@ -150,8 +150,8 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <section className="section bg-brand-950 text-white" aria-labelledby="fit">
         <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-400">E-Way Easy app</p>
-            <h2 id="fit" className="mt-3 font-display text-3xl font-bold md:text-4xl">How E-Way Easy helps your dispatch desk</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-400">EwayEasy app</p>
+            <h2 id="fit" className="mt-3 font-display text-3xl font-bold md:text-4xl">How EwayEasy helps your dispatch desk</h2>
             <div className="mt-8 rounded-2xl bg-white p-1 text-ink">
               <WorkflowMap rows={i.appFit.map((r) => ({ need: r.need, app: r.how }))} />
             </div>
@@ -160,7 +160,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             <ProductShot
               name="generate"
               dark
-              alt="E-Way Easy generate e-way bill screen: transport mode, vehicle number, distance from PIN codes and the bill summary from the invoice (sample data)"
+              alt="EwayEasy generate e-way bill screen: transport mode, vehicle number, distance from PIN codes and the bill summary from the invoice (sample data)"
             />
           </div>
         </div>
@@ -226,7 +226,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         <p className="mt-6 text-xs text-ink-faint">
           General information, not tax advice. Check current rules on the official{' '}
           <a href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer" className="underline">e-way bill portal</a>.
-          E-Way Easy is not affiliated with GSTN or NIC.
+          EwayEasy is not affiliated with GSTN or NIC.
         </p>
       </section>
 

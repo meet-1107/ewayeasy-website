@@ -88,7 +88,7 @@ export default function Header({ hindiPairs = [] }: { hindiPairs?: { en: string;
         Skip to content
       </a>
       <div className={`header-pill relative mx-auto flex max-w-[1240px] items-center justify-between gap-3 rounded-full border bg-white/95 pl-5 pr-2 backdrop-blur-md transition-all duration-300 ease-out sm:pl-6 ${scrolled ? 'h-14 border-brand-900/10 shadow-[0_12px_32px_-12px_rgba(7,83,63,.35)]' : 'h-16 border-white/60 shadow-[0_8px_24px_-16px_rgba(7,83,63,.4)]'}`}>
-        <Link href="/" aria-label="E-Way Easy home" className="shrink-0"><Logo /></Link>
+        <Link href="/" aria-label="EwayEasy home" className="shrink-0"><Logo /></Link>
         <nav aria-label="Main" className="hidden items-center xl:flex">
           {NAV.map((n) => {
             const cls = `nav-link relative whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors hover:text-brand-700 ${
@@ -123,12 +123,12 @@ export default function Header({ hindiPairs = [] }: { hindiPairs?: { en: string;
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {lang && <LangSwitch {...lang} className="hidden md:flex" />}
           {signedIn ? (
-            <Link href="/app/dashboard" className="btn-primary whitespace-nowrap px-4 py-2.5" aria-label="Open your E-Way Easy dashboard">
+            <Link href="/app/dashboard" className="btn-primary whitespace-nowrap px-4 py-2.5" aria-label="Open your EwayEasy dashboard">
               <UserIcon /><span>Dashboard</span>
             </Link>
           ) : (
             <>
-              {/* Sign In opens E-Way Easy on the web: the same account and data as the Android app. */}
+              {/* Sign In opens EwayEasy on the web: the same account and data as the Android app. */}
               <Link href={loginHref} onClick={() => trackSignInCta('header')} rel="nofollow" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-700/25 transition hover:bg-brand-50">
                 <UserIcon /><span>Sign In</span>
               </Link>

@@ -1,10 +1,10 @@
-# E-Way Easy
+# EwayEasy
 
-E-Way Easy is e-way bill generator software for GST-registered traders, manufacturers, wholesalers, distributors and transporters in India. It runs in the browser at https://ewayeasy.in (web app) and as an Android app, with one account and the same data on both. It creates the GST sales invoice, generates the e-way bill from it on the official NIC e-way bill system, one at a time or in bulk from saved invoices, and manages bills afterwards (Part B, extend, cancel, consolidate). The website also has a free online invoice generator (with or without GST), free Excel invoice formats, free GST tools and plain-English guides on e-way bills and GST invoices.
+EwayEasy (written E-Way Easy until December 2026) is e-way bill generator software for GST-registered traders, manufacturers, wholesalers, distributors and transporters in India. It runs in the browser at https://ewayeasy.in (web app) and as an Android app, with one account and the same data on both. It creates the GST sales invoice, generates the e-way bill from it on the official NIC e-way bill system, one at a time or in bulk from saved invoices, and manages bills afterwards (Part B, extend, cancel, consolidate). The website also has a free online invoice generator (with or without GST), free Excel invoice formats, free GST tools and plain-English guides on e-way bills and GST invoices.
 
 ## Key facts
 
-- Platforms: web app at https://ewayeasy.in (any desktop or laptop browser) and Android app on Google Play (https://play.google.com/store/apps/details?id=com.ewayeasy.app). There is no native iPhone app. Google Play: 1,000+ installs, rated 4.7 (owner, December 2026). In E-Way Easy: 250+ GST invoices made and 100+ e-way bills generated (owner, December 2026).
+- Platforms: web app at https://ewayeasy.in (any desktop or laptop browser) and Android app on Google Play (https://play.google.com/store/apps/details?id=com.ewayeasy.app). There is no native iPhone app. Google Play: 1,000+ installs, rated 4.7 (owner, December 2026). In EwayEasy: 250+ GST invoices made and 100+ e-way bills generated (owner, December 2026).
 - Pricing: 1 month free, then a subscription plan. No payment details are needed for the free month. The free month has 20 GST invoices, 5 e-way bills, 5 e-invoices, 20 parties and 50 products.
 - Plans (price a month / 6 months / a year): Basic ₹49 / ₹249 / ₹499, no e-way bills. Basic+ ₹149 / ₹799 / ₹1,499, 20 e-way bills a month. Standard ₹299 / ₹1,499 / ₹2,999, 20 e-way bills and 20 e-invoices a month. Pro ₹399 / ₹1,999 / ₹3,999, 50 e-way bills and 50 e-invoices a month. Enterprise ₹999 / ₹4,999 / ₹9,999, 200 e-way bills and 200 e-invoices a month.
 - Every paid plan has unlimited GST invoices, parties and products, party ledgers and reports, and works on the web and in the Android app. Customer orders and stock are in Standard and above (Android app). Every plan is for 1 company (GSTIN).
@@ -13,7 +13,7 @@ E-Way Easy is e-way bill generator software for GST-registered traders, manufact
 - Without a running plan, saved invoices and e-way bills can still be seen, printed and shared. Credits bought before the plans (December 2026) work until they are used up; new credits are not sold.
 - Verifying a party GSTIN (filling the name and address) is free.
 - Filing route: e-way bills are filed on the official NIC e-way bill system (ewaybillgst.gov.in) through an authorised GST Suvidha Provider (GSP), using the user's own e-way bill API login. The API login is created once per GSTIN on the portal (Registration → For GSP, GSP: Chartered Information Systems Private Limited) and is separate from the normal portal login. It is stored encrypted and used only for the bills the user asks for.
-- Independence: E-Way Easy is a private product. It is not a government portal and is not affiliated with or endorsed by the Government of India, GSTN or NIC.
+- Independence: EwayEasy is a private product. It is not a government portal and is not affiliated with or endorsed by the Government of India, GSTN or NIC.
 - Founder: Meet Akabari (YouTube https://www.youtube.com/@meetakabari5837, X https://x.com/meetakabari1107). Guides and blog articles are written by Bhavesh Akabari.
 - Official profiles: Facebook https://www.facebook.com/profile.php?id=61596256965492 and YouTube https://www.youtube.com/@E-WAYEASY.
 
@@ -39,7 +39,7 @@ E-Way Easy is e-way bill generator software for GST-registered traders, manufact
 
 ## What the app does not do
 
-- No Excel or JSON bulk upload and no import of invoices from other software or PDFs (bulk generation works from invoices saved in E-Way Easy).
+- No Excel or JSON bulk upload and no import of invoices from other software or PDFs (bulk generation works from invoices saved in EwayEasy).
 - No e-invoices in bulk or in the web app: e-invoices (IRN) are made one invoice at a time in the Android app (see https://ewayeasy.in/einvoice-generation).
 - No multi-user or team accounts.
 - No full accounting.
@@ -53,7 +53,7 @@ E-Way Easy is e-way bill generator software for GST-registered traders, manufact
 - [Features](https://ewayeasy.in/features)
 - [How it works](https://ewayeasy.in/how-it-works)
 - [Pricing](https://ewayeasy.in/pricing)
-- [Compare: official portal vs E-Way Easy vs accounting software](https://ewayeasy.in/compare)
+- [Compare: official portal vs EwayEasy vs accounting software](https://ewayeasy.in/compare)
 - [E-invoice generation (Android app)](https://ewayeasy.in/einvoice-generation)
 - [Manage e-way bills: Part B, extend, cancel, consolidate](https://ewayeasy.in/eway-bill-management-app)
 - [E-way bill API login setup](https://ewayeasy.in/eway-bill-api-setup)
@@ -72,7 +72,7 @@ E-Way Easy is e-way bill generator software for GST-registered traders, manufact
 
 ## Industries
 
-Sector guides with the goods movements, e-way bill rules and a dispatch checklist for each industry. They state plainly that E-Way Easy has no file upload or ERP integration (bulk generation works from invoices saved in it) and point ERP-based shippers to the official portal bulk upload or API route.
+Sector guides with the goods movements, e-way bill rules and a dispatch checklist for each industry. They state plainly that EwayEasy has no file upload or ERP integration (bulk generation works from invoices saved in it) and point ERP-based shippers to the official portal bulk upload or API route.
 
 - [All industries](https://ewayeasy.in/industries)
 - [FMCG and packaged foods](https://ewayeasy.in/industries/fmcg)

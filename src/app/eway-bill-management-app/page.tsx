@@ -48,7 +48,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Can I update the vehicle number in an e-way bill from my phone?',
-    a: `Yes. In E-Way Easy you open the e-way bill, update Part B with the new vehicle number (and transporter if needed) and submit. There is no extra charge. Part B can be updated within the e-way bill’s validity; our guide on updating vehicle details explains when and why.`,
+    a: `Yes. In EwayEasy you open the e-way bill, update Part B with the new vehicle number (and transporter if needed) and submit. There is no extra charge. Part B can be updated within the e-way bill’s validity; our guide on updating vehicle details explains when and why.`,
   },
   {
     q: 'Do I need to log in to the e-way bill portal for these actions?',
@@ -183,9 +183,9 @@ export default function EwayBillManagementAppPage() {
       <section id="generate" className="section scroll-mt-20" aria-labelledby="generate-heading">
         <div className="container grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <SectionIntro id="generate-heading" eyebrow="Generated with E-Way Easy" title="Every bill you generate stays in one list">
+            <SectionIntro id="generate-heading" eyebrow="Generated with EwayEasy" title="Every bill you generate stays in one list">
               <p>
-                Bills generated in E-Way Easy, one at a time with the{' '}
+                Bills generated in EwayEasy, one at a time with the{' '}
                 <Link href="/eway-bill-generator" className={linkClass}>e-way bill generator</Link> or many at once with{' '}
                 <Link href="/bulk-eway-bill-generation" className={linkClass}>bulk generation</Link>, are listed under E-Way Bills
                 with their validity. Open one to update Part B, extend, cancel, print or share it, on the web or in the Android app.
@@ -198,7 +198,7 @@ export default function EwayBillManagementAppPage() {
               name="ewbs"
               className="mt-8"
               sizes="(min-width: 1024px) 560px, 100vw"
-              alt="E-Way Bills list in the E-Way Easy web app with e-way bill numbers, buyers, validity and status (sample data)"
+              alt="E-Way Bills list in the EwayEasy web app with e-way bill numbers, buyers, validity and status (sample data)"
             />
           </div>
           <div>
@@ -208,7 +208,7 @@ export default function EwayBillManagementAppPage() {
               rows={PLATFORM_ROWS}
             />
             <p className="mt-3 text-xs text-ink-faint">
-              Web app: sign in at ewayeasy.in on any desktop browser. Android app: E-Way Easy on Google Play. One account works in both.
+              Web app: sign in at ewayeasy.in on any desktop browser. Android app: EwayEasy on Google Play. One account works in both.
             </p>
             <div className="mt-5"><PlayBadge placement="ewb-generator-table" /></div>
           </div>
@@ -220,7 +220,7 @@ export default function EwayBillManagementAppPage() {
           <SectionIntro id="actions-heading" eyebrow="In the app" title="Everything you can do with an e-way bill after it is generated">
             <p>
               Once generated, an e-way bill cannot be edited. What you can do is update Part B, extend validity, cancel it,
-              or group it into a consolidated e-way bill. E-Way Easy files each action on the official e-way bill system,
+              or group it into a consolidated e-way bill. EwayEasy files each action on the official e-way bill system,
               with no extra charge.
             </p>
             <p>
@@ -291,7 +291,7 @@ export default function EwayBillManagementAppPage() {
               name="ewb-view"
               className="w-full max-w-[560px]"
               sizes="(min-width: 1024px) 560px, 100vw"
-              alt="An e-way bill opened in the E-Way Easy web app, with its number, validity, Part A and Part B details and the actions for it (sample data)"
+              alt="An e-way bill opened in the EwayEasy web app, with its number, validity, Part A and Part B details and the actions for it (sample data)"
             />
           </div>
         </div>
@@ -389,14 +389,14 @@ export default function EwayBillManagementAppPage() {
         <div className="mx-auto max-w-3xl">
           <h2 id="limits" className="font-display text-xl font-semibold text-ink">What the app does not do</h2>
           <p className="mt-3 text-ink-soft">
-            E-Way Easy is built for the everyday work of a dispatch desk, in the web app or on an Android phone. For many
+            EwayEasy is built for the everyday work of a dispatch desk, in the web app or on an Android phone. For many
             dispatches, tick your saved invoices and their e-way bills are generated one after another. It has no file upload
             or ERP connection: if hundreds of e-way bills a day come out of an ERP, an integration through a GSP is the better route.
           </p>
           <div className="mt-4">
             <ComplianceNote title="Honest limits">
               <p>
-                E-Way Easy has no bulk file upload (bulk e-way bills are made from your saved invoices) and has no multi-user team
+                EwayEasy has no bulk file upload (bulk e-way bills are made from your saved invoices) and has no multi-user team
                 accounts. E-invoices (IRN) are made in the Android app, one invoice at a time. Invoices are not imported from other software. The app follows the portal’s rules: an action outside the time
                 limits, such as a late cancellation, will be rejected by the portal.
               </p>
@@ -405,7 +405,7 @@ export default function EwayBillManagementAppPage() {
                 that.
               </p>
               <p>
-                E-Way Easy is independent and not affiliated with GSTN or NIC. Check current rules on the{' '}
+                EwayEasy is independent and not affiliated with GSTN or NIC. Check current rules on the{' '}
                 <a href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer" className={linkClass}>
                   official e-way bill portal
                 </a>.
@@ -464,7 +464,7 @@ export default function EwayBillManagementAppPage() {
               },
               {
                 href: '/features',
-                label: 'All E-Way Easy features',
+                label: 'All EwayEasy features',
                 text: 'Invoice creation, GSTIN auto-fill, HSN from products and more.',
               },
             ]}

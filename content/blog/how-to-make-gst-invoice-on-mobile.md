@@ -1,7 +1,7 @@
 ---
 title: "How to Make a GST Invoice on Your Phone, Step by Step"
 slug: "how-to-make-gst-invoice-on-mobile"
-excerpt: "Create a GST invoice on your Android phone with the E-Way Easy app: GSTIN auto-fill, saved products with HSN, automatic tax split and an optional e-way bill."
+excerpt: "Create a GST invoice on your Android phone with the EwayEasy app: GSTIN auto-fill, saved products with HSN, automatic tax split and an optional e-way bill."
 category: "invoicing"
 tags: ["gst invoice on mobile", "invoice maker app", "android", "e-way easy app", "gst invoice"]
 publishedAt: "2026-11-06"
@@ -19,7 +19,7 @@ sources:
     url: "https://www.cbic.gov.in/"
 faq:
   - q: "Can I make a GST invoice on my phone for free?"
-    a: "Yes. The online invoice generator on this website is free in your phone's browser, with no sign-up and no limit. The E-Way Easy app is free for 1 month with 20 GST invoices; after that, plans with unlimited invoices start at ₹49 a month."
+    a: "Yes. The online invoice generator on this website is free in your phone's browser, with no sign-up and no limit. The EwayEasy app is free for 1 month with 20 GST invoices; after that, plans with unlimited invoices start at ₹49 a month."
   - q: "How much does an e-way bill cost in the app?"
     a: "There is no charge per bill. The free month has 5 e-way bills, and plans with e-way bills start at ₹149 a month for 20 bills. If the portal rejects a request, it does not count."
   - q: "Do I have to type the buyer's address every time?"
@@ -27,20 +27,20 @@ faq:
   - q: "Can I make an invoice for an unregistered buyer on mobile?"
     a: "Yes. Leave the buyer GSTIN empty and enter the name, address, state and PIN yourself. Check the state carefully, because it decides whether CGST + SGST or IGST applies."
   - q: "Is there an iPhone version of the app?"
-    a: "The E-Way Easy app is available for Android. On an iPhone or any other device, you can use the free online invoice generator in your phone's browser."
+    a: "The EwayEasy app is available for Android. On an iPhone or any other device, you can use the free online invoice generator in your phone's browser."
 related: ["invoice-with-gst-vs-without-gst", "invoice-vs-bill-vs-receipt"]
 ---
-> **Quick answer:** Install the E-Way Easy Android app, add your GSTIN once, and start an invoice: the buyer's GSTIN fills their name and address, and saved products bring their HSN. The app works out CGST + SGST or IGST, and you preview, save and download the PDF. The first month is free, with 20 invoices.
+> **Quick answer:** Install the EwayEasy Android app, add your GSTIN once, and start an invoice: the buyer's GSTIN fills their name and address, and saved products bring their HSN. The app works out CGST + SGST or IGST, and you preview, save and download the PDF. The first month is free, with 20 invoices.
 
 Most small traders already run their business from a phone. Orders arrive on WhatsApp and payments come by UPI, yet the invoice often waits for a computer or a bill book.
 
-This guide shows how to make a GST invoice on an Android phone with the E-Way Easy app, and what to check before you send it. If you need one bill today and do not want to install anything, skip to the free online generator at the end.
+This guide shows how to make a GST invoice on an Android phone with the EwayEasy app, and what to check before you send it. If you need one bill today and do not want to install anything, skip to the free online generator at the end.
 
 ## Before you start
 
 To make a GST invoice on your phone, you need four things: an Android phone with the app, your business GSTIN, the buyer's GSTIN if they are registered, and your product names with HSN codes and GST rates. Gather the product details first, because they get saved once and reused on every invoice.
 
-- An Android phone with the E-Way Easy app
+- An Android phone with the EwayEasy app
 - Your business GSTIN
 - The buyer's GSTIN, if they are registered
 - Your product names, HSN codes and GST rates
@@ -51,7 +51,7 @@ If you also raise invoices in desktop software, give the phone its own prefix. T
 
 ## Step-by-step: making the invoice
 
-A GST invoice on the E-Way Easy app is built in the first stage of a three-stage flow: **1 Invoice → 2 Review EWB → 3 Generated**. You enter the buyer, products and quantities in stage 1 and preview the invoice. Stages 2 and 3 are used only when the goods need an e-way bill.
+A GST invoice on the EwayEasy app is built in the first stage of a three-stage flow: **1 Invoice → 2 Review EWB → 3 Generated**. You enter the buyer, products and quantities in stage 1 and preview the invoice. Stages 2 and 3 are used only when the goods need an e-way bill.
 
 ### Step 1: Add your business once
 
@@ -122,7 +122,7 @@ Check the GSTIN and the totals against the original. A single wrong digit in eit
 
 ## What it costs
 
-The E-Way Easy app is free for the first month, and you do not enter payment details to start. After that you choose a plan. Every plan has unlimited GST invoices, buyers and products; the larger ones add e-way bills, e-invoices, customer orders and stock.
+The EwayEasy app is free for the first month, and you do not enter payment details to start. After that you choose a plan. Every plan has unlimited GST invoices, buyers and products; the larger ones add e-way bills, e-invoices, customer orders and stock.
 
 | What you use | Free month | After it |
 |---|---|---|
@@ -145,11 +145,11 @@ Most mobile invoice mistakes come from trusting the small screen too much. Auto-
 - **Breaking your number series** by changing the prefix halfway through the year.
 - **Charging GST when you should not.** Composition dealers and unregistered sellers do not charge GST.
 
-## Web generator vs E-Way Easy app
+## Web generator vs EwayEasy app
 
-The free web generator suits one-off bills, non-GST bills and any device. The E-Way Easy app suits regular GST sellers who move goods, because it saves buyers and products and links the invoice to the e-way bill. If you invoice the same buyers every week, the app saves more time.
+The free web generator suits one-off bills, non-GST bills and any device. The EwayEasy app suits regular GST sellers who move goods, because it saves buyers and products and links the invoice to the e-way bill. If you invoice the same buyers every week, the app saves more time.
 
-| Point | Free web generator | E-Way Easy app |
+| Point | Free web generator | EwayEasy app |
 |---|---|---|
 | Sign-up | Not needed | Email or Google sign-in |
 | Output | Invoice PDF | Invoice, with optional e-way bill |
@@ -174,8 +174,8 @@ Check the With GST switch before you download. It decides whether the tax column
 4. Check the auto-filled state and tax type on that test invoice.
 5. If the goods need an e-way bill, connect your portal API login once before your next dispatch.
 
-If you sell to registered buyers every week, install the app and make your first invoices in the free month. You can get it from the [E-Way Easy download page](/download).
+If you sell to registered buyers every week, install the app and make your first invoices in the free month. You can get it from the [EwayEasy download page](/download).
 
 ## Official sources
 
-Tax invoice particulars are set out in Section 31 of the CGST Act and Rule 46 of the CGST Rules, 2017; see [cbic-gst.gov.in](https://cbic-gst.gov.in/) and the [GST portal](https://www.gst.gov.in/). E-way bill rules are on [ewaybillgst.gov.in](https://ewaybillgst.gov.in/). E-Way Easy is independent and not affiliated with the Government of India, GSTN or NIC.
+Tax invoice particulars are set out in Section 31 of the CGST Act and Rule 46 of the CGST Rules, 2017; see [cbic-gst.gov.in](https://cbic-gst.gov.in/) and the [GST portal](https://www.gst.gov.in/). E-way bill rules are on [ewaybillgst.gov.in](https://ewaybillgst.gov.in/). EwayEasy is independent and not affiliated with the Government of India, GSTN or NIC.

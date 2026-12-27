@@ -60,7 +60,7 @@ Yes. A transporter can generate the e-way bill from the invoice or challan the s
 
 - Ask for the invoice or challan before loading; the e-way bill must match it.
 - If the supplier already generated one, do not generate a second. Ask them to enter your ID on it so you can update Part B.
-- In E-Way Easy, transporters can update Part B and make a consolidated e-way bill for several consignments in one vehicle ([for transporters](/solutions/transporters)).
+- In EwayEasy, transporters can update Part B and make a consolidated e-way bill for several consignments in one vehicle ([for transporters](/solutions/transporters)).
 
 ## Responsibility by party
 
@@ -151,8 +151,8 @@ Responsibility mistakes come from unclear ownership, not from the law. There is 
 4. Have accounts review e-way bills against your GSTIN within the 72-hour window.
 5. Decide who handles cancellation, Part B updates and extensions for each route.
 
-For most small suppliers, the simplest choice is to generate the e-way bill yourself at invoicing time. With the [E-Way Easy e-way bill generator](/eway-bill-generator) the e-way bill is made from the saved invoice, on the web or Android; if the transporter will add the vehicle, enter their transporter ID for Part B instead.
+For most small suppliers, the simplest choice is to generate the e-way bill yourself at invoicing time. With the [EwayEasy e-way bill generator](/eway-bill-generator) the e-way bill is made from the saved invoice, on the web or Android; if the transporter will add the vehicle, enter their transporter ID for Part B instead.
 
 ## Official sources
 
-The responsibilities are set out in Rule 138 of the CGST Rules on [CBIC GST](https://cbic-gst.gov.in/). TRANSIN enrolment and transporter functions are explained on the [E-Way Bill System](https://ewaybillgst.gov.in/) and in the [user documentation](https://docs.ewaybillgst.gov.in/). E-Way Easy is an independent app, not a government portal.
+The responsibilities are set out in Rule 138 of the CGST Rules on [CBIC GST](https://cbic-gst.gov.in/). TRANSIN enrolment and transporter functions are explained on the [E-Way Bill System](https://ewaybillgst.gov.in/) and in the [user documentation](https://docs.ewaybillgst.gov.in/). EwayEasy is an independent app, not a government portal.

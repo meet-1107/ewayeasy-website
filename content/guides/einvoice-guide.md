@@ -37,7 +37,7 @@ updateHistory:
 
 An e-invoice is not a PDF you email to a buyer. It is your normal invoice, registered on a government system that stamps it with a unique number and a signed QR code. Where e-invoicing applies, an invoice without that stamp is generally not a valid tax invoice.
 
-E-Way Easy is independent software, not a government site or an IRP. Confirm the latest notifications on the official portals before you act.
+EwayEasy is independent software, not a government site or an IRP. Confirm the latest notifications on the official portals before you act.
 
 ## What an e-invoice, IRN and signed QR code are
 
@@ -137,9 +137,9 @@ Most e-invoice problems come from the wrong turnover test, late reporting and tr
 - **Using an API login made for other software.** An API user works only with the GSP it was made for.
 - **Issuing the invoice without an IRN.** Where e-invoicing applies, the buyer's input tax credit is at risk.
 
-## Where E-Way Easy fits
+## Where EwayEasy fits
 
-The E-Way Easy Android app generates e-invoices for saved B2B tax invoices, credit notes and debit notes. It files them on the IRP through an authorised GSP, using your own API login. The IRN, Ack No., Ack date and signed QR print on the invoice PDF; the web app at ewayeasy.in does not make e-invoices.
+The EwayEasy Android app generates e-invoices for saved B2B tax invoices, credit notes and debit notes. It files them on the IRP through an authorised GSP, using your own API login. The IRN, Ack No., Ack date and signed QR print on the invoice PDF; the web app at ewayeasy.in does not make e-invoices.
 
 It is an independent app, not an IRP or a government portal, and you stay responsible for the details you file. Steps and plans are on the [e-invoice generation page](/einvoice-generation).
 

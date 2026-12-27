@@ -107,9 +107,9 @@ Each e-way bill gets its own validity, starting when its Part B is entered: 1 da
 - **Sending the original invoice with the first truck.** It goes with the last one; earlier lots carry a certified copy.
 - **Forgetting a lot is below ₹50,000.** If a single lot's value is under the threshold, check the current position with your adviser before you skip its e-way bill; many businesses generate one for every lot of a high-value supply.
 
-## Doing this in E-Way Easy
+## Doing this in EwayEasy
 
-In the E-Way Easy web app, a delivery challan can be the base document with the portal's reasons, including SKD/CKD/Lots, and the e-way bill is then generated from it like any invoice. The free [delivery challan generator](/tools/delivery-challan-generator) also creates a numbered challan you can print. More special cases, such as returns and line sales, are in [e-way bills for returns and special transactions](/blog/eway-bill-returns-and-special-transactions), and machinery makers will find their usual dispatches in [e-way bills for machinery and engineering](/industries/machinery-engineering).
+In the EwayEasy web app, a delivery challan can be the base document with the portal's reasons, including SKD/CKD/Lots, and the e-way bill is then generated from it like any invoice. The free [delivery challan generator](/tools/delivery-challan-generator) also creates a numbered challan you can print. More special cases, such as returns and line sales, are in [e-way bills for returns and special transactions](/blog/eway-bill-returns-and-special-transactions), and machinery makers will find their usual dispatches in [e-way bills for machinery and engineering](/industries/machinery-engineering).
 
 ## हिंदी में सार
 

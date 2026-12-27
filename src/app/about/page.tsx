@@ -11,9 +11,9 @@ import { absoluteUrl, pageMeta } from '@/lib/seo';
 import { AUTHOR, FOUNDER, FOUNDER_PROFILES, OFFICIAL_SOURCES, SITE, SITE_URL } from '@/lib/site';
 
 export const metadata = pageMeta({
-  title: 'Our Story: E-Way Easy and Founder Meet Akabari',
+  title: 'Our Story: EwayEasy and Founder Meet Akabari',
   description:
-    'How Meet Akabari from Nani Bhagedi, near Kalavad, built E-Way Easy on one laptop after office hours, so Indian businesses can make invoices and e-way bills in one tap.',
+    'How Meet Akabari from Nani Bhagedi, near Kalavad, built EwayEasy on one laptop after office hours, so Indian businesses can make invoices and e-way bills in one tap.',
   path: '/about',
 });
 
@@ -21,7 +21,7 @@ const JOURNEY: { when: string; title: string; text: string }[] = [
   {
     when: 'The beginning',
     title: `${FOUNDER.village}, near ${FOUNDER.near}`,
-    text: `${FOUNDER.name} comes from ${FOUNDER.village}, a small village near ${FOUNDER.near} in ${FOUNDER.state}, where people stay closely connected to each other. That connection with people is at the heart of E-Way Easy.`,
+    text: `${FOUNDER.name} comes from ${FOUNDER.village}, a small village near ${FOUNDER.near} in ${FOUNDER.state}, where people stay closely connected to each other. That connection with people is at the heart of EwayEasy.`,
   },
   {
     when: 'One laptop',
@@ -36,12 +36,12 @@ const JOURNEY: { when: string; title: string; text: string }[] = [
   {
     when: `${FOUNDER.buildMonths} months`,
     title: 'After office, until 2 AM',
-    text: `Every evening, after coming home from the office, he started work on E-Way Easy and kept going until about 2 AM. He did this for ${FOUNDER.buildMonths} months, driven by dedication and a simple mindset: grow yourself, support your family, and build something useful for people across India.`,
+    text: `Every evening, after coming home from the office, he started work on EwayEasy and kept going until about 2 AM. He did this for ${FOUNDER.buildMonths} months, driven by dedication and a simple mindset: grow yourself, support your family, and build something useful for people across India.`,
   },
   {
     when: 'Today',
-    title: 'E-Way Easy on Google Play',
-    text: 'The result is E-Way Easy, on the web and Android, where you create or import the sales invoice, review the e-way bill details and tap Generate, with Part B updates, extensions, cancellation and sharing in the same place.',
+    title: 'EwayEasy on Google Play',
+    text: 'The result is EwayEasy, on the web and Android, where you create the sales invoice, review the e-way bill details and tap Generate, with Part B updates, extensions, cancellation and sharing in the same place.',
   },
 ];
 
@@ -67,7 +67,7 @@ const BELIEFS = [
   },
   {
     title: 'Honest about what we do',
-    text: 'We only describe what the app actually does, and we’re clear that E-Way Easy is independent, not a government service.',
+    text: 'We only describe what the app actually does, and we’re clear that EwayEasy is independent, not a government service.',
   },
 ];
 
@@ -106,7 +106,7 @@ export default function AboutPage() {
               From a small village in Gujarat to every dispatch desk in India
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-8 text-brand-100/90">
-              E-Way Easy was built by <strong className="text-white">{FOUNDER.name}</strong> from {FOUNDER.village}, near {FOUNDER.near}.
+              EwayEasy was built by <strong className="text-white">{FOUNDER.name}</strong> from {FOUNDER.village}, near {FOUNDER.near}.
               It started on one laptop, after office hours, so that businesses could make their sales invoice and e-way bill in a single tap.
             </p>
             <div className="mt-6"><PlayBadge placement="about-hero" /></div>
@@ -119,7 +119,7 @@ export default function AboutPage() {
             <div className="overflow-hidden rounded-[2rem] border-4 border-white/10 shadow-lift">
               <Image
                 src={FOUNDER.photo}
-                alt={`${FOUNDER.name}, founder of E-Way Easy`}
+                alt={`${FOUNDER.name}, founder of EwayEasy`}
                 width={720}
                 height={960}
                 priority
@@ -138,7 +138,7 @@ export default function AboutPage() {
         {/* Journey */}
         <section aria-labelledby="journey" className="mx-auto max-w-3xl">
           <p className="eyebrow">The journey</p>
-          <h2 id="journey" className="h2 mt-2">How E-Way Easy was built</h2>
+          <h2 id="journey" className="h2 mt-2">How EwayEasy was built</h2>
           <ol className="relative mt-8 space-y-8 border-l-2 border-brand-200 pl-6">
             {JOURNEY.map((j, i) => (
               <li key={j.title} className="relative">
@@ -160,7 +160,7 @@ export default function AboutPage() {
             <p className="mt-4 leading-7 text-ink-soft">
               Traders, manufacturers, wholesalers and transporters lose time, and sometimes money, to paperwork that
               shouldn&rsquo;t be hard. A goods vehicle stopped because of a wrong detail on an e-way bill can mean a delay and
-              a penalty. E-Way Easy exists to make doing it right the easy way.
+              a penalty. EwayEasy exists to make doing it right the easy way.
             </p>
             <p className="mt-3 leading-7 text-ink-soft">
               The goal is bigger than one app: growth for ourselves, for our families, and for the businesses across India
@@ -205,7 +205,7 @@ export default function AboutPage() {
         <section className="mx-auto mt-16 max-w-3xl rounded-[1.75rem] bg-brand-50 p-6 md:p-8" aria-labelledby="talk">
           <h2 id="talk" className="font-display text-2xl font-bold text-ink">Talk to the people who built it</h2>
           <p className="mt-3 leading-7 text-ink-soft">
-            E-Way Easy is still young and we read every message. If something is confusing, missing or wrong, tell us on the{' '}
+            EwayEasy is still young and we read every message. If something is confusing, missing or wrong, tell us on the{' '}
             <Link href="/contact" className="font-semibold text-brand-700 underline">contact page</Link>. Your feedback
             shapes what we build next.
           </p>

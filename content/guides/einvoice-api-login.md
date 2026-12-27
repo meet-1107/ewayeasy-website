@@ -17,7 +17,7 @@ sources:
     url: "https://www.gst.gov.in/"
 faq:
   - q: "Is the e-invoice API login always different from the e-way bill API login?"
-    a: "No. NIC lets an API user made for e-way bills through a GSP make e-invoices through the same GSP. E-Way Easy checks yours once with the e-invoice portal and asks for a separate e-invoice API login only if that portal does not accept it."
+    a: "No. NIC lets an API user made for e-way bills through a GSP make e-invoices through the same GSP. EwayEasy checks yours once with the e-invoice portal and asks for a separate e-invoice API login only if that portal does not accept it."
   - q: "Can I log in to the e-invoice portal with my e-way bill portal login?"
     a: "Yes. Your e-way bill portal username and password work on einvoice1.gst.gov.in too. That is the portal login; the API login is created inside it, under API Registration."
   - q: "Why was my e-invoice API login refused?"
@@ -29,23 +29,23 @@ updateHistory:
   - date: "2026-12-20"
     note: "First published, with the shared e-way bill and e-invoice API login, the 10 portal steps and the common refusal reasons."
 ---
-> **Quick answer:** Most E-Way Easy users need nothing new. A GSTIN's e-way bill API login made for our GSP, Chartered Information Systems Private Limited, is used for e-invoices too. The app checks it once with the e-invoice portal and asks for a separate e-invoice API login only if that portal does not accept it.
+> **Quick answer:** Most EwayEasy users need nothing new. A GSTIN's e-way bill API login made for our GSP, Chartered Information Systems Private Limited, is used for e-invoices too. The app checks it once with the e-invoice portal and asks for a separate e-invoice API login only if that portal does not accept it.
 
 An API login lets authorised software file on a government system for your GSTIN, without your main portal password. Many people assume e-invoices need a brand-new login. Often they do not.
 
-This guide covers when your existing login is enough, how to create a separate one when it is not, and why the portal refuses a login. E-Way Easy is independent and not affiliated with GSTN or NIC; the portal can change its menu labels at any time.
+This guide covers when your existing login is enough, how to create a separate one when it is not, and why the portal refuses a login. EwayEasy is independent and not affiliated with GSTN or NIC; the portal can change its menu labels at any time.
 
 ## Do you need a separate e-invoice API login?
 
-Usually not. A GSTIN's e-way bill API login made for our GSP, Chartered Information Systems Private Limited, is used for e-invoices too. You need a separate e-invoice API login only if the e-invoice portal refuses it, which E-Way Easy checks once for you.
+Usually not. A GSTIN's e-way bill API login made for our GSP, Chartered Information Systems Private Limited, is used for e-invoices too. You need a separate e-invoice API login only if the e-invoice portal refuses it, which EwayEasy checks once for you.
 
 The reason is simple: NIC lets an API user made for e-way bills through a GSP make e-invoices through the same GSP.
 
 | Your situation | What to do |
 | --- | --- |
-| Your e-way bill API login for our GSP already works in E-Way Easy | Nothing new. The app checks it once with the e-invoice portal |
+| Your e-way bill API login for our GSP already works in EwayEasy | Nothing new. The app checks it once with the e-invoice portal |
 | The app says the e-invoice portal did not accept that login | Create a separate e-invoice API login (steps below) and add it in the app |
-| No API login in E-Way Easy yet, but you made an e-way bill API login for our GSP | Add that one in the app; e-invoices use it too |
+| No API login in EwayEasy yet, but you made an e-way bill API login for our GSP | Add that one in the app; e-invoices use it too |
 | No API login made for our GSP at all | Create an e-way bill API login with the [e-way bill API login setup](/eway-bill-api-setup), which usually covers e-invoices too, or an e-invoice API login (steps below) |
 
 The check is per GSTIN. If you run several GSTINs, each one has its own API login, made from that GSTIN's portal account.
@@ -65,20 +65,20 @@ When a separate login is needed, you create it once on the e-invoice portal, at 
 7. **Pick our GSP.** In the GSP list, choose **Chartered Information Systems Private Limited**.
 8. **Make the API username and password.** Type a username of your choice. Use **letters and digits only** in the password, no symbols such as @, # or $, and type it again.
 9. **Submit.** The portal shows "Account created Successfully".
-10. **Write both down.** You will enter the same API username and password in E-Way Easy next.
+10. **Write both down.** You will enter the same API username and password in EwayEasy next.
 
 **Tip:** label what you write down. A portal login and an API login look alike, both a username and a password, and mixing them up is a common reason for refusal.
 
-## Add the login in E-Way Easy
+## Add the login in EwayEasy
 
-Open the E-invoice tab in the E-Way Easy Android app, choose your GSTIN and tap Add login. Enter the API username and password you just made and save. The app checks the login with the e-invoice portal before saving, so you know straight away whether it works.
+Open the E-invoice tab in the EwayEasy Android app, choose your GSTIN and tap Add login. Enter the API username and password you just made and save. The app checks the login with the e-invoice portal before saving, so you know straight away whether it works.
 
 1. Open the **E-invoice** tab in the Android app. The web app does not have e-invoices.
 2. Choose your **GSTIN** and tap **Add login**.
 3. Enter the **API username** and **API password**, then save.
 4. If the portal refuses it, read the reasons below, fix the login and save again.
 
-For what happens after the login works, from turning e-invoice on to the first IRN, read [e-invoice (IRN) in the E-Way Easy app](/blog/einvoice-in-eway-easy-app).
+For what happens after the login works, from turning e-invoice on to the first IRN, read [e-invoice (IRN) in the EwayEasy app](/blog/einvoice-in-eway-easy-app).
 
 ## Why the portal refuses a login
 
@@ -103,7 +103,7 @@ Many businesses let the accountant handle portal work, and that is fine for an A
 ## Quick action checklist
 
 1. Check whether your GSTIN already has an e-way bill API login made for Chartered Information Systems Private Limited.
-2. If it does, add it in E-Way Easy and let the app check it with the e-invoice portal.
+2. If it does, add it in EwayEasy and let the app check it with the e-invoice portal.
 3. If the app asks for a separate login, create an API user on einvoice1.gst.gov.in through our GSP.
 4. Use a password with letters and digits only, and write down the username and password with clear labels.
 5. Add the login in the app's E-invoice tab and save; the app checks it before saving.

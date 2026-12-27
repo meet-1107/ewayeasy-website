@@ -7,7 +7,7 @@ import { LogoMark } from '@/components/Logo';
 
 // Real web-app screenshots (public/images/product, sample data) cropped to the main panel. Nothing is drawn.
 const SHOT: Record<ScreenName, string> = { dashboard: 'dashboard', invoice: 'invoice', review: 'generate', generated: 'ewb-view' };
-const CROP = { x: 240, y: 150, w: 940 }; // in the 1600 px wide shot: the panel right of the sidebar
+const CROP = { x: 286, y: 96, w: 940 }; // in the 1600 px wide shot: the panel right of the sidebar
 function RealScreen({ screen, width, rotate = 0, caption = true }: { screen: ScreenName; width: number; rotate?: number; caption?: boolean }) {
   const scale = width / CROP.w;
   const height = Math.round(width / 1.2);
@@ -101,7 +101,7 @@ export default async function Cover({ params }: { params: Promise<{ slug: string
       <div className="absolute left-14 top-12 flex items-center gap-3 rounded-2xl bg-white px-4 py-2.5 shadow-lift">
         <LogoMark className="h-11 w-11" />
         <span className="font-display text-[30px] font-extrabold leading-none tracking-tight text-brand-800">
-          E<span className="text-amber-500">-</span>Way Easy
+          Eway<span className="text-amber-500">Easy</span>
         </span>
       </div>
 

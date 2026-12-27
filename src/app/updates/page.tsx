@@ -74,7 +74,7 @@ export default function UpdatesPage() {
           <section aria-labelledby="official-sources" className="card mt-12 p-6 md:p-8">
             <h2 id="official-sources" className="font-display text-xl font-bold text-ink">Check the official sources</h2>
             <p className="mt-2 text-sm leading-6 text-ink-soft">
-              Notifications, advisories and portal changes are published on the official websites below. E-Way Easy is not
+              Notifications, advisories and portal changes are published on the official websites below. EwayEasy is not
               a government portal and is not affiliated with GSTN or NIC.
             </p>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">

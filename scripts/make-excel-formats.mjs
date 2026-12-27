@@ -72,7 +72,7 @@ function guideSheet(wb, lines) {
 // ------------------------------------------------------------------ GST tax invoice
 async function gstInvoice() {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'E-Way Easy (ewayeasy.in)';
+  wb.creator = 'EwayEasy (ewayeasy.in)';
   wb.title = 'GST Tax Invoice Format';
   wb.calcProperties.fullCalcOnLoad = true;
   const ws = wb.addWorksheet('GST Invoice');
@@ -198,7 +198,7 @@ async function gstInvoice() {
   ws.getCell(`J${S + 3}`).alignment = { horizontal: 'center' };
   ws.getCell(`J${S + 3}`).border = { top: thin };
   ws.mergeCells(`A${S + 5}:M${S + 5}`);
-  ws.getCell(`A${S + 5}`).value = 'Free GST invoice format by E-Way Easy · ewayeasy.in/invoice-format-excel · Sample values are illustrative; replace them with your own.';
+  ws.getCell(`A${S + 5}`).value = 'Free GST invoice format by EwayEasy · ewayeasy.in/invoice-format-excel · Sample values are illustrative; replace them with your own.';
   ws.getCell(`A${S + 5}`).font = { italic: true, size: 8, color: { argb: 'FF6B7A72' } };
 
   guideSheet(wb, [
@@ -210,7 +210,7 @@ async function gstInvoice() {
     '5. Fill one row per item: description, HSN/SAC, quantity, unit, rate, any discount and the GST rate. Taxable value, tax, line total and invoice total calculate automatically.',
     '6. Type the amount in words (Excel has no built-in function for Indian rupees in words), add bank details and terms, then save as PDF or print on A4.',
     'Light yellow cells are for your input. White cells contain formulas: do not type over them.',
-    'Need buyer details filled from GSTIN and an e-way bill from the same invoice? Use the E-Way Easy Android app. Prefer not to use Excel? Make the invoice online free at ewayeasy.in/invoice-generator.',
+    'Need buyer details filled from GSTIN and an e-way bill from the same invoice? Use the EwayEasy Android app. Prefer not to use Excel? Make the invoice online free at ewayeasy.in/invoice-generator.',
     'This format is a starting point. Check current GST rules (CGST Rules, Rule 46) and whether e-invoicing applies to your business.',
   ]);
   await wb.xlsx.writeFile(path.join(OUT, 'gst-invoice-format.xlsx'));
@@ -219,7 +219,7 @@ async function gstInvoice() {
 // ------------------------------------------------------------------ Bill without GST
 async function simpleBill() {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'E-Way Easy (ewayeasy.in)';
+  wb.creator = 'EwayEasy (ewayeasy.in)';
   wb.title = 'Bill Format without GST';
   wb.calcProperties.fullCalcOnLoad = true;
   const ws = wb.addWorksheet('Bill');
@@ -293,7 +293,7 @@ async function simpleBill() {
   ws.getCell(`D${W + 9}`).alignment = { horizontal: 'center' };
   ws.getCell(`D${W + 9}`).border = { top: thin };
   ws.mergeCells(`A${W + 11}:F${W + 11}`);
-  ws.getCell(`A${W + 11}`).value = 'Free bill format by E-Way Easy · ewayeasy.in/invoice-format-excel · Sample values are illustrative.';
+  ws.getCell(`A${W + 11}`).value = 'Free bill format by EwayEasy · ewayeasy.in/invoice-format-excel · Sample values are illustrative.';
   ws.getCell(`A${W + 11}`).font = { italic: true, size: 8, color: { argb: 'FF6B7A72' } };
 
   guideSheet(wb, [

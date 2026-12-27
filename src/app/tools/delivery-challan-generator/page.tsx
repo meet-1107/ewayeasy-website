@@ -52,7 +52,7 @@ export default function Page() {
           or whether an e-way bill is required, and it does not generate e-way bills. Check Rule 55 and the current rules on{' '}
           <a className="underline" href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">CBIC GST</a> and the{' '}
           <a className="underline" href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer">e-way bill portal</a>.
-          E-Way Easy is not affiliated with GSTN or NIC.
+          EwayEasy is not affiliated with GSTN or NIC.
         </p>
       }
     >
@@ -149,7 +149,7 @@ export default function Page() {
         clean, printable document, not as compliance software.
       </p>
       <ul>
-        <li>It does not generate e-way bills. Use the portal or the E-Way Easy app for that.</li>
+        <li>It does not generate e-way bills. Use the portal or the EwayEasy app for that.</li>
         <li>It does not track the time limits for job work goods to return. Track those in your books.</li>
         <li>It does not check whether a GSTIN is active, only whether its format is valid.</li>
         <li>Drafts live in one browser only, up to 50 at a time.</li>

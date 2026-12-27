@@ -28,14 +28,14 @@ faq:
     a: "No. Only consignments that already have an e-way bill can be added. Consignments below the threshold that do not need an e-way bill travel on their invoice or challan, which should be carried in the vehicle."
   - q: "What happens when the goods move to another vehicle?"
     a: "The vehicle details must be updated before the goods move in the new vehicle. The portal provides options to change the vehicle for a consolidated e-way bill or regenerate it; check the current menu and the user documentation."
-  - q: "Can the E-Way Easy app create a consolidated e-way bill?"
-    a: "Yes. Consolidated e-way bills are now live in the E-Way Easy app for transporters. You can create one for multiple consignments in one vehicle through the official e-way bill system; it is included in every plan with e-way bills."
+  - q: "Can the EwayEasy app create a consolidated e-way bill?"
+    a: "Yes. Consolidated e-way bills are now live in the EwayEasy app for transporters. You can create one for multiple consignments in one vehicle through the official e-way bill system; it is included in every plan with e-way bills."
   - q: "What should a transporter check first for a consolidated e-way bill?"
     a: "Check that every consignment in the truck has its own valid e-way bill and that each one is assigned to your Transporter ID. Note the earliest expiry among them, because each bill keeps its own validity. Then confirm the vehicle number before you file, since one wrong character affects every consignment on the trip."
 related: ["eway-bill-validity", "eway-bill-correction", "documents-required-for-eway-bill"]
 updateHistory:
   - date: "2026-11-21"
-    note: "Consolidated e-way bills launched in the E-Way Easy app; added what transporters should check first."
+    note: "Consolidated e-way bills launched in the EwayEasy app; added what transporters should check first."
   - date: "2026-10-29"
     note: "First published."
 ---
@@ -142,9 +142,9 @@ At a checkpoint, the officer can see the vehicle's consolidated bill, the three 
 - **Mismatch between the load and the list.** A bill listed for goods that were not loaded, or goods loaded without their bill being listed, causes trouble at inspection.
 - **Forgetting the invoices.** The driver still needs the invoice, bill of supply or delivery challan for each consignment. See [documents required](/documents-required-for-eway-bill).
 
-## Creating a consolidated e-way bill in the E-Way Easy app
+## Creating a consolidated e-way bill in the EwayEasy app
 
-**New for transporters:** consolidated e-way bills are live in the E-Way Easy web app and Android app. You can create one for multiple consignments in one vehicle, along with Part B updates, extensions, cancellations and PDF sharing. These actions are included in every plan with e-way bills, with no charge for each one. The app files through the official NIC e-way bill system via an authorised GSP using your own API login; it is not a government portal. See [managing e-way bills in the app](/eway-bill-management-app).
+**New for transporters:** consolidated e-way bills are live in the EwayEasy web app and Android app. You can create one for multiple consignments in one vehicle, along with Part B updates, extensions, cancellations and PDF sharing. These actions are included in every plan with e-way bills, with no charge for each one. The app files through the official NIC e-way bill system via an authorised GSP using your own API login; it is not a government portal. See [managing e-way bills in the app](/eway-bill-management-app).
 
 ## Official sources
 

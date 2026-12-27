@@ -14,7 +14,7 @@ const GROUPS: { title: string; links: { href: string; label: string; text: strin
       { href: '/einvoice-generation', label: 'E-invoice (IRN)', text: 'IRN, signed QR and the e-way bill in one step' },
       { href: '/download', label: 'Android app', text: 'The same account on your phone' },
       { href: '/pricing', label: 'Pricing', text: `${OFFER_TEXT.trial}, then plans from ${FROM_PRICE} a month` },
-      { href: '/compare', label: 'Compare', text: 'Official portal, E-Way Easy or accounting software' },
+      { href: '/compare', label: 'Compare', text: 'Official portal, EwayEasy or accounting software' },
     ],
   },
   {
@@ -39,7 +39,7 @@ const GROUPS: { title: string; links: { href: string; label: string; text: strin
   },
 ];
 
-export default function LinkHub({ current, title = 'Explore E-Way Easy', className = '' }: { current?: string; title?: string; className?: string }) {
+export default function LinkHub({ current, title = 'Explore EwayEasy', className = '' }: { current?: string; title?: string; className?: string }) {
   return (
     <nav aria-labelledby="link-hub-h" className={`rounded-4xl border border-brand-900/10 bg-white p-6 md:p-8 ${className}`}>
       <h2 id="link-hub-h" className="font-display text-2xl font-bold text-ink">{title}</h2>

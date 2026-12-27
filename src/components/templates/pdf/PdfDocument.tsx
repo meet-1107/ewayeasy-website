@@ -138,7 +138,7 @@ export function PdfDocumentView({ v }: { v: DocumentView }) {
   const boxed = layout !== 'classic';
   const compact = layout === 'compact';
   return (
-    <Document title={`${v.title} ${v.data.meta.number}`.trim()} author={v.data.seller.name || undefined} creator="E-Way Easy document templates" producer="E-Way Easy">
+    <Document title={`${v.title} ${v.data.meta.number}`.trim()} author={v.data.seller.name || undefined} creator="EwayEasy document templates" producer="EwayEasy">
       <Page
         size={paper.pdfSize}
         orientation={paper.pdfOrientation}

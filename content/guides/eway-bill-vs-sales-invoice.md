@@ -152,9 +152,9 @@ If the buyer later returns some pipes, the manufacturer issues a credit note aga
 - Cancelling an e-way bill and assuming the sale is reversed in accounts.
 - Treating an e-invoice IRN as an e-way bill, or assuming e-invoicing removes the e-way bill requirement.
 
-## Where E-Way Easy fits
+## Where EwayEasy fits
 
-In the E-Way Easy app, the sales invoice is created as part of the e-way bill workflow — Invoice → Review EWB → Generated — with an invoice preview before saving. That keeps the two documents consistent. If you only need an invoice, the free [sales invoice templates](/sales-invoice-templates) and the [GST tax invoice template](/sales-invoice-templates/gst-tax-invoice) are available on this site.
+In the EwayEasy app, the sales invoice is created as part of the e-way bill workflow — Invoice → Review EWB → Generated — with an invoice preview before saving. That keeps the two documents consistent. If you only need an invoice, the free [sales invoice templates](/sales-invoice-templates) and the [GST tax invoice template](/sales-invoice-templates/gst-tax-invoice) are available on this site.
 
 ## Official sources
 

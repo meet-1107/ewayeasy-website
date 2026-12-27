@@ -102,9 +102,9 @@ What does **not** change: the e-way bill number, the invoice details and the val
 - **Consolidated e-way bills (EWB-02)** carry their own vehicle details. If you move several consignments together in one vehicle under a consolidated e-way bill and the vehicle changes, update the consolidated e-way bill as per the portal's process.
 - **Short-distance movements** within a State/UT up to 50 km to or from a transporter's place may not need Part B for that leg, but Part B must be filled before the onward journey.
 
-## How E-Way Easy fits in
+## How EwayEasy fits in
 
-In E-Way Easy, Part B can be updated from the e-way bill screen on the web or in the Android app: enter the new vehicle number (and transporter if needed) and submit. It is filed on the official system and is included in every plan with e-way bills ([managing e-way bills](/eway-bill-management-app)). Getting the vehicle number right when you [generate the e-way bill](/eway-bill-generator) avoids most corrections; if the vehicle is not known yet, a transporter ID can stand in and Part B is added later. The timing rules above apply either way.
+In EwayEasy, Part B can be updated from the e-way bill screen on the web or in the Android app: enter the new vehicle number (and transporter if needed) and submit. It is filed on the official system and is included in every plan with e-way bills ([managing e-way bills](/eway-bill-management-app)). Getting the vehicle number right when you [generate the e-way bill](/eway-bill-generator) avoids most corrections; if the vehicle is not known yet, a transporter ID can stand in and Part B is added later. The timing rules above apply either way.
 
 ## Official sources
 

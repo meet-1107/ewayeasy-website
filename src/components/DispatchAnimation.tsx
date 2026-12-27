@@ -1,5 +1,5 @@
 /**
- * Animated hero scene (CSS + SVG, no JS): a manufacturer taps Generate in E-Way Easy on his phone,
+ * Animated hero scene (CSS + SVG, no JS): a manufacturer taps Generate in EwayEasy on his phone,
  * the e-way bill is generated, boxes are loaded onto the truck and it drives off for delivery.
  * Hand-drawn outline style. One 9-second loop; respects prefers-reduced-motion (shows the final frame).
  */
@@ -10,7 +10,7 @@ export default function DispatchAnimation({ className = '' }: { className?: stri
     <div className={`ee-scene relative ${className}`}>
       <style>{CSS}</style>
       <svg viewBox="0 0 640 480" className="h-auto w-full" role="img"
-        aria-label="Animation: a manufacturer generates an e-way bill in the E-Way Easy app on his phone, boxes are loaded onto a truck and the truck leaves for delivery">
+        aria-label="Animation: a manufacturer generates an e-way bill in the EwayEasy app on his phone, boxes are loaded onto a truck and the truck leaves for delivery">
         {/* ground & road */}
         <rect x="0" y="0" width="640" height="480" rx="32" fill="#F6F5F0" />
         <circle cx="560" cy="80" r="44" fill="#F6C873" opacity="0.55" />
@@ -58,7 +58,7 @@ export default function DispatchAnimation({ className = '' }: { className?: stri
             <circle cx="506" cy="390" r="18" fill={INK} /><circle cx="506" cy="390" r="7" fill="#D6EADF" />
           </g>
           <rect x="316" y="300" width="136" height="20" rx="4" fill="#123F2E" />
-          <text x="384" y="315" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="12" fill="#F6C873">E-WAY EASY</text>
+          <text x="384" y="315" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="12" fill="#F6C873">EWAYEASY</text>
           <g className="ee-speed" stroke={INK} strokeWidth="3" strokeLinecap="round">
             <path d="M270 320h-24M276 344h-36M270 368h-22" />
           </g>
@@ -93,7 +93,7 @@ export default function DispatchAnimation({ className = '' }: { className?: stri
         <g transform="translate(302 70)">
           <rect x="0" y="0" width="104" height="186" rx="16" fill="#123F2E" stroke={INK} strokeWidth="3" />
           <rect x="7" y="9" width="90" height="168" rx="10" fill="#FFFFFF" />
-          <text x="52" y="28" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="10" fill="#174F39">E-Way Easy</text>
+          <text x="52" y="28" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="10" fill="#174F39">EwayEasy</text>
           {/* screen A: invoice + Generate */}
           <g className="ee-screen-a">
             <rect x="16" y="38" width="72" height="8" rx="4" fill="#D6EADF" />

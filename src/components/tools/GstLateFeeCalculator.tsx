@@ -123,7 +123,7 @@ export default function GstLateFeeCalculator() {
       </form>
 
       <section className="card print-area p-5 md:p-7" aria-labelledby="lf-result-heading">
-        <p className="hidden text-sm text-ink-soft print:block">E-Way Easy — GST late fee calculation</p>
+        <p className="hidden text-sm text-ink-soft print:block">EwayEasy — GST late fee calculation</p>
         <h2 id="lf-result-heading" className="font-display text-xl font-bold text-ink">Result</h2>
         <div aria-live="polite" aria-atomic="true">
           {res ? (

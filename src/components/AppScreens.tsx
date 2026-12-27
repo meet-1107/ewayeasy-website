@@ -1,4 +1,4 @@
-// Crisp, code-drawn recreations of the E-Way Easy app screens (sample data only).
+// Crisp, code-drawn recreations of the EwayEasy app screens (sample data only).
 // Designed at 270×585 px; the Phone frame scales them, so they stay sharp at any size.
 import type { ReactNode } from 'react';
 
@@ -92,7 +92,7 @@ function Dashboard() {
           <span className="grid h-6 w-6 place-items-center rounded-lg" style={{ background: G }}>
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5"><path d="M7 3h7l5 5v13H7z" fill="#fff" /><path d="M9 19c2-.5 2-3 4.5-3s3-2 4.5-2" stroke="#E5A243" strokeWidth="2" fill="none" /></svg>
           </span>
-          <span className="text-[13px] font-extrabold" style={{ color: G }}>E-Way Easy</span>
+          <span className="text-[13px] font-extrabold" style={{ color: G }}>EwayEasy</span>
         </span>
         <span className="rounded-full border border-brand-900/10 px-2 py-0.5 text-[9px] font-semibold" style={{ color: G }}>Help</span>
       </div>

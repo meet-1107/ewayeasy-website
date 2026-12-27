@@ -153,7 +153,7 @@ export default function Page() {
       <p>
         Late fee amounts and caps are set by notification. Verify the current position on{' '}
         <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">CBIC GST</a> and the{' '}
-        <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST portal</a>. E-Way Easy is not a
+        <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST portal</a>. EwayEasy is not a
         government portal.
       </p>
     </ToolPageLayout>

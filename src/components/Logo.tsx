@@ -26,7 +26,7 @@ export default function Logo({ light = false }: { light?: boolean }) {
     <span className="flex items-center gap-2.5">
       <LogoMark />
       <span className={`whitespace-nowrap font-display text-lg font-bold tracking-tight sm:text-xl ${light ? 'text-white' : 'text-brand-800'}`}>
-        E<span className="text-amber-500">-</span>Way Easy
+        Eway<span className="text-amber-500">Easy</span>
       </span>
     </span>
   );

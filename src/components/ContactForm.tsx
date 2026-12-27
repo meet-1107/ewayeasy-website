@@ -72,7 +72,7 @@ export default function ContactForm({ supportEmail }: { supportEmail: string }) 
           body: JSON.stringify({
             access_key: WEB3FORMS_KEY,
             subject,
-            from_name: 'E-Way Easy website',
+            from_name: 'EwayEasy website',
             name: fields.name.trim(),
             email: fields.email.trim(),
             business,
@@ -114,7 +114,7 @@ export default function ContactForm({ supportEmail }: { supportEmail: string }) 
       {disabled && (
         <p role="status" className="mb-6 rounded-xl border border-amber-400/50 bg-amber-300/15 p-3 text-sm text-ink">
           This form is disabled for now: it opens an email to our support address, which will be published at launch.
-          Until then, please use Help inside the E-Way Easy app.
+          Until then, please use Help inside the EwayEasy app.
         </p>
       )}
 

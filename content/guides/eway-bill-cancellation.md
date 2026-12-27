@@ -47,7 +47,7 @@ updateHistory:
 
 Cancellation is the only real undo button in the e-way bill system, and it works for just 24 hours. Use it when the goods will not move, or when Part A details are wrong. Miss the window and your options shrink quickly.
 
-In E-Way Easy, Cancel is a button on each e-way bill, with no extra charge ([managing e-way bills](/eway-bill-management-app)).
+In EwayEasy, Cancel is a button on each e-way bill, with no extra charge ([managing e-way bills](/eway-bill-management-app)).
 
 ## E-way bill cancellation time limit
 
@@ -109,9 +109,9 @@ Menu labels can differ slightly between the main portal and the [E-Way Bill 2.0 
 
 The e-way bill can also be cancelled through other official modes such as SMS or API, for users set up for them. See the [user documentation](https://docs.ewaybillgst.gov.in/).
 
-### Cancelling from the E-Way Easy app
+### Cancelling from the EwayEasy app
 
-If you generated the e-way bill through the E-Way Easy app, you can cancel it from the app as well, within the same 24-hour window. Cancelling is included in every plan with e-way bills. If the portal rejects it (for example because the window has closed), the app shows the reason. See [managing e-way bills in E-Way Easy](/eway-bill-management-app).
+If you generated the e-way bill through the EwayEasy app, you can cancel it from the app as well, within the same 24-hour window. Cancelling is included in every plan with e-way bills. If the portal rejects it (for example because the window has closed), the app shows the reason. See [managing e-way bills in EwayEasy](/eway-bill-management-app).
 
 ## Example (illustrative): wrong buyer GSTIN
 
@@ -221,7 +221,7 @@ These are separate. Cancelling an e-way bill only cancels the movement record. I
 Most cancellations come from Part A data entry errors. A short check before generation catches most of them: buyer GSTIN, invoice number and date, taxable value, tax amount, HSN and destination PIN.
 
 - Review every e-way bill as soon as it is generated, not at day's end.
-- In the E-Way Easy app, buyer address, state and PIN fill from the buyer's GSTIN and the HSN fills from the saved product. The **Review EWB** step is the moment to check GSTIN, PIN, HSN and value before the e-way bill is generated — fixing an error there is much easier than cancelling later.
+- In the EwayEasy app, buyer address, state and PIN fill from the buyer's GSTIN and the HSN fills from the saved product. The **Review EWB** step is the moment to check GSTIN, PIN, HSN and value before the e-way bill is generated — fixing an error there is much easier than cancelling later.
 - Keep a simple register: EWB number, invoice number, time generated, status.
 
 ## Official sources

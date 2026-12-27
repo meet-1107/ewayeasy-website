@@ -453,7 +453,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
         {canHandoff && (
           <p className="text-xs leading-5 text-ink-faint">
             <strong className="text-ink">Need the e-way bill too?</strong> Save &amp; generate e-way bill keeps this invoice in this browser tab,
-            asks you to sign in (Google or e-mail), and opens it in the E-Way Easy editor. {OFFER_TEXT.friction}.
+            asks you to sign in (Google or e-mail), and opens it in the EwayEasy editor. {OFFER_TEXT.friction}.
           </p>
         )}
       </div>
@@ -613,7 +613,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
                   <Field id="t-dist" label="Approx. distance (km)" value={data.transport.distanceKm} onChange={(v) => patchIn('transport', { distanceKm: v.replace(/\D/g, '').slice(0, 4) })} inputMode="numeric" />
                 </div>
               ) : <p className="text-sm text-ink-faint">Switch on to print vehicle, transporter and LR details.</p>}
-              <p className="text-xs text-ink-faint">An invoice is not an e-way bill. Generate e-way bills on the official portal (ewaybillgst.gov.in) or in the E-Way Easy app.</p>
+              <p className="text-xs text-ink-faint">An invoice is not an e-way bill. Generate e-way bills on the official portal (ewaybillgst.gov.in) or in the EwayEasy app.</p>
             </Card>
           )}
 

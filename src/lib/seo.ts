@@ -16,7 +16,7 @@ export function websiteLd() {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     name: SITE.name,
-    alternateName: ['EWay Easy', 'ewayeasy.in'],
+    alternateName: ['E-Way Easy', 'Eway Easy', 'ewayeasy.in'],
     url: SITE_URL,
     inLanguage: 'en-IN',
     publisher: { '@id': ORG_ID },
@@ -24,7 +24,7 @@ export function websiteLd() {
 }
 
 /** Must match the title template in src/app/layout.tsx. */
-export const TITLE_SUFFIX = ' | E-Way Easy';
+export const TITLE_SUFFIX = ' | EwayEasy';
 
 /** Publisher logo for Article markup: a raster image, as Google asks. */
 export const LOGO_LD = { '@type': 'ImageObject', url: absoluteUrl('/icon-512.png'), width: 512, height: 512 };
@@ -100,7 +100,7 @@ export function pageMeta(opts: {
 }): Metadata {
   const url = absoluteUrl(opts.path);
   const image = opts.image ?? '/images/og-default.png';
-  // Title links: brand once, and short. Skip the " | E-Way Easy" suffix when the title already names the
+  // Title links: brand once, and short. Skip the " | EwayEasy" suffix when the title already names the
   // brand or the suffix would push it past ~65 characters (Google shows the site name separately).
   const withSuffix = !opts.title.includes(SITE.name) && opts.title.length + TITLE_SUFFIX.length <= 65;
   return {
@@ -111,7 +111,7 @@ export function pageMeta(opts: {
     alternates: {
       canonical: url,
       ...(opts.languages ? { languages: Object.fromEntries(Object.entries(opts.languages).map(([k, p]) => [k, absoluteUrl(p)])) } : {}),
-      types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'E-Way Easy guides and articles' }] },
+      types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'EwayEasy guides and articles' }] },
     },
     openGraph: {
       title: opts.title,

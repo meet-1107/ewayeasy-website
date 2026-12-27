@@ -129,7 +129,7 @@ export default function ValidityCalculator() {
         <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-6 text-ink-soft">
           <li>The PIN to PIN tool above gives an estimate from India Post PIN code locations. The portal's auto-calculated figure is final, and the 10% allowance is counted from it.</li>
           <li>Where the source and destination PIN code are the same, a distance of up to {SAME_PIN_MAX_KM} km can be entered.</li>
-          <li>The E-Way Easy app calculates distance automatically from the PIN codes, and you can edit it.</li>
+          <li>The EwayEasy app calculates distance automatically from the PIN codes, and you can edit it.</li>
         </ul>
       </section>
     </div>

@@ -6,7 +6,7 @@ import { SITE, SUPPORT_EMAIL } from '@/lib/site';
 export const metadata = pageMeta({
   title: 'Terms and Conditions',
   description:
-    'The terms for using the E-Way Easy website, its guides and free tools, including limits of liability and the fact that it is not a government portal.',
+    'The terms for using the EwayEasy website, its guides and free tools, including limits of liability and the fact that it is not a government portal.',
   path: '/terms-and-conditions',
 });
 

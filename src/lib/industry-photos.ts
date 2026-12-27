@@ -1,5 +1,5 @@
 // Real photos for industry and invoice pages (Unsplash License, downloaded to public/images/industries/).
-// Illustrative only: the people shown are not E-Way Easy customers.
+// Illustrative only: the people shown are not EwayEasy customers.
 
 export interface Photo { src: string; alt: string; credit: string }
 

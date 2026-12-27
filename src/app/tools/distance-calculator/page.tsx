@@ -106,7 +106,7 @@ export default function Page() {
           used under the Government Open Data License – India. Distances are estimates; the PIN-to-PIN distance and validity
           shown on the official e-way bill portal are final. Check the{' '}
           <a className="underline" href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer">e-way bill portal</a> and{' '}
-          <a className="underline" href="https://docs.ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer">user documentation</a>. E-Way Easy is not affiliated with GSTN, NIC or India Post.
+          <a className="underline" href="https://docs.ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer">user documentation</a>. EwayEasy is not affiliated with GSTN, NIC or India Post.
         </p>
       }
     >
@@ -250,7 +250,7 @@ export default function Page() {
       <p>
         More on the rules in <Link href="/eway-bill-distance-rules">e-way bill distance rules</Link> and{' '}
         <Link href="/eway-bill-validity">e-way bill validity</Link>. When you generate the e-way bill with the{' '}
-        <Link href="/eway-bill-generator">E-Way Easy e-way bill generator</Link>, the distance is filled from the
+        <Link href="/eway-bill-generator">EwayEasy e-way bill generator</Link>, the distance is filled from the
         invoice&apos;s PIN codes, and you can edit it.
       </p>
     </ToolPageLayout>

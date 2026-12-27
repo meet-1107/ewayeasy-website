@@ -146,7 +146,7 @@ export default function Page() {
       </ul>
       <p>
         Verify rates and valuation rules on <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">CBIC GST</a>.
-        E-Way Easy is not a government portal. When the numbers are right, turn them into a printable bill with the free{' '}
+        EwayEasy is not a government portal. When the numbers are right, turn them into a printable bill with the free{' '}
         <Link href="/invoice-generator">invoice generator</Link>.
       </p>
     </ToolPageLayout>

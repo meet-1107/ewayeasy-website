@@ -174,7 +174,7 @@ export default function InvoiceFormatExcelPage() {
             encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             isAccessibleForFree: true,
             inLanguage: 'en-IN',
-            publisher: { '@type': 'Organization', name: 'E-Way Easy' },
+            publisher: { '@type': 'Organization', name: 'EwayEasy' },
           })),
           faqLd(FAQ),
         ]}
@@ -365,7 +365,7 @@ export default function InvoiceFormatExcelPage() {
               products, and downloads a PDF. Choose With GST or Without GST, and nothing needs to be installed.
             </p>
             <p>
-              Billing every day and moving goods? In the E-Way Easy Android app the buyer’s details fill from their GSTIN,
+              Billing every day and moving goods? In the EwayEasy Android app the buyer’s details fill from their GSTIN,
               road distance comes from the PIN codes, and the invoice becomes the e-way bill.
             </p>
           </SectionIntro>

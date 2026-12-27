@@ -6,7 +6,7 @@ export const PLAY_STORE_URL = process.env.NEXT_PUBLIC_PLAY_STORE_URL || '';
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || '';
 // Support WhatsApp number (digits, with country code, e.g. 919800000000). Empty = no WhatsApp button is shown.
 export const SUPPORT_WHATSAPP = (process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP || '').replace(/\D/g, '');
-// The E-Way Easy app on the web (the Android app's own code exported for browsers; see scripts/build-webapp.mjs).
+// The EwayEasy app on the web (the Android app's own code exported for browsers; see scripts/build-webapp.mjs).
 export const WEBAPP_URL = (process.env.NEXT_PUBLIC_WEBAPP_URL || 'https://ewayeasy-app.web.app').replace(/\/$/, '');
 // Web3Forms access key (public by design; it only lets the site send mail to the address it was created for).
 export const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '';
@@ -15,19 +15,19 @@ export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || '';
 export const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || '';
 
 export const SITE = {
-  name: 'E-Way Easy',
-  tagline: 'Invoice Bana. E-Way Easy Se Bhejo.',
+  name: 'EwayEasy',
+  tagline: 'Invoice Bana. EwayEasy Se Bhejo.',
   description:
-    'E-Way Easy is e-way bill and GST sales invoice software for Indian businesses, on the web and on Android: create the sales invoice, then generate, update, extend or cancel the e-way bill from your desktop or phone. Free GST tools and e-way bill guides.',
+    'EwayEasy is e-way bill and GST sales invoice software for Indian businesses, on the web and on Android: create the sales invoice, then generate, update, extend or cancel the e-way bill from your desktop or phone. Free GST tools and e-way bill guides.',
   locale: 'en_IN',
 };
 
 export const AUTHOR = {
   name: 'Bhavesh Akabari',
   slug: 'bhavesh-akabari',
-  role: 'Author, E-Way Easy',
+  role: 'Author, EwayEasy',
   // Only verified information belongs here. Extend once a confirmed bio is supplied.
-  bio: 'Bhavesh Akabari writes and edits the E-Way Easy guides on e-way bills, GST invoicing and day-to-day compliance workflows for Indian manufacturers, wholesalers and traders. Drafts are prepared with AI assistance; he edits each one and checks the facts against official GST and e-way bill sources, and every compliance article carries a "last verified" date.',
+  bio: 'Bhavesh Akabari writes and edits the EwayEasy guides on e-way bills, GST invoicing and day-to-day compliance workflows for Indian manufacturers, wholesalers and traders. Drafts are prepared with AI assistance; he edits each one and checks the facts against official GST and e-way bill sources, and every compliance article carries a "last verified" date.',
   topics: ['E-way bill process and rules', 'GST invoicing', 'Sales invoice workflows', 'Bulk e-way bill preparation', 'Compliance updates'],
 };
 
@@ -35,7 +35,7 @@ export const AUTHOR = {
 // Founder facts as supplied by the business (October 2026). Keep to these; don't add details that weren't given.
 export const FOUNDER = {
   name: 'Meet Akabari',
-  role: 'Founder, E-Way Easy',
+  role: 'Founder, EwayEasy',
   village: 'Nani Bhagedi',
   near: 'Kalavad',
   state: 'Gujarat',
@@ -99,7 +99,7 @@ export const CATEGORIES = [
   { slug: 'eway-bill', name: 'E-Way Bill', description: 'Generation, validity, distance, Part A/B, cancellation and special cases.' },
   { slug: 'gst-compliance', name: 'GST Compliance', description: 'CGST, SGST and IGST, HSN codes and GSTIN checks explained simply, with worked examples for Indian businesses.' },
   { slug: 'invoicing', name: 'Invoicing', description: 'Tax invoices, delivery challans and GST calculations on sales invoices.' },
-  { slug: 'product-updates', name: 'Product Updates', description: 'What is new in the E-Way Easy app: features, workflow improvements and how to get the most from invoice-to-e-way-bill.' },
+  { slug: 'product-updates', name: 'Product Updates', description: 'What is new in the EwayEasy app: features, workflow improvements and how to get the most from invoice-to-e-way-bill.' },
 ] as const;
 
 export type CategorySlug = (typeof CATEGORIES)[number]['slug'];

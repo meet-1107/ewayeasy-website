@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata = pageMeta({
   title: 'E-Way Bill Solutions for Manufacturers, Traders & Accountants',
   description:
-    'How E-Way Easy and its free GST tools fit your business: manufacturers, wholesalers and distributors, transporters, and accountants who prepare GST data for clients.',
+    'How EwayEasy and its free GST tools fit your business: manufacturers, wholesalers and distributors, transporters, and accountants who prepare GST data for clients.',
   path: '/solutions',
 });
 
@@ -56,12 +56,12 @@ const HUB_FAQ = [
     a: `No. Everyone uses the same app and the same plans: ${OFFER_TEXT.trial.toLowerCase()}, then from ${FROM_PRICE} a month. Choose a plan by how many e-way bills and e-invoices you make in a month.`,
   },
   {
-    q: "Can a transporter use E-Way Easy without being the supplier?",
+    q: "Can a transporter use EwayEasy without being the supplier?",
     a: "Yes. A transporter can update Part B, extend validity and create a consolidated e-way bill. If neither the supplier nor the recipient generated the e-way bill, the transporter must do it before the goods move.",
   },
   {
     q: "We dispatch hundreds of e-way bills a day. Is this for us?",
-    a: "It depends where the invoices are made. If you make them in E-Way Easy, tick the day’s invoices and their e-way bills are generated one after another. If hundreds come out of an ERP, an ERP integration or the portal’s bulk upload fits better, since E-Way Easy has no file upload. The free bulk data checker helps you clean such a file.",
+    a: "It depends where the invoices are made. If you make them in EwayEasy, tick the day’s invoices and their e-way bills are generated one after another. If hundreds come out of an ERP, an ERP integration or the portal’s bulk upload fits better, since EwayEasy has no file upload. The free bulk data checker helps you clean such a file.",
   },
 ];
 
@@ -70,7 +70,7 @@ export default function SolutionsHubPage() {
     <>
       <PageHeader
         eyebrow="Business solutions"
-        title="E-Way Easy for the way your business moves goods"
+        title="EwayEasy for the way your business moves goods"
         description="Pick the page closest to your work. Each one explains the daily problem, how the app and free tools help, and what they do not do."
         crumbs={[{ name: 'Solutions', href: '/solutions' }]}
       />
@@ -106,7 +106,7 @@ export default function SolutionsHubPage() {
           <div className="mx-auto hidden w-[240px] lg:sticky lg:top-28 lg:block">
             <ProductShot
               name="android-dashboard"
-              alt="E-Way Easy Android app dashboard with total sales for the financial year, Create invoice, and invoice and e-way bill counts (business details blurred)"
+              alt="EwayEasy Android app dashboard with total sales for the financial year, Sales entry, and invoice and e-way bill counts (sample data)"
             />
           </div>
         </div>
@@ -146,9 +146,9 @@ export default function SolutionsHubPage() {
             with no charge per e-way bill. The pages differ in the problems they solve, not in hidden features.
           </p>
           <ul className="mt-5 grid gap-3 text-sm leading-6 text-ink-soft">
-            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Bulk from saved invoices, no file upload.</strong> Bulk e-way bills are made from invoices saved in E-Way Easy. For hundreds of e-way bills a day from an ERP, the portal’s <Link href="/bulk-eway-bill-generation" className="text-brand-700 underline">bulk upload</Link> or an API integration fits better.</li>
+            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Bulk from saved invoices, no file upload.</strong> Bulk e-way bills are made from invoices saved in EwayEasy. For hundreds of e-way bills a day from an ERP, the portal’s <Link href="/bulk-eway-bill-generation" className="text-brand-700 underline">bulk upload</Link> or an API integration fits better.</li>
             <li className="rounded-2xl bg-white p-4"><strong className="text-ink">E-invoice (IRN) in the Android app.</strong> One invoice at a time: the IRN and signed QR for B2B invoices, with the e-way bill in the same step. See <Link href="/einvoice-generation" className="text-brand-700 underline">e-invoice generation</Link>, and check whether it applies to you with the <Link href="/tools/einvoice-applicability-checker" className="text-brand-700 underline">e-invoice applicability checker</Link>.</li>
-            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Web and Android, no iOS app.</strong> Use E-Way Easy in any desktop browser or in the Android app from Google Play (e-invoices, the catalogue, customer orders and stock are Android-only). An iOS app and team accounts are not listed features.</li>
+            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Web and Android, no iOS app.</strong> Use EwayEasy in any desktop browser or in the Android app from Google Play (e-invoices, the catalogue, customer orders and stock are Android-only). An iOS app and team accounts are not listed features.</li>
           </ul>
 
           <h2 className="h2 mt-14">Common questions</h2>

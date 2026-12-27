@@ -29,7 +29,7 @@ const faq: Faq[] = [
   },
   {
     q: 'Is my sales data sent anywhere?',
-    a: 'No. The file is read and checked in your browser. Nothing is uploaded to E-Way Easy or any other server.',
+    a: 'No. The file is read and checked in your browser. Nothing is uploaded to EwayEasy or any other server.',
   },
   {
     q: 'How many rows can I check at once?',

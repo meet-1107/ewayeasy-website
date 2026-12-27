@@ -17,7 +17,7 @@ const PATH = '/eway-bill-api-setup';
 export const metadata = pageMeta({
   title: 'E-Way Bill API Login: Create API Username and Password',
   description:
-    'Create the e-way bill API login on the official portal in 5 steps (Registration → For GSP), see what the username looks like, then connect E-Way Easy.',
+    'Create the e-way bill API login on the official portal in 5 steps (Registration → For GSP), see what the username looks like, then connect EwayEasy.',
   path: PATH,
 });
 
@@ -36,10 +36,10 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Is my normal e-way bill portal or GST portal password needed?',
-    a: 'No. E-Way Easy uses only the API login you create for this purpose. We never ask for your GST portal password, and nobody from E-Way Easy will ask for it, or for an OTP, over phone, chat or email.',
+    a: 'No. EwayEasy uses only the API login you create for this purpose. We never ask for your GST portal password, and nobody from EwayEasy will ask for it, or for an OTP, over phone, chat or email.',
   },
   {
-    q: 'Are e-way bills from E-Way Easy valid?',
+    q: 'Are e-way bills from EwayEasy valid?',
     a: 'E-way bills are filed on the official NIC e-way bill system through an authorised GSP, using your own API credentials. The e-way bill number you get is issued by that system, the same as any other e-way bill. You remain responsible for the details you file.',
   },
   {
@@ -48,7 +48,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Do I need a separate API login for e-invoices?',
-    a: 'Usually not. If your e-way bill API login was made for our GSP, E-Way Easy uses it for e-invoices (IRN) too: NIC lets an API user made for e-way bills through a GSP make e-invoices through the same GSP. The app checks it once with the e-invoice portal and asks for a separate e-invoice API login only if that portal does not accept it.',
+    a: 'Usually not. If your e-way bill API login was made for our GSP, EwayEasy uses it for e-invoices (IRN) too: NIC lets an API user made for e-way bills through a GSP make e-invoices through the same GSP. The app checks it once with the e-invoice portal and asks for a separate e-invoice API login only if that portal does not accept it.',
   },
   {
     q: 'Something went wrong during setup. Where can I get help?',
@@ -64,7 +64,7 @@ export default function EwayBillApiSetupPage() {
       <PageHeader
         eyebrow="Setup & security"
         title="E-way bill API login: create the API username and password"
-        description="To file e-way bills from your phone, E-Way Easy uses an e-way bill API login that you create once on the official portal, under Registration → For GSP. Here are the 5 portal steps, what the username looks like, and how your credentials are handled."
+        description="To file e-way bills from your phone, EwayEasy uses an e-way bill API login that you create once on the official portal, under Registration → For GSP. Here are the 5 portal steps, what the username looks like, and how your credentials are handled."
         crumbs={[
           { name: 'Features', href: '/features' },
           { name: 'E-way bill API setup', href: PATH },
@@ -90,7 +90,7 @@ export default function EwayBillApiSetupPage() {
               through a GSP, and you can manage it on the portal yourself.
             </p>
             <p>
-              The exact screens on the portal can change, so follow the guided setup in the E-Way Easy app together with the{' '}
+              The exact screens on the portal can change, so follow the guided setup in the EwayEasy app together with the{' '}
               <a href="https://docs.ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer" className={linkClass}>
                 official e-way bill user documentation
               </a>
@@ -102,7 +102,7 @@ export default function EwayBillApiSetupPage() {
             <ol className="mt-5 space-y-4">
               {[
                 ['You', 'review the details and tap Generate (or update, extend, cancel, consolidate).'],
-                ['E-Way Easy', 'sends that one request, with your own API login, through an authorised GSP.'],
+                ['EwayEasy', 'sends that one request, with your own API login, through an authorised GSP.'],
                 ['Official NIC e-way bill system', 'checks it and issues the e-way bill number, or rejects it with a reason.'],
                 ['The app', 'shows the result. A bill the system refuses does not count in your plan.'],
               ].map(([who, what], i) => (
@@ -149,7 +149,7 @@ export default function EwayBillApiSetupPage() {
               },
               {
                 title: 'Add a new GSP',
-                text: 'Choose Add/New, then GSP, and pick “Chartered Information Systems Private Limited” from the list. This is the GSP E-Way Easy files through.',
+                text: 'Choose Add/New, then GSP, and pick “Chartered Information Systems Private Limited” from the list. This is the GSP EwayEasy files through.',
               },
               {
                 title: 'Set the API username and password',
@@ -157,7 +157,7 @@ export default function EwayBillApiSetupPage() {
               },
               {
                 title: 'Tap Add and keep both safe',
-                text: 'The API login is ready. Your full username looks like ABC@2020_API_XYZ. You will type the username and password into E-Way Easy once.',
+                text: 'The API login is ready. Your full username looks like ABC@2020_API_XYZ. You will type the username and password into EwayEasy once.',
               },
             ]}
           />
@@ -200,7 +200,7 @@ export default function EwayBillApiSetupPage() {
                 ))}
               </ul>
               <p className="mt-4 text-sm text-ink-soft">
-                If your CA makes the login, the API login screen in the E-Way Easy web app has a{' '}
+                If your CA makes the login, the API login screen in the EwayEasy web app has a{' '}
                 <strong className="text-ink">My CA will make it — send the steps</strong> link that shares these steps,
                 with your GSTIN, from your own WhatsApp or share menu.
               </p>
@@ -246,13 +246,13 @@ export default function EwayBillApiSetupPage() {
             />
             <p className="mt-6 text-sm text-ink-soft">
               What happens on the invoice and review screens is covered in{' '}
-              <Link href="/how-it-works" className={linkClass}>how E-Way Easy works</Link>.
+              <Link href="/how-it-works" className={linkClass}>how EwayEasy works</Link>.
             </p>
           </div>
           <div className="mx-auto w-full max-w-sm lg:sticky lg:top-28 lg:w-[380px]">
             <ProductShot
               name="api-login"
-              alt="E-Way Easy API login screen: pick the GSTIN, enter the e-way bill API username and password, then Save and verify (sample data)"
+              alt="EwayEasy API login screen: pick the GSTIN, enter the e-way bill API username and password, then Save and verify (sample data)"
             />
           </div>
         </div>
@@ -291,7 +291,7 @@ export default function EwayBillApiSetupPage() {
               },
               {
                 label: 'Sign in with email or Google',
-                text: 'Your E-Way Easy account uses your email or Google sign-in, separate from any government login.',
+                text: 'Your EwayEasy account uses your email or Google sign-in, separate from any government login.',
               },
               {
                 label: 'Export your data any time',
@@ -333,7 +333,7 @@ export default function EwayBillApiSetupPage() {
             ))}
           </ul>
           <p className="mt-6 text-sm text-ink-soft">
-            If anyone claiming to be from E-Way Easy asks for these, do not share them, and tell us through the{' '}
+            If anyone claiming to be from EwayEasy asks for these, do not share them, and tell us through the{' '}
             <Link href="/contact" className={linkClass}>contact page</Link>.
           </p>
         </div>
@@ -342,9 +342,9 @@ export default function EwayBillApiSetupPage() {
       <section className="container py-12" aria-labelledby="independence">
         <div className="mx-auto max-w-3xl">
           <h2 id="independence" className="sr-only">Independence disclaimer</h2>
-          <ComplianceNote title="E-Way Easy is independent">
+          <ComplianceNote title="EwayEasy is independent">
             <p>
-              E-Way Easy is a private app. It is not a government portal and is not affiliated with, endorsed by or
+              EwayEasy is a private app. It is not a government portal and is not affiliated with, endorsed by or
               operated by the Government of India, GSTN or NIC. E-way bills are filed on the official NIC e-way bill
               system, and e-invoices on the official e-invoice system (IRP), through an authorised GSP using your own API
               credentials.
@@ -398,7 +398,7 @@ export default function EwayBillApiSetupPage() {
           variant="banner"
           placement="api_setup_footer"
           next="/app/api-login"
-          title="Already have the API username? Add it in E-Way Easy"
+          title="Already have the API username? Add it in EwayEasy"
           text="Sign in with Google or email, add your GSTIN, then enter the API username and password once. After that, e-way bills are filed from your invoices."
           secondary={{ href: '/pricing', label: 'See pricing' }}
         />

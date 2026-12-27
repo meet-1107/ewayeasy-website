@@ -47,7 +47,7 @@ export default function Page() {
           This tool compares the values you enter. It does not fetch data from the e-way bill portal and does not decide
           whether a difference will lead to detention or penalty. Check the current rules on the{' '}
           <a className="underline" href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer">e-way bill portal</a> and{' '}
-          <a className="underline" href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">CBIC GST</a>. E-Way Easy is not
+          <a className="underline" href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">CBIC GST</a>. EwayEasy is not
           affiliated with GSTN or NIC.
         </p>
       }
@@ -148,7 +148,7 @@ export default function Page() {
 
       <h3>Avoiding mismatches</h3>
       <p>
-        Mismatches usually come from typing the same details twice. In the E-Way Easy app, the invoice and the e-way bill are
+        Mismatches usually come from typing the same details twice. In the EwayEasy app, the invoice and the e-way bill are
         created from the same data in one flow (Invoice → Review EWB → Generated), so the two stay consistent. See also{' '}
         <Link href="/eway-bill-correction">correcting an e-way bill</Link> and <Link href="/eway-bill-cancellation">cancellation rules</Link>.
       </p>

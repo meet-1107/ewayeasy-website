@@ -1,7 +1,7 @@
 ---
 title: "E-Way Bill Login: Portal Sign-In, Registration and Fixes"
 slug: "eway-bill-login"
-description: "How to log in to the official e-way bill portal, register a new user, recover a forgotten username or password, and how the portal login differs from an API login and from your E-Way Easy sign-in."
+description: "How to log in to the official e-way bill portal, register a new user, recover a forgotten username or password, and how the portal login differs from an API login and from your EwayEasy sign-in."
 publishedAt: "2026-12-15"
 updatedAt: "2026-12-20"
 verifiedAt: "2026-12-15"
@@ -10,7 +10,7 @@ metaDescription: "Log in to the e-way bill portal step by step, register with yo
 video:
   id: "ISzOuGTqvdk"
   title: "How to create the e-way bill API username and password"
-  description: "A 2-minute Short in Hindi from the E-Way Easy YouTube channel: the portal screens for the API login, each step marked in red, for E-Way Easy users."
+  description: "A 2-minute Short in Hindi from the EwayEasy YouTube channel: the portal screens for the API login, each step marked in red, for EwayEasy users."
   uploadDate: "2026-12-19T20:17:29-08:00"
   duration: "PT2M3S"
   caption: "2 minutes · Hindi"
@@ -33,8 +33,8 @@ faq:
     a: "The OTP goes to the mobile number in your GST registration. If that number has changed, update it on the GST portal first, then try again."
   - q: "Do transporters without a GSTIN need a login?"
     a: "Yes. An unregistered transporter enrols on the e-way bill portal to get a Transporter ID (TRANSIN) and a login."
-  - q: "Is my E-Way Easy sign-in the same as the e-way bill portal login?"
-    a: "No. Your E-Way Easy account is a separate sign-in for the app. E-Way Easy connects to the e-way bill system through an API login that you create on the portal, never through your main portal password."
+  - q: "Is my EwayEasy sign-in the same as the e-way bill portal login?"
+    a: "No. Your EwayEasy account is a separate sign-in for the app. EwayEasy connects to the e-way bill system through an API login that you create on the portal, never through your main portal password."
 related: ["eway-bill-generation", "eway-bill-common-errors", "documents-required-for-eway-bill"]
 updateHistory:
   - date: "2026-12-20"
@@ -46,7 +46,7 @@ updateHistory:
 
 The e-way bill portal is run by NIC for GSTN. It is a different system from the GST portal where you file returns, so it has its own username and password. This guide covers the portal login, first-time registration, getting back in when you are locked out of your own details, and how all this relates to apps and software that generate e-way bills for you.
 
-E-Way Easy is independent software, not a government site. The steps below describe the official portal; its screens were checked on 15 December 2026, and the portal can change them.
+EwayEasy is independent software, not a government site. The steps below describe the official portal; its screens were checked on 15 December 2026, and the portal can change them.
 
 ## How to log in to the e-way bill portal
 
@@ -99,11 +99,11 @@ Three different logins get mixed up. Here is which one does what:
 | --- | --- | --- |
 | **E-way bill portal login** | ewaybillgst.gov.in | Generating and managing e-way bills yourself on the official site |
 | **API login (API user)** | Created on the portal, entered once in your software | Lets authorised software generate e-way bills for your GSTIN without your main password |
-| **E-Way Easy sign-in** | [ewayeasy.in](/) or the Android app | Your account in the E-Way Easy app: invoices, saved buyers, reports and wallet |
+| **EwayEasy sign-in** | [ewayeasy.in](/) or the Android app | Your account in the EwayEasy app: invoices, saved buyers, reports and wallet |
 
-E-Way Easy never asks for your main portal password. To generate e-way bills from the app, you create an API login on the portal once and connect it in E-Way Easy. The steps are in [e-way bill API login setup](/eway-bill-api-setup).
+EwayEasy never asks for your main portal password. To generate e-way bills from the app, you create an API login on the portal once and connect it in EwayEasy. The steps are in [e-way bill API login setup](/eway-bill-api-setup).
 
-**Looking for the E-Way Easy app?** "Easy e-way bill login" searches often mean the app. Sign in to E-Way Easy on the web at [ewayeasy.in/login](/login), or open the Android app from the [download page](/download).
+**Looking for the EwayEasy app?** "Easy e-way bill login" searches often mean the app. Sign in to EwayEasy on the web at [ewayeasy.in/login](/login), or open the Android app from the [download page](/download).
 
 ## Before your first e-way bill
 

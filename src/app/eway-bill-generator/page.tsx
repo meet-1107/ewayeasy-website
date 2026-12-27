@@ -29,9 +29,9 @@ const STEPS: { shot: 'invoice' | 'generate' | 'ewb-view'; title: string; text: s
   {
     shot: 'invoice',
     title: 'Pick or create the sales invoice',
-    text: 'The e-way bill repeats what is on your invoice, so it starts there. Make the GST sales invoice in E-Way Easy or choose one you saved.',
+    text: 'The e-way bill repeats what is on your invoice, so it starts there. Make the GST sales invoice in EwayEasy or choose one you saved.',
     points: ['Buyer details fill in from the GSTIN', 'Saved products bring their HSN code and GST rate', 'CGST/SGST or IGST worked out on every line'],
-    alt: 'Create Sales Invoice screen in the E-Way Easy web app with the buyer, item lines and a live invoice preview (sample data)',
+    alt: 'Create Sales Invoice screen in the EwayEasy web app with the buyer, item lines and a live invoice preview (sample data)',
   },
   {
     shot: 'generate',
@@ -45,7 +45,7 @@ const STEPS: { shot: 'invoice' | 'generate' | 'ewb-view'; title: string; text: s
     title: 'Generate, then print or share',
     text: 'Submit and the NIC e-way bill system issues the 12-digit e-way bill number, with its valid-until time. Download the PDF, print it or share it on WhatsApp.',
     points: ['Validity comes from the portal, based on distance', 'Update Part B, extend or cancel from the same screen', 'No charge per bill; a refused bill does not count'],
-    alt: 'A generated e-way bill in the E-Way Easy web app with its number, valid-until time, Download PDF, Print and Share on WhatsApp buttons, and the bill actions (sample data)',
+    alt: 'A generated e-way bill in the EwayEasy web app with its number, valid-until time, Download PDF, Print and Share on WhatsApp buttons, and the bill actions (sample data)',
   },
 ];
 
@@ -64,11 +64,11 @@ const PLATFORM: { feature: string; web: string; android: string }[] = [
 const FAQ: { q: string; a: string }[] = [
   {
     q: 'Can I generate an e-way bill online without logging in to the portal each time?',
-    a: 'Yes. After a one-time API login setup for your GSTIN, E-Way Easy files e-way bills on the official NIC system for you. You sign in to E-Way Easy (Google or e-mail) and never type your normal portal password into it.',
+    a: 'Yes. After a one-time API login setup for your GSTIN, EwayEasy files e-way bills on the official NIC system for you. You sign in to EwayEasy (Google or e-mail) and never type your normal portal password into it.',
   },
   {
-    q: 'Is the e-way bill made in E-Way Easy valid?',
-    a: 'Yes. E-Way Easy does not issue e-way bills itself. Each bill is generated on the official NIC e-way bill system through an authorised GSP, and the e-way bill number and validity come from that system, the same as a bill made on ewaybillgst.gov.in.',
+    q: 'Is the e-way bill made in EwayEasy valid?',
+    a: 'Yes. EwayEasy does not issue e-way bills itself. Each bill is generated on the official NIC e-way bill system through an authorised GSP, and the e-way bill number and validity come from that system, the same as a bill made on ewaybillgst.gov.in.',
   },
   {
     q: 'How much does it cost to generate an e-way bill?',
@@ -80,7 +80,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Can I generate an e-way bill for an invoice made in Tally or other software?',
-    a: 'Yes. Make the same invoice in E-Way Easy with the same number, date and values, and generate the e-way bill from it; saved parties and products make it quick. Invoices are not imported from other software.',
+    a: 'Yes. Make the same invoice in EwayEasy with the same number, date and values, and generate the e-way bill from it; saved parties and products make it quick. Invoices are not imported from other software.',
   },
   {
     q: 'Can I generate many e-way bills at once?',
@@ -116,7 +116,7 @@ export default function EwayBillGeneratorPage() {
             priority
             dark
             sizes="(min-width: 1200px) 620px, (min-width: 1024px) 52vw, 100vw"
-            alt="Generate E-Way Bill screen in the E-Way Easy web app: three steps (invoice details, transport details, review and generate) with the transport mode, vehicle number, distance and a bill summary (sample data)"
+            alt="Generate E-Way Bill screen in the EwayEasy web app: three steps (invoice details, transport details, review and generate) with the transport mode, vehicle number, distance and a bill summary (sample data)"
           />
         }
       />
@@ -164,7 +164,7 @@ export default function EwayBillGeneratorPage() {
             <p className="eyebrow">One-time setup</p>
             <h2 id="api-h" className="h2 mt-2">Your own API login, once per GSTIN</h2>
             <p className="mt-4 text-ink-soft">
-              The e-way bill system lets software file bills only with an API login that you create and control. E-Way Easy
+              The e-way bill system lets software file bills only with an API login that you create and control. EwayEasy
               stores it encrypted and uses it only for the e-way bill actions you ask for.
             </p>
             <ApiLoginSetup className="mt-6" />
@@ -173,7 +173,7 @@ export default function EwayBillGeneratorPage() {
             name="api-login"
             className="mx-auto w-full max-w-[460px]"
             sizes="(min-width: 1024px) 460px, 90vw"
-            alt="API login form in the E-Way Easy web app: GSTIN, API username in the format SAMPLE@2020_API_ABC, API password and a Save and verify button (sample data)"
+            alt="API login form in the EwayEasy web app: GSTIN, API username in the format SAMPLE@2020_API_ABC, API password and a Save and verify button (sample data)"
           />
         </div>
       </section>
@@ -185,7 +185,7 @@ export default function EwayBillGeneratorPage() {
             <p className="eyebrow">After the bill is generated</p>
             <h2 id="after-h" className="h2 mt-2">Plans change. The bill can follow.</h2>
             <p className="mt-4 text-ink-soft">
-              An e-way bill cannot be edited once generated, but these actions are allowed on the official system, and E-Way Easy
+              An e-way bill cannot be edited once generated, but these actions are allowed on the official system, and EwayEasy
               files each of them there. They are included in your plan.
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -203,7 +203,7 @@ export default function EwayBillGeneratorPage() {
                 </li>
               ))}
             </ul>
-            <Link href="/eway-bill-management-app" className="mt-5 inline-block text-sm font-semibold text-brand-700 underline">Managing e-way bills in E-Way Easy</Link>
+            <Link href="/eway-bill-management-app" className="mt-5 inline-block text-sm font-semibold text-brand-700 underline">Managing e-way bills in EwayEasy</Link>
           </div>
           <div>
             <h2 className="font-display text-2xl font-bold text-ink">Web app or Android app</h2>

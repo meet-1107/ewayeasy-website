@@ -6,9 +6,9 @@ import { pageMeta } from '@/lib/seo';
 import { SUPPORT_EMAIL } from '@/lib/site';
 
 export const metadata = pageMeta({
-  title: 'Contact E-Way Easy',
+  title: 'Contact EwayEasy',
   description:
-    'Get in touch with the E-Way Easy team for app support, corrections to our guides or general questions. Email us or use Help inside the app.',
+    'Get in touch with the EwayEasy team for app support, corrections to our guides or general questions. Email us or use Help inside the app.',
   path: '/contact',
 });
 
@@ -43,7 +43,7 @@ export default function ContactPage() {
             <div className="card p-6">
               <h2 className="font-display text-lg font-semibold text-ink">Help inside the app</h2>
               <p className="mt-2 text-ink-soft">
-                Already using E-Way Easy? Open <strong className="text-ink">Help</strong> inside the app for support with
+                Already using EwayEasy? Open <strong className="text-ink">Help</strong> inside the app for support with
                 invoices, e-way bill details or your plan.
               </p>
             </div>
@@ -56,7 +56,7 @@ export default function ContactPage() {
             </ComplianceNote>
 
             <p className="text-sm text-ink-soft">
-              E-Way Easy is not a government portal. For official e-way bill services, use the{' '}
+              EwayEasy is not a government portal. For official e-way bill services, use the{' '}
               <a
                 href="https://ewaybillgst.gov.in/"
                 target="_blank"

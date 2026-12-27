@@ -147,7 +147,7 @@ export default function GstInterestCalculator() {
       </form>
 
       <section className="card print-area p-5 md:p-7" aria-labelledby="gi-result-heading">
-        <p className="hidden text-sm text-ink-soft print:block">E-Way Easy — GST interest calculation</p>
+        <p className="hidden text-sm text-ink-soft print:block">EwayEasy — GST interest calculation</p>
         <h2 id="gi-result-heading" className="font-display text-xl font-bold text-ink">Result</h2>
         <div aria-live="polite" aria-atomic="true">
           {calc.ok ? (

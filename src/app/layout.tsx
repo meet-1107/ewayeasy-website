@@ -17,7 +17,7 @@ const display = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-displa
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'E-Way Easy: E-Way Bill App for Indian Businesses', template: '%s | E-Way Easy' },
+  title: { default: 'EwayEasy: E-Way Bill App for Indian Businesses', template: '%s | EwayEasy' },
   description: SITE.description,
   applicationName: SITE.name,
   // Allow full snippets and large image previews (needed for Google Discover and rich previews in Bing/Copilot).
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     'max-video-preview': -1,
     googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
   },
-  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'E-Way Easy guides and articles' }] } },
+  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'EwayEasy guides and articles' }] } },
   icons: { icon: [{ url: '/favicon.ico?v=2', sizes: '48x48' }, { url: '/favicon.svg?v=2', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png?v=2' },
   verification: GSC_VERIFICATION ? { google: GSC_VERIFICATION } : undefined,
 };
@@ -43,7 +43,7 @@ const orgLd = {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#org`,
       name: SITE.name,
-      alternateName: ['EWay Easy', 'E Way Easy'],
+      alternateName: ['E-Way Easy', 'EWay Easy', 'E Way Easy'],
       url: SITE_URL,
       description: SITE.description,
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },

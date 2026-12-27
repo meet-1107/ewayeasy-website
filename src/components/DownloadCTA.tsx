@@ -4,7 +4,7 @@ import ProductShot from './ProductShot';
 export default function DownloadCTA({
   placement,
   title = 'Make your e-way bill workflow simpler',
-  text = 'Create the sales invoice, review e-way bill details and generate, from your phone with the E-Way Easy Android app. Same account as the web app.',
+  text = 'Create the sales invoice, review e-way bill details and generate, from your phone with the EwayEasy Android app. Same account as the web app.',
 }: { placement: string; title?: string; text?: string }) {
   return (
     <section className="no-print relative overflow-hidden rounded-4xl bg-gradient-to-br from-brand-800 to-brand-950 p-8 text-white shadow-lift md:p-10">
@@ -19,7 +19,7 @@ export default function DownloadCTA({
         <div className="hidden md:block">
           <ProductShot
             name="android-dashboard"
-            alt="E-Way Easy Android app dashboard with total sales and Create invoice (business details blurred)"
+            alt="EwayEasy Android app dashboard with the plan, total sales and the Sales entry button (sample data)"
             className="w-[170px]"
             caption="Real app screen"
             dark

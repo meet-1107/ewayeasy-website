@@ -16,8 +16,8 @@ const faq: Faq[] = [
     a: 'No. It only checks the rows in your sheet. To generate e-way bills in bulk, prepare the JSON with the official bulk generation tool from the e-way bill portal and upload it there, or send the data through your authorised GSP or ERP integration.',
   },
   {
-    q: 'Can the E-Way Easy app generate e-way bills in bulk?',
-    a: 'Yes, from invoices saved in E-Way Easy (web and Android): tick them and their e-way bills are generated one after the other, with no file upload. Use this checker when you prepare a bulk file for the official portal’s Excel → JSON tool instead.',
+    q: 'Can the EwayEasy app generate e-way bills in bulk?',
+    a: 'Yes, from invoices saved in EwayEasy (web and Android): tick them and their e-way bills are generated one after the other, with no file upload. Use this checker when you prepare a bulk file for the official portal’s Excel → JSON tool instead.',
   },
   {
     q: 'Why is a document older than 180 days flagged as an error?',
@@ -29,7 +29,7 @@ const faq: Faq[] = [
   },
   {
     q: 'Is my data uploaded anywhere?',
-    a: 'No. The file is read and checked in your browser. Nothing is sent to E-Way Easy or any server.',
+    a: 'No. The file is read and checked in your browser. Nothing is sent to EwayEasy or any server.',
   },
   {
     q: 'Can I upload an .xlsx file directly?',
@@ -53,7 +53,7 @@ export default function Page() {
           the current rules and use the official tools on the{' '}
           <a className="underline" href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer">e-way bill portal</a>{' '}
           and its <a className="underline" href="https://docs.ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer">user documentation</a>.
-          E-Way Easy is not affiliated with GSTN or NIC.
+          EwayEasy is not affiliated with GSTN or NIC.
         </p>
       }
     >
@@ -156,7 +156,7 @@ export default function Page() {
         <li>Download the annotated CSV and keep it with the upload file.</li>
       </ul>
       <p>
-        For one-off invoices, the E-Way Easy app takes you from invoice to e-way bill on your phone. Learn more in the{' '}
+        For one-off invoices, the EwayEasy app takes you from invoice to e-way bill on your phone. Learn more in the{' '}
         <Link href="/bulk-eway-bill-generation">bulk e-way bill generation guide</Link> and{' '}
         <Link href="/eway-bill-common-errors">common e-way bill errors</Link>.
       </p>

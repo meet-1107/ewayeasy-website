@@ -213,7 +213,7 @@ An expired e-way bill cannot be used to move goods, and once the 8-hour window a
 - Generate in the morning of dispatch, not late the previous night.
 - Ask the transporter to message you the moment a delay looks likely.
 - For long routes, note the expiry on the LR so the driver knows.
-- Check distance and expected travel time together when you prepare the invoice. The free [distance calculator](/tools/distance-calculator) gives an estimate; the E-Way Easy app also calculates distance from PIN codes as part of the invoice flow and lets you edit it, so the validity implication is visible before the bill is finalised.
+- Check distance and expected travel time together when you prepare the invoice. The free [distance calculator](/tools/distance-calculator) gives an estimate; the EwayEasy app also calculates distance from PIN codes as part of the invoice flow and lets you edit it, so the validity implication is visible before the bill is finalised.
 
 ## Official sources
 

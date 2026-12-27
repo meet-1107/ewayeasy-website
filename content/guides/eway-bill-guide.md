@@ -49,7 +49,7 @@ If you sell, buy or transport goods under GST, you deal with e-way bills almost 
 
 Each section links to a detailed guide. For short answers to specific questions, use the [E-Way Bill FAQ](/eway-bill-faq).
 
-> **Note:** E-Way Easy is an independent app and website. It is not a government portal and is not affiliated with GSTN or NIC. Always confirm the current law on the official e-way bill portal.
+> **Note:** EwayEasy is an independent app and website. It is not a government portal and is not affiliated with GSTN or NIC. Always confirm the current law on the official e-way bill portal.
 
 ## What is an e-way bill?
 
@@ -152,7 +152,7 @@ The Learning Centre splits the e-way bill system into focused guides, from gener
 
 | Guide | What it covers |
 |---|---|
-| [How to Generate an E-Way Bill](/eway-bill-generation) | The full portal flow, other generation modes, and how the E-Way Easy app workflow fits in |
+| [How to Generate an E-Way Bill](/eway-bill-generation) | The full portal flow, other generation modes, and how the EwayEasy app workflow fits in |
 | [Documents and Data Required](/documents-required-for-eway-bill) | Every document and data field you need, split into Part A and Part B, with a checklist |
 | [E-Way Bill Rules (Rule 138)](/eway-bill-rules) | The legal basis, thresholds, exemptions and responsibilities, rule by rule |
 | [E-Way Bill Validity](/eway-bill-validity) | How validity is calculated, extended and when it expires, with timestamped examples |
@@ -164,9 +164,9 @@ The Learning Centre splits the e-way bill system into focused guides, from gener
 | [E-Way Bill vs Sales Invoice](/eway-bill-vs-sales-invoice) | How the two documents differ and how they work together |
 | [E-Way Bill FAQ](/eway-bill-faq) | 30 common questions answered briefly |
 
-## Where E-Way Easy fits
+## Where EwayEasy fits
 
-The E-Way Easy Android app prepares the invoice and e-way bill in one flow, **Invoice → Review EWB → Generated**, and files through an authorised GSP on the official system using your own portal API login. Buyer details fill from the GSTIN, HSN fills from saved products, and distance comes from PIN codes, all editable.
+The EwayEasy Android app prepares the invoice and e-way bill in one flow, **Invoice → Review EWB → Generated**, and files through an authorised GSP on the official system using your own portal API login. Buyer details fill from the GSTIN, HSN fills from saved products, and distance comes from PIN codes, all editable.
 
 The app supports Part B updates, extension, cancellation and consolidated e-way bills, and it is ready for the 14-digit numbers. It does not replace the rules on this page; the same checks apply.
 

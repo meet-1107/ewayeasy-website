@@ -13,7 +13,7 @@ import { EWB_PLAN, FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 export const metadata = pageMeta({
   title: 'E-Way Bill App Partner Program for CAs, Agents & Dealers',
   description:
-    'Become an E-Way Easy partner. CAs, GST practitioners, transport agents, software resellers and trade bodies can bring businesses to the app. Applying is free.',
+    'Become an EwayEasy partner. CAs, GST practitioners, transport agents, software resellers and trade bodies can bring businesses to the app. Applying is free.',
   path: '/partners',
 });
 
@@ -36,7 +36,7 @@ const WHO: { title: string; text: string }[] = [
   },
   {
     title: 'IT dealers and computer shops',
-    text: 'Local businesses come to you for setup and support. E-Way Easy is one more useful thing you can help them start with.',
+    text: 'Local businesses come to you for setup and support. EwayEasy is one more useful thing you can help them start with.',
   },
   {
     title: 'Trade associations',
@@ -94,7 +94,7 @@ const STEPS: { n: string; title: string; label: string; text: string }[] = [
 
 const FAQ: Faq[] = [
   {
-    q: 'Is there a fee to become an E-Way Easy partner?',
+    q: 'Is there a fee to become an EwayEasy partner?',
     a: 'Applying is free. Fill the form on this page and we will share the partner terms directly with you.',
   },
   {
@@ -122,7 +122,7 @@ export default function PartnersPage() {
 
       <PageHeader
         eyebrow="Partner program"
-        title="Become an E-Way Easy partner"
+        title="Become an EwayEasy partner"
         description="Work with businesses that move goods? Bring them a simple Android app for invoices and e-way bills, and partner with a small team from Gujarat."
         crumbs={[{ name: 'Partners', href: '/partners' }]}
       >
@@ -158,7 +158,7 @@ export default function PartnersPage() {
 
       <section className="section bg-white" aria-labelledby="offer">
         <div className="container">
-          <SectionIntro id="offer" eyebrow="What you can offer" title="What your clients get with E-Way Easy">
+          <SectionIntro id="offer" eyebrow="What you can offer" title="What your clients get with EwayEasy">
             <p>Everything here is what the app does today. We would rather you promise less and your clients find more.</p>
           </SectionIntro>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -209,9 +209,9 @@ export default function PartnersPage() {
             <div className="mt-6">
               <ComplianceNote title="How the app works today">
                 <p>
-                  E-Way Easy works <strong>per business, on a phone</strong>. Each client uses it on their own Android device
+                  EwayEasy works <strong>per business, on a phone</strong>. Each client uses it on their own Android device
                   with their own e-way bill portal API login. There is no partner dashboard or multi-client login in the app
-                  at present. E-Way Easy is independent and not affiliated with GSTN, NIC or any government body.
+                  at present. EwayEasy is independent and not affiliated with GSTN, NIC or any government body.
                 </p>
               </ComplianceNote>
             </div>
@@ -243,7 +243,7 @@ export default function PartnersPage() {
         <DownloadCTA
           placement="partners"
           title="Try the app before you recommend it"
-          text="Install E-Way Easy on your Android phone and see the invoice, review and generate flow for yourself."
+          text="Install EwayEasy on your Android phone and see the invoice, review and generate flow for yourself."
         />
       </div>
     </>

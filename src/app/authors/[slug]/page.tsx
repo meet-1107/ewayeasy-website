@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export const metadata = pageMeta({
   title: `${AUTHOR.name}: Author Profile`,
-  description: `Articles and e-way bill guides written by ${AUTHOR.name} for E-Way Easy: e-way bill rules, GST invoicing and compliance workflows.`,
+  description: `Articles and e-way bill guides written by ${AUTHOR.name} for EwayEasy: e-way bill rules, GST invoicing and compliance workflows.`,
   path: `/authors/${AUTHOR.slug}`,
 });
 
@@ -34,7 +34,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
             url: absoluteUrl(`/authors/${AUTHOR.slug}`),
             description: AUTHOR.bio,
             knowsAbout: AUTHOR.topics,
-            worksFor: { '@type': 'Organization', name: 'E-Way Easy' },
+            worksFor: { '@type': 'Organization', name: 'EwayEasy' },
           },
         }}
       />

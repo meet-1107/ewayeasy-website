@@ -16,14 +16,14 @@ import { CheckList } from '@/components/feature-pages/FeatureBlocks';
 export const metadata = pageMeta({
   title: 'E-Way Bill App for Wholesalers & Distributors',
   description:
-    'Many small dispatches to the same buyers? Save buyers and products once in E-Way Easy and make each invoice and e-way bill quickly, on your desktop or Android phone.',
+    'Many small dispatches to the same buyers? Save buyers and products once in EwayEasy and make each invoice and e-way bill quickly, on your desktop or Android phone.',
   path: '/solutions/wholesalers-distributors',
 });
 
 const FAQ: Faq[] = [
   {
     q: 'Can I save my regular buyers in the app?',
-    a: 'Yes. E-Way Easy keeps a saved buyers list. You can also enter a new buyer’s GSTIN and the name, address, state and PIN fill in automatically. For an unregistered buyer, leave the GSTIN empty and type the details.',
+    a: 'Yes. EwayEasy keeps a saved buyers list. You can also enter a new buyer’s GSTIN and the name, address, state and PIN fill in automatically. For an unregistered buyer, leave the GSTIN empty and type the details.',
   },
   {
     q: 'How do I add products with different GST rates to one invoice?',
@@ -54,7 +54,7 @@ export default function WholesalersPage() {
       <PageHeader
         eyebrow="Solutions · Wholesalers & distributors"
         title="E-way bills for wholesalers and distributors"
-        description="Lots of small orders, mostly to the same shops and dealers. E-Way Easy remembers your buyers and products so each dispatch takes fewer taps."
+        description="Lots of small orders, mostly to the same shops and dealers. EwayEasy remembers your buyers and products so each dispatch takes fewer taps."
         crumbs={[
           { name: 'Solutions', href: '/solutions' },
           { name: 'Wholesalers & distributors', href: '/solutions/wholesalers-distributors' },
@@ -105,7 +105,7 @@ export default function WholesalersPage() {
             <SectionIntro id="workflow" eyebrow="How the app helps" title="Save once, pick every time">
               <p>
                 For a repeat-buyer business, the fix is to enter each buyer and product once and pick them after that.
-                E-Way Easy keeps saved buyers and saved products, numbers invoices in your own series, and runs the invoice
+                EwayEasy keeps saved buyers and saved products, numbers invoices in your own series, and runs the invoice
                 and e-way bill as one flow, in the web app or on your Android phone. Here is what each part does:
               </p>
             </SectionIntro>
@@ -134,14 +134,14 @@ export default function WholesalersPage() {
               ]}
             />
             <p className="mt-6 text-sm text-ink-soft">
-              New to the app? <Link href="/how-it-works" className={linkClass}>See how E-Way Easy works</Link> or
+              New to the app? <Link href="/how-it-works" className={linkClass}>See how EwayEasy works</Link> or
               read the <Link href="/features" className={linkClass}>full feature list</Link>.
             </p>
           </div>
           <div className="w-full lg:sticky lg:top-28">
             <ProductShot
               name="invoice"
-              alt="E-Way Easy sales invoice screen: buyer chosen from saved parties with GSTIN verified, address filled, and the live invoice preview (sample data)"
+              alt="EwayEasy sales invoice screen: buyer chosen from saved parties with GSTIN verified, address filled, and the live invoice preview (sample data)"
             />
           </div>
         </div>
@@ -371,13 +371,13 @@ export default function WholesalersPage() {
         <div className="mx-auto max-w-3xl">
           <h2 id="limits" className="font-display text-xl font-semibold text-ink">When the app is not the right fit</h2>
           <p className="mt-3 text-ink-soft">
-            E-Way Easy makes one invoice and e-way bill at a time, for one business, in the web app or on an Android phone. If your billing
+            EwayEasy makes one invoice and e-way bill at a time, for one business, in the web app or on an Android phone. If your billing
             team raises a hundred invoices a day from an ERP, or several staff need their own logins, the portal’s bulk
             upload or an ERP integration through a GSP will serve you better.
           </p>
           <ComplianceNote title="Honest limits">
             <p>
-              E-Way Easy is not a government portal and is not affiliated with GSTN or NIC. Bulk e-way bill generation and
+              EwayEasy is not a government portal and is not affiliated with GSTN or NIC. Bulk e-way bill generation and
               multi-user accounts are not app features today.
             </p>
             <p>
@@ -396,7 +396,7 @@ export default function WholesalersPage() {
           placement="solutions_wholesalers_footer"
           label="Start free — e-way bills for distributors"
           title="Stop retyping the same buyer details"
-          text="Save your buyers and products once in E-Way Easy, then pick them for every invoice and generate the e-way bill from it."
+          text="Save your buyers and products once in EwayEasy, then pick them for every invoice and generate the e-way bill from it."
           secondary={{ href: '/download', label: 'Get the Android app' }}
         />
       </div>

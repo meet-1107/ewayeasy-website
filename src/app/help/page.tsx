@@ -11,7 +11,7 @@ import { SITE, SUPPORT_EMAIL } from '@/lib/site';
 export const metadata = pageMeta({
   title: 'Help Centre',
   description:
-    'E-Way Easy help: get started in three steps and fix common problems such as GSTIN details not filling, wrong distance, HSN errors, plan limits or a stuck generation.',
+    'EwayEasy help: get started in three steps and fix common problems such as GSTIN details not filling, wrong distance, HSN errors, plan limits or a stuck generation.',
   path: '/help',
 });
 

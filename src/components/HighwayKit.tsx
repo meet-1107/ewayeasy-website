@@ -1,5 +1,5 @@
 /**
- * E-Way Easy's own visual language, taken from India's roads and paperwork:
+ * EwayEasy's own visual language, taken from India's roads and paperwork:
  *  - Milestone: the white km stone with the yellow cap found on Indian highways.
  *  - Stamp: the inked rubber stamp of office paperwork ("GENERATED ✓").
  *  - TruckArtBand: a painted strip inspired by Indian truck art.

@@ -7,7 +7,7 @@ import { OFFICIAL_SOURCES, SITE, SUPPORT_EMAIL } from '@/lib/site';
 export const metadata = pageMeta({
   title: 'Disclaimer',
   description:
-    'E-Way Easy is not a government portal. Our guides and tools are general information, not tax or legal advice. Always check official GST and e-way bill sources.',
+    'EwayEasy is not a government portal. Our guides and tools are general information, not tax or legal advice. Always check official GST and e-way bill sources.',
   path: '/disclaimer',
 });
 

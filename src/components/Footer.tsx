@@ -87,7 +87,7 @@ export default function Footer() {
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo light />
           <p className="mt-4 max-w-xs text-sm leading-6">
-            E-Way Easy is e-way bill software for Indian businesses, on the web and Android: invoice, review, generate, one bill or many.
+            EwayEasy (E-Way Easy) is e-way bill software for Indian businesses, on the web and Android: invoice, review, generate, one bill or many.
           </p>
           {SUPPORT_EMAIL && (
             <p className="mt-4 text-sm">
@@ -98,8 +98,8 @@ export default function Footer() {
             </p>
           )}
           <div className="mt-5"><PlayBadge placement="footer" /></div>
-          <p className="mt-6 text-sm font-semibold text-white">Follow E-Way Easy</p>
-          <SocialLinks links={SOCIAL} owner="E-Way Easy" className="mt-3" />
+          <p className="mt-6 text-sm font-semibold text-white">Follow EwayEasy</p>
+          <SocialLinks links={SOCIAL} owner="EwayEasy" className="mt-3" />
         </div>
         {COLS.map((col) => (
           <div key={col.title}>
@@ -115,13 +115,13 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container py-6 text-xs leading-6 text-brand-100/60">
           <p>
-            <strong className="text-brand-100/80">Disclaimer:</strong> E-Way Easy is a private software product and is not a government portal.
+            <strong className="text-brand-100/80">Disclaimer:</strong> EwayEasy is a private software product and is not a government portal.
             It is not affiliated with or endorsed by GSTN, NIC or any government body. Content on this website is general education,
             not tax or legal advice. Always confirm requirements on the official{' '}
             <a className="underline" href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer">e-way bill portal</a>.
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p>© {new Date().getFullYear()} E-Way Easy · Built with care in Nani Bhagedi, Gujarat, by <a href="/about" className="underline hover:text-white">Meet Akabari</a>.</p>
+            <p>© {new Date().getFullYear()} EwayEasy · Built with care in Nani Bhagedi, Gujarat, by <a href="/about" className="underline hover:text-white">Meet Akabari</a>.</p>
             <ul className="flex flex-wrap gap-4">
               <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
               <li><Link href="/terms-and-conditions" className="hover:text-white">Terms</Link></li>
@@ -137,7 +137,7 @@ export default function Footer() {
           className="whitespace-nowrap text-center font-display font-extrabold leading-none tracking-[-0.045em] text-[#EEF3EF]"
           style={{ fontSize: '13.5vw', transform: 'translateY(-0.04em)' }}
         >
-          E<span className="text-amber-400">-</span>Way Easy
+          Eway<span className="text-amber-400">Easy</span>
         </p>
       </div>
     </footer>

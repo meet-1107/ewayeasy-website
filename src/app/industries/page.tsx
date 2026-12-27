@@ -77,7 +77,7 @@ export default function IndustriesHub() {
             ))}
           </ul>
           <p className="mt-4 text-xs text-ink-faint">
-            Photos: {[...new Set(Object.values(INDUSTRY_PHOTOS).map((p) => p.credit))].join(', ')} on Unsplash. Illustrative, not E-Way Easy customers.
+            Photos: {[...new Set(Object.values(INDUSTRY_PHOTOS).map((p) => p.credit))].join(', ')} on Unsplash. Illustrative, not EwayEasy customers.
           </p>
         </div>
       </section>

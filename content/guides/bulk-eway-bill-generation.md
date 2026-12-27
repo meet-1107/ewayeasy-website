@@ -1,7 +1,7 @@
 ---
 title: "Bulk E-Way Bill Generation: Complete Guide"
 slug: "bulk-eway-bill-generation"
-description: "Generate bulk e-way bills from invoices saved in E-Way Easy, with no Excel or JSON upload, and how the official Excel-to-JSON Bulk Generation Tool compares: data checks, errors and safe retries."
+description: "Generate bulk e-way bills from invoices saved in EwayEasy, with no Excel or JSON upload, and how the official Excel-to-JSON Bulk Generation Tool compares: data checks, errors and safe retries."
 publishedAt: "2026-10-16"
 updatedAt: "2026-12-20"
 verifiedAt: "2026-12-15"
@@ -19,15 +19,15 @@ sources:
     url: "https://www.gst.gov.in/"
 faq:
   - q: "What is bulk e-way bill generation?"
-    a: "Generating many e-way bills in one go instead of entering each bill by hand: by ticking saved invoices in software such as E-Way Easy, by uploading one JSON file made with the official Bulk Generation Tool, or through an authorised API integration from an ERP."
+    a: "Generating many e-way bills in one go instead of entering each bill by hand: by ticking saved invoices in software such as EwayEasy, by uploading one JSON file made with the official Bulk Generation Tool, or through an authorised API integration from an ERP."
   - q: "Which file format does the portal accept for bulk generation?"
     a: "The portal accepts a JSON file. The official Bulk Generation Tool, an Excel-based utility downloadable from the portal, converts your filled-in sheet to that JSON file."
   - q: "What happens if some records fail?"
     a: "The portal generates e-way bills for valid records and shows errors for the failed ones. Fix only the failed records and upload them again."
   - q: "Can re-uploading the same file create duplicate e-way bills?"
     a: "The system checks document uniqueness, so records already generated are normally rejected as duplicates. Still, remove successful records before re-uploading so you do not create confusion or unintended bills."
-  - q: "Does the E-Way Easy app offer bulk generation?"
-    a: "Yes, from invoices saved in E-Way Easy, in the web app and the Android app. Tick the invoices and their e-way bills are generated one after the other, each as its own request with the same checks as a single bill, and each counted in your plan only if it is generated. It does not take an Excel or JSON upload file; for that, use the official bulk tool."
+  - q: "Does the EwayEasy app offer bulk generation?"
+    a: "Yes, from invoices saved in EwayEasy, in the web app and the Android app. Tick the invoices and their e-way bills are generated one after the other, each as its own request with the same checks as a single bill, and each counted in your plan only if it is generated. It does not take an Excel or JSON upload file; for that, use the official bulk tool."
   - q: "Is it allowed to use scripts or bots to log in and upload?"
     a: "No. Do not bypass the portal's authentication, OTP or captcha, and do not use unauthorised automation. For system-to-system generation, use an authorised API/GSP integration."
   - q: "Can e-invoice taxpayers generate e-way bills at volume without a separate upload?"
@@ -45,7 +45,7 @@ updateHistory:
   - date: "2026-12-15"
     note: "Added the portal menu path (Tools → Bulk Generation Tools), the list of official tools with their dates, and the fix for the new version message, and quick answers on setup, old version numbers, uploading and Tally."
   - date: "2026-12-12"
-    note: "Rebuilt as the bulk generation page: E-Way Easy's bulk screen first, a comparison with the official tool, and this guide below. Fixed the table note that said only the official route produces e-way bills in bulk."
+    note: "Rebuilt as the bulk generation page: EwayEasy's bulk screen first, a comparison with the official tool, and this guide below. Fixed the table note that said only the official route produces e-way bills in bulk."
   - date: "2026-10-16"
     note: "First published."
 ---
@@ -61,9 +61,9 @@ People use "bulk e-way bill" to mean three separate things. Keep them apart.
 |---|---|---|---|
 | 1 | **Bulk preparation of invoice data** — collecting many invoices into a clean, validated sheet | You, in your accounting software or a spreadsheet | No. This is preparation only |
 | 2 | **Bulk generation through official channels** — uploading a JSON file on the official e-way bill portal, or sending data through an authorised API/GSP integration | You on the portal, or your ERP via an authorised integration | Yes, by the official system |
-| 3 | **Bulk e-way bills in E-Way Easy** — tick invoices saved in the app (web or Android) and their e-way bills are generated one after another | You, from your saved invoices | Yes, on the official system through your API login; no upload file is used |
+| 3 | **Bulk e-way bills in EwayEasy** — tick invoices saved in the app (web or Android) and their e-way bills are generated one after another | You, from your saved invoices | Yes, on the official system through your API login; no upload file is used |
 
-If someone offers you bulk generation, ask which of these three they mean. Rows 2 and 3 both produce real e-way bills on the official system; row 1 is preparation only. The difference between 2 and 3 is the input: one uploaded JSON file (or an ERP integration) for row 2, invoices already saved in E-Way Easy for row 3.
+If someone offers you bulk generation, ask which of these three they mean. Rows 2 and 3 both produce real e-way bills on the official system; row 1 is preparation only. The difference between 2 and 3 is the input: one uploaded JSON file (or an ERP integration) for row 2, invoices already saved in EwayEasy for row 3.
 
 ## What bulk generation means on the official portal
 
@@ -112,7 +112,7 @@ Delete old copies saved months ago or shared in chat groups, so nobody on the te
 
 **Can I generate bulk e-way bills from Tally?** Tally has its own e-way bill features, and Tally partners sell TDL add-ons (TDL is Tally's customisation language) that prepare e-way bill data from vouchers. Steps differ by Tally release, such as older Tally.ERP 9 6.x versions and TallyPrime, so follow Tally's help for your release. If it produces a JSON file in the portal's format, upload it through Generate Bulk as above. Install TDL files only from Tally or a partner you trust, because they handle your invoice data.
 
-**Is there a way to skip the Excel file?** Yes. In E-Way Easy you tick saved invoices and their e-way bills are generated one after the other, with no Excel tool, no JSON file and no upload.
+**Is there a way to skip the Excel file?** Yes. In EwayEasy you tick saved invoices and their e-way bills are generated one after the other, with no Excel tool, no JSON file and no upload.
 
 Large taxpayers usually connect their ERP to the e-way bill system via **API**, either directly (where eligible) or through a **GST Suvidha Provider (GSP)**. That is system-to-system integration with its own registration, credentials and security requirements. The ERP sends e-way bill data when the invoice is finalised and receives the e-way bill number back, so there is no manual upload at all. In return it needs:
 
@@ -291,9 +291,9 @@ Bulk files contain your buyers' GSTINs, addresses and sales values.
 
 Do not use scripts, browser bots or third-party tools that log in to the portal for you by capturing passwords, OTPs or captchas. This can breach the portal's terms, risk your credentials, and expose your data. If you need automated generation, use the official bulk upload or an **authorised API/GSP integration** with its own credentials.
 
-## Where E-Way Easy fits
+## Where EwayEasy fits
 
-E-Way Easy's bulk screen, described at the top of this page, works from invoices saved in E-Way Easy and sends each e-way bill as its own request; each is checked like a single bill and charged only when it is generated. It does not accept Excel or JSON upload files, so for data exported from an ERP, use the official bulk tool or an authorised integration. The free [quantity and tax calculator](/tools/quantity-and-tax-calculator) and [HSN code lookup](/tools/hsn-code-lookup) can help when checking rows in your sheet.
+EwayEasy's bulk screen, described at the top of this page, works from invoices saved in EwayEasy and sends each e-way bill as its own request; each is checked like a single bill and charged only when it is generated. It does not accept Excel or JSON upload files, so for data exported from an ERP, use the official bulk tool or an authorised integration. The free [quantity and tax calculator](/tools/quantity-and-tax-calculator) and [HSN code lookup](/tools/hsn-code-lookup) can help when checking rows in your sheet.
 
 ## Official sources
 

@@ -83,7 +83,7 @@ export default function BulkEwbChecker() {
         <p className="mt-1 text-[15px] text-ink-soft">
           Use it to clean up a sheet before you prepare the JSON with the official bulk generation tool on the{' '}
           <a href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline">e-way bill portal</a>{' '}
-          or send it through your authorised GSP/ERP. It does not create the portal JSON. The E-Way Easy app works one invoice at a
+          or send it through your authorised GSP/ERP. It does not create the portal JSON. The EwayEasy app works one invoice at a
           time: create the invoice, review and generate its e-way bill on your phone.
         </p>
       </div>

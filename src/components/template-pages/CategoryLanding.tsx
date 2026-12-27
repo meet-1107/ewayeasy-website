@@ -18,11 +18,11 @@ const CTA_COPY: Record<DocumentKind, { title?: string; text?: string }> = {
   'sales-invoice': {},
   'purchase-order': {
     title: 'Selling goods within India too?',
-    text: 'E-Way Easy helps you create the sales invoice, review the e-way bill details and generate it, all from your phone.',
+    text: 'EwayEasy helps you create the sales invoice, review the e-way bill details and generate it, all from your phone.',
   },
   'commercial-invoice': {
     title: 'Moving goods by road within India?',
-    text: 'For domestic dispatches, E-Way Easy helps you create the sales invoice, review the e-way bill details and generate it from your phone.',
+    text: 'For domestic dispatches, EwayEasy helps you create the sales invoice, review the e-way bill details and generate it from your phone.',
   },
 };
 
@@ -130,7 +130,7 @@ export default function CategoryLanding({ kind }: { kind: DocumentKind }) {
                 <a className="underline" href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST portal</a>{' '}
                 and{' '}
                 <a className="underline" href="https://www.cbic.gov.in/" target="_blank" rel="noopener noreferrer">CBIC</a>, or with
-                your tax adviser. E-Way Easy is not a government portal and is not affiliated with GSTN or NIC.
+                your tax adviser. EwayEasy is not a government portal and is not affiliated with GSTN or NIC.
               </p>
             </ComplianceNote>
           </div>

@@ -155,7 +155,7 @@ A distance cannot be edited on a generated e-way bill. What you can do depends o
 
 - The official portal's PIN-to-PIN figure is the reference.
 - The free [PIN to PIN distance calculator](/tools/distance-calculator) shows both places and an estimated road distance from India Post PIN code locations, then the validity days. Use it to check PIN codes and plan; the portal figure is final.
-- In the E-Way Easy app, distance is calculated automatically from the PIN codes and can be edited manually — useful, but still check that your entry stays within the official 10% margin.
+- In the EwayEasy app, distance is calculated automatically from the PIN codes and can be edited manually — useful, but still check that your entry stays within the official 10% margin.
 
 ## Common mistakes
 

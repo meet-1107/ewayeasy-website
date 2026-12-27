@@ -19,7 +19,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     category: 'Getting started',
     q: 'Connecting your e-way bill API login',
     a: [
-      'E-Way Easy files e-way bills on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), using your own e-way bill system API login. You connect it once, and the app guides you through the setup step by step.',
+      'EwayEasy files e-way bills on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), using your own e-way bill system API login. You connect it once, and the app guides you through the setup step by step.',
       'The API login is stored encrypted and used only for the e-way bills you ask the app to generate or manage. If the connection fails, check the steps in the in-app guide and our setup page, then try again.',
       'Never share your portal password or OTP over phone, WhatsApp or email. No genuine support team will ask for them.',
     ],
@@ -134,7 +134,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
 
 export const GETTING_STARTED_FAQ = [
   {
-    q: 'How do I get started with E-Way Easy?',
-    a: 'Install the app from Google Play, sign in with email or Google, add your business GSTIN and connect your e-way bill API login once (the app guides you). Then create or import your first invoice. The app takes you through three steps: Invoice, Review EWB and Generated.',
+    q: 'How do I get started with EwayEasy?',
+    a: 'Install the app from Google Play, sign in with email or Google, add your business GSTIN and connect your e-way bill API login once (the app guides you). Then create your first invoice. The app takes you through three steps: Invoice, Review EWB and Generated.',
   },
 ];

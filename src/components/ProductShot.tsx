@@ -1,8 +1,8 @@
-// Real screenshots of E-Way Easy (public/images/product). Nothing here is drawn or mocked up:
+// Real screenshots of EwayEasy (public/images/product). Nothing here is drawn or mocked up:
 //  - web-app shots were captured from the real web app (ewayeasy.in/app) running on its built-in
 //    sample-data mode (src/webapp/mock.ts: "Sample Traders", GSTINs no real business can hold),
 //    so no customer's name, GSTIN, address, amount or e-mail appears;
-//  - Android shots are real phone screenshots with the business name and GSTIN blurred.
+//  - Android shots are the app itself at phone size, with the same sample data.
 // Each web shot exists at 800 and 1600 px wide (16:10); Android shots at 300 and 460 px.
 
 type WebShot = 'dashboard' | 'invoice' | 'generate' | 'bulk' | 'invoices' | 'ewb-view' | 'reports' | 'parties' | 'ewbs';
@@ -24,9 +24,9 @@ const SIZES: Record<Shot, { widths: [number, number]; ratio: number; kind: 'web'
 };
 
 export const SHOT_CAPTION = {
-  web: 'Real E-Way Easy web app screen · sample data',
-  crop: 'Real E-Way Easy web app screen · sample data',
-  android: 'Real Android app screen · business details blurred',
+  web: 'Real EwayEasy web app screen · sample data',
+  crop: 'Real EwayEasy web app screen · sample data',
+  android: 'Real Android app screen · sample data',
 } as const;
 
 export function shotSrc(name: Shot, big = true) {

@@ -64,7 +64,7 @@ export default function Page() {
           Rule 138 of the CGST Rules, 2017. It does not determine the legally correct treatment for your transaction and does
           not cover every exemption or state notification. Verify on the{' '}
           <a className="underline" href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer">e-way bill portal</a> and{' '}
-          <a className="underline" href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">CBIC GST</a>. E-Way Easy is not affiliated with GSTN or NIC.
+          <a className="underline" href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">CBIC GST</a>. EwayEasy is not affiliated with GSTN or NIC.
         </p>
       }
     >

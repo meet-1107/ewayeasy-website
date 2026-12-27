@@ -24,7 +24,7 @@ const FAQ: Faq[] = [
     a: 'Yes. The checkers and reconciliation tools on this website are free to use in your browser. They help you spot problems in data; they do not file returns or connect to the GST portal.',
   },
   {
-    q: 'Can I manage all my clients from one E-Way Easy account?',
+    q: 'Can I manage all my clients from one EwayEasy account?',
     a: 'No. The app currently works per business on a phone. There is no multi-client dashboard or practitioner login today. If that would help your practice, tell us through the contact page.',
   },
   {
@@ -37,7 +37,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'When should a client use the portal’s bulk upload instead of the app?',
-    a: 'When the data sits in a register or ERP export rather than in invoices made in the app. E-Way Easy generates bulk e-way bills from invoices saved in it, not from an upload file, so for an export the portal’s bulk generation, with a JSON file prepared in the official tool, fits better. Check the rows first with the free Bulk E-Way Bill Data Checker.',
+    a: 'When the data sits in a register or ERP export rather than in invoices made in the app. EwayEasy generates bulk e-way bills from invoices saved in it, not from an upload file, so for an export the portal’s bulk generation, with a JSON file prepared in the official tool, fits better. Check the rows first with the free Bulk E-Way Bill Data Checker.',
   },
   {
     q: 'How do I check a client’s e-way bills against their invoices?',
@@ -48,11 +48,11 @@ const FAQ: Faq[] = [
 const ROUTES = [
   {
     label: 'Covered by e-invoicing',
-    cells: ['E-Way Easy Android app: the IRN and the e-way bill from the same saved invoice, in one step', 'One invoice at a time; for large volumes from an ERP, an API integration fits better'],
+    cells: ['EwayEasy Android app: the IRN and the e-way bill from the same saved invoice, in one step', 'One invoice at a time; for large volumes from an ERP, an API integration fits better'],
   },
   {
     label: 'Owner dispatches a few times a day or week',
-    cells: ['E-Way Easy on the client’s own desktop or Android phone', 'One invoice at a time; invoice and e-way bill from the same details'],
+    cells: ['EwayEasy on the client’s own desktop or Android phone', 'One invoice at a time; invoice and e-way bill from the same details'],
   },
   {
     label: 'Month-end batch from a register or Excel',
@@ -240,8 +240,8 @@ export default function AccountantsPage() {
               bill together from each saved invoice in the Android app, so the practitioner checks one set of data.
             </li>
             <li>
-              <strong className="text-ink">A hardware distributor whose owner dispatches from the shop.</strong> He uses E-Way
-              Easy on his own phone, with his own API login. Saved buyers and products cut retyping, and the practitioner
+              <strong className="text-ink">A hardware distributor whose owner dispatches from the shop.</strong> He uses EwayEasy
+               on his own phone, with his own API login. Saved buyers and products cut retyping, and the practitioner
               reviews his sales register at month end with the GSTR-1 checker.
             </li>
             <li>
@@ -256,9 +256,9 @@ export default function AccountantsPage() {
       <section className="section bg-white" aria-labelledby="clients">
         <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <SectionIntro id="clients" eyebrow="For your clients" title="Recommend E-Way Easy to clients who dispatch goods">
+            <SectionIntro id="clients" eyebrow="For your clients" title="Recommend EwayEasy to clients who dispatch goods">
               <p>
-                E-Way Easy suits clients who make their own sales invoices and move goods regularly. On the web or the
+                EwayEasy suits clients who make their own sales invoices and move goods regularly. On the web or the
                 Android app it gives them one flow, Invoice → Review EWB → Generated, and many saved invoices can be generated at once. For you, that means the
                 invoice and e-way bill are built from the same details, so fewer mismatches reach your desk.
               </p>
@@ -285,21 +285,21 @@ export default function AccountantsPage() {
             <div className="mt-8">
               <ComplianceNote title="How the app works today">
                 <p>
-                  E-Way Easy currently works <strong>per business</strong>. Each client signs in with their own account, in the browser
+                  EwayEasy currently works <strong>per business</strong>. Each client signs in with their own account, in the browser
                   or on their Android phone. There is no multi-client dashboard, practitioner login, team accounts, API or bulk generation in the
                   app at present.
                 </p>
               </ComplianceNote>
             </div>
             <p className="mt-6 text-sm text-ink-soft">
-              Share <Link href="/how-it-works" className={linkClass}>how E-Way Easy works</Link> or
+              Share <Link href="/how-it-works" className={linkClass}>how EwayEasy works</Link> or
               the <Link href="/features" className={linkClass}>app feature list</Link> with your clients.
             </p>
           </div>
           <div className="w-full lg:sticky lg:top-28">
             <ProductShot
               name="reports"
-              alt="E-Way Easy reports screen: month-wise sales, party-wise totals and Sales CSV and E-way bills CSV downloads for the financial year (sample data)"
+              alt="EwayEasy reports screen: month-wise sales, party-wise totals and Sales CSV and E-way bills CSV downloads for the financial year (sample data)"
             />
           </div>
         </div>
@@ -338,7 +338,7 @@ export default function AccountantsPage() {
             </p>
             <Link href="/contact" className="btn-primary mt-6">Tell us about your practice</Link>
             <p className="mt-6 text-sm text-ink-soft">
-              Want to introduce E-Way Easy to the businesses you work with? See the{' '}
+              Want to introduce EwayEasy to the businesses you work with? See the{' '}
               <Link href="/partners" className={linkClass}>partner program</Link>.
             </p>
           </div>

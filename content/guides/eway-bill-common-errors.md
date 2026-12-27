@@ -53,7 +53,7 @@ updateHistory:
   - date: "2026-12-15"
     note: "Added a section of exact error messages, worded as they appear, with the meaning and fix for each: distance 702, 721 and 4029, invalid fromGSTN, invalid consignee GSTIN, HSN, UQC, 604, 715, 820, 382, 390, 381 and the bulk tool message."
   - date: "2026-12-12"
-    note: "Sharper title and description; links to the E-Way Easy pages that do each step."
+    note: "Sharper title and description; links to the EwayEasy pages that do each step."
   - date: "2026-11-02"
     note: "Rebuilt around the questions people ask when something fails, with a direct fix under each. Added official error codes checked against the e-way bill API error list."
 ---
@@ -110,7 +110,7 @@ Press Ctrl+F (or Find in page on a phone) and type the first few words of your m
 
 **Fix:** check both PIN codes first, because a wrong PIN gives a wrong portal figure. Then enter the portal's figure, or a number no more than 10% above it. You can look the figure up without logging in on the portal's PIN to PIN page, or estimate it with our [PIN to PIN distance calculator](/tools/distance-calculator). More detail: [why a distance is rejected](#why-is-my-distance-being-rejected).
 
-**In E-Way Easy:** the distance is filled in from the PIN codes, and you can check it before you generate.
+**In EwayEasy:** the distance is filled in from the PIN codes, and you can check it before you generate.
 
 #### "The distance entered in kms for movement of goods between source and destination is more than allowed distance (calculated+10%) or (calculated-10%)"
 
@@ -148,7 +148,7 @@ Press Ctrl+F (or Find in page on a phone) and type the first few words of your m
 
 **Fix:** search the GSTIN on the GST portal and confirm it with the buyer. If the buyer's registration was cancelled, do not simply switch to URP (unregistered person); the tax treatment changes, so check with your accountant first.
 
-**In E-Way Easy:** when you type the buyer's GSTIN, their name, address, state and PIN fill in. If the details that appear are not your buyer's, the GSTIN is wrong.
+**In EwayEasy:** when you type the buyer's GSTIN, their name, address, state and PIN fill in. If the details that appear are not your buyer's, the GSTIN is wrong.
 
 #### "Invalid HSN Code" (216) and "At least 4 digit HSN code is mandatory for taxpayers with turnover less than 5Cr." (282)
 
@@ -156,7 +156,7 @@ Press Ctrl+F (or Find in page on a phone) and type the first few words of your m
 
 **Fix:** correct the code from an HSN list, for example with our [HSN code lookup](/tools/hsn-code-lookup), and confirm it on official sources. More detail: [why an HSN code is invalid](#why-is-my-hsn-code-invalid).
 
-**In E-Way Easy:** each product keeps its HSN code, so correct it once in the product and every later invoice uses the right code.
+**In EwayEasy:** each product keeps its HSN code, so correct it once in the product and every later invoice uses the right code.
 
 #### "Invalid UQC Code" (217)
 
@@ -172,7 +172,7 @@ Press Ctrl+F (or Find in page on a phone) and type the first few words of your m
 
 **Fix:** find the existing e-way bill and use it. Generate a new one only after cancelling the old one within 24 hours. More detail: [when an e-way bill already exists](#why-does-it-say-an-e-way-bill-already-exists-for-this-document).
 
-**In E-Way Easy:** bulk generation has duplicate protection, so the same invoice is not filed twice by mistake.
+**In EwayEasy:** bulk generation has duplicate protection, so the same invoice is not filed twice by mistake.
 
 #### "The Consignor GSTIN is blocked from e-waybill generation as Return is not filed for past 2 months" (715)
 
@@ -180,7 +180,7 @@ Press Ctrl+F (or Find in page on a phone) and type the first few words of your m
 
 **Fix:** file the pending returns. The portal lifts the block once it updates. More detail: [why a GSTIN is blocked](#why-is-my-gstin-blocked-from-generating-e-way-bills).
 
-**In E-Way Easy:** the app cannot get past a block. The portal refuses the request, and it does not count in your plan, because only a generated bill is counted.
+**In EwayEasy:** the app cannot get past a block. The portal refuses the request, and it does not count in your plan, because only a generated bill is counted.
 
 #### "You cannot generate e-Waybill with document date earlier than 180 days" (820)
 
@@ -196,7 +196,7 @@ Press Ctrl+F (or Find in page on a phone) and type the first few words of your m
 
 **Fix:** if the window has not opened yet, wait and extend later. If it has closed, see [what to do after the expiry window](#how-do-i-extend-an-e-way-bill-after-the-expiry-window).
 
-**In E-Way Easy:** you can extend the validity on the web or in the Android app while the truck is on the road.
+**In EwayEasy:** you can extend the validity on the web or in the Android app while the truck is on the road.
 
 #### "Remaining Distance Can not be greater than Actual Distance." (390)
 
@@ -446,7 +446,7 @@ Apps and software that file through a GSP connect to the same official system th
 
 **The fix:** no. The 24-hour cancellation limit, the 8-hour extension window and the distance and validity rules are the same on every route, so act within them.
 
-In E-Way Easy, the invoice is checked for missing or invalid details before filing (on the [bulk screen](/bulk-eway-bill-generation), an invoice with a problem shows a Fix link instead of a tick box). Part B updates, extensions and cancellations can be done on the web or the phone ([managing e-way bills](/eway-bill-management-app)), and a bill the portal rejects does not count in your plan.
+In EwayEasy, the invoice is checked for missing or invalid details before filing (on the [bulk screen](/bulk-eway-bill-generation), an invoice with a problem shows a Fix link instead of a tick box). Part B updates, extensions and cancellations can be done on the web or the phone ([managing e-way bills](/eway-bill-management-app)), and a bill the portal rejects does not count in your plan.
 
 ## When it is not your error
 
@@ -477,7 +477,7 @@ A pre-dispatch checklist takes a couple of minutes per consignment and catches t
 - Validity is enough for the expected journey.
 - The driver has the invoice or challan and the e-way bill number or printout, and the number is recorded against the invoice.
 
-Tools that pull buyer details from GSTIN, HSN from saved products and distance from PIN codes remove several of these manual steps — in the E-Way Easy app, the Review EWB step exists for exactly this final check. The responsibility for correct data still stays with you.
+Tools that pull buyer details from GSTIN, HSN from saved products and distance from PIN codes remove several of these manual steps — in the EwayEasy app, the Review EWB step exists for exactly this final check. The responsibility for correct data still stays with you.
 
 ## Official sources
 

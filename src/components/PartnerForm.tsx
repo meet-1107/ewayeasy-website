@@ -95,7 +95,7 @@ export default function PartnerForm({ supportEmail }: { supportEmail: string }) 
       {disabled && (
         <p role="status" className="mb-6 rounded-xl border border-amber-400/50 bg-amber-300/15 p-3 text-sm text-ink">
           This form is switched off for now: it opens an email to our support address, which will be published at
-          launch. Until then, please reach us through Help inside the E-Way Easy app.
+          launch. Until then, please reach us through Help inside the EwayEasy app.
         </p>
       )}
 

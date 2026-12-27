@@ -1,20 +1,20 @@
-# E-Way Easy — Editorial Brief (read before writing any content)
+# EwayEasy — Editorial Brief (read before writing any content)
 
-Site: E-Way Easy marketing + education website (India-wide). Author of all content: **Bhavesh Akabari**.
+Site: EwayEasy marketing + education website (India-wide). Author of all content: **Bhavesh Akabari**.
 Today's date: 15 October 2026. Language: natural, professional Indian English, readable by small business owners.
 
 ## Hard rules
 - Never invent credentials, experience or anecdotes for Bhavesh Akabari (no "I helped a client", no CA/GST practitioner claims, no years of experience).
 - Never invent notification numbers, circular numbers, dates or thresholds. If unsure, say "check the latest notification on the official portal" instead of stating a number.
 - Clearly label worked scenarios as **Example (illustrative)**. Use made-up businesses like "a Rajkot pipe manufacturer" — never real company names or real GSTINs. Use obviously sample GSTINs like `24ABCDE1234F1Z5`.
-- E-Way Easy is NOT a government portal and is not affiliated with GSTN/NIC. Don't imply endorsement.
+- EwayEasy is NOT a government portal and is not affiliated with GSTN/NIC. Don't imply endorsement.
 - Never claim an e-way bill is "officially generated" by a tool unless through the official system / authorised integration.
 - No keyword stuffing, no filler intros like "In today's fast-paced world". Get to the point.
 - Vary article length (900–1800 words) and structure (some step lists, some tables, some Q&A, some checklists). Not every article needs the same headings.
-- Every article: explain the problem, the practical answer, common mistakes, exceptions/limitations, and end with a short note pointing to official sources. Where natural, mention E-Way Easy app or the site's free tools (links below) — once or twice, not salesy.
+- Every article: explain the problem, the practical answer, common mistakes, exceptions/limitations, and end with a short note pointing to official sources. Where natural, mention EwayEasy app or the site's free tools (links below) — once or twice, not salesy.
 
 ## Writing standard (added 16 Nov 2026; applies to every page, article, tool and template text)
-Write like a senior copywriter who also knows GST practice: sharp, warm, direct, never like an encyclopedia. This is a voice, not a claim: never say the author or E-Way Easy has "20 years of experience".
+Write like a senior copywriter who also knows GST practice: sharp, warm, direct, never like an encyclopedia. This is a voice, not a claim: never say the author or EwayEasy has "20 years of experience".
 1. **Start with the answer.** No warm-up intros ("In today's world…", "Are you struggling with…"). First sentence answers the query or states a sharp, relatable truth.
 2. **Banned words and phrases:** delve, landscape (except page orientation), game-changer, unlock, elevate, crucial, tapestry, testament, realm, bustling, seamless/seamlessly, leverage, robust, streamline, navigate the complexities, in today's fast-paced, it's important to note, look no further, ultimate guide, revolutionise.
 3. **Plain and punchy:** 7th–8th grade reading level, sentences mostly under 20 words, active voice, strong verbs, "you" language. Paragraphs of 2–3 sentences max.
@@ -26,7 +26,7 @@ Write like a senior copywriter who also knows GST practice: sharp, warm, direct,
 9. **Internal links:** 2–4 contextual links to existing pages (see list below), with descriptive anchor text. Never link to pages that do not exist.
 10. **Final audit before saving:** no banned words; every main H2 opens with a 40–60 word answer; no paragraph over 3 sentences; nothing claimed that this brief does not allow.
 
-## Verified E-Way Easy app capabilities (only these may be claimed)
+## Verified EwayEasy app capabilities (only these may be claimed)
 From the actual app screens and the official promo creative:
 - Android app, mobile-first. Dashboard shows business name + GSTIN, total sales for the financial year, invoice and e-way bill counts, recent activity.
 - Create invoice flow in 3 steps: **1 Invoice → 2 Review EWB → 3 Generated**.
@@ -35,6 +35,7 @@ From the actual app screens and the official promo creative:
 - Distance calculated automatically from PIN codes (manual edit possible).
 - Invoice number pre-series / auto numbering in your own series.
 - Sales invoice is created as part of the e-way bill workflow (invoice preview before saving). Invoices can also be saved, downloaded and shared on their own, without generating an e-way bill.
+- Name (owner, 27 Dec 2026): write "EwayEasy", one word, as in the app. The website address, slugs and social handles stay as they are.
 - Pricing (owner, 26–27 Dec 2026; replaces the wallet with credits): 1 free month, then a subscription plan. Prices and limits live in `src/lib/plans.ts` and the wording in `src/lib/offer.ts`; quote them from there. ₹ a month / 6 months / year: Basic 49/249/499 (no e-way bills), Basic+ 149/799/1499 (20 e-way bills a month), Standard 299/1499/2999 (20 e-way bills + 20 e-invoices, customer orders, stock), Pro 399/1999/3999 (50 + 50), Enterprise 999/4999/9999 (200 + 200). GST invoices, parties and products are unlimited in every paid plan; every plan is for 1 company (GSTIN), so never claim several GSTINs in one account.
   - The free month: 20 GST invoices, 20 parties, 50 products, 5 e-way bills, 5 e-invoices, 10 catalogue products, 10 customer orders, no stock. No payment details needed.
   - Only an e-way bill or e-invoice the portal makes is counted. Part B updates, extensions, cancellations and consolidated e-way bills are included.
@@ -50,8 +51,8 @@ From the actual app screens and the official promo creative:
   - GST invoices with business details, HSN, tax rates and bank details; saved buyers, products, transporters and vehicles; GSTIN verification fills the buyer's name and address.
   - Payments: Google Play's official billing in the Android app. Never mention Razorpay.
   - Security: sign in with email or Google; the user's e-way bill system API login is stored encrypted and used only for the bills the user asks for; data can be exported at any time.
-  - Setup: 1) sign up and add business GSTIN, 2) connect the e-way bill portal API login (one-time, guided in the app), 3) create or import an invoice, 4) tap Generate.
-  - Filing route: e-way bills are filed on the official NIC e-way bill system (ewaybillgst.gov.in) through an authorised GST Suvidha Provider (GSP), using the user's own portal API credentials. E-Way Easy is independent and not affiliated with the Government of India, GSTN or NIC.
+  - Setup: 1) sign up and add business GSTIN, 2) connect the e-way bill portal API login (one-time, guided in the app), 3) create an invoice, 4) tap Generate.
+  - Filing route: e-way bills are filed on the official NIC e-way bill system (ewaybillgst.gov.in) through an authorised GST Suvidha Provider (GSP), using the user's own portal API credentials. EwayEasy is independent and not affiliated with the Government of India, GSTN or NIC.
   - Audience: GST-registered traders, manufacturers, wholesalers, distributors and transporters.
 - Launch (founder, 21 Nov 2026): consolidated e-way bill is now live in the app for transporters. You may call it "new" in November–December 2026; don't describe screens or steps the founder hasn't shown.
 - Verified from the apps' code (12 Dec 2026): the web app at ewayeasy.in/app uses the same account and data as the Android app. Bulk e-way bills from saved invoices exist on the web (src/app/app/eway-bill/bulk) and in the Android app (ewb/bulk.tsx): ticked invoices are generated one after the other, each as its own request with the same checks, plan limits and duplicate protection; there is no Excel or JSON upload. GSTIN lookups are free (up to 100 new parties and 100 new transporters a day).
@@ -63,7 +64,7 @@ From the actual app screens and the official promo creative:
   - Cancel within 24 hours, cancelling the e-way bill first; a cancelled number never gets an IRN again.
   - Do not claim: bulk e-invoices, e-invoices in the web app, B2C dynamic QR, export invoices.
 NOT verified — do not claim: multi-user/team accounts, offline mode, iOS app, ratings, any user number other than the one below, "cheapest" or any speed guarantee beyond the listing wording.
-- User count (confirmed by the founder from app records, 14 Nov 2026): "Trusted by 100+ businesses" creating invoices and e-way bills. Use only this figure and wording; Play Store showed 50+ downloads at that time. **Replaced 12 Dec 2026:** the owner confirmed these figures instead, to be used as written: 1,000+ installs and a 4.7★ rating on Google Play; 250+ GST invoices made and 100+ e-way bills generated in E-Way Easy. Do not publish an account or "businesses" count. Never put the rating in structured data (no aggregateRating).
+- User count (confirmed by the founder from app records, 14 Nov 2026): "Trusted by 100+ businesses" creating invoices and e-way bills. Use only this figure and wording; Play Store showed 50+ downloads at that time. **Replaced 12 Dec 2026:** the owner confirmed these figures instead, to be used as written: 1,000+ installs and a 4.7★ rating on Google Play; 250+ GST invoices made and 100+ e-way bills generated in EwayEasy. Do not publish an account or "businesses" count. Never put the rating in structured data (no aggregateRating).
 
 ## Rules you may state (generally accepted position; still tell readers to verify current law)
 - Legal basis: Section 68 of the CGST Act and Rule 138 of the CGST Rules, 2017 (plus Rules 138A–138E).
@@ -87,7 +88,7 @@ NOT verified — do not claim: multi-user/team accounts, offline mode, iOS app, 
 - Delivery challan used for job work, supply on approval, line sales, SKD/CKD in lots, transfer of goods without sale etc.
 
 ## Recent updates (state as reported by GSTN advisories; ask readers to verify on official portal)
-- From 1 January 2027 (GSTN advisory 4 Nov 2026, as reported; confirm on the portal): e-way bill number 12 → 14 digits, consolidated e-way bill number 10 → 11 digits. Rules unchanged. Founder confirmed on 16 Nov 2026 that the E-Way Easy app is ready for 14-digit numbers; say "ready", without extra technical claims.
+- From 1 January 2027 (GSTN advisory 4 Nov 2026, as reported; confirm on the portal): e-way bill number 12 → 14 digits, consolidated e-way bill number 10 → 11 digits. Rules unchanged. Founder confirmed on 16 Nov 2026 that the EwayEasy app is ready for 14-digit numbers; say "ready", without extra technical claims.
 - From 1 January 2025: e-way bill cannot be generated for base documents (invoice/challan) dated more than 180 days before the generation date.
 - From 1 January 2025: an e-way bill can be extended only up to a total of 360 days from its original generation date.
 - Multi-Factor Authentication (MFA/2FA) on the e-way bill portal phased in: taxpayers with AATO above ₹20 crore from 1 January 2025, then extended in phases to all taxpayers from 1 April 2025.

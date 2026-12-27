@@ -100,7 +100,7 @@ export default function SignInCTA({
       <section className={`no-print relative overflow-hidden rounded-4xl bg-gradient-to-br from-brand-800 to-brand-950 p-7 text-white shadow-lift md:p-10 ${className}`}>
         <div aria-hidden className="absolute inset-0 bg-hero-grid opacity-50" />
         <div className="relative max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-400">{hi ? 'E-Way Easy · वेब और Android' : 'E-Way Easy · web & Android'}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-400">{hi ? 'EwayEasy · वेब और Android' : 'EwayEasy · web & Android'}</p>
           <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">{title ?? 'Create the invoice and generate the e-way bill in one place'}</h2>
           <p className="mt-3 text-brand-100/90">{text ?? 'Sign in on your desktop or phone. The first month is free, with GST invoices, e-way bills and e-invoices to try.'}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">{button}{second}</div>
@@ -112,7 +112,7 @@ export default function SignInCTA({
 
   const isTool = variant === 'tool';
   return (
-    <aside className={`no-print rounded-3xl border ${isTool ? 'border-amber-300 bg-amber-50/70' : 'border-brand-900/10 bg-white'} p-5 shadow-card md:p-6 ${className}`} aria-label="Start with E-Way Easy">
+    <aside className={`no-print rounded-3xl border ${isTool ? 'border-amber-300 bg-amber-50/70' : 'border-brand-900/10 bg-white'} p-5 shadow-card md:p-6 ${className}`} aria-label="Start with EwayEasy">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="max-w-xl">
           {isTool ? <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-700">Next step</p> : null}

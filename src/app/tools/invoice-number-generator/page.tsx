@@ -149,7 +149,7 @@ export default function Page() {
         <li>Check the full list for duplicates and gaps before filing.</li>
       </ul>
       <p>
-        The E-Way Easy app numbers your invoices automatically in your own pre-set series, so you do not have to track
+        The EwayEasy app numbers your invoices automatically in your own pre-set series, so you do not have to track
         the next number by hand. You can also build invoices on the web with the free{' '}
         <Link href="/invoice-generator">invoice generator</Link>.
       </p>

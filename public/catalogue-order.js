@@ -1,6 +1,6 @@
 /*
  * The shared catalogue page, opened from a seller's link: https://ewayeasy.in/c/<token>.
- * Shows the seller's products (from the E-Way Easy app), lets the customer pick quantities by pack,
+ * Shows the seller's products (from the EwayEasy app), lets the customer pick quantities by pack,
  * box pack or unit, and sends the order with their mobile and GSTIN to the seller's app.
  * Who may order (data.orders): through a firm's link the seller's saved customers ("parties", matched by mobile or
  * GSTIN), anyone ("anyone"), or nobody ("personal": the link shows the catalogue). A customer's own link (data.party) fills in their
@@ -150,11 +150,11 @@
     clear(root);
     root.appendChild(h('div', { class: 'loading' }, h('div', null, h('div', { class: 'spinner' }), 'Opening the catalogue\u2026')));
   }
-  /** E-Way Easy's mark, at the foot of the catalogue and the sent page. No app download link: the user took it out. */
+  /** EwayEasy's mark, at the foot of the catalogue and the sent page. No app download link: the user took it out. */
   function brandFooter() {
     return h('footer', { class: 'footer' },
-      h('a', { class: 'brand', href: '/' }, h('img', { src: '/favicon.svg', alt: '', width: '28', height: '28' }), h('span', { text: 'E-Way Easy' })),
-      h('p', { text: 'This catalogue is made with E-Way Easy' }));
+      h('a', { class: 'brand', href: '/' }, h('img', { src: '/favicon.svg', alt: '', width: '28', height: '28' }), h('span', { text: 'EwayEasy' })),
+      h('p', { text: 'This catalogue is made with EwayEasy' }));
   }
 
   function showClosed(message) {

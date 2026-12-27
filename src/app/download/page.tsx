@@ -10,14 +10,14 @@ import { SignupButton, TrackedLink } from '@/components/Tracked';
 import { EWB_PLAN, FROM_PRICE, OFFER_TEXT, PROOF } from '@/lib/offer';
 import { faqLd, pageMeta } from '@/lib/seo';
 
-// Redesign of 12 Dec 2026: real Android screens (business details blurred) instead of drawn phone mock-ups and
+// Redesign of 12 Dec 2026: real Android app screens (sample data) instead of drawn phone mock-ups and
 // the promotional poster; features limited to what the Android app has (artifacts/ewb-vendor-app, v1.3.35).
-// Before: "E-Way Bill App for Android: Download E-Way Easy", then "Download E-Way Easy: E-Way Bill App for Android" (to 15 Dec 2026).
+// Before: "E-Way Bill App for Android: Download EwayEasy", then "Download EwayEasy: E-Way Bill App for Android" (to 15 Dec 2026).
 // Searches include "e way bill app", "eway bill mobile app" and "eway bill app download for pc", so the title names both.
 export const metadata = pageMeta({
-  title: 'E-Way Bill App Download for Android & PC | E-Way Easy',
+  title: 'E-Way Bill App Download for Android & PC | EwayEasy',
   description:
-    'Download the E-Way Easy e-way bill app for Android, or use it on a PC or laptop in the browser: GST invoices, e-way bills singly or in bulk. Free for 1 month.',
+    'Download the EwayEasy e-way bill app for Android, or use it on a PC or laptop in the browser: GST invoices, e-way bills singly or in bulk. Free for 1 month.',
   path: '/download',
   image: '/images/product/android-dashboard-460.webp',
 });
@@ -37,7 +37,7 @@ const FEATURES: { title: string; text: string; where: Where }[] = [
 ];
 
 const STEPS: { title: string; text: string }[] = [
-  { title: 'Install and set up once', text: 'Install E-Way Easy from Google Play, sign in with Google or e-mail, add your GSTIN and connect your e-way bill API login with the in-app guide.' },
+  { title: 'Install and set up once', text: 'Install EwayEasy from Google Play, sign in with Google or e-mail, add your GSTIN and connect your e-way bill API login with the in-app guide.' },
   { title: 'Create the invoice', text: 'Tap Create invoice, enter the buyer GSTIN and add products. Saved buyers and products are picked from a list.' },
   { title: 'Review the e-way bill', text: 'Check the details taken from the invoice and the distance from the PIN codes; add the vehicle for Part B.' },
   { title: 'Generate and share', text: 'Tap Generate. The e-way bill number comes back from the official NIC system; share the PDF on WhatsApp or print it.' },
@@ -53,8 +53,8 @@ const NEEDS: { title: string; text: string; icon: ReactNode }[] = [
 
 const FAQ: { q: string; a: string }[] = [
   {
-    q: 'Is E-Way Easy a government app?',
-    a: 'No. E-Way Easy is independent software and is not affiliated with the Government of India, GSTN or NIC. E-way bills are generated on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), and the official portal stays available to you at all times.',
+    q: 'Is EwayEasy a government app?',
+    a: 'No. EwayEasy is independent software and is not affiliated with the Government of India, GSTN or NIC. E-way bills are generated on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), and the official portal stays available to you at all times.',
   },
   {
     q: 'Is there an e-way bill app for PC or laptop?',
@@ -77,7 +77,7 @@ const FAQ: { q: string; a: string }[] = [
     a: `The first month is free, with ${OFFER_TEXT.trialHas}. Then plans start at ${FROM_PRICE} a month with unlimited GST invoices, and plans with e-way bills start at ${EWB_PLAN.price} a month. You buy the plan in the Android app through Google Play, and it works on the web too.`,
   },
   {
-    q: 'Is E-Way Easy available on iPhone?',
+    q: 'Is EwayEasy available on iPhone?',
     a: 'There is no iPhone app at this time. On an iPhone, iPad or any computer, sign in to the web app at ewayeasy.in in the browser.',
   },
 ];
@@ -96,7 +96,7 @@ export default function DownloadPage() {
             <Breadcrumbs crumbs={[{ name: 'Download', href: '/download' }]} light />
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-sand">Android app · same account as the web</p>
             <h1 className="mt-3 font-display text-[2.1rem] font-extrabold leading-[1.1] tracking-tight md:text-5xl">
-              E-Way Bill App for Android and PC: Download E-Way Easy
+              E-Way Bill App for Android and PC: Download EwayEasy
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-brand-50/90">
               Create the sales invoice, review the e-way bill and generate it on your phone. Generate many bills at once, and update the vehicle from the road.
@@ -112,9 +112,9 @@ export default function DownloadPage() {
             />
           </div>
           <div className="mx-auto grid w-full max-w-[460px] grid-cols-2 items-start gap-4 sm:gap-6">
-            <ProductShot name="android-dashboard" priority dark caption={false} sizes="(min-width: 640px) 220px, 44vw" alt="E-Way Easy Android app home screen: total sales for the year with the Create invoice button, invoice and e-way bill counts (business name blurred)" />
-            <ProductShot name="android-invoice" dark caption={false} className="mt-12" sizes="(min-width: 640px) 220px, 44vw" alt="New invoice screen in the E-Way Easy Android app: steps Invoice, Review EWB and Generated, with the buyer GSTIN field that fills name, address, state and PIN (seller details blurred)" />
-            <p className="col-span-2 text-center text-xs text-brand-100/75">Real Android app screens · business details blurred</p>
+            <ProductShot name="android-dashboard" priority dark caption={false} sizes="(min-width: 640px) 220px, 44vw" alt="EwayEasy Android app home screen: total sales for the year with the Sales entry button, invoice and e-way bill counts (sample data)" />
+            <ProductShot name="android-invoice" dark caption={false} className="mt-12" sizes="(min-width: 640px) 220px, 44vw" alt="New invoice screen in the EwayEasy Android app: steps Invoice, Review EWB and Generated, with the buyer GSTIN field that fills name, address, state and PIN (sample data)" />
+            <p className="col-span-2 text-center text-xs text-brand-100/75">Real Android app screens · sample data</p>
           </div>
         </div>
       </header>
@@ -186,7 +186,7 @@ export default function DownloadPage() {
               <TrackedLink href="/bulk-eway-bill-generation" event="bulk_cta_click" placement="download_web" className="btn-ghost px-5 py-3">Bulk generation</TrackedLink>
             </div>
           </div>
-          <ProductShot name="invoices" sizes="(min-width: 1024px) 600px, 100vw" alt="My Invoices list in the E-Way Easy web app with invoice numbers, buyers, amounts and e-way bill status (sample data)" />
+          <ProductShot name="invoices" sizes="(min-width: 1024px) 600px, 100vw" alt="My Invoices list in the EwayEasy web app with invoice numbers, buyers, amounts and e-way bill status (sample data)" />
         </div>
       </section>
 
@@ -236,8 +236,8 @@ export default function DownloadPage() {
           <div aria-hidden className="absolute inset-0 bg-hero-grid opacity-50" />
           <div className="relative">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sand">Ready?</p>
-            <h2 id="bottom-cta" className="mx-auto mt-2 max-w-xl font-display text-2xl font-bold md:text-4xl">Invoice bana. E-Way Easy se bhejo.</h2>
-            <p className="mx-auto mt-3 max-w-lg text-brand-50/90">Get E-Way Easy for Android and set up your business, buyers and products in one sitting.</p>
+            <h2 id="bottom-cta" className="mx-auto mt-2 max-w-xl font-display text-2xl font-bold md:text-4xl">Invoice bana. EwayEasy se bhejo.</h2>
+            <p className="mx-auto mt-3 max-w-lg text-brand-50/90">Get EwayEasy for Android and set up your business, buyers and products in one sitting.</p>
             <div className="mt-8 inline-block rounded-2xl bg-white p-3 text-ink"><PlayBadge placement="download-bottom" /></div>
           </div>
         </div>

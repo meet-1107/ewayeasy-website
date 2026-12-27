@@ -137,9 +137,9 @@ Most HSN errors are copying errors, not classification puzzles. A code is taken 
 
 Classification can be genuinely hard for composite products, kits, parts of machines and items that change form during manufacture. No lookup tool or article can settle those cases. Where the stakes are high, take professional advice, and consider the GST advance ruling mechanism if you need a binding answer for your business.
 
-## How E-Way Easy handles HSN
+## How EwayEasy handles HSN
 
-In the E-Way Easy app, the HSN code fills from the saved product when you add it to an invoice, and you can edit it manually. That keeps the same code on the invoice and the e-way bill. The accuracy of the code in your product list is still your responsibility, so check it once when you save the product.
+In the EwayEasy app, the HSN code fills from the saved product when you add it to an invoice, and you can edit it manually. That keeps the same code on the invoice and the e-way bill. The accuracy of the code in your product list is still your responsibility, so check it once when you save the product.
 
 ## Quick action checklist
 

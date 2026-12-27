@@ -25,7 +25,7 @@ export interface Industry {
   movements: { scenario: string; document: string; ewayBill: string }[];
   /** Typical mistakes or pain points, 4. */
   painPoints: { label: string; text: string }[];
-  /** How E-Way Easy helps, only verified app features, 4–5 rows. */
+  /** How EwayEasy helps, only verified app features, 4–5 rows. */
   appFit: { need: string; how: string }[];
   /** Honest note on high volumes / bulk: bulk e-way bills come only from invoices saved in the app (no file upload); point ERP volumes to the official portal route. */
   volumeNote: string;

@@ -319,7 +319,7 @@ export default function InvoiceEditor({ variant }: { variant: Variant }) {
           <p className="mt-1 text-[15px] text-ink-soft">
             Generate the e-way bill on the official portal (
             <a href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline">ewaybillgst.gov.in</a>
-            ) or in the E-Way Easy app.
+            ) or in the EwayEasy app.
           </p>
         </div>
       )}
