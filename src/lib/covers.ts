@@ -31,7 +31,7 @@ export const COVERS: Record<string, CoverSpec> = {
   'eway-bill-number-14-digits-2027': { l1: '14-DIGIT', l2: 'E-WAY BILL NO.', tag: 'FROM 1 JAN 2027', variant: 'phone', screen: 'generated', ribbon: 'red' },
   'invoice-with-gst-vs-without-gst': { l1: 'WITH GST', l2: 'OR WITHOUT?', tag: 'TAX INVOICE VS BILL', variant: 'phone', screen: 'invoice', ribbon: 'amber' },
   'invoice-vs-bill-vs-receipt': { l1: 'INVOICE', l2: 'BILL · RECEIPT', tag: 'WHAT IS THE DIFFERENCE', variant: 'person', screen: 'invoice', flip: true },
-  'how-to-make-gst-invoice-on-mobile': { l1: 'GST INVOICE', l2: 'ON MOBILE', tag: 'FREE · STEP BY STEP', variant: 'phones', ribbon: 'amber' },
+  'how-to-make-gst-invoice-on-mobile': { l1: 'GST INVOICE', l2: 'ON MOBILE', tag: 'STEP BY STEP', variant: 'phones', ribbon: 'amber' },
   'einvoice-in-eway-easy-app': { l1: 'E-INVOICE', l2: 'IRN IN APP', tag: 'NEW · ANDROID APP', variant: 'phone', screen: 'invoice', ribbon: 'red' },
   'einvoice-vs-eway-bill': { l1: 'E-INVOICE', l2: 'VS E-WAY BILL', tag: 'WHEN YOU NEED BOTH', variant: 'truck', ribbon: 'amber' },
   // ---- Guides ----

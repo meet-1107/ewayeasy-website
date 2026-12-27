@@ -25,7 +25,7 @@ export function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, on
 
 /** Where a notification opens on the web (the app's NoticeRoute values). */
 function noticeHref(route: string, targetId?: string) {
-  if (route === 'wallet') return '/app/wallet';
+  if (route === 'wallet') return '/app/plan';
   if (route === 'ewb' && targetId) return `/app/eway-bill/view?id=${encodeURIComponent(targetId)}`;
   if (route === 'setup') return '/app/api-login';
   if (route === 'invoice') return '/app/sales-invoice/create';
@@ -112,7 +112,7 @@ export function UserProfileMenu() {
           </div>
           <Link href="/app/settings" onClick={close} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink hover:bg-ew-bg"><Icon name="settings" className="h-4 w-4" />Settings</Link>
           <Link href="/app/api-login" onClick={close} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink hover:bg-ew-bg"><Icon name="key" className="h-4 w-4" />E-way bill API login</Link>
-          <Link href="/app/wallet" onClick={close} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink hover:bg-ew-bg"><Icon name="wallet" className="h-4 w-4" />Wallet</Link>
+          <Link href="/app/plan" onClick={close} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink hover:bg-ew-bg"><Icon name="award" className="h-4 w-4" />Subscription</Link>
           <button onClick={() => void auth.signOut()} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"><Icon name="logout" className="h-4 w-4" />Sign out</button>
         </div>
       ) : null}

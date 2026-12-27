@@ -453,7 +453,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
         {canHandoff && (
           <p className="text-xs leading-5 text-ink-faint">
             <strong className="text-ink">Need the e-way bill too?</strong> Save &amp; generate e-way bill keeps this invoice in this browser tab,
-            asks you to sign in (Google or e-mail, no mobile number), and opens it in the E-Way Easy editor. {OFFER_TEXT.invoices}; {OFFER_TEXT.perBillLong}.
+            asks you to sign in (Google or e-mail), and opens it in the E-Way Easy editor. {OFFER_TEXT.friction}.
           </p>
         )}
       </div>

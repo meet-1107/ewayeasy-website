@@ -125,7 +125,7 @@ If the truck is changed at Nagpur due to a breakdown, the transporter updates Pa
 
 Part B is updated on the portal with the Update Vehicle Number option: enter the e-way bill number, the new vehicle or transport document, the place of change and the reason. The generator or the assigned transporter can do it, any number of times while the bill is valid. Part A cannot be updated at all.
 
-The full portal steps are in [how to update Part B on the portal](/eway-bill-correction#how-to-update-part-b-on-the-portal). In the E-Way Easy app, Update Part-B is a button on the e-way bill (5 credits, refunded if the portal refuses).
+The full portal steps are in [how to update Part B on the portal](/eway-bill-correction#how-to-update-part-b-on-the-portal). In the E-Way Easy app, Update Part-B is a button on the e-way bill, with no extra charge.
 
 | Action | Part A | Part B |
 |---|---|---|

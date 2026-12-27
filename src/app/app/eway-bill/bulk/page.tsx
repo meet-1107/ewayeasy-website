@@ -8,6 +8,7 @@ import { formatDate, formatInr, invoiceIssues, invoiceTotals, releasedInvoiceIds
 import PageHeader from '@/webapp/components/PageHeader';
 import { GoldButton, PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
 import { useDialog } from '@/webapp/components/Dialog';
+import { usePlan } from '@/webapp/usePlan';
 import { Empty, Icon, Notice, Pill, plural, Spinner } from '@/webapp/ui';
 
 type RowState =
@@ -17,7 +18,7 @@ type RowState =
 
 /**
  * Bulk e-way bills (same rules as the app's app/ewb/bulk.tsx): tick saved invoices, then their
- * bills are generated one after the other with the same checks, credits and duplicate protection
+ * bills are generated one after the other with the same checks, plan limits and duplicate protection
  * (one idempotency key per invoice) as a single bill.
  */
 export default function BulkEwbPage() {
@@ -32,12 +33,12 @@ export default function BulkEwbPage() {
   const [query, setQuery] = useState('');
   const stop = useRef(false);
   const generating = useRef(false);
-  // Leaving the page stops after the bill in progress: no credits spent behind the user's back.
+  // Leaving the page stops after the bill in progress: nothing is made behind the user's back.
   useEffect(() => () => { stop.current = true; }, []);
 
   const provider = store.config?.ewbProvider ?? null;
-  const cost1 = store.wallet?.costs?.generate ?? store.config?.creditCosts?.generate ?? 0;
-  const balance = store.wallet?.balance ?? null;
+  const plan = usePlan();
+  const usage = plan.usageText('ewb');
   const released = useMemo(() => releasedInvoiceIds(store.invoices, store.ewbs), [store.invoices, store.ewbs]);
 
   /** Saved invoices that still need an e-way bill (plus ones finished on this page). */
@@ -52,8 +53,7 @@ export default function BulkEwbPage() {
 
   const chosen = candidates.filter((invoice) => selected.includes(invoice.id));
   const ready = chosen.filter((invoice) => !problems[invoice.id]?.length && rows[invoice.id]?.kind !== 'done');
-  const cost = ready.length * cost1;
-  const short = balance !== null && balance < cost;
+  const block = ready.length && !running ? plan.blockOf('ewb', ready.length) : null;
   const doneCount = Object.values(rows).filter((row) => row.kind === 'done').length;
   const needsLogin = store.config?.ewbCredentialsRequired !== false;
   const saved = new Set((store.credentials ?? []).map((item) => item.gstin.toUpperCase()));
@@ -74,13 +74,10 @@ export default function BulkEwbPage() {
         router.push(`/app/api-login?gstin=${missingLogins[0]}`);
         return;
       }
-      if (short) {
-        if (await dialog.confirm({ title: 'Not enough credits', message: `${plural(ready.length, 'e-way bill')} use ${cost} credits. Your wallet has ${balance}.`, confirmLabel: 'Open wallet', cancelLabel: 'Not now', tone: 'warning' })) router.push('/app/wallet');
-        return;
-      }
+      if (!(await plan.allow('ewb', ready.length, `/app/eway-bill/bulk?ids=${ready.map((invoice) => invoice.id).join(',')}`))) return;
       const ok = await dialog.confirm({
         title: `Generate ${plural(ready.length, 'e-way bill')}?`,
-        message: `This uses ${cost} credits${balance !== null ? ` (balance ${balance} → ${balance - cost})` : ''}. Credits for any bill that fails are refunded automatically.`,
+        message: 'Each one is sent to the e-way bill portal. A bill that fails is not counted in your plan.',
         confirmLabel: 'Generate all',
       });
       if (!ok) return;
@@ -94,7 +91,6 @@ export default function BulkEwbPage() {
         try {
           const result = await api.generateEwb(key, toEwbInput(invoice));
           store.upsertEwb(result.ewb);
-          if (result.balance !== undefined) store.setWalletBalance(result.balance);
           setRow(invoice.id, { kind: 'done', ewbId: result.ewb.id, ewbNumber: result.ewb.ewbNumber });
         } catch (error) {
           const apiError = error instanceof ApiError ? error : null;
@@ -107,13 +103,13 @@ export default function BulkEwbPage() {
           const uncertain = !apiError || apiError.status === 0 || apiError.status >= 500;
           setRow(invoice.id, { kind: 'failed', message: uncertain ? 'No answer from the portal. Open the invoice later and check; trying again never makes a duplicate.' : apiError.message });
           // Nothing after this can succeed: stop.
-          if (apiError?.code === 'insufficient_credits' || apiError?.code === 'credentials_missing' || apiError?.code === 'provider_not_configured') stop.current = true;
+          if (apiError && ['plan_ended', 'plan_feature', 'plan_limit', 'insufficient_credits', 'credentials_missing', 'provider_not_configured'].includes(apiError.code)) stop.current = true;
         }
       }
     } finally {
       generating.current = false;
       setRunning(false);
-      void store.refreshWallet();
+      void store.refreshPlan();
     }
   };
 
@@ -124,7 +120,7 @@ export default function BulkEwbPage() {
         {provider?.sandbox ? <Notice tone="warning" title="Sandbox provider — test only">These bill numbers are not valid for moving goods.</Notice> : null}
         {!provider ? <Notice tone="warning" title="EWB provider setup required">Generation is switched off until a provider is connected.</Notice> : null}
         {missingLogins.length ? <Notice tone="warning" title="E-way bill portal login needed" action={<PrimaryButton href={`/app/api-login?gstin=${missingLogins[0]}`} icon="key">Set up API login</PrimaryButton>}>Add the API login for {missingLogins.join(', ')} first.</Notice> : null}
-        {short && ready.length ? <Notice tone="warning" title="Not enough credits" action={<GoldButton href="/app/wallet" icon="wallet">Add credits</GoldButton>}>{plural(ready.length, 'bill')} need {cost} credits; your wallet has {balance}.</Notice> : null}
+        {block ? <Notice tone="warning" title={block.title} action={<GoldButton href="/app/plan#plans" icon="award">See plans</GoldButton>}>{block.message}</Notice> : null}
       </div>
 
       <div className="my-4 flex flex-wrap items-center gap-3">
@@ -180,7 +176,7 @@ export default function BulkEwbPage() {
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ew-line bg-white/95 px-4 py-3 backdrop-blur lg:left-[240px]">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-3">
-          <p className="mr-auto text-sm text-ink-soft"><strong className="text-ink">{ready.length}</strong> ready · <strong className="text-ew-primary">{cost}</strong> credits{balance !== null ? ` · balance ${balance}` : ''}{running ? ' · keep this page open' : ''}</p>
+          <p className="mr-auto text-sm text-ink-soft"><strong className="text-ink">{ready.length}</strong> ready{usage ? ` · ${usage}` : ''}{running ? ' · keep this page open' : ''}</p>
           {!running && doneCount > 0 && ready.length === 0 ? (
             <PrimaryButton href="/app/eway-bill/history" icon="check">Done · {doneCount} generated</PrimaryButton>
           ) : running ? (

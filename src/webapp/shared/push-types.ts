@@ -1,8 +1,8 @@
 // Copied from ewb-vendor-app/lib/push-types.ts (keep in sync; do not edit logic here)
-/** Where a notification opens: the wallet, or one e-way bill. */
-/** home / setup (portal login) / invoice (new invoice) come from reminders to come back. */
-export type NoticeRoute = 'wallet' | 'ewb' | 'support' | 'home' | 'setup' | 'invoice';
-export const NOTICE_ROUTES: NoticeRoute[] = ['wallet', 'ewb', 'support', 'home', 'setup', 'invoice'];
+/** Where a notification opens. 'wallet': the subscription plan and its payments (the name is from when credits were sold). */
+/** home / setup (portal login) / invoice (new invoice) come from reminders to come back; order: one catalogue order. */
+export type NoticeRoute = 'wallet' | 'ewb' | 'support' | 'home' | 'setup' | 'invoice' | 'order';
+export const NOTICE_ROUTES: NoticeRoute[] = ['wallet', 'ewb', 'support', 'home', 'setup', 'invoice', 'order'];
 export type PushData = { route: NoticeRoute; targetId?: string; noticeId?: string };
 
 export type PushClient = {

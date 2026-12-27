@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/webapp/store';
 import { businessNameOf, gstinProblem, partyGstinLine, partyRoles, partyOwnerName, relativeTime, STATES, stateForGstin, type Party } from '@/webapp/shared/domain';
 import { useGstinVerify } from '@/webapp/useGstinVerify';
+import { usePlan } from '@/webapp/usePlan';
 import PageHeader from '@/webapp/components/PageHeader';
 import { Modal, useDialog } from '@/webapp/components/Dialog';
 import { FormInput, FormSelect } from '@/webapp/components/FormInput';
@@ -21,6 +22,8 @@ export default function PartiesPage() {
   const initial = useSearchParams().get('q') ?? '';
   const [query, setQuery] = useState(initial);
   const [editing, setEditing] = useState<Draft | null>(null);
+  const plan = usePlan();
+  const add = async () => { if (await plan.allow('party')) setEditing({ ...EMPTY, role: side }); };
   useEffect(() => setQuery(initial), [initial]);
   // Customers are on your sales and suppliers on your purchases (a party on both is in both), as in the app.
   const [side, setSide] = useState<Side>('customer');
@@ -45,7 +48,7 @@ export default function PartiesPage() {
 
   return (
     <div>
-      <PageHeader icon="users" title="Saved Parties" subtitle={`${store.parties.length} saved · used to fill the buyer on invoices`} actions={<PrimaryButton icon="plus" onClick={() => setEditing({ ...EMPTY, role: side })}>Add {side}</PrimaryButton>} />
+      <PageHeader icon="users" title="Saved Parties" subtitle={`${store.parties.length} saved · used to fill the buyer on invoices`} actions={<PrimaryButton icon="plus" onClick={() => void add()}>Add {side}</PrimaryButton>} />
       <Segmented label="Customers or suppliers" className="mb-4 w-full sm:w-96" value={side} onChange={setSide} options={[{ value: 'customer', label: `Customers · ${counts.customer}` }, { value: 'supplier', label: `Suppliers · ${counts.supplier}` }]} />
       <div className="relative mb-4 w-full sm:w-80">
         <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-faint"><Icon name="search" className="h-4 w-4" /></span>
@@ -74,7 +77,7 @@ export default function PartiesPage() {
           ))}
         </div>
       ) : (
-        <Empty icon="users" title={counts[side] ? `No ${side}s match` : `No ${side}s yet`} body={counts[side] ? 'Try another search.' : side === 'supplier' ? 'Add a supplier here, or it is saved when you save a purchase bill in the app.' : 'Add a customer here, or it is saved when you make an invoice for it.'} action={counts[side] ? undefined : <PrimaryButton icon="plus" onClick={() => setEditing({ ...EMPTY, role: side })}>Add {side}</PrimaryButton>} />
+        <Empty icon="users" title={counts[side] ? `No ${side}s match` : `No ${side}s yet`} body={counts[side] ? 'Try another search.' : side === 'supplier' ? 'Add a supplier here, or it is saved when you save a purchase bill in the app.' : 'Add a customer here, or it is saved when you make an invoice for it.'} action={counts[side] ? undefined : <PrimaryButton icon="plus" onClick={() => void add()}>Add {side}</PrimaryButton>} />
       )}
       {editing ? <PartyDialog initial={editing} side={side} onClose={() => setEditing(null)} /> : null}
     </div>
@@ -127,11 +130,11 @@ function PartyDialog({ initial, side, onClose }: { initial: Draft; side: Side; o
         <FormInput id="f-party-gstin" label="GSTIN" className="sm:col-span-2" value={draft.gstin} maxLength={15} placeholder="Enter GSTIN to fill the details" onChange={(event) => { const gstin = event.target.value.toUpperCase().replace(/\s/g, '').slice(0, 15); setDraft((current) => ({ ...current, gstin, ...(gstin !== current.gstin ? { verified: undefined } : {}), ...(gstin.length === 15 && !gstinProblem(gstin) ? { state: stateForGstin(gstin)?.name ?? current.state } : {}) })); }} error={errors.gstin}
           right={canVerify && draft.gstin.length === 15 ? <button type="button" disabled={verifying} onClick={() => void fill()} className="rounded-lg border border-ew-secondary px-2 py-1 text-xs font-semibold text-ew-primary hover:bg-ew-mint disabled:opacity-50">{verifying ? '…' : draft.verified ? 'Re-check' : 'Verify'}</button> : undefined}
           hint={verifying ? 'Getting details from the GST network…' : message?.text ?? 'Leave empty if unregistered.'} />
+        <FormInput id="f-party-phone" label="Phone" inputMode="tel" className="sm:col-span-2" value={draft.phone} maxLength={14} placeholder="Optional" onChange={(event) => setDraft({ ...draft, phone: event.target.value })} error={errors.phone} />
         <FormInput id="f-party-name" label="Business name" required className="sm:col-span-2" value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} error={errors.name} />
         <FormInput id="f-party-address" label="Address" className="sm:col-span-2" value={draft.address} onChange={(event) => setDraft({ ...draft, address: event.target.value })} />
         <FormSelect id="f-party-state" label="State" value={draft.state} placeholder="Choose" options={STATES.map((state) => ({ value: state.name, label: `${state.name} (${state.code})` }))} onChange={(event) => setDraft({ ...draft, state: event.target.value })} />
         <FormInput id="f-party-pin" label="PIN code" inputMode="numeric" value={draft.pincode} onChange={(event) => setDraft({ ...draft, pincode: event.target.value.replace(/\D/g, '').slice(0, 6) })} error={errors.pincode} />
-        <FormInput id="f-party-phone" label="Phone" inputMode="tel" className="sm:col-span-2" value={draft.phone} maxLength={14} placeholder="Optional" onChange={(event) => setDraft({ ...draft, phone: event.target.value })} error={errors.phone} />
       </div>
     </Modal>
   );

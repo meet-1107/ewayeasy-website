@@ -47,7 +47,7 @@ updateHistory:
 
 Cancellation is the only real undo button in the e-way bill system, and it works for just 24 hours. Use it when the goods will not move, or when Part A details are wrong. Miss the window and your options shrink quickly.
 
-In E-Way Easy, Cancel is a button on each e-way bill: 5 credits, taken only if the portal accepts the cancellation ([managing e-way bills](/eway-bill-management-app)).
+In E-Way Easy, Cancel is a button on each e-way bill, with no extra charge ([managing e-way bills](/eway-bill-management-app)).
 
 ## E-way bill cancellation time limit
 
@@ -111,7 +111,7 @@ The e-way bill can also be cancelled through other official modes such as SMS or
 
 ### Cancelling from the E-Way Easy app
 
-If you generated the e-way bill through the E-Way Easy app, you can cancel it from the app as well, within the same 24-hour window. A cancellation costs 5 credits from the wallet, and the credits are taken only if the cancellation succeeds; if the portal rejects it (for example because the window has closed), they are refunded automatically. See [managing e-way bills in E-Way Easy](/eway-bill-management-app).
+If you generated the e-way bill through the E-Way Easy app, you can cancel it from the app as well, within the same 24-hour window. Cancelling is included in every plan with e-way bills. If the portal rejects it (for example because the window has closed), the app shows the reason. See [managing e-way bills in E-Way Easy](/eway-bill-management-app).
 
 ## Example (illustrative): wrong buyer GSTIN
 

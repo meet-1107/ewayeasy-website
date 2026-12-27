@@ -5,6 +5,7 @@ import { withInvoiceStyle, type Business, type EwbRecord, type Invoice } from '.
 import { ewbShareText, invoiceShareText, whatsappUrl } from '../flow';
 import { printDocument } from '../print';
 import { useStore } from '../store';
+import { usePlan } from '../usePlan';
 import { Icon } from '../ui';
 import { Modal, useDialog } from './Dialog';
 import { SecondaryButton } from './Buttons';
@@ -26,9 +27,13 @@ function documentOf(doc: Doc, business: Business | null | undefined) {
 export function DocumentActions({ doc, layout = 'row', show = ['preview', 'download', 'print', 'whatsapp'] }: { doc: Doc; layout?: 'row' | 'grid'; show?: ('preview' | 'download' | 'print' | 'whatsapp')[] }) {
   const store = useStore();
   const dialog = useDialog();
+  const plan = usePlan();
   const [previewing, setPreviewing] = useState(false);
   const built = documentOf(doc, store.business);
+  // A draft is not counted in the plan: it goes out on paper only when the plan has room for it.
+  const need = doc.kind === 'invoice' && doc.invoice.status === 'draft' ? plan.documentNeed(doc.invoice) : null;
   const run = (download: boolean) => {
+    if (need) return void plan.allow(need);
     try {
       printDocument(built.html, built.label);
       if (download) dialog.toast('Choose “Save as PDF” as the printer to download the PDF.', 'info');
@@ -44,7 +49,7 @@ export function DocumentActions({ doc, layout = 'row', show = ['preview', 'downl
         {show.includes('download') ? <SecondaryButton icon="download" onClick={() => run(true)}>Download PDF</SecondaryButton> : null}
         {show.includes('print') ? <SecondaryButton icon="printer" onClick={() => run(false)}>Print</SecondaryButton> : null}
         {show.includes('whatsapp') ? (
-          <a href={whatsappUrl(built.share)} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1FAF38] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#178f2d] active:scale-[.98]">
+          <a href={whatsappUrl(built.share)} target="_blank" rel="noopener" onClick={(event) => { if (need) { event.preventDefault(); void plan.allow(need); } }} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1FAF38] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#178f2d] active:scale-[.98]">
             <Icon name="chat" className="h-[18px] w-[18px]" />Share on WhatsApp
           </a>
         ) : null}

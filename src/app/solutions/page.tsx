@@ -2,7 +2,7 @@ import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import SignInCTA from '@/components/SignInCTA';
 import ProductShot from '@/components/ProductShot';
-import { RUPEES_PER_EWAY_BILL } from '@/lib/offer';
+import { FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -53,7 +53,7 @@ const ROLE_RULES = [
 const HUB_FAQ = [
   {
     q: "Is there a different plan or price for each business type?",
-    a: "No. Everyone uses the same app and the same pay-as-you-go credits: ₹5 per e-way bill action, charged only when it succeeds, with no yearly subscription.",
+    a: `No. Everyone uses the same app and the same plans: ${OFFER_TEXT.trial.toLowerCase()}, then from ${FROM_PRICE} a month. Choose a plan by how many e-way bills and e-invoices you make in a month.`,
   },
   {
     q: "Can a transporter use E-Way Easy without being the supplier?",
@@ -106,7 +106,7 @@ export default function SolutionsHubPage() {
           <div className="mx-auto hidden w-[240px] lg:sticky lg:top-28 lg:block">
             <ProductShot
               name="android-dashboard"
-              alt="E-Way Easy Android app dashboard with wallet credits, total sales for the financial year, Create invoice, Import PDF and invoice and e-way bill counts (business details blurred)"
+              alt="E-Way Easy Android app dashboard with total sales for the financial year, Create invoice, and invoice and e-way bill counts (business details blurred)"
             />
           </div>
         </div>
@@ -142,13 +142,13 @@ export default function SolutionsHubPage() {
           <h2 className="h2 mt-14">What every business gets, and what the app does not do</h2>
           <p className="mt-4 leading-7 text-ink-soft">
             Every business gets the same app: make a GST invoice, review the e-way bill details and generate it on the
-            official e-way bill system, then manage it. Creating invoices is free; each e-way bill action costs ₹{RUPEES_PER_EWAY_BILL} and is
-            charged only when it succeeds. The pages differ in the problems they solve, not in hidden features.
+            official e-way bill system, then manage it. {OFFER_TEXT.trial}, then plans from {FROM_PRICE} a month,
+            with no charge per e-way bill. The pages differ in the problems they solve, not in hidden features.
           </p>
           <ul className="mt-5 grid gap-3 text-sm leading-6 text-ink-soft">
             <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Bulk from saved invoices, no file upload.</strong> Bulk e-way bills are made from invoices saved in E-Way Easy. For hundreds of e-way bills a day from an ERP, the portal’s <Link href="/bulk-eway-bill-generation" className="text-brand-700 underline">bulk upload</Link> or an API integration fits better.</li>
             <li className="rounded-2xl bg-white p-4"><strong className="text-ink">E-invoice (IRN) in the Android app.</strong> One invoice at a time: the IRN and signed QR for B2B invoices, with the e-way bill in the same step. See <Link href="/einvoice-generation" className="text-brand-700 underline">e-invoice generation</Link>, and check whether it applies to you with the <Link href="/tools/einvoice-applicability-checker" className="text-brand-700 underline">e-invoice applicability checker</Link>.</li>
-            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Web and Android, no iOS app.</strong> Use E-Way Easy in any desktop browser or in the Android app from Google Play (invoice PDF import is Android-only). An iOS app and team accounts are not listed features.</li>
+            <li className="rounded-2xl bg-white p-4"><strong className="text-ink">Web and Android, no iOS app.</strong> Use E-Way Easy in any desktop browser or in the Android app from Google Play (e-invoices, the catalogue, customer orders and stock are Android-only). An iOS app and team accounts are not listed features.</li>
           </ul>
 
           <h2 className="h2 mt-14">Common questions</h2>

@@ -15,6 +15,16 @@
         "type": 302
       },
       {
+        "source": "/app/wallet",
+        "destination": "/app/plan",
+        "type": 302
+      },
+      {
+        "source": "/invoice-pdf-to-eway-bill",
+        "destination": "/eway-bill-generator",
+        "type": 301
+      },
+      {
         "source": "/tools/invoice-generator",
         "destination": "/invoice-generator",
         "type": 301

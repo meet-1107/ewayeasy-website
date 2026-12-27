@@ -1,195 +1,135 @@
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
-import ProductShot from '@/components/ProductShot';
+import PlanCards from '@/components/PlanCards';
 import { SignupButton, TrackView } from '@/components/Tracked';
 import SignInCTA from '@/components/SignInCTA';
-import { OFFER, OFFER_TEXT } from '@/lib/offer';
+import { EINVOICE_PLAN, EWB_PLAN, FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
+import { IN_EVERY_PLAN, PLANS, PLAN_FEATURES, TRIAL, planRupees, planValue } from '@/lib/plans';
+import { planLimit } from '@/webapp/shared/plan';
 import ComplianceNote from '@/components/ComplianceNote';
 import DataTable from '@/components/DataTable';
 import JsonLd from '@/components/JsonLd';
 import { faqLd, pageMeta, softwareAppLd } from '@/lib/seo';
 import { SITE, SUPPORT_EMAIL } from '@/lib/site';
-import { PRICING, formatPaise, pricesArePublished, type CreditPack } from '@/lib/pricing';
 
+// 27 Dec 2026: subscription plans in place of pay-as-you-go credits (docs: src/lib/plans.ts, src/lib/offer.ts).
+// Before: "Pricing: ₹5 per E-Way Bill, Pay-As-You-Go Credits".
 export const metadata = pageMeta({
-  title: 'Pricing: ₹5 per E-Way Bill, Pay-As-You-Go Credits',
+  title: `Pricing: Plans from ${FROM_PRICE} a Month, 1 Month Free`,
   description:
-    'E-Way Easy pricing: ₹5 (5 credits) per successful e-way bill action, 1 credit = ₹1. Invoices free, no subscription, credits never expire, failed actions refunded.',
+    `E-Way Easy pricing: 1 month free, then plans from ${FROM_PRICE} a month with unlimited GST invoices. E-way bills from ${EWB_PLAN.price} a month. Monthly, 6-month and yearly plans.`,
   path: '/pricing',
 });
 
-const perAction = PRICING.creditsPerEwayBill ?? 5;
-const perActionRupees = perAction * PRICING.rupeesPerCredit;
+const standard = PLANS.find((plan) => plan.id === 'standard')!;
 
 const FAQ = [
   {
-    q: 'How much does one e-way bill cost?',
-    a: `Generating a new e-way bill costs ${perAction} credits, which is ₹${perActionRupees}, because 1 credit = ₹${PRICING.rupeesPerCredit}. Updating Part B, a consolidated e-way bill, cancelling and extending validity also cost ${perAction} credits each.`,
-  },
-  {
-    q: 'Am I charged if the e-way bill fails?',
-    a: 'No. Credits are taken only when the action succeeds. If the government portal rejects it, the credits are refunded to your wallet automatically.',
-  },
-  {
-    q: 'Do I need a subscription?',
-    a: 'No. There is no yearly subscription. You buy credits when you need them, and they are used only for e-way bill actions that succeed.',
-  },
-  {
-    q: 'How do I pay for credits?',
-    a: 'From the wallet in E-Way Easy. In the web app you pay by UPI (scan the QR code or use any UPI app); credits are added once the payment is confirmed, usually within a few hours. In the Android app, you pay through Google Play’s official billing. It is the same wallet in both.',
-  },
-  {
-    q: 'Do credits expire?',
-    a: 'No. Credits never expire, and the same balance is used in the web app and the Android app.',
-  },
-  {
-    q: 'What does 20 e-way bills cost?',
-    a: `20 × ₹${perActionRupees} = ₹${20 * perActionRupees}, if all 20 are generated. Any the portal refuses are not charged. The invoices for them are free.`,
-  },
-  {
-    q: 'Does looking up a buyer’s GSTIN cost anything?',
-    a: 'Verifying a new party GSTIN (filling the name and address from the GSTIN) is free and uses no credits, for up to 100 new parties and 100 new transporters a day. Past that, type the details yourself or fetch them the next day.',
-  },
-  {
-    q: 'Are sales invoices free?',
-    a: 'Yes. Creating, saving, printing and sharing GST sales invoices does not use credits. Credits are used only for e-way bill actions that succeed.',
-  },
-  {
     q: 'Is there a free trial?',
-    a: `There is no time-limited trial because there is no plan to trial. Signing up and making invoices is free, and new accounts get ${OFFER_TEXT.freeCredits}, enough for a first e-way bill.`,
+    a: `Yes. Every new account gets 1 free month with ${OFFER_TEXT.trialHas}, up to ${TRIAL.limits.parties} customers and suppliers and ${TRIAL.limits.products} products. It starts by itself when you sign up, and you do not enter any payment details.`,
   },
   {
-    q: 'Do I have to buy a big pack?',
-    a: 'No. You buy credits when you need them and use them per action. Packs start at 50 credits for ₹50, and you can also add any other amount from the wallet.',
+    q: 'What does E-Way Easy cost after the free month?',
+    a: `Plans start at ${FROM_PRICE} a month. The ${EWB_PLAN.name} plan, at ${EWB_PLAN.price} a month, is the lowest one with e-way bills (${EWB_PLAN.count} a month), and ${EINVOICE_PLAN.name}, at ${EINVOICE_PLAN.price} a month, adds ${EINVOICE_PLAN.count} e-invoices a month, customer orders and stock. Paying for 6 months or a year costs less than paying month by month.`,
   },
   {
-    q: 'Can I get a refund for credits I bought?',
-    a: 'Purchased credits are not refundable. If your payment went through but the credits were not added to your wallet, contact us and we will either add the credits or refund that payment. See the refund policy for details.',
+    q: 'Do I pay extra for each e-way bill?',
+    a: 'No. Each plan has a number of e-way bills a month, and there is no charge per bill. Updating Part B, extending validity, cancelling and consolidated e-way bills are included with the bills you make.',
   },
   {
-    q: 'Can I pay from the website?',
-    a: 'Yes, from the wallet in the web app after you sign in at ewayeasy.in, by UPI. The public pages of this website do not take payments, and nobody from E-Way Easy will ask you to pay outside the wallet.',
+    q: 'Does a refused e-way bill count?',
+    a: 'No. If the government portal refuses an e-way bill or e-invoice, it is given back to your plan and does not count.',
+  },
+  {
+    q: 'How do I buy a plan?',
+    a: 'In the E-Way Easy Android app, through Google Play. Open Subscription in the app, choose the plan and the period, and pay with any method Google Play offers you. The plan works at once in the web app too, on the same account. The website itself does not take payments.',
+  },
+  {
+    q: 'Does the plan renew by itself?',
+    a: 'Yes. Google Play renews it at the end of each period until you cancel. You can cancel any time in the Google Play app under Payments & subscriptions, and the plan keeps working until the end of the period you paid for.',
+  },
+  {
+    q: 'Can I change to another plan later?',
+    a: 'Yes, in the Android app at any time. What is left of the plan you have is not lost: Google Play turns its value into extra days on the new plan.',
+  },
+  {
+    q: 'What happens to my invoices when the plan ends?',
+    a: 'Nothing is deleted. You can still see, print and share everything you saved. To make new invoices, e-way bills or e-invoices you need a running plan.',
+  },
+  {
+    q: 'How many companies can I use?',
+    a: 'Every plan is for 1 company (GSTIN).',
+  },
+  {
+    q: 'I bought credits earlier. Do they still work?',
+    a: 'Yes. Credits bought before the plans came stay in your account and work for e-way bills and e-invoices, 5 credits each, until they are used up. New credits are no longer sold.',
+  },
+  {
+    q: 'Are the free tools on this website still free?',
+    a: 'Yes. The GST calculators, the online invoice generator, the templates and the data checkers on this website need no sign-up and cost nothing.',
   },
 ];
 
 function SupportLink() {
   return SUPPORT_EMAIL ? (
-    <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Wallet or payment issue')}`}>{SUPPORT_EMAIL}</a>
+    <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Plan or payment issue')}`}>{SUPPORT_EMAIL}</a>
   ) : (
     <Link href="/contact">our contact page</Link>
   );
 }
 
-function ActionCosts() {
-  return (
-    <section aria-labelledby="costs-heading" className="card p-6 md:p-8">
-      <p className="eyebrow">What each action costs</p>
-      <h2 id="costs-heading" className="mt-2 font-display text-2xl font-bold text-ink">
-        {perAction} credits (₹{perActionRupees}) per e-way bill action
-      </h2>
-      <ul className="mt-5 divide-y divide-brand-900/10">
-        {PRICING.actionCosts.map((a) => (
-          <li key={a.action} className="flex items-center justify-between gap-4 py-3.5">
-            <span className="text-ink-soft">{a.action}</span>
-            <span className="whitespace-nowrap font-display font-bold text-ink">
-              {a.credits} credits <span className="font-sans text-sm font-normal text-ink-faint">· ₹{a.credits * PRICING.rupeesPerCredit}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 flex gap-2 rounded-2xl bg-brand-50 p-4 text-sm text-brand-800">
-        <svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 shrink-0" aria-hidden><path d="m5 10.5 3 3 7-7" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" /></svg>
-        <span>{PRICING.notes[0]}</span>
-      </p>
-    </section>
-  );
-}
-
-const packLabel = (p: CreditPack) => `${p.credits.toLocaleString('en-IN')} credits, ${formatPaise(p.pricePaise)}`;
-
-function Glance() {
-  const packs = [...PRICING.creditPacks].sort((a, b) => a.credits - b.credits);
+/** The free month and every plan side by side. */
+function Compare() {
   const rows = [
-    { label: 'Cost per e-way bill action', cells: [`₹${perActionRupees} (${perAction} credits)`] },
-    { label: 'Actions covered', cells: [PRICING.actionCosts.map((a) => a.action).join(', ')] },
-    { label: '1 credit', cells: [`₹${PRICING.rupeesPerCredit}`] },
-    { label: 'Smallest pack', cells: [packLabel(packs[0])] },
-    { label: 'Largest listed pack', cells: [packLabel(packs[packs.length - 1])] },
-    ...(PRICING.customAmount
-      ? [{ label: 'Custom amount', cells: ['Yes, add any other number of credits from the wallet'] }]
-      : []),
-    { label: 'Subscription', cells: ['None, no yearly subscription'] },
-    { label: 'Credits expire', cells: ['Never; one wallet for web and Android'] },
-    { label: 'New party GSTIN lookup', cells: ['Free, no credits used'] },
-    { label: 'Rejected by portal', cells: ['₹0, credits are returned to your wallet automatically'] },
-    { label: 'Payment', cells: ['UPI in the web app; Google Play billing in the Android app'] },
-    { label: 'Sales invoices', cells: ['Free, no credits used'] },
-    { label: 'To start', cells: [OFFER_TEXT.freeCredits] },
+    { label: '1 month', cells: ['Free', ...PLANS.map((plan) => planRupees(plan.prices.month))] },
+    { label: '6 months', cells: ['–', ...PLANS.map((plan) => planRupees(plan.prices.half))] },
+    { label: '1 year', cells: ['–', ...PLANS.map((plan) => planRupees(plan.prices.year))] },
+    ...PLAN_FEATURES.map((feature) => ({
+      label: `${feature.label}${feature.app ? ' (Android app)' : ''}`,
+      cells: [
+        // The trial's limits are for the whole free month.
+        planValue(planLimit(TRIAL.limits, feature.need), { need: feature.need }),
+        ...PLANS.map((plan) => planValue(planLimit(plan.limits, feature.need), feature)),
+      ],
+    })),
   ];
   return (
-    <section aria-labelledby="glance-heading">
-      <h2 id="glance-heading" className="mb-5 font-display text-2xl font-bold text-ink">Pricing at a glance</h2>
-      <DataTable caption="E-Way Easy pricing at a glance" columns={['Item', 'Detail']} rows={rows} width="fit" />
-    </section>
-  );
-}
-
-function Packs() {
-  const rows = PRICING.creditPacks.map((p) => ({
-    label: `${p.credits.toLocaleString('en-IN')} credits`,
-    cells: [formatPaise(p.pricePaise), `${Math.floor(p.credits / perAction)} e-way bills`],
-  }));
-  if (PRICING.customAmount) {
-    rows.push({
-      label: 'Any other amount',
-      cells: [`₹${PRICING.rupeesPerCredit} per credit`, `1 e-way bill for every ${perAction} credits`],
-    });
-  }
-  return (
-    <section aria-labelledby="packs-heading">
-      <p className="eyebrow">Buy credits in the app</p>
-      <h2 id="packs-heading" className="mb-5 mt-2 font-display text-2xl font-bold text-ink">What each pack covers</h2>
-      <DataTable
-        caption={`E-Way Easy credit packs, with the number of e-way bills each covers at ${perAction} credits per bill`}
-        columns={['Credits', 'Price', 'E-way bills covered']}
-        rows={rows}
-        width="fit"
-      />
+    <section aria-labelledby="compare-heading">
+      <h2 id="compare-heading" className="mb-5 font-display text-2xl font-bold text-ink">Compare the plans</h2>
+      <DataTable caption="E-Way Easy plans compared: prices and what each plan has" columns={['', 'Free month', ...PLANS.map((plan) => plan.name)]} rows={rows} width="wide" />
       <p className="mt-4 text-sm text-ink-faint">
-        Each pack covers any mix of e-way bill actions. Prices as shown in the app wallet. If the app ever shows a
-        different price, the price in the app applies.
+        E-invoices, the product catalogue, customer orders and stock are used in the Android app. If Google Play shows a
+        different price when you buy, the price in Google Play applies.
       </p>
     </section>
   );
 }
 
 export default function PricingPage() {
-  const published = pricesArePublished();
-
   return (
     <>
       <JsonLd data={[softwareAppLd(), faqLd(FAQ)]} />
       <TrackView event="pricing_view" />
       <PageHeader
-        eyebrow="Pricing · pay as you go"
-        title={`Simple E-Way Bill Pricing – ₹${perActionRupees} per Successful Action`}
-        description={`${SITE.name} uses wallet credits: 1 credit = ₹${PRICING.rupeesPerCredit}, and each e-way bill action costs ${perAction} credits, taken only when it succeeds. Invoices are free and there is no subscription.`}
+        eyebrow="Pricing"
+        title={`Free for 1 Month, Then Plans from ${FROM_PRICE} a Month`}
+        description={`Start with ${OFFER_TEXT.trialHas}, free for a month. Then choose the plan that fits your dispatches: unlimited GST invoices in every one, and no charge per e-way bill.`}
         crumbs={[{ name: 'Pricing', href: '/pricing' }]}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <SignupButton placement="pricing_hero" label="Start Generating Free" className="btn-sand px-6 py-3.5 text-base" />
-          <Link href="/bulk-eway-bill-generation" className="btn-ghost-dark px-5 py-3.5">Bulk generation pricing</Link>
+          <SignupButton placement="pricing_hero" label="Start Free Trial" className="btn-sand px-6 py-3.5 text-base" />
+          <Link href="/download" className="btn-ghost-dark px-5 py-3.5">Get the Android app</Link>
         </div>
-        <p className="mt-3 text-sm text-brand-50/80">{OFFER_TEXT.freeCredits}.</p>
+        <p className="mt-3 text-sm text-brand-50/80">{OFFER_TEXT.noCard}.</p>
       </PageHeader>
 
       <section className="border-b border-brand-900/10 bg-white">
         <div className="container grid gap-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { k: `₹${PRICING.rupeesPerCredit} = 1 credit`, v: 'Buy any amount from the wallet' },
-            { k: 'Invoices free', v: 'GST sales invoices never use credits' },
-            { k: 'No subscription', v: 'Credits never expire' },
-            { k: 'Refund on failure', v: 'Refused by the portal? Credits come back automatically' },
+            { k: '1 month free', v: `${OFFER_TEXT.trialHas}` },
+            { k: 'Unlimited GST invoices', v: 'In every paid plan, with unlimited parties and products' },
+            { k: 'No charge per bill', v: 'E-way bills a month are part of the plan; refused ones do not count' },
+            { k: 'Your data stays', v: 'See, print and share what you saved, even without a plan' },
           ].map((x) => (
             <div key={x.k} className="rounded-2xl bg-cream p-4">
               <p className="font-display text-lg font-bold text-brand-700">{x.k}</p>
@@ -199,92 +139,70 @@ export default function PricingPage() {
         </div>
       </section>
 
+      <section className="container pt-12 md:pt-16" aria-labelledby="plans-heading">
+        <h2 id="plans-heading" className="h2">Choose a plan</h2>
+        <p className="mb-8 mt-3 max-w-2xl text-ink-soft">{OFFER_TEXT.buy}</p>
+        <PlanCards />
+        <div className="mt-6 rounded-[1.5rem] border border-brand-900/10 bg-white p-5 shadow-card md:p-6">
+          <h3 className="font-display text-lg font-bold text-ink">In every plan, and in the free month</h3>
+          <ul className="mt-4 grid gap-x-6 gap-y-2.5 text-[15px] text-ink sm:grid-cols-2 lg:grid-cols-3">
+            {[...IN_EVERY_PLAN, 'Part B update, extension, cancellation and consolidated e-way bill'].map((item) => (
+              <li key={item} className="flex items-start gap-2"><span aria-hidden className="font-bold text-brand-600">✓</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <div className="container py-12 md:py-16">
-        <div className="mx-auto max-w-3xl space-y-12">
+        <div className="mx-auto max-w-5xl"><Compare /></div>
+        <div className="mx-auto mt-12 max-w-3xl space-y-12">
           <section aria-labelledby="example-heading" className="grid items-center gap-6 rounded-4xl bg-brand-700 p-6 text-white md:grid-cols-[1fr_auto] md:p-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sand">Example</p>
-              <h2 id="example-heading" className="mt-2 font-display text-2xl font-bold md:text-3xl">20 e-way bills × ₹{perActionRupees} = ₹{20 * perActionRupees}</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sand">Example (illustrative)</p>
+              <h2 id="example-heading" className="mt-2 font-display text-2xl font-bold md:text-3xl">15 dispatches a month</h2>
               <p className="mt-2 text-brand-50/90">
-                Generate 20 e-way bills, one at a time or in bulk, and 100 credits are used. If 2 are refused by the portal you pay
-                for 18 (₹{18 * perActionRupees}); the rest stays in your wallet. The 20 invoices cost nothing.
+                A trader makes 60 invoices a month, and 15 of them need an e-way bill. {EWB_PLAN.name} covers it at {EWB_PLAN.price} a
+                month: unlimited invoices and {EWB_PLAN.count} e-way bills. If the buyers also need e-invoices, {standard.name} at{' '}
+                {planRupees(standard.prices.month)} a month has {standard.limits.einvoice} of them too.
               </p>
             </div>
-            <SignupButton placement="pricing_example" label="Start Generating Free" className="btn-sand px-6 py-3.5" />
+            <SignupButton placement="pricing_example" label="Start Free Trial" className="btn-sand px-6 py-3.5" />
           </section>
 
-          {published && (
-            <>
-              <Glance />
-              <ActionCosts />
-              <Packs />
-            </>
-          )}
-
-          <ProductShot
-            name="wallet"
-            caption="The wallet in the E-Way Easy web app (real screen, sample data): balance, packs, UPI payment and what each action costs."
-            sizes="(min-width: 768px) 768px, 100vw"
-            alt="Wallet screen in the E-Way Easy web app with the credit balance, credit packs, UPI payment and the cost of each action (sample data)"
-          />
-
           <div className="prose-content">
-            <h2>Example (illustrative)</h2>
-            <p>
-              A distributor dispatches about 60 consignments a month and changes the vehicle on 5 of them. That is 60 new
-              e-way bills plus 5 Part B updates = 65 actions × {perAction} credits = {65 * perAction} credits, or ₹
-              {65 * perActionRupees}. A 250-credit pack plus a 100-credit pack (₹350) covers it, or add exactly 325 credits using
-              &ldquo;Other amount&rdquo;. Credits for any action the portal rejects come back to the wallet.
-            </p>
-
-            <h2>How wallet credits work</h2>
+            <h2>How it works</h2>
             <ol>
               <li>
-                <strong>Add credits from the app.</strong> Open the Wallet in {SITE.name}, pick a pack or enter any other
-                amount, and tap <strong>Add credits</strong>. On the web you pay by UPI; in the Android app, through Google
-                Play billing. There is no yearly subscription.
+                <strong>Sign up and use it free for a month.</strong> The free month starts by itself, on the web or in the
+                Android app, with {OFFER_TEXT.trialHas}.
               </li>
               <li>
-                <strong>Credits are used per e-way bill action.</strong> Generating, updating Part B, consolidating,
-                cancelling and extending validity each use {perAction} credits.
+                <strong>Choose a plan in the Android app.</strong> Open Subscription, pick a plan for a month, 6 months or a
+                year, and pay through Google Play. You can do this before the free month ends.
               </li>
               <li>
-                <strong>You pay only for actions that succeed.</strong> If the government portal rejects an action, its
-                credits go back to your wallet automatically.
+                <strong>Work on the web and on the phone.</strong> The plan belongs to your account, so it works in both at
+                once. The Subscription page shows what you have used this month.
               </li>
               <li>
-                <strong>Keep an eye on your balance.</strong> The wallet shows available credits, credits used and counts of
-                e-way bills generated, Part B updates, consolidated and cancelled. It warns you when the balance is low.
-                Credits never expire.
+                <strong>It renews until you cancel.</strong> Google Play renews the plan at the end of the period. Cancel any
+                time in Google Play; the plan works until the period you paid for is over.
               </li>
             </ol>
 
-            <h2>Other charges</h2>
-            <p>
-              Verifying a new party&rsquo;s GSTIN (to fill their name and address) is free, for up to 100 new parties and 100 new transporters a day.
-              Saving parties and products, printing and sharing PDFs, reports and the API login setup cost nothing either.
-            </p>
-
             <h2>Free on this website</h2>
             <p>
-              The <Link href="/tools">free tools</Link> on this website run in your browser and need no credits or sign-up:
+              The <Link href="/tools">free tools</Link> on this website run in your browser and need no plan or sign-up:
               GST calculators, invoice and challan creators, GSTIN and bulk data checkers, and e-way bill validity tools.
               They help you prepare and check data; they do not generate e-way bills.
             </p>
 
-            <h2>Before you buy</h2>
-            <ul>
-              <li>Add your business in the app and check the GSTIN shown on the dashboard.</li>
-              <li>Make sure you have a stable internet connection when you generate.</li>
-              <li>Check the amount on the payment screen before you pay.</li>
-            </ul>
-
-            <h2>Payment taken but credits not added?</h2>
+            <h2>Paid, but the plan does not show?</h2>
             <p>
-              Don&rsquo;t pay again straight away. Reopen the wallet after a few minutes. If the credits still aren&rsquo;t
-              there, contact <SupportLink /> with the payment reference, amount, date and a screenshot. We will either add
-              the credits to your wallet or refund that payment. Purchased credits themselves are not refundable; see the{' '}
-              <Link href="/refund-policy">refund policy</Link>.
+              Don&rsquo;t pay again straight away. Open the Subscription page in the Android app after a few minutes: it checks
+              with Google Play. If the plan still isn&rsquo;t there, contact <SupportLink /> with the Google Play order number
+              (it starts with GPA.), the amount and the date. See the <Link href="/refund-policy">refund policy</Link> for
+              cancellations and refunds.
             </p>
           </div>
 
@@ -315,8 +233,8 @@ export default function PricingPage() {
           <SignInCTA
             variant="banner"
             placement="pricing_footer"
-            title="Start free: invoices cost nothing"
-            text={`Sign in, add your business and connect the e-way bill API login to get ${OFFER.freeCreditsAfterApiLogin} free credits. After that, each e-way bill action costs ${perAction} credits, charged only when it succeeds.`}
+            title="Your first month is free"
+            text={`Sign in, add your business and make your first invoice and e-way bill. ${OFFER_TEXT.noCard}.`}
             secondary={{ href: '/download', label: 'Get the Android app' }}
           />
         </div>

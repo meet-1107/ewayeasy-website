@@ -5,7 +5,7 @@
 //  - Android shots are real phone screenshots with the business name and GSTIN blurred.
 // Each web shot exists at 800 and 1600 px wide (16:10); Android shots at 300 and 460 px.
 
-type WebShot = 'dashboard' | 'invoice' | 'generate' | 'bulk' | 'invoices' | 'ewb-view' | 'wallet' | 'reports' | 'parties' | 'ewbs';
+type WebShot = 'dashboard' | 'invoice' | 'generate' | 'bulk' | 'invoices' | 'ewb-view' | 'reports' | 'parties' | 'ewbs';
 type Shot = WebShot | 'api-login' | 'android-dashboard' | 'android-invoice';
 
 const SIZES: Record<Shot, { widths: [number, number]; ratio: number; kind: 'web' | 'crop' | 'android' }> = {
@@ -15,7 +15,6 @@ const SIZES: Record<Shot, { widths: [number, number]; ratio: number; kind: 'web'
   bulk: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
   invoices: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
   'ewb-view': { widths: [800, 1600], ratio: 0.625, kind: 'web' },
-  wallet: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
   reports: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
   parties: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
   ewbs: { widths: [800, 1600], ratio: 0.625, kind: 'web' },

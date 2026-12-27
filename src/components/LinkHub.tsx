@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 
 // The internal link hub shared by the product pages and the guides they support, so each page
 // links to its siblings with descriptive anchors (one intent per URL; see docs/seo/2026-12-redesign.md).
@@ -8,11 +9,11 @@ const GROUPS: { title: string; links: { href: string; label: string; text: strin
     links: [
       { href: '/eway-bill-generator', label: 'E-way bill generator', text: 'Create an e-way bill from your sales invoice' },
       { href: '/bulk-eway-bill-generation', label: 'Bulk e-way bill generation', text: 'Many bills from saved invoices, no Excel or JSON' },
-      { href: '/invoice-generator', label: 'GST invoice generator', text: 'Free GST sales invoices with a live preview' },
+      { href: '/invoice-generator', label: 'GST invoice generator', text: 'Free online GST invoices, no sign-up' },
       { href: '/eway-bill-management-app', label: 'Manage e-way bills', text: 'Update Part B, extend, cancel, consolidate' },
       { href: '/einvoice-generation', label: 'E-invoice (IRN)', text: 'IRN, signed QR and the e-way bill in one step' },
       { href: '/download', label: 'Android app', text: 'The same account on your phone' },
-      { href: '/pricing', label: 'Pricing', text: '₹5 per successful action, invoices free' },
+      { href: '/pricing', label: 'Pricing', text: `${OFFER_TEXT.trial}, then plans from ${FROM_PRICE} a month` },
       { href: '/compare', label: 'Compare', text: 'Official portal, E-Way Easy or accounting software' },
     ],
   },

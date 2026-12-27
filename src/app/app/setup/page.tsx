@@ -4,7 +4,9 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAuth } from '@/webapp/auth';
 import { useStore } from '@/webapp/store';
 import { useGstinVerify } from '@/webapp/useGstinVerify';
-import { businessNameOf, gstinProblem, STATES, stateForGstin, validMobile, type Business } from '@/webapp/shared/domain';
+import { businessNameOf, gstinProblem, STATES, stateForGstin, validMobile } from '@/webapp/shared/domain';
+import { BUSINESS_CATEGORIES, BUSINESS_TYPES, cleanBusinessKind, type BusinessRecord as Business } from '@/webapp/shared/business-kind';
+import { BusinessKindFields } from '@/webapp/components/BusinessKind';
 import PageHeader from '@/webapp/components/PageHeader';
 import { ProgressStepper } from '@/webapp/components/Documents';
 import { FormCheckbox, FormInput, FormSelect } from '@/webapp/components/FormInput';
@@ -82,17 +84,20 @@ export default function SetupPage() {
     setErrors(next);
     if (Object.keys(next).length) return;
     setSaving(true);
+    const kind = { businessType: cleanBusinessKind(form.businessType, BUSINESS_TYPES), businessCategory: cleanBusinessKind(form.businessCategory, BUSINESS_CATEGORIES) };
     try {
       if (!existing) {
         // First setup: the same record the app writes.
-        await store.saveBusiness({
+        const record: Business = {
           ...form,
+          ...kind,
           name: form.name.trim(),
           gstin,
           defaultGstin: gstin,
           verified: unregistered ? undefined : form.verified,
           gstRegistrations: gstin ? [{ gstin, displayName: form.name.trim(), state: form.state, isDefault: true }] : [],
-        });
+        };
+        await store.saveBusiness(record);
         await store.setActiveGstin(gstin);
         trackSignUpComplete();
         // An invoice drafted on the free invoice generator before sign-up opens first (API login comes with the e-way bill step).
@@ -103,9 +108,10 @@ export default function SetupPage() {
       // Editing: keep the other GST registrations, bank accounts, signature… untouched.
       const registrations = existing.gstRegistrations ?? [];
       const hasPrimary = registrations.some((item) => item.gstin.toUpperCase() === gstin);
-      await store.saveBusiness({
+      const record: Business = {
         ...existing,
         ...form,
+        ...kind,
         name: form.name.trim(),
         gstin,
         defaultGstin: existing.defaultGstin || gstin,
@@ -115,7 +121,8 @@ export default function SetupPage() {
             ? registrations.map((item) => (item.gstin.toUpperCase() === gstin ? { ...item, displayName: form.name.trim(), state: form.state } : item))
             : [{ gstin, displayName: form.name.trim(), state: form.state, isDefault: registrations.length === 0 }, ...registrations]
           : registrations,
-      });
+      };
+      await store.saveBusiness(record);
       if (!store.activeGstin) await store.setActiveGstin(gstin);
       // A GSTIN added for the first time: next step is its e-way bill API login.
       if (gstin && !existing.gstin && store.config?.ewbCredentialsRequired !== false) return router.replace(`/app/api-login?first=1&gstin=${gstin}`);
@@ -159,6 +166,7 @@ export default function SetupPage() {
             </div>
           )}
           <FormInput label="Business name" name="name" required value={form.name} onChange={(event) => change('name')(event.target.value)} placeholder="Your company / trade name" error={errors.name} />
+          <BusinessKindFields value={form} onChange={(change) => setForm((current) => ({ ...current, ...change }))} />
           <FormSelect label="State / union territory" name="state" required value={form.state} onChange={(event) => change('state')(event.target.value)} options={stateOptions} placeholder="Choose state" error={errors.state} />
         </section>
         <section className="grid gap-4 rounded-2xl border border-ew-line bg-white p-4 shadow-sm sm:p-6">

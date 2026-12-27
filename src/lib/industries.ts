@@ -101,7 +101,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         need: 'Invoices already made in Tally',
-        how: 'Import the invoice PDF; the app reads buyer, GSTIN, items, HSN and totals, and you review everything before generating.',
+        how: 'Make the same invoice in E-Way Easy with the same number, date and values; saved buyers and products make it quick.',
       },
       {
         need: 'Sending papers to the driver',
@@ -280,7 +280,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         need: 'Job work challans',
-        how: 'The app does not create delivery challans. Use the free delivery challan generator on this website at /tools/delivery-challan-generator for job work trips.',
+        how: 'Choose Delivery challan as the document type for job work trips, or use the free delivery challan generator on this website without signing in.',
       },
       {
         need: 'Tempo changed on the way',
@@ -288,7 +288,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'E-Way Easy makes bulk e-way bills only from invoices saved in it and has no file upload, delivery challan creation or ERP integration. Textile units with heavy daily job work and sales volume should look at the official portal’s bulk upload or an API/GSP route; see /bulk-eway-bill-generation and check your data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch invoicing: owners, small mills and garment units, and urgent sales dispatches when you are away from the office.',
+      'E-Way Easy makes bulk e-way bills only from invoices saved in it and has no file upload or ERP integration. Textile units with heavy daily job work and sales volume should look at the official portal’s bulk upload or an API/GSP route; see /bulk-eway-bill-generation and check your data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch invoicing: owners, small mills and garment units, and urgent sales dispatches when you are away from the office.',
     checklist: [
       'Decide first: is this a sale (tax invoice) or a job work trip (delivery challan)?',
       'For inter-state job work, generate an e-way bill even if the lot is small.',
@@ -316,7 +316,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         q: 'Does E-Way Easy make job work delivery challans?',
-        a: 'No. The app creates GST invoices and e-way bills. For job work challans, use the free delivery challan generator on this website.',
+        a: 'Yes. Choose Delivery challan as the document type and Job work as the reason, and make the e-way bill from it. Without signing in, you can use the free delivery challan generator on this website.',
       },
     ],
     related: [
@@ -441,7 +441,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         need: 'Invoices made in your billing software',
-        how: 'Import the invoice PDF; the app reads buyer, GSTIN, items, HSN and totals, and you review it before generating the e-way bill.',
+        how: 'Make the same invoice in E-Way Easy with the same number, date and values, and generate the e-way bill from it.',
       },
       {
         need: 'Long-distance depot dispatches',
@@ -501,9 +501,9 @@ export const INDUSTRIES: Industry[] = [
         text: 'Practical rules for distributors and stockists.',
       },
       {
-        href: '/invoice-pdf-to-eway-bill',
-        label: 'Invoice PDF to e-way bill',
-        text: 'Turn an invoice made in your billing software into an e-way bill.',
+        href: '/eway-bill-generator',
+        label: 'E-way bill generator',
+        text: 'Make the GST invoice and generate its e-way bill in one flow.',
       },
     ],
     tools: [
@@ -623,7 +623,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         need: 'Job work challans',
-        how: 'The app does not create delivery challans. Use the free delivery challan generator on this website for plating and machining trips.',
+        how: 'Choose Delivery challan as the document type for plating and machining trips, or use the free delivery challan generator on this website without signing in.',
       },
     ],
     volumeNote:
@@ -792,7 +792,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         need: 'Lot-wise challans',
-        how: 'The app does not create delivery challans. Prepare lot challans with the free delivery challan generator on this website.',
+        how: 'Choose Delivery challan as the document type for each lot, or use the free delivery challan generator on this website without signing in.',
       },
     ],
     volumeNote:
@@ -949,7 +949,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         need: 'Invoices from your store or billing software',
-        how: 'Import the invoice PDF; the app reads buyer, GSTIN, items, HSN and totals, and you review it before generating.',
+        how: 'Make the same invoice in E-Way Easy with the same number, date and values, then generate its e-way bill.',
       },
       {
         need: 'Shipping to a reseller’s warehouse',
@@ -988,7 +988,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         q: 'Can E-Way Easy connect to my marketplace or online store?',
-        a: 'No. The app has no marketplace, ERP or API integration and no bulk file upload. You can import an invoice PDF (Android app), or make invoices in E-Way Easy and generate their e-way bills one by one or in bulk.',
+        a: 'No. The app has no marketplace, ERP or API integration and no bulk file upload. You make the invoices in E-Way Easy and generate their e-way bills one by one or in bulk.',
       },
     ],
     related: [
@@ -1008,9 +1008,9 @@ export const INDUSTRIES: Industry[] = [
         text: 'Using the official portal’s bulk upload for high volumes.',
       },
       {
-        href: '/invoice-pdf-to-eway-bill',
-        label: 'Invoice PDF to e-way bill',
-        text: 'Generate an e-way bill from an invoice made elsewhere.',
+        href: '/eway-bill-generator',
+        label: 'E-way bill generator',
+        text: 'Make the GST invoice and generate its e-way bill in one flow.',
       },
     ],
     tools: [

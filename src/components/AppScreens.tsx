@@ -99,14 +99,13 @@ function Dashboard() {
       <div className="px-4 pt-3">
         <p className="text-[13px] font-bold text-ink">Sharma Pipes & Fittings</p>
         <p className="font-mono text-[9px] tracking-wide text-ink-faint">24ABCDE1234F1Z5</p>
-        <p className="mt-1 flex items-center gap-1 text-[9px] text-ink-faint"><span className="h-1.5 w-1.5 rounded-full bg-brand-500" />Synced just now</p>
       </div>
       <div className="mx-3 mt-3 flex items-center justify-between rounded-2xl p-3 text-white" style={{ background: G }}>
         <div>
-          <p className="text-[8px] font-semibold uppercase tracking-wider opacity-80">Wallet</p>
-          <p className="text-[15px] font-extrabold">48 <span className="text-[10px] font-semibold text-amber-300">credits</span></p>
+          <p className="text-[8px] font-semibold uppercase tracking-wider opacity-80">Your plan</p>
+          <p className="text-[15px] font-extrabold">Standard <span className="text-[10px] font-semibold text-amber-300">24 days left</span></p>
         </div>
-        <span className="rounded-lg bg-amber-500 px-2 py-1 text-[9px] font-bold text-brand-950">+ Add credits</span>
+        <span className="rounded-lg bg-amber-500 px-2 py-1 text-[9px] font-bold text-brand-950">See plans</span>
       </div>
       <div className="relative mx-3 mt-2.5 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-950 p-3 text-white">
         <span className="absolute -right-6 -top-6 h-20 w-20 rounded-full border-[10px] border-white/5" />
@@ -115,7 +114,7 @@ function Dashboard() {
         <p className="text-[9px] opacity-70">1 Apr 2026 – 13 Oct 2026 · 36 invoices</p>
         <div className="mt-2.5 flex gap-1.5">
           <span className="flex-1 rounded-lg bg-amber-500 py-1.5 text-center text-[9px] font-bold text-brand-950">+ Create invoice</span>
-          <span className="flex-1 rounded-lg border border-white/25 py-1.5 text-center text-[9px] font-semibold">Import PDF</span>
+          <span className="flex-1 rounded-lg border border-white/25 py-1.5 text-center text-[9px] font-semibold">Purchase entry</span>
         </div>
       </div>
       <div className="mx-3 mt-2.5 grid grid-cols-2 gap-2">

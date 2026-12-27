@@ -148,7 +148,7 @@ This is the situation to avoid, because the options are limited:
 
 ## A note on tools
 
-E-Way Easy fills the distance from PIN codes (editable if your route differs), so you see the expected validity before you generate, and each bill shows its valid-until time. When a genuine delay happens, the extension can be filed from the bill in E-Way Easy within the same 8-hour window; it goes to the official system and is charged only if accepted ([managing e-way bills](/eway-bill-management-app)). The rules above apply whichever tool you use.
+E-Way Easy fills the distance from PIN codes (editable if your route differs), so you see the expected validity before you generate, and each bill shows its valid-until time. When a genuine delay happens, the extension can be filed from the bill in E-Way Easy within the same 8-hour window; it goes to the official system, with no extra charge ([managing e-way bills](/eway-bill-management-app)). The rules above apply whichever tool you use.
 
 ## Official sources
 

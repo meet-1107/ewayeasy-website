@@ -180,7 +180,7 @@ Press Ctrl+F (or Find in page on a phone) and type the first few words of your m
 
 **Fix:** file the pending returns. The portal lifts the block once it updates. More detail: [why a GSTIN is blocked](#why-is-my-gstin-blocked-from-generating-e-way-bills).
 
-**In E-Way Easy:** the app cannot get past a block. The portal refuses the request, and nothing is charged, because credits are taken only when a bill is generated.
+**In E-Way Easy:** the app cannot get past a block. The portal refuses the request, and it does not count in your plan, because only a generated bill is counted.
 
 #### "You cannot generate e-Waybill with document date earlier than 180 days" (820)
 
@@ -442,17 +442,11 @@ Apps and software that file through a GSP connect to the same official system th
 
 **Official codes:** 118 (Try after 5 minutes), 658 (official message, verbatim: "You are blocked for accesing [sic] this API as the allowed number of requests has been exceeded for this duration").
 
-### Why are the details wrong after importing an invoice PDF?
-
-**The fix:** review every extracted field against the invoice and correct it before generating. Check the GSTIN, HSN codes and totals in particular.
-
-Part A cannot be edited afterwards, so a wrong value that slips through means cancelling within 24 hours and starting again.
-
 ### Are the rules different if I generate from an app?
 
 **The fix:** no. The 24-hour cancellation limit, the 8-hour extension window and the distance and validity rules are the same on every route, so act within them.
 
-In E-Way Easy, the invoice is checked for missing or invalid details before filing (on the [bulk screen](/bulk-eway-bill-generation), an invoice with a problem shows a Fix link instead of a tick box). Part B updates, extensions and cancellations can be done on the web or the phone ([managing e-way bills](/eway-bill-management-app)), and credits are refunded to the wallet if the portal rejects an action.
+In E-Way Easy, the invoice is checked for missing or invalid details before filing (on the [bulk screen](/bulk-eway-bill-generation), an invoice with a problem shows a Fix link instead of a tick box). Part B updates, extensions and cancellations can be done on the web or the phone ([managing e-way bills](/eway-bill-management-app)), and a bill the portal rejects does not count in your plan.
 
 ## When it is not your error
 

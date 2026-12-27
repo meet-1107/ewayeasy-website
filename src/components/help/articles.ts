@@ -5,7 +5,7 @@ export type HelpLink = { label: string; href: string };
 
 export type HelpArticle = {
   id: string;
-  category: 'Getting started' | 'Invoice and buyer details' | 'Wallet and generation' | 'After generation';
+  category: 'Getting started' | 'Invoice and buyer details' | 'Plan and generation' | 'After generation';
   q: string;
   /** Paragraphs of plain text. */
   a: string[];
@@ -25,17 +25,6 @@ export const HELP_ARTICLES: HelpArticle[] = [
     ],
     links: [{ label: 'E-way bill API login setup', href: '/eway-bill-api-setup' }],
     keywords: 'api login username password gsp connect setup credentials portal nic',
-  },
-  {
-    id: 'pdf-import-field',
-    category: 'Invoice and buyer details',
-    q: 'Invoice PDF import didn’t read a field correctly',
-    a: [
-      'When you import an invoice PDF, the app reads the buyer, GSTIN, items, HSN codes and totals from it. Invoice layouts vary, so always review the extracted details before generating.',
-      'If a field was read wrongly or left empty, correct it on the review screen. Pay particular attention to the buyer GSTIN, invoice number and date, HSN codes, taxable value and tax, because these go into Part A and cannot be edited after generation.',
-    ],
-    links: [{ label: 'Invoice PDF to e-way bill', href: '/invoice-pdf-to-eway-bill' }],
-    keywords: 'pdf import upload read extract wrong field missing ocr invoice',
   },
   {
     id: 'gstin-not-filling',
@@ -86,26 +75,27 @@ export const HELP_ARTICLES: HelpArticle[] = [
     keywords: 'invoice number duplicate series prefix already exists',
   },
   {
-    id: 'low-credits',
-    category: 'Wallet and generation',
-    q: 'My wallet shows low credits',
+    id: 'plan-limit',
+    category: 'Plan and generation',
+    q: 'My free month or plan has ended, or I reached its limit',
     a: [
-      'Generating an e-way bill needs 5 credits (₹5, as 1 credit = ₹1). Open the Wallet in the app, pick a pack from 50 to 1,000 credits or enter any other amount, and tap Add credits.',
-      'Updating Part-B, a consolidated e-way bill, cancelling and extending validity also cost 5 credits each. Credits are taken only when the action succeeds.',
-      'If you paid but the credits did not appear, do not pay again. Wait a few minutes and reopen the wallet. If the balance is still unchanged, contact support with the payment reference and a screenshot; we will add the credits or refund that payment. Purchased credits are otherwise not refundable.',
+      'Open Subscription in the app to see what your plan has and how much of it you have used. E-way bills and e-invoices start again from zero each month; the free month has one count for the whole month.',
+      'To continue, choose a plan or a larger one. Plans are bought in the Android app through Google Play and work in the web app too. When you change plans, what is left of the old one becomes extra days on the new one.',
+      'Everything you saved stays: you can still see, print and share your invoices and e-way bills without a plan. Credits you bought earlier still work for e-way bills and e-invoices until they are used up.',
+      'If you paid but the plan does not show, do not pay again. Wait a few minutes and open Subscription again. If it is still not there, contact support with the Google Play order number (it starts with GPA.) and a screenshot.',
     ],
     links: [
-      { label: 'How wallet credits work', href: '/pricing' },
+      { label: 'Plans and prices', href: '/pricing' },
       { label: 'Refund policy', href: '/refund-policy' },
     ],
-    keywords: 'wallet credits balance add credits payment recharge top up',
+    keywords: 'plan subscription limit ended expired free trial month renew cancel credits wallet payment google play',
   },
   {
     id: 'generation-failed',
-    category: 'Wallet and generation',
+    category: 'Plan and generation',
     q: 'Generation failed or seems stuck',
     a: [
-      'You are not charged for a failed action: credits are taken only when it succeeds, and if the government portal rejects it, the credits go back to your wallet automatically.',
+      'A failed bill does not count: if the government portal rejects it, it is given back to your plan automatically.',
       'Do not retry again and again. A slow response does not always mean the e-way bill was not created, and repeated attempts can create duplicates for the same invoice.',
       'First check your e-way bill list in the app, or the official e-way bill portal, to see whether an e-way bill already exists for that invoice.',
       'If none exists, check your internet connection and the invoice details, then try once more. If it still fails, contact support with the invoice number and a screenshot of the error.',
@@ -122,7 +112,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     q: 'I need to cancel an e-way bill',
     a: [
       'An e-way bill can be cancelled within 24 hours of generation if the goods were not transported or were not transported as per the details. It cannot be cancelled once it has been verified in transit.',
-      'Within that window you can cancel it from the app; cancelling costs 5 credits. After 24 hours it cannot be cancelled; the recipient may reject it within the time allowed.',
+      'Within that window you can cancel it from the app; cancelling is included in your plan. After 24 hours it cannot be cancelled; the recipient may reject it within the time allowed.',
     ],
     links: [{ label: 'E-way bill cancellation guide', href: '/eway-bill-cancellation' }],
     keywords: 'cancel cancellation 24 hours reject',

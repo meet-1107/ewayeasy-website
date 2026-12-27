@@ -37,7 +37,7 @@ const RULES: { test: RegExp; cta: ArticleCta }[] = [
   { test: /error|reject|mistake/, cta: { title: 'Want fewer portal errors?', label: 'Start free — e-way bills checked before submitting', endTitle: 'Catch GSTIN, PIN and date mistakes before the portal does', feature: { href: '/eway-bill-generator', label: 'How the e-way bill generator checks details' } } },
 ];
 
-const INVOICE_CTA: ArticleCta = { title: 'Doing this on real invoices?', label: 'Start free — make GST invoices free', endTitle: 'Make GST sales invoices free, and the e-way bill from the same invoice', feature: { href: '/invoice-generator', label: 'The free GST invoice generator' } };
+const INVOICE_CTA: ArticleCta = { title: 'Doing this on real invoices?', label: 'Start free — GST invoices and e-way bills', endTitle: 'Make GST sales invoices, and the e-way bill from the same invoice', feature: { href: '/invoice-generator', label: 'The free GST invoice generator' } };
 const EWB_CTA: ArticleCta = { title: 'Generating e-way bills every week?', label: 'Start free — e-way bills from your invoices', endTitle: 'Generate your next e-way bill from the invoice, in a few clicks', feature: { href: '/eway-bill-generator', label: 'The E-Way Easy e-way bill generator' } };
 
 export function articleCta(slug: string, category: string): ArticleCta {

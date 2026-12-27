@@ -9,7 +9,8 @@ import {
   ClipboardList,
   Users,
   Package,
-  Wallet,
+  Award,
+  Store,
   Settings,
   Headset,
   Bell,
@@ -69,7 +70,6 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import type { WalletPricing } from './api';
 
 /** Lucide icons by short name (one place to swap or add icons). */
 const ICONS = {
@@ -80,7 +80,8 @@ const ICONS = {
   list: ClipboardList,
   users: Users,
   box: Package,
-  wallet: Wallet,
+  award: Award,
+  store: Store,
   settings: Settings,
   help: Headset,
   bell: Bell,
@@ -267,15 +268,6 @@ export function ActionLink({ href, icon, children, variant = 'primary' }: { href
       {children}
     </Link>
   );
-}
-
-/**
- * Rupees for a number of credits: credits × creditPricePaise, exactly as the Android app's wallet
- * screen computes and labels it (₹ + en-IN grouping). Null without server pricing: never guessed.
- */
-export function creditsToRupees(credits: number, pricing: WalletPricing | undefined | null) {
-  if (!pricing) return null;
-  return `₹${((credits * pricing.creditPricePaise) / 100).toLocaleString('en-IN')}`;
 }
 
 export const plural = (n: number, word: string) => `${n.toLocaleString('en-IN')} ${word}${n === 1 ? '' : 's'}`;

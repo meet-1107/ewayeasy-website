@@ -13,7 +13,8 @@ import {
   type Transporter,
 } from './shared/domain';
 import type { Entry } from './shared/ledger';
-import { api, ApiError, MOCK, setApiIdentity, type EwbCredential, type ServiceConfig, type SyncEnvelope, type WalletSummary } from './api';
+import type { PlanInfo } from './shared/plan';
+import { api, ApiError, MOCK, setApiIdentity, type EwbCredential, type ServiceConfig, type SyncEnvelope } from './api';
 import { useAuth } from './auth';
 
 /**
@@ -41,6 +42,8 @@ type Persisted = {
   lastSyncAt: string | null;
   lastPushAt?: string | null;
   tombstones: Record<string, Record<string, string>>;
+  /** The account's subscription plan (GET /plan), kept for when there is no internet; null until first loaded. */
+  plan: PlanInfo | null;
 };
 
 type StoreValue = Omit<Persisted, 'tombstones'> & {
@@ -52,7 +55,6 @@ type StoreValue = Omit<Persisted, 'tombstones'> & {
   online: boolean | null;
   syncState: SyncState;
   config: ServiceConfig | null;
-  wallet: WalletSummary | null;
   /** Saved e-way bill portal API logins (per GSTIN); null until loaded. */
   credentials: EwbCredential[] | null;
   refreshCredentials: () => Promise<void>;
@@ -73,8 +75,8 @@ type StoreValue = Omit<Persisted, 'tombstones'> & {
   upsertEwb: (ewb: EwbRecord) => void;
   refreshEwbs: (options?: { full?: boolean }) => Promise<void>;
   refreshServices: () => Promise<void>;
-  refreshWallet: () => Promise<void>;
-  setWalletBalance: (balance: number | undefined) => void;
+  /** The plan from the server, or null when it could not be loaded. */
+  refreshPlan: () => Promise<PlanInfo | null>;
   syncNow: () => Promise<boolean>;
 };
 
@@ -97,6 +99,7 @@ const EMPTY: Persisted = {
   gstCache: {},
   lastSyncAt: null,
   tombstones: {},
+  plan: null,
 };
 
 /** Applies the server's EWB list to invoices so each one links to its bill (same as the app). */
@@ -135,7 +138,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [online, setOnline] = useState<boolean | null>(null);
   const [syncState, setSyncState] = useState<SyncState>('idle');
   const [config, setConfig] = useState<ServiceConfig | null>(null);
-  const [wallet, setWallet] = useState<WalletSummary | null>(null);
   const [credentials, setCredentials] = useState<EwbCredential[] | null>(null);
   const dataRef = useRef(data);
   dataRef.current = data;
@@ -161,7 +163,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setData(EMPTY);
     setHydratedScope(null);
     setStorageError('');
-    setWallet(null);
     setCredentials(null);
     persistBlocked.current = false;
     generation.current += 1;
@@ -303,18 +304,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, [handleError]);
 
-  const refreshWallet = useCallback(async () => {
-    if (!workspaceId) return;
+  const refreshPlan = useCallback(async () => {
+    if (!workspaceId) return null;
     const started = generation.current;
     try {
-      const next = await api.wallet();
-      if (generation.current !== started) return;
-      setWallet(next);
+      const plan = await api.plan();
+      if (generation.current !== started) return null;
+      update((state) => ({ ...state, plan }));
       setOnline(true);
+      return plan;
     } catch (error) {
       handleError(error);
+      return null;
     }
-  }, [handleError, workspaceId]);
+  }, [handleError, update, workspaceId]);
 
   const refreshCredentials = useCallback(async () => {
     if (!workspaceId) return;
@@ -327,10 +330,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       handleError(error);
     }
   }, [handleError, workspaceId]);
-
-  const setWalletBalance = useCallback((balance: number | undefined) => {
-    if (typeof balance === 'number') setWallet((current) => (current ? { ...current, balance } : current));
-  }, []);
 
   const ready = Boolean(scope && hydratedScope === scope && workspaceId);
   const lastOpen = useRef(0);
@@ -349,9 +348,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     };
     countOpen();
     void refreshServices();
-    void refreshWallet();
     void refreshCredentials();
-    pull();
+    void refreshEwbs().catch(() => undefined);
+    // After the sync: the free trial starts with the first GET /plan, and what was saved before it does not count.
+    void syncNow().then(refreshPlan);
     const timer = setInterval(() => {
       if (document.visibilityState === 'visible') pull();
     }, PULL_EVERY_MS);
@@ -360,8 +360,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (document.visibilityState === 'hidden') hiddenAt = Date.now();
       else {
         if (hiddenAt && Date.now() - hiddenAt >= OPEN_GAP_MS) countOpen();
-        pull();
-        void refreshWallet();
+        void refreshEwbs().catch(() => undefined);
+        void syncNow().then(refreshPlan);
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
@@ -369,7 +369,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [ready, refreshEwbs, refreshServices, refreshWallet, refreshCredentials, syncNow]);
+  }, [ready, refreshEwbs, refreshServices, refreshPlan, refreshCredentials, syncNow]);
 
   // Debounced background sync after local edits.
   const latest = (items: { updatedAt?: string }[]) => items.reduce((max, item) => ((item.updatedAt ?? '') > max ? item.updatedAt ?? '' : max), '');
@@ -491,7 +491,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     online,
     syncState,
     config,
-    wallet,
+    plan: data.plan ?? null,
     credentials,
     refreshCredentials,
     saveBusiness,
@@ -509,10 +509,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     upsertEwb,
     refreshEwbs,
     refreshServices,
-    refreshWallet,
-    setWalletBalance,
+    refreshPlan,
     syncNow,
-  }), [data, scope, hydratedScope, storageError, workspaceId, online, syncState, config, wallet, credentials, refreshCredentials, saveBusiness, setActiveGstin, saveInvoice, removeInvoice, saveParty, removeParty, saveProduct, saveProducts, saveProductPhoto, removeProduct, saveTransporter, removeTransporter, upsertEwb, refreshEwbs, refreshServices, refreshWallet, setWalletBalance, syncNow]);
+  }), [data, scope, hydratedScope, storageError, workspaceId, online, syncState, config, credentials, refreshCredentials, saveBusiness, setActiveGstin, saveInvoice, removeInvoice, saveParty, removeParty, saveProduct, saveProducts, saveProductPhoto, removeProduct, saveTransporter, removeTransporter, upsertEwb, refreshEwbs, refreshServices, refreshPlan, syncNow]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

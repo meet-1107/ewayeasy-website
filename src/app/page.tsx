@@ -6,25 +6,25 @@ import ProductShot from '@/components/ProductShot';
 import { ApiLoginSetup, FaqList, IndependenceNote, Ticks, WhereBadge, type Where } from '@/components/ProductBits';
 import { SignupButton, TrackedLink } from '@/components/Tracked';
 import { getAllPosts, toSummary } from '@/lib/content';
-import { OFFER, OFFER_TEXT, RUPEES_PER_EWAY_BILL, PROOF_STATS } from '@/lib/offer';
-import { PRICING, formatPaise } from '@/lib/pricing';
+import { EINVOICE_PLAN, EWB_PLAN, FROM_PRICE, OFFER_TEXT, PROOF_STATS } from '@/lib/offer';
+import { PLANS, TRIAL, planRupees } from '@/lib/plans';
 import { pageMeta, softwareAppLd, websiteLd } from '@/lib/seo';
 import { INDUSTRY_NAV } from '@/lib/site';
 
 // Redesign of 12 Dec 2026 (docs/seo/2026-12-redesign.md). Before: "E-Way Bill & GST Invoice Generator
 // Software Online | E-Way Easy" (positioning of 6 Dec 2026, docs/seo/2026-12-positioning-and-signin.md).
 export const metadata = pageMeta({
-  title: 'E-Way Bill Generator Software Online | Web + Android App | ₹5 Only',
+  title: 'E-Way Bill Generator Software Online | Web + Android App',
   description:
-    'Generate GST e-way bills from invoices in 3 steps. Create invoices free, bulk generate from saved invoices and manage bills on web or Android. Pay ₹5 only on success.',
+    `Generate GST e-way bills from invoices in 3 steps, one at a time or in bulk, on web or Android. Free for 1 month, then plans from ${FROM_PRICE} a month.`,
   path: '/',
   image: '/images/product/dashboard-1600.webp',
 });
 
 const STEPS = [
   {
-    title: 'Create or import the invoice',
-    text: 'Make the GST sales invoice in E-Way Easy (free), or import an invoice PDF in the Android app. Saved parties and products fill in the GSTIN, address, HSN and tax.',
+    title: 'Create the invoice',
+    text: 'Make the GST sales invoice in E-Way Easy, or pick one you saved. Saved parties and products fill in the GSTIN, address, HSN and tax.',
   },
   {
     title: 'Review the e-way bill',
@@ -43,24 +43,25 @@ const STEPS = [
 const FEATURES: { title: string; text: string; where: Where; href?: string }[] = [
   { title: 'E-way bill from an invoice', text: 'Generate from the saved invoice: check Part A, add the vehicle, submit. No retyping into the portal.', where: 'both', href: '/eway-bill-generator' },
   { title: 'Bulk e-way bills', text: 'Tick saved invoices and their e-way bills are generated one after the other, each checked like a single bill.', where: 'both', href: '/bulk-eway-bill-generation' },
-  { title: 'GST sales invoice, free', text: 'Tax invoice, bill of supply or delivery challan, with CGST/SGST or IGST worked out as you type.', where: 'both', href: '/invoice-generator' },
+  { title: 'GST sales invoice', text: 'Tax invoice, bill of supply or delivery challan, with CGST/SGST or IGST worked out as you type.', where: 'both', href: '/invoice-generator' },
   { title: 'Update Part B, extend, cancel', text: 'Change the vehicle, extend validity near expiry, or cancel within 24 hours of generation.', where: 'both', href: '/eway-bill-management-app' },
   { title: 'Consolidated e-way bill', text: 'Combine e-way bills travelling in one vehicle into one consolidated e-way bill.', where: 'both', href: '/consolidated-eway-bill' },
   { title: 'Distance from PIN codes', text: 'Road distance is filled from the dispatch and delivery PIN codes; you can still edit it.', where: 'both', href: '/tools/distance-calculator' },
   { title: 'Buyer details from the GSTIN', text: 'Type the buyer’s GSTIN and their registered name, address and state fill in.', where: 'both', href: '/tools/gstin-validator' },
   { title: 'Saved parties and products', text: 'Save buyers and products with HSN and GST rate once, then pick them on every invoice.', where: 'both' },
-  { title: 'Multiple GSTINs, one account', text: 'Keep each GST registration with its own invoice series and its own API login.', where: 'both' },
+  { title: 'E-invoice (IRN)', text: 'The IRN and signed QR for B2B invoices, with the e-way bill in the same step if the goods move.', where: 'android', href: '/einvoice-generation' },
   { title: 'PDF, print and WhatsApp share', text: 'Print or save the invoice and e-way bill as PDF and share the details on WhatsApp.', where: 'both' },
-  { title: 'Reports and wallet', text: 'Sales and e-way bill reports. Add credits by UPI on the web, or from the wallet in the Android app.', where: 'both', href: '/pricing' },
-  { title: 'Invoice PDF import', text: 'Made the invoice in Tally or other software? Import the PDF and review what the app read.', where: 'android', href: '/invoice-pdf-to-eway-bill' },
+  { title: 'Ledger and reports', text: 'Party ledgers with a PDF statement, and sales, purchase, cash and bank reports.', where: 'both' },
+  { title: 'Product catalogue and orders', text: 'Share your catalogue as a PDF or a link, take customer orders and turn an order into an invoice.', where: 'android' },
+  { title: 'Stock', text: 'Stock goes down with sales and up with purchases, with an alert when a product runs low.', where: 'android' },
 ];
 
 const WHY = [
   { title: 'No retyping', text: 'The e-way bill is made from the saved invoice, so GSTINs, HSN codes and values match the invoice.' },
-  { title: 'Pay only for what is generated', text: `₹${RUPEES_PER_EWAY_BILL} per successful e-way bill. If the portal rejects a request, the credits go back to your wallet automatically.` },
+  { title: 'No charge per bill', text: 'Your plan has a number of e-way bills a month. If the portal refuses one, it does not count.' },
   { title: 'Bulk without Excel or JSON', text: 'Pick saved invoices and generate their e-way bills in one go. Nothing to fill in a template or upload.' },
   { title: 'Desk and phone', text: 'Make invoices on the computer and update the vehicle from your phone. One account, the same data.' },
-  { title: 'No subscription', text: 'Invoices are free. Buy credits only when you need them; they never expire.' },
+  { title: 'Unlimited GST invoices', text: 'In every paid plan, with unlimited customers, suppliers and products. What you saved stays, even without a plan.' },
   { title: 'Your own API login', text: 'Bills are filed under your GSTIN with the API login you create. E-Way Easy never asks for your normal portal password.' },
 ];
 
@@ -82,7 +83,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much does it cost?',
-    a: `${OFFER_TEXT.perBillLong}. Invoices are free and there is no subscription. For example, 20 e-way bills cost 20 × ₹${RUPEES_PER_EWAY_BILL} = ₹${20 * RUPEES_PER_EWAY_BILL}. If the portal rejects a request, the credits go back to your wallet.`,
+    a: `The first month is free. After it, plans start at ${FROM_PRICE} a month with unlimited GST invoices. ${EWB_PLAN.name}, at ${EWB_PLAN.price} a month, adds ${EWB_PLAN.count} e-way bills a month, and ${EINVOICE_PLAN.name}, at ${EINVOICE_PLAN.price} a month, adds ${EINVOICE_PLAN.count} e-invoices, customer orders and stock. Paying for 6 months or a year costs less.`,
   },
   {
     q: 'What is the e-way bill API login and why do I need it?',
@@ -90,7 +91,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Can I generate e-way bills in bulk?',
-    a: 'Yes, on the web and in the Android app. Tick your saved invoices and E-Way Easy generates their e-way bills one after the other, each checked and charged like a single bill. There is no Excel or JSON file to prepare or upload.',
+    a: 'Yes, on the web and in the Android app. Tick your saved invoices and E-Way Easy generates their e-way bills one after the other, each checked like a single bill and counted in your plan only when it is generated. There is no Excel or JSON file to prepare or upload.',
   },
   {
     q: 'Can I use it on my computer and my phone?',
@@ -98,11 +99,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Do I get anything free to start?',
-    a: `Signing up and making invoices is free, and you get ${OFFER_TEXT.freeCredits}, enough for your first e-way bill.`,
+    a: `Yes. Your first month is free, with ${OFFER_TEXT.trialHas}, and you do not enter any payment details. The GST tools, templates and online invoice generator on this website are free too, without signing up.`,
   },
   {
     q: 'Does E-Way Easy create e-invoices (IRN)?',
-    a: 'Yes, in the Android app. For B2B tax invoices, credit notes and debit notes, E-Way Easy generates the e-invoice (IRN) on the official e-invoice system, with the signed QR printed on the invoice and the e-way bill in the same step if you want it. It costs 5 credits per IRN. Multi-user team logins are not available.',
+    a: `Yes, in the Android app. For B2B tax invoices, credit notes and debit notes, E-Way Easy generates the e-invoice (IRN) on the official e-invoice system, with the signed QR printed on the invoice and the e-way bill in the same step if you want it. The free month has ${TRIAL.limits.einvoice} e-invoices, and plans from ${EINVOICE_PLAN.price} a month include them. Multi-user team logins are not available.`,
   },
 ];
 
@@ -124,7 +125,6 @@ const TOOLS = [
 
 export default function Home() {
   const posts = getAllPosts().slice(0, 3).map(toSummary);
-  const packs = PRICING.creditPacks.slice(0, 4);
 
   return (
     <>
@@ -143,11 +143,11 @@ export default function Home() {
               Generate E-Way Bills from Your Invoices
             </p>
             <p className="mt-5 max-w-xl text-lg leading-8 text-brand-50/90">
-              Create the GST sales invoice for free, review the e-way bill and generate it on the official NIC system. One
-              bill or many from saved invoices, on the web or the Android app. ₹{RUPEES_PER_EWAY_BILL} only when a bill is generated.
+              Create the GST sales invoice, review the e-way bill and generate it on the official NIC system. One
+              bill or many from saved invoices, on the web or the Android app.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <SignupButton placement="home_hero" event="hero_signup_click" label="Start Generating Free" className="btn-sand px-6 py-3.5 text-base shadow-lg" />
+              <SignupButton placement="home_hero" event="hero_signup_click" label="Start Free Trial" className="btn-sand px-6 py-3.5 text-base shadow-lg" />
               <TrackedLink href="/download" event="app_download_click" placement="home_hero" className="btn-ghost-dark px-5 py-3.5 text-base">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden><path fill="currentColor" d="M17.6 9.5 19.4 6.4a.5.5 0 0 0-.9-.5l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.7 1L5.5 5.9a.5.5 0 0 0-.9.5l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5ZM7 15.3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm10 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z" /></svg>
                 Download Android App
@@ -157,7 +157,7 @@ export default function Home() {
               Explore Bulk Generation <span aria-hidden>→</span>
             </TrackedLink>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-brand-50/85">
-              {['Invoices free', `₹${RUPEES_PER_EWAY_BILL} per successful e-way bill`, 'No subscription', 'Web + Android'].map((t) => (
+              {[OFFER_TEXT.trial, OFFER_TEXT.plansFrom, OFFER_TEXT.noCard, 'Web + Android'].map((t) => (
                 <li key={t} className="flex items-center gap-1.5"><span aria-hidden className="text-sand">✓</span>{t}</li>
               ))}
             </ul>
@@ -197,7 +197,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {[
-              { shot: 'invoice' as const, tag: 'GST sales invoice', title: 'Create the invoice, free', text: 'Pick the buyer and products; tax, totals and amount in words update in the live preview.', href: '/invoice-generator', cta: 'GST invoice generator', alt: 'Create Sales Invoice screen in the E-Way Easy web app with buyer, items and a live invoice preview (sample data)' },
+              { shot: 'invoice' as const, tag: 'GST sales invoice', title: 'Create the invoice', text: 'Pick the buyer and products; tax, totals and amount in words update in the live preview.', href: '/invoice-generator', cta: 'GST invoice generator', alt: 'Create Sales Invoice screen in the E-Way Easy web app with buyer, items and a live invoice preview (sample data)' },
               { shot: 'generate' as const, tag: 'E-way bill generator', title: 'Generate the e-way bill', text: 'Part A from the invoice, distance from PIN codes, vehicle for Part B. Then generate on the official system.', href: '/eway-bill-generator', cta: 'E-way bill generator', alt: 'Generate E-Way Bill screen in the E-Way Easy web app showing the transport details step with distance and vehicle number (sample data)' },
               { shot: 'bulk' as const, tag: 'Bulk generation', title: 'Many bills from saved invoices', text: 'Tick ready invoices and generate their e-way bills one after the other. No Excel, no JSON.', href: '/bulk-eway-bill-generation', cta: 'Bulk e-way bill generation', alt: 'Bulk E-Way Bill screen in the E-Way Easy web app with four ready invoices ticked and a Generate 4 e-way bills button (sample data)' },
             ].map((c) => (
@@ -240,7 +240,7 @@ export default function Home() {
             <ApiLoginSetup />
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <SignupButton placement="home_steps" label="Start Generating Free" className="btn-green px-6 py-3.5 text-base" />
+            <SignupButton placement="home_steps" label="Start Free Trial" className="btn-green px-6 py-3.5 text-base" />
             <Link href="/how-it-works" className="btn-ghost px-5 py-3.5">See every step</Link>
           </div>
         </div>
@@ -297,7 +297,7 @@ export default function Home() {
               className="mt-6"
               items={[
                 'Web app: open ewayeasy.in in any browser and sign in. Nothing to install.',
-                'Android app: the same account, plus invoice PDF import.',
+                'Android app: the same account, plus e-invoices, catalogue, customer orders and stock.',
                 'Bulk generation, Part B updates, extensions and cancellations on both.',
               ]}
             />
@@ -318,7 +318,7 @@ export default function Home() {
       <section className="section" aria-labelledby="why-h">
         <div className="container">
           <p className="eyebrow">Why businesses use it</p>
-          <h2 id="why-h" className="h2 mt-2 max-w-3xl">Less typing, fewer rejections, no fixed fee</h2>
+          <h2 id="why-h" className="h2 mt-2 max-w-3xl">Less typing, fewer rejections, one price a month</h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {WHY.map((w) => (
               <li key={w.title} className="rounded-3xl border border-brand-900/10 bg-white p-6">
@@ -360,33 +360,33 @@ export default function Home() {
         <div className="container grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <p className="eyebrow">Pricing</p>
-            <h2 id="pricing-h" className="h2 mt-2">₹{RUPEES_PER_EWAY_BILL} per e-way bill, only when it is generated</h2>
+            <h2 id="pricing-h" className="h2 mt-2">{OFFER_TEXT.trial}, then plans from {FROM_PRICE} a month</h2>
             <Ticks
               className="mt-6"
               items={[
-                <><strong>{OFFER_TEXT.perBillLong}.</strong></>,
-                'GST sales invoices are free, as many as you need.',
-                'No subscription. Rejected by the portal? The credits go back to your wallet.',
-                `${OFFER_TEXT.freeCredits}.`,
+                <><strong>The free month has {OFFER_TEXT.trialHas}.</strong> {OFFER_TEXT.noCard}.</>,
+                `${OFFER_TEXT.invoices}.`,
+                `${OFFER_TEXT.ewbFrom}. No charge per bill, and a bill the portal refuses does not count.`,
+                OFFER_TEXT.buy,
               ]}
             />
             <Link href="/pricing" className="btn-ghost mt-7">Full pricing</Link>
           </div>
           <div className="rounded-4xl bg-white p-6 shadow-card md:p-8">
-            <p className="font-display text-5xl font-extrabold text-brand-700">₹{RUPEES_PER_EWAY_BILL}<span className="text-lg font-bold text-ink-soft"> / e-way bill</span></p>
-            <p className="mt-2 text-sm text-ink-soft">{OFFER.creditsPerEwayBill} credits per generated e-way bill · 1 credit = ₹{OFFER.rupeesPerCredit}</p>
-            <p className="mt-5 rounded-2xl bg-brand-50 px-4 py-3 text-[15px] text-ink">
-              <strong>Example:</strong> 20 e-way bills × ₹{RUPEES_PER_EWAY_BILL} = <strong>₹{20 * RUPEES_PER_EWAY_BILL}</strong>. Invoices for them: ₹0.
-            </p>
-            <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {packs.map((p) => (
-                <li key={p.name} className="rounded-2xl border border-brand-900/10 bg-cream p-3 text-center">
-                  <p className="font-display font-bold text-ink">{formatPaise(p.pricePaise)}</p>
-                  <p className="text-xs text-ink-soft">{p.name}</p>
+            <ul className="divide-y divide-brand-900/10">
+              {PLANS.map((plan) => (
+                <li key={plan.id} className="flex items-baseline justify-between gap-4 py-3.5 first:pt-0">
+                  <span>
+                    <span className="block font-display text-lg font-bold text-ink">{plan.name}</span>
+                    <span className="block text-sm text-ink-soft">
+                      {plan.limits.ewb ? `${plan.limits.ewb} e-way bills${plan.limits.einvoice ? ` + ${plan.limits.einvoice} e-invoices` : ''} a month` : 'GST invoices and catalogue'}
+                    </span>
+                  </span>
+                  <span className="whitespace-nowrap font-display text-2xl font-extrabold text-brand-700">{planRupees(plan.prices.month)}<span className="text-sm font-semibold text-ink-soft"> / month</span></span>
                 </li>
               ))}
             </ul>
-            <SignupButton placement="home_pricing" label="Start Generating Free" className="btn-green mt-6 px-6 py-3.5 text-base" />
+            <SignupButton placement="home_pricing" label="Start Free Trial" className="btn-green mt-6 px-6 py-3.5 text-base" />
           </div>
         </div>
       </section>
@@ -448,10 +448,10 @@ export default function Home() {
             <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
               <div>
                 <h2 className="font-display text-3xl font-bold leading-tight md:text-4xl">Your next e-way bill, from the invoice you already made</h2>
-                <p className="mt-3 max-w-xl text-brand-50/90">Sign up free on the web or Android. Invoices cost nothing; an e-way bill uses credits only when it is generated.</p>
+                <p className="mt-3 max-w-xl text-brand-50/90">Start on the web or Android. The first month is free, with {OFFER_TEXT.trialHas}.</p>
               </div>
               <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-                <SignupButton placement="home_final" label="Start Generating Free" className="btn-sand px-6 py-3.5 text-base" />
+                <SignupButton placement="home_final" label="Start Free Trial" className="btn-sand px-6 py-3.5 text-base" />
                 <TrackedLink href="/bulk-eway-bill-generation" event="bulk_cta_click" placement="home_final" className="btn-ghost-dark px-5 py-3.5">Bulk generation</TrackedLink>
               </div>
             </div>

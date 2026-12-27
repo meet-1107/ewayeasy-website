@@ -1,5 +1,5 @@
 'use client';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, ApiError, type CewbRecord } from '@/webapp/api';
 import { useStore, useScopedRecords } from '@/webapp/store';
@@ -10,7 +10,8 @@ import PageHeader from '@/webapp/components/PageHeader';
 import { GoldButton, PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
 import { FormInput, FormSelect } from '@/webapp/components/FormInput';
 import { useDialog } from '@/webapp/components/Dialog';
-import { Empty, Icon, Notice, plural } from '@/webapp/ui';
+import { usePlan } from '@/webapp/usePlan';
+import { Empty, Icon, plural } from '@/webapp/ui';
 
 type Mode = 'Road' | 'Rail' | 'Air' | 'Ship';
 const MODES: Mode[] = ['Road', 'Rail', 'Air', 'Ship'];
@@ -24,7 +25,6 @@ const stateOptions = STATES.map((state) => ({ value: state.name, label: state.na
  */
 export default function ConsolidatePage() {
   const store = useStore();
-  const router = useRouter();
   const params = useSearchParams();
   const dialog = useDialog();
   const { ewbs } = useScopedRecords();
@@ -45,8 +45,7 @@ export default function ConsolidatePage() {
   const inFlight = useRef(false);
 
   const eligible = useMemo(() => ewbs.filter((ewb) => !ewb.consolidatedInto && ['active', 'part_b_pending'].includes(liveEwbStatus(ewb))), [ewbs]);
-  const cost = store.wallet?.costs?.consolidate ?? store.config?.creditCosts?.consolidate ?? 0;
-  const balance = store.wallet?.balance ?? null;
+  const plan = usePlan();
   const loginGstins = (store.credentials ?? []).map((item) => item.gstin);
 
   useEffect(() => {
@@ -74,7 +73,7 @@ export default function ConsolidatePage() {
   };
 
   const submit = async () => {
-    // Taken before the credit confirm: a double click must not queue a second bill.
+    // Taken before the confirm: a double click must not queue a second bill.
     if (inFlight.current) return;
     inFlight.current = true;
     setError('');
@@ -85,11 +84,7 @@ export default function ConsolidatePage() {
       if (!place.trim()) return setError('Enter the place the goods start from.');
       if (!state) return setError('Choose the state the goods start from.');
       if (!gstin) return setError('Choose the GSTIN that makes the consolidated bill.');
-      if (balance !== null && balance < cost) {
-        if (await dialog.confirm({ title: 'Not enough credits', message: `A consolidated e-way bill uses ${cost} credits. Your wallet has ${balance}.`, confirmLabel: 'Open wallet', cancelLabel: 'Not now', tone: 'warning' })) router.push('/app/wallet');
-        return;
-      }
-      const ok = await dialog.confirm({ title: `Create consolidated e-way bill for ${plural(count, 'bill')}?`, message: `This uses ${plural(cost, 'credit')}${balance !== null ? ` (balance ${balance} → ${balance - cost})` : ''}. Refunded automatically if the portal rejects it.`, confirmLabel: 'Create' });
+      const ok = await dialog.confirm({ title: `Create consolidated e-way bill for ${plural(count, 'bill')}?`, message: 'It is made on the e-way bill portal and is part of your plan: it does not count as an e-way bill.', confirmLabel: 'Create' });
       if (!ok) return;
       setBusy(true);
       const result = await api.consolidate({
@@ -102,21 +97,15 @@ export default function ConsolidatePage() {
         transMode: mode,
         ...(mode === 'Road' ? {} : { transDocNo: docNo.trim(), transDocDate: docDate }),
       });
-      store.setWalletBalance(result.balance);
       setCreated(result.cewb);
       setSelected([]);
       setOthers([]);
       dialog.toast(`Consolidated e-way bill ${result.cewb.cewbNumber} created`, 'success');
       void store.refreshEwbs();
-      void store.refreshWallet();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (caught) {
       const apiError = caught instanceof ApiError ? caught : null;
-      if (apiError?.code === 'insufficient_credits') {
-        if (await dialog.confirm({ title: 'Not enough credits', message: apiError.message, confirmLabel: 'Open wallet', cancelLabel: 'Not now', tone: 'warning' })) router.push('/app/wallet');
-      } else {
-        setError(apiError ? apiError.message : 'Could not consolidate. Check your connection and try again.');
-      }
+      if (!(await plan.handleError(caught))) setError(apiError ? apiError.message : 'Could not consolidate. Check your connection and try again.');
     } finally {
       inFlight.current = false;
       setBusy(false);
@@ -209,7 +198,7 @@ export default function ConsolidatePage() {
           </div>
         </section>
 
-        <Notice title={`Uses ${plural(cost, 'credit')}`}>Balance: {balance ?? '—'} credits. Refunded automatically if the portal rejects it.</Notice>
+        <p className="text-sm text-ink-soft">Part of your plan: it does not count as an e-way bill.</p>
         {error ? <p className="text-sm font-medium text-red-600" role="alert">{error}</p> : null}
         <div>
           <GoldButton size="lg" icon="layers" loading={busy} disabled={!count || store.online === false} onClick={() => void submit()}>Create consolidated bill{count ? ` (${count})` : ''}</GoldButton>

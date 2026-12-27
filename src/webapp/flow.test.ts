@@ -1,13 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { creditCheck, ewbActionWindows, ewbPendingInvoices, ewbShareText, initialInvoiceTab, invoiceShareText, whatsappUrl } from './flow';
+import { ewbActionWindows, ewbPendingInvoices, ewbShareText, initialInvoiceTab, invoiceShareText, whatsappUrl } from './flow';
 import { ewbCsv, financialYearOptions, monthWise, partyWise, salesCsv } from './reports-web';
 import { draftForBusiness, invoiceTotals, lineTaxable, newInvoice, newLine, toEwbInput, type Business, type EwbRecord, type Invoice } from './shared/domain';
 import { ewbHtml, invoiceHtml, invoicePdfLabel, pdfFileName } from './shared/documents';
 import { ewbSheet } from './shared/ewb-sheet';
 import { salesSummary } from './shared/reports';
-import { upiLink, upiQr } from './shared/upi';
 
 const business: Business = {
   name: 'ABC Traders', gstin: '24AAACS1234A1Z8', state: 'Gujarat', address: '12 Market Yard, Rajkot', pincode: '360001', phone: '', email: '', timezone: 'Asia/Kolkata', defaultGstin: '24AAACS1234A1Z8',
@@ -114,21 +113,6 @@ describe('sharing and bill actions', () => {
     expect(ewbActionWindows(bill, Date.parse(bill.validUntil) - 3_600_000).canExtend).toBe(true);
     expect(ewbActionWindows(ewb({ status: 'cancelled' }), generated + 1000)).toMatchObject({ canCancel: false, canExtend: false, canUpdateVehicle: false });
     expect(ewbActionWindows(ewb({ status: 'part_b_pending' }), generated + 1000)).toMatchObject({ waitingPartB: true, canExtend: false, canUpdateVehicle: true });
-  });
-  it('checks credits against the balance', () => {
-    expect(creditCheck(5, 110)).toEqual({ known: true, enough: true, after: 105 });
-    expect(creditCheck(5, 3)).toMatchObject({ enough: false });
-    expect(creditCheck(null, 3)).toMatchObject({ known: false, enough: true });
-  });
-});
-
-describe('UPI', () => {
-  it('builds the upi:// link with the amount (credits × price) and a scannable QR', () => {
-    const link = upiLink({ id: 'pay@bank', name: 'E-Way Easy' }, 100, 100 * 100);
-    expect(link).toBe('upi://pay?pa=pay%40bank&pn=E-Way%20Easy&am=100.00&cu=INR&tn=E-Way%20Easy%20100%20credits');
-    const qr = upiQr(link);
-    expect(qr.total).toBeGreaterThan(20);
-    expect(qr.d.length).toBeGreaterThan(100);
   });
 });
 

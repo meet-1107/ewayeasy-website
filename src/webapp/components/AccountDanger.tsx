@@ -92,8 +92,8 @@ export default function AccountDanger() {
               <h3 className="flex items-center gap-2 text-lg font-bold text-red-700"><Icon name="alert" className="h-5 w-5" />Delete my account</h3>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
                 <li>Your account, business details, GST registrations, parties, products and invoices are deleted.</li>
-                <li>E-way bill records kept in E-Way Easy are deleted. E-way bills already filed with NIC stay on the government portal.</li>
-                <li>Unused wallet credits are lost and cannot be refunded or moved.</li>
+                <li>E-way bill records kept in EwayEasy are deleted. E-way bills already filed with NIC stay on the government portal.</li>
+                <li>Your plan and any credits you still have are lost and cannot be moved to another account. Deleting the account does not stop a Google Play subscription: cancel it in the Google Play app too.</li>
                 <li>This applies to the mobile app too: it is the same account.</li>
               </ul>
               <div className="mt-4 grid gap-3">

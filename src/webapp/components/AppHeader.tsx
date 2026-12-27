@@ -4,9 +4,9 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { formatDate, formatInr, invoiceTotals, isPurchase } from '../shared/domain';
-import { Icon, plural } from '../ui';
+import { planLine } from '../shared/plan';
+import { Icon } from '../ui';
 import { GstinSwitcher, NotificationMenu, UserProfileMenu, useDismiss } from './Menus';
-import { useBillCost } from './WalletCard';
 
 type Hit = { key: string; title: string; detail: string; href: string; kind: 'Invoice' | 'Party' | 'GSTIN' };
 
@@ -89,11 +89,10 @@ function Search({ id }: { id: string }) {
   );
 }
 
-/** Top bar (80 px): menu toggle, search, GSTIN switcher, credits, notifications, account. */
+/** Top bar (80 px): menu toggle, search, GSTIN switcher, plan, notifications, account. */
 export default function AppHeader({ onMenu }: { onMenu: () => void }) {
   const store = useStore();
-  const cost = useBillCost();
-  const wallet = store.wallet;
+  const plan = store.plan;
   return (
     <header className="sticky top-0 z-30 border-b border-ew-line bg-white">
       <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-5 lg:h-20 lg:px-6">
@@ -102,15 +101,13 @@ export default function AppHeader({ onMenu }: { onMenu: () => void }) {
         <div className="flex-1 md:hidden" />
         <GstinSwitcher className="hidden w-[240px] xl:block" />
         <Link
-          href="/app/wallet"
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-ew-line bg-white px-2.5 py-1.5 text-sm font-semibold text-ink hover:border-ew-secondary sm:px-3"
-          title={cost !== null ? `${plural(cost, 'credit')} per e-way bill · Add credits` : 'Wallet'}
-          aria-label={`Wallet: ${wallet ? `${wallet.balance} credits` : 'loading'}${cost !== null ? `, ${cost} credits per e-way bill` : ''}. Add credits`}
+          href="/app/plan"
+          className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#f7dc93] bg-[#fff4d2] px-2.5 py-1.5 text-sm font-semibold text-[#5e4207] hover:border-[#efbd3f] sm:px-3"
+          title={plan ? `${plan.plan.name}: ${planLine(plan)}` : 'Subscription'}
+          aria-label={plan ? `Subscription: ${plan.plan.name}. ${planLine(plan)}` : 'Subscription'}
         >
-          <Icon name="wallet" className="h-4 w-4 text-ew-primary" />
-          <span>{wallet ? wallet.balance.toLocaleString('en-IN') : '—'}</span>
-          <span className="hidden text-ink-faint sm:inline">credits</span>
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-ew-gold text-ink"><Icon name="plus" className="h-3 w-3" strokeWidth={3} /></span>
+          <Icon name="award" className="h-4 w-4" />
+          <span className="max-w-[90px] truncate sm:max-w-[160px]">{plan?.plan.name ?? 'Plans'}</span>
         </Link>
         <NotificationMenu />
         <UserProfileMenu />

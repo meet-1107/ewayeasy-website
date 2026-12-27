@@ -8,7 +8,7 @@ import DataTable from '@/components/DataTable';
 import JsonLd from '@/components/JsonLd';
 import { SectionIntro, ReadingList, FaqList, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
 import { pageMeta, faqLd } from '@/lib/seo';
-import { PRICING } from '@/lib/pricing';
+import { EWB_PLAN, FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 
 // This page compares categories only: the third column is "billing or accounting software" in
 // general, and no company or product is named. We hold no verified, dated data on any competitor's
@@ -27,8 +27,6 @@ export const metadata = pageMeta({
   path: PATH,
 });
 
-const CREDITS = PRICING.creditsPerEwayBill ?? 5;
-const RUPEES = CREDITS * PRICING.rupeesPerCredit;
 const VARIES = 'Varies by product';
 
 const COMPARISON = [
@@ -36,14 +34,14 @@ const COMPARISON = [
     label: 'Best for',
     cells: [
       'Anyone who wants to work directly on the government system, including high-volume filers using its bulk tool',
-      'GST-registered businesses that want the invoice and e-way bill in one flow, on a computer or phone, paying per bill',
+      'GST-registered businesses that want the invoice and e-way bill in one flow, on a computer or phone, for one plan price',
       'Businesses that want billing, accounts, inventory and reports in one system',
     ],
   },
   { label: 'Device', cells: ['Web browser', 'Web browser on any computer, and the Android app (one account)', VARIES] },
   {
     label: 'Creating the sales invoice',
-    cells: ['No, you enter details from an invoice you already have', 'Yes, free, with a live preview', 'Yes, usually the main purpose'],
+    cells: ['No, you enter details from an invoice you already have', 'Yes, with a live preview; unlimited in every paid plan', 'Yes, usually the main purpose'],
   },
   {
     label: 'E-way bill generation',
@@ -63,17 +61,17 @@ const COMPARISON = [
   },
   {
     label: 'Invoice from other software',
-    cells: ['Enter the details, or use the bulk tool', 'Import the invoice PDF in the Android app and review it', VARIES],
+    cells: ['Enter the details, or use the bulk tool', 'Make the same invoice in E-Way Easy, from saved buyers and products', VARIES],
   },
   {
     label: 'Part B, extend, cancel, consolidate',
-    cells: ['Yes, on the portal', `Yes, on web and Android, ₹${RUPEES} per successful action`, VARIES],
+    cells: ['Yes, on the portal', 'Yes, on web and Android, included in the plan', VARIES],
   },
   {
     label: 'Cost',
     cells: [
       'No charge for using the official portal',
-      `₹${RUPEES} per successful action (${CREDITS} credits); invoices free; no subscription`,
+      `${OFFER_TEXT.trial}, then plans from ${FROM_PRICE} a month; plans with e-way bills from ${EWB_PLAN.price}`,
       'Varies, usually a plan or licence; check the vendor',
     ],
   },
@@ -94,7 +92,7 @@ const COMPARISON = [
 const FAQ: Faq[] = [
   {
     q: 'Does the official e-way bill portal charge for use?',
-    a: `There is no charge for using the official portal at ewaybillgst.gov.in. E-Way Easy is a separate private app, and it charges ${CREDITS} credits (₹${RUPEES}) for each e-way bill action that succeeds.`,
+    a: `There is no charge for using the official portal at ewaybillgst.gov.in. E-Way Easy is a separate private app, free for 1 month and then sold as a plan: plans with e-way bills start at ${EWB_PLAN.price} a month.`,
   },
   {
     q: 'Does E-Way Easy replace the official e-way bill portal?',
@@ -102,11 +100,11 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Can E-Way Easy generate e-way bills in bulk?',
-    a: 'Yes, from invoices saved in E-Way Easy, on the web and in the Android app. Tick the invoices and their e-way bills are generated one after the other, each charged only if it is generated. It does not take Excel or JSON files; for data exported from an ERP, the official bulk tool is the better route.',
+    a: 'Yes, from invoices saved in E-Way Easy, on the web and in the Android app. Tick the invoices and their e-way bills are generated one after the other, each counted in your plan only if it is generated. It does not take Excel or JSON files; for data exported from an ERP, the official bulk tool is the better route.',
   },
   {
     q: 'Do I need billing software if I use E-Way Easy?',
-    a: 'Not to create the invoice for a dispatch, because E-Way Easy makes the GST invoice as part of the e-way bill flow. It is not accounting software, though. If you need full accounts, keep your billing software and import its invoice PDFs in the Android app, reviewing the details before you generate.',
+    a: 'Not to create the invoice for a dispatch, because E-Way Easy makes the GST invoice as part of the e-way bill flow. It is not accounting software, though. If you need full accounts, keep your billing software, and make the same invoice in E-Way Easy when a dispatch needs an e-way bill.',
   },
 ];
 
@@ -128,8 +126,8 @@ export default function ComparePage() {
             <p className="mt-4 text-lg leading-8 text-ink-soft">
               Use the official portal if you want to work directly on the government system at no charge, or upload large
               files from an ERP with its bulk tool. Use E-Way Easy if you want to make the invoice and generate the e-way bill
-              from it, one at a time or in bulk, on a computer or Android phone, at ₹{RUPEES} per successful action with no
-              subscription. Use full accounting software if you need invoicing, accounts and inventory in one system; how it
+              from it, one at a time or in bulk, on a computer or Android phone, for one plan price
+              after a free month. Use full accounting software if you need invoicing, accounts and inventory in one system; how it
               handles e-way bills varies by product, so check with the vendor.
             </p>
           </div>
@@ -196,12 +194,7 @@ export default function ComparePage() {
               {
                 href: '/pricing',
                 label: 'E-Way Easy pricing',
-                text: 'Credit packs, what each action costs, and when credits are refunded.',
-              },
-              {
-                href: '/invoice-pdf-to-eway-bill',
-                label: 'Invoice PDF to e-way bill',
-                text: 'How PDF import works, and what to check before you generate.',
+                text: 'The free month, every plan side by side, and how to buy one.',
               },
               {
                 href: '/bulk-eway-bill-generation',
@@ -234,10 +227,10 @@ export default function ComparePage() {
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
             <div>
               <h2 className="font-display text-3xl font-bold leading-tight">Try E-Way Easy on your next dispatch</h2>
-              <p className="mt-3 max-w-xl text-brand-50/90">Invoices are free. {CREDITS} credits (₹{RUPEES}) per e-way bill action, charged only when it succeeds.</p>
+              <p className="mt-3 max-w-xl text-brand-50/90">The first month is free, with {OFFER_TEXT.trialHas}.</p>
             </div>
             <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-              <SignupButton placement="compare_final" label="Start Generating Free" className="btn-sand px-6 py-3.5 text-base" />
+              <SignupButton placement="compare_final" label="Start Free Trial" className="btn-sand px-6 py-3.5 text-base" />
               <div className="rounded-xl bg-white p-2"><PlayBadge placement="compare-final" /></div>
             </div>
           </div>

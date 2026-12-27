@@ -6,6 +6,8 @@ import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import { SectionIntro, ReadingList, FaqList, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
 import { StepList, CheckList } from '@/components/feature-pages/FeatureBlocks';
+import { EINVOICE_PLAN, OFFER_TEXT } from '@/lib/offer';
+import { PLANS, TRIAL, planRupees } from '@/lib/plans';
 import { pageMeta, faqLd } from '@/lib/seo';
 
 const PATH = '/einvoice-generation';
@@ -27,8 +29,8 @@ const FAQ: Faq[] = [
     a: 'Usually not. If your e-way bill API login was made for our GSP, E-Way Easy uses it for e-invoices too. The app checks it once with the e-invoice portal and asks for a separate e-invoice API login only if that portal does not accept it.',
   },
   {
-    q: 'How many credits does an e-invoice cost?',
-    a: '5 credits for the IRN. With the e-way bill in the same step, 5 + 5 = 10 credits. Cancelling an IRN costs 5 credits. Credits are taken only for what the portal actually made, and refunded automatically if it refuses.',
+    q: 'What does an e-invoice cost?',
+    a: `There is no charge per e-invoice. The free month has ${TRIAL.limits.einvoice} e-invoices, and plans with e-invoices start at ${EINVOICE_PLAN.price} a month with ${EINVOICE_PLAN.count} a month. An e-way bill made in the same step counts as one e-way bill of the plan. If the portal refuses the e-invoice, it does not count.`,
   },
   {
     q: 'Can I cancel an e-invoice?',
@@ -40,7 +42,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'What if I tap Generate twice?',
-    a: 'You get the same IRN back and are not charged again. The portal allows one IRN per document number, and the app keeps track of the request.',
+    a: 'You get the same IRN back and it is not counted again. The portal allows one IRN per document number, and the app keeps track of the request.',
   },
 ];
 
@@ -91,12 +93,12 @@ export default function EinvoiceGenerationPage() {
                 text: 'The app checks the invoice for details the portal would refuse, and asks for anything missing, before any call.',
               },
               {
-                label: 'Charged only for what the portal made',
-                text: 'If the portal refuses, the credits go back to the wallet automatically. A repeat request returns the same IRN free.',
+                label: 'Counted only when the portal makes it',
+                text: 'If the portal refuses, nothing is taken from your plan. A repeat request returns the same IRN and is not counted again.',
               },
               {
                 label: 'One IRN per number',
-                text: 'If the invoice number already has an IRN on the portal, made outside the app, the app says so and does not charge.',
+                text: 'If the invoice number already has an IRN on the portal, made outside the app, the app says so and does not count it.',
               },
             ]}
           />
@@ -142,26 +144,33 @@ export default function EinvoiceGenerationPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="credits">
+      <section className="section" aria-labelledby="price">
         <div className="container max-w-4xl">
-          <SectionIntro id="credits" eyebrow="Pricing" title="Credits for e-invoices">
+          <SectionIntro id="price" eyebrow="Pricing" title="Plans with e-invoices">
             <p>
-              Same wallet as your e-way bills: 1 credit = ₹1, no subscription. See <Link href="/pricing" className={linkClass}>pricing</Link> for credit packs.
+              {OFFER_TEXT.trial}, with {TRIAL.limits.einvoice} e-invoices. After that, e-invoices are part of these plans, with no charge
+              per invoice. See <Link href="/pricing" className={linkClass}>pricing</Link> for everything in each plan.
             </p>
           </SectionIntro>
           <div className="mt-8 overflow-x-auto rounded-2xl border border-brand-900/10 bg-white">
             <table className="w-full text-left text-sm">
               <thead className="bg-brand-50 text-ink">
                 <tr>
-                  <th scope="col" className="px-5 py-3 font-semibold">Action</th>
-                  <th scope="col" className="px-5 py-3 font-semibold">Credits</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Plan</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">E-invoices a month</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">E-way bills a month</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Price a month</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-brand-900/10 text-ink-soft">
-                <tr><td className="px-5 py-3">E-invoice (IRN)</td><td className="px-5 py-3">5</td></tr>
-                <tr><td className="px-5 py-3">E-invoice with its e-way bill, in one step</td><td className="px-5 py-3">5 + 5 = 10</td></tr>
-                <tr><td className="px-5 py-3">Cancel an e-invoice (within 24 hours)</td><td className="px-5 py-3">5</td></tr>
-                <tr><td className="px-5 py-3">Refused by the portal, or the same IRN asked again</td><td className="px-5 py-3">0</td></tr>
+                {PLANS.filter((plan) => plan.limits.einvoice !== 0).map((plan) => (
+                  <tr key={plan.id}>
+                    <th scope="row" className="px-5 py-3 font-semibold text-ink">{plan.name}</th>
+                    <td className="px-5 py-3">{plan.limits.einvoice}</td>
+                    <td className="px-5 py-3">{plan.limits.ewb}</td>
+                    <td className="px-5 py-3">{planRupees(plan.prices.month)}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>

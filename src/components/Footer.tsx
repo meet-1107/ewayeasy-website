@@ -12,7 +12,6 @@ const COLS = [
       { label: 'Bulk e-way bill generation', href: '/bulk-eway-bill-generation' },
       { label: 'Features', href: '/features' },
       { label: 'How it works', href: '/how-it-works' },
-      { label: 'Invoice PDF to e-way bill', href: '/invoice-pdf-to-eway-bill' },
       { label: 'Manage e-way bills', href: '/eway-bill-management-app' },
       { label: 'E-invoice (IRN)', href: '/einvoice-generation' },
       { label: 'API login setup', href: '/eway-bill-api-setup' },

@@ -45,6 +45,7 @@ import { applyHandoff } from '../handoff';
 import { changeLine, enteredDiscount, enteredRate, productFromLine, withProduct, type LineChange } from '../lines';
 import { useStore } from '../store';
 import { useGstinVerify } from '../useGstinVerify';
+import { planHref, usePlan } from '../usePlan';
 import { Icon, Notice, Pill } from '../ui';
 import { Modal, useDialog } from './Dialog';
 import { InvoicePreview } from './Documents';
@@ -81,6 +82,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
   const store = useStore();
   const router = useRouter();
   const dialog = useDialog();
+  const plan = usePlan();
   const business = store.business;
   const [invoice, setInvoice] = useState<Invoice | null>(null);
   const [missing, setMissing] = useState(false);
@@ -252,6 +254,8 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
     if (!details) return;
     patch(toSide('buyer', { name: businessNameOf(details) || current.name, gstin: current.gstin, address: details.address || current.address, pincode: details.pincode || current.pincode, state: details.state || current.state }));
     const existing = store.parties.find((party) => party.gstin === details.gstin);
+    // No room in the plan for one more saved party: the invoice still has its details.
+    if (!existing && plan.blockOf('party')) return;
     await store.saveParty({
       ...(existing ?? { phone: '' }),
       name: businessNameOf(details), gstin: details.gstin, address: details.address, state: details.state, pincode: details.pincode,
@@ -295,6 +299,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
       dialog.toast('Add the product name and a 4, 6 or 8 digit HSN first', 'warning');
       return;
     }
+    if (!(await plan.allow('product'))) return;
     await store.saveProduct(productFromLine(line));
     dialog.toast(`${line.description.trim()} saved to your products`, 'success');
   };
@@ -336,7 +341,10 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
     const party = sideOf(done, 'buyer');
     const partyGstin = party.gstin.trim().toUpperCase();
     const knownParty = store.parties.some((item) => (partyGstin ? item.gstin.toUpperCase() === partyGstin : !item.gstin && item.name.trim().toLowerCase() === party.name.trim().toLowerCase()));
-    if (!knownParty && party.name.trim()) await store.saveParty({ name: party.name.trim(), gstin: partyGstin, address: party.address, state: party.state, pincode: party.pincode, phone: '' });
+    if (!knownParty && party.name.trim()) {
+      if (plan.blockOf('party')) dialog.toast('The invoice is saved with its details. Your plan has no room for more saved parties.', 'warning');
+      else await store.saveParty({ name: party.name.trim(), gstin: partyGstin, address: party.address, state: party.state, pincode: party.pincode, phone: '' });
+    }
     if (done.transporterName.trim() && !store.transporters.some((item) => item.name.toLowerCase() === done.transporterName.trim().toLowerCase())) {
       await store.saveTransporter({ name: done.transporterName.trim(), transporterId: done.transporterId, vehicleNumber: done.vehicleNumber });
     }
@@ -360,6 +368,20 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
       return null;
     }
     const done: Invoice = { ...checked, status: 'ready', unsaved: false, ...extra, updatedAt: new Date().toISOString(), extraction: checked.extraction ? { ...checked.extraction, confirmed: true } : undefined };
+    const need = plan.documentNeed(done);
+    if (need) {
+      // No room in the plan. A new one is kept as a draft, and the plans open: they say why and lead back to it.
+      if (store.invoices.some((other) => other.id === done.id && other.status !== 'draft')) {
+        await plan.allow(need);
+        return null;
+      }
+      const draft: Invoice = { ...done, status: 'draft' };
+      await store.saveInvoice(draft);
+      setInvoice(draft);
+      setDirty(false);
+      router.push(planHref(need, 1, `/app/sales-invoice/create?id=${encodeURIComponent(draft.id)}${mode === 'ewb' || returnTo ? '&from=ewb' : ''}`));
+      return null;
+    }
     await store.saveInvoice(done);
     const number = done.invoiceNumber.trim().toLowerCase();
     const replaced = store.invoices.filter((other) => other.id !== done.id && released.has(other.id) && other.status === 'ready' && !isPurchase(other)

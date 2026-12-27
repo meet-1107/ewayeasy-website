@@ -9,15 +9,14 @@ import { SectionIntro, ProblemGrid, ReadingList, FaqList, linkClass, type Faq } 
 import { ActionCard, StepList, CheckList, ICON_STROKE as S } from '@/components/feature-pages/FeatureBlocks';
 import DataTable from '@/components/DataTable';
 import { pageMeta, faqLd, softwareAppLd } from '@/lib/seo';
-import { PRICING } from '@/lib/pricing';
-import { OFFER_TEXT, RUPEES_PER_EWAY_BILL } from '@/lib/offer';
+import { EWB_PLAN, OFFER_TEXT } from '@/lib/offer';
 
 // Managing e-way bills after generation (12 Dec 2026 redesign). Generator intent moved to /eway-bill-generator,
 // so this page targets "manage / update / extend / cancel" and links there for generating.
 // Before: "E-Way Bill Generator Software: Generate, Update, Cancel" (6 Dec 2026 positioning).
 const PATH = '/eway-bill-management-app';
 const DESCRIPTION =
-  `Manage e-way bills on web or Android after generation: update Part B and the vehicle, extend validity, cancel within 24 hours and consolidate. ₹${RUPEES_PER_EWAY_BILL} per successful action.`;
+  `Manage e-way bills on web or Android after generation: update Part B and the vehicle, extend validity, cancel within 24 hours and consolidate. All included in the plan.`;
 
 export const metadata = pageMeta({
   title: 'E-Way Bill Management App: Update Part B, Extend, Cancel',
@@ -27,17 +26,16 @@ export const metadata = pageMeta({
 
 const PLATFORM_ROWS = [
   { label: 'Generate an e-way bill from a GST invoice', cells: ['Yes', 'Yes'] },
-  { label: 'GST sales invoice with live preview (free)', cells: ['Yes', 'Yes'] },
+  { label: 'GST sales invoice with live preview', cells: ['Yes', 'Yes'] },
   { label: 'Update Part B (vehicle), extend, cancel', cells: ['Yes', 'Yes'] },
-  { label: 'Multiple GSTINs, parties, products, reports', cells: ['Yes', 'Yes'] },
+  { label: 'Saved parties and products, ledger, reports', cells: ['Yes', 'Yes'] },
   { label: 'Distance from PIN codes, buyer details from GSTIN', cells: ['Yes', 'Yes'] },
-  { label: 'Import an invoice PDF made in other software', cells: ['No', 'Yes'] },
+  { label: 'E-invoice (IRN) with the e-way bill', cells: ['No', 'Yes'] },
+  { label: 'Catalogue, customer orders and stock', cells: ['No', 'Yes'] },
   { label: 'Bulk e-way bills from saved invoices', cells: ['Yes', 'Yes'] },
   { label: 'Consolidated e-way bill', cells: ['Yes', 'Yes'] },
-  { label: 'Add credits', cells: ['UPI', 'Google Play'] },
+  { label: 'Buy or change a plan', cells: ['No', 'Google Play'] },
 ];
-
-const CREDITS = PRICING.creditsPerEwayBill ?? 5;
 
 const FAQ: Faq[] = [
   {
@@ -46,11 +44,11 @@ const FAQ: Faq[] = [
   },
   {
     q: 'How much does updating, extending or cancelling cost?',
-    a: `Each action (Part B update, extension, cancellation or consolidated e-way bill) costs ${CREDITS} credits, which is ₹${RUPEES_PER_EWAY_BILL}, taken only if the portal accepts it. Generating a bill costs the same. Invoices are free and there is no subscription.`,
+    a: `Nothing extra. Part B updates, extensions, cancellations and consolidated e-way bills are included in every plan with e-way bills; only a new e-way bill counts in your plan. Those plans start at ${EWB_PLAN.price} a month, after a free month.`,
   },
   {
     q: 'Can I update the vehicle number in an e-way bill from my phone?',
-    a: `Yes. In E-Way Easy you open the e-way bill, update Part B with the new vehicle number (and transporter if needed) and submit. It costs ${CREDITS} credits, taken only if the update succeeds. Part B can be updated within the e-way bill’s validity; our guide on updating vehicle details explains when and why.`,
+    a: `Yes. In E-Way Easy you open the e-way bill, update Part B with the new vehicle number (and transporter if needed) and submit. There is no extra charge. Part B can be updated within the e-way bill’s validity; our guide on updating vehicle details explains when and why.`,
   },
   {
     q: 'Do I need to log in to the e-way bill portal for these actions?',
@@ -58,11 +56,11 @@ const FAQ: Faq[] = [
   },
   {
     q: 'How do I make a consolidated e-way bill in the app?',
-    a: `In the web app or the Android app: when several consignments travel in one vehicle, choose the e-way bills travelling together and enter the vehicle details to create one consolidated e-way bill. It costs ${CREDITS} credits on success. Each consignment still needs its own valid e-way bill.`,
+    a: `In the web app or the Android app: when several consignments travel in one vehicle, choose the e-way bills travelling together and enter the vehicle details to create one consolidated e-way bill. It is included in your plan. Each consignment still needs its own valid e-way bill.`,
   },
   {
-    q: 'What happens to my credits if the portal rejects an action?',
-    a: 'Credits are taken only when an action succeeds. If the portal rejects a Part B update, extension, cancellation or consolidated e-way bill, the credits are refunded to your wallet automatically.',
+    q: 'Does it count in my plan if the portal rejects something?',
+    a: 'No. Only an e-way bill the portal generates counts in your plan. A refused bill is given back automatically, and Part B updates, extensions, cancellations and consolidated e-way bills are not counted at all.',
   },
   {
     q: 'Can I cancel an e-way bill after 24 hours?',
@@ -93,7 +91,7 @@ const WHICH_ACTION = [
   },
   {
     label: 'Driver or buyer needs a copy',
-    cells: ['Download and share the PDF', 'Any time; no credits used'],
+    cells: ['Download and share the PDF', 'Any time, even without a running plan'],
   },
 ];
 
@@ -101,7 +99,7 @@ const ACTIONS = [
   {
     title: 'Update Part B: vehicle and transporter',
     text: 'Vehicle changed, broke down or goods were trans-shipped? Enter the new vehicle number and update the transporter on the same e-way bill.',
-    credits: CREDITS,
+    included: true,
     guide: { href: '/blog/how-to-update-vehicle-details-in-eway-bill', label: 'When and how vehicle details can be updated' },
     icon: (
       <g {...S}>
@@ -114,7 +112,7 @@ const ACTIONS = [
   {
     title: 'Extend validity',
     text: 'If goods cannot reach in time for a genuine reason, request an extension from the app within the window the rules allow.',
-    credits: CREDITS,
+    included: true,
     guide: { href: '/eway-bill-validity', label: 'Validity and extension rules' },
     icon: (
       <g {...S}>
@@ -126,7 +124,7 @@ const ACTIONS = [
   {
     title: 'Cancel an e-way bill',
     text: 'Goods did not move, or Part A had a mistake? Cancel from the app and, if needed, generate a fresh e-way bill.',
-    credits: CREDITS,
+    included: true,
     guide: { href: '/eway-bill-cancellation', label: 'Cancellation time limit and conditions' },
     icon: (
       <g {...S}>
@@ -138,7 +136,7 @@ const ACTIONS = [
   {
     title: 'Consolidated e-way bill',
     text: 'Several consignments going in one vehicle? Combine their e-way bills into one consolidated e-way bill for the trip.',
-    credits: CREDITS,
+    included: true,
     guide: { href: '/consolidated-eway-bill', label: 'How consolidated e-way bills work' },
     icon: (
       <g {...S}>
@@ -152,7 +150,7 @@ const ACTIONS = [
   {
     title: 'Download and share the PDF',
     text: 'Download the e-way bill PDF and send it to the driver or buyer on WhatsApp or email, or print it for the vehicle.',
-    credits: null,
+    included: false,
     icon: (
       <g {...S}>
         <path d="M12 3v12m-4-4 4 4 4-4" />
@@ -160,13 +158,6 @@ const ACTIONS = [
       </g>
     ),
   },
-];
-
-const COUNTERS = [
-  { label: 'E-way bills generated', value: '128' },
-  { label: 'Part-B updates', value: '17' },
-  { label: 'Consolidated', value: '9' },
-  { label: 'Cancelled', value: '3' },
 ];
 
 export default function EwayBillManagementAppPage() {
@@ -200,8 +191,7 @@ export default function EwayBillManagementAppPage() {
                 with their validity. Open one to update Part B, extend, cancel, print or share it, on the web or in the Android app.
               </p>
               <p>
-                Each action is filed on the official NIC system through your own e-way bill API login. Each action costs {CREDITS} credits (₹{RUPEES_PER_EWAY_BILL}),
-                charged only if the portal accepts it.
+                Each action is filed on the official NIC system through your own e-way bill API login, and is included in your plan.
               </p>
             </SectionIntro>
             <ProductShot
@@ -230,12 +220,12 @@ export default function EwayBillManagementAppPage() {
           <SectionIntro id="actions-heading" eyebrow="In the app" title="Everything you can do with an e-way bill after it is generated">
             <p>
               Once generated, an e-way bill cannot be edited. What you can do is update Part B, extend validity, cancel it,
-              or group it into a consolidated e-way bill. E-Way Easy files each action on the official e-way bill system
-              for {CREDITS} credits (1 credit = ₹1), charged only when the portal accepts it.
+              or group it into a consolidated e-way bill. E-Way Easy files each action on the official e-way bill system,
+              with no extra charge.
             </p>
             <p>
               The time limits come from the e-way bill rules, not from the app. If an action falls outside them, the portal
-              rejects it and your credits go back to your wallet.
+              rejects it and tells you why.
             </p>
           </SectionIntro>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -320,19 +310,19 @@ export default function EwayBillManagementAppPage() {
             steps={[
               {
                 title: 'Morning: generate the e-way bill',
-                text: `The trader generates the e-way bill with the first truck’s number in Part B. Cost: ${CREDITS} credits.`,
+                text: 'The trader generates the e-way bill with the first truck’s number in Part B. This counts as one e-way bill of the plan.',
               },
               {
                 title: 'Day 1, night: the truck breaks down',
-                text: `The goods move to a second truck at a highway dhaba. Before it leaves, the trader updates Part B with the new vehicle number and sends the PDF to the new driver. Cost: ${CREDITS} credits.`,
+                text: `The goods move to a second truck at a highway dhaba. Before it leaves, the trader updates Part B with the new vehicle number and sends the PDF to the new driver.`,
               },
               {
                 title: 'Day 3: a road blockade holds the truck',
-                text: `The goods cannot reach before expiry. Within the 8-hour window around expiry, he requests an extension with the reason and the remaining distance. Cost: ${CREDITS} credits.`,
+                text: `The goods cannot reach before expiry. Within the 8-hour window around expiry, he requests an extension with the reason and the remaining distance.`,
               },
               {
                 title: 'Total for the trip',
-                text: `${CREDITS * 3} credits (₹${CREDITS * 3}) for generation, one Part B update and one extension. A request the portal rejects would cost nothing.`,
+                text: 'One e-way bill of the monthly plan. The Part B update and the extension are included.',
               },
             ]}
           />
@@ -379,34 +369,19 @@ export default function EwayBillManagementAppPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="wallet">
-        <div className="container grid items-center gap-10 lg:grid-cols-2">
-          <SectionIntro id="wallet" eyebrow="Wallet" title="Every action, counted in your wallet">
+      <section className="section" aria-labelledby="plan">
+        <div className="container">
+          <SectionIntro id="plan" eyebrow="Pricing" title="One plan price, no charge per action">
             <p>
-              The wallet keeps a running count of e-way bills generated, Part-B updates, consolidated e-way bills and
-              cancellations. You can see where every credit went without keeping a separate register. Each action costs{' '}
-              {CREDITS} credits, and a rejected action costs nothing because the credits return automatically.
+              Your plan has a number of e-way bills a month, and only bills the portal generates are counted. Part B updates,
+              extensions, cancellations and consolidated e-way bills are included. The Subscription page shows how many you
+              have used this month.
             </p>
             <p>
-              There is no yearly subscription. Buy credits when you need them: through Google Play billing in the Android
-              app, or by UPI in the web app. Full details are on the <Link href="/pricing" className={linkClass}>pricing page</Link>.
+              {OFFER_TEXT.trial}, then {OFFER_TEXT.ewbFrom.toLowerCase()}. {OFFER_TEXT.buy} See the{' '}
+              <Link href="/pricing" className={linkClass}>pricing page</Link>.
             </p>
           </SectionIntro>
-          <figure>
-            <div
-              role="img"
-              aria-label="Illustration of wallet counters: e-way bills generated, Part-B updates, consolidated e-way bills and cancelled e-way bills (sample figures)"
-              className="grid grid-cols-2 gap-4"
-            >
-              {COUNTERS.map((c) => (
-                <div key={c.label} aria-hidden className="card p-5">
-                  <p className="font-display text-3xl font-bold text-brand-700">{c.value}</p>
-                  <p className="mt-1 text-sm text-ink-soft">{c.label}</p>
-                </div>
-              ))}
-            </div>
-            <figcaption className="mt-3 text-xs text-ink-faint">Sample figures for illustration.</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -422,8 +397,8 @@ export default function EwayBillManagementAppPage() {
             <ComplianceNote title="Honest limits">
               <p>
                 E-Way Easy has no bulk file upload (bulk e-way bills are made from your saved invoices) and has no multi-user team
-                accounts. E-invoices (IRN) are made in the Android app, one invoice at a time. Invoice PDF import is in the Android app only. The app follows the portal’s rules: an action outside the time
-                limits, such as a late cancellation, will be rejected by the portal and your credits refunded.
+                accounts. E-invoices (IRN) are made in the Android app, one invoice at a time. Invoices are not imported from other software. The app follows the portal’s rules: an action outside the time
+                limits, such as a late cancellation, will be rejected by the portal.
               </p>
               <p>
                 Accepting or rejecting e-way bills raised by your suppliers is not an app feature, so use the portal for
@@ -473,9 +448,9 @@ export default function EwayBillManagementAppPage() {
           <ReadingList
             items={[
               {
-                href: '/invoice-pdf-to-eway-bill',
-                label: 'Generate an e-way bill from an invoice PDF',
-                text: 'Import a GST invoice PDF, review what the app reads and generate.',
+                href: '/eway-bill-generator',
+                label: 'Generate an e-way bill from an invoice',
+                text: 'Make the GST invoice once and generate its e-way bill, on the web or Android.',
               },
               {
                 href: '/solutions/transporters',
@@ -504,7 +479,7 @@ export default function EwayBillManagementAppPage() {
           variant="banner"
           placement="ewb_generator_footer"
           title="Generate your next e-way bill from the invoice"
-          text="Sign in on your desktop or Android phone. Invoices are free; e-way bill actions use credits only when the portal accepts them."
+          text="Sign in on your desktop or Android phone. The first month is free, and updating, extending and cancelling cost nothing extra."
           secondary={{ href: '/pricing', label: 'See pricing' }}
         />
       </div>

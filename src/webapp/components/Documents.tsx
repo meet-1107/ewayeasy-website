@@ -207,7 +207,7 @@ export function InvoicePreview({ invoice }: { invoice: Invoice }) {
           {hasDispatch(invoice) ? <p className="text-xs text-ink-soft">Dispatch from: {invoice.dispatchFrom || invoice.sellerAddress}, {invoice.dispatchState} {invoice.dispatchPincode}</p> : null}
         </div>
         <div className="text-right">
-          <span className="mb-1 inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft"><LogoMark className="h-5 w-5" />E-Way <span className="text-ew-gold">Easy</span></span>
+          <span className="mb-1 inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft"><LogoMark className="h-5 w-5" />Eway<span className="text-ew-gold">Easy</span></span>
           <p className="text-base font-extrabold uppercase tracking-wide text-ink">{invoice.documentType || 'Tax invoice'}</p>
           <p className="font-bold text-ink">{invoice.invoiceNumber || 'No number'}</p>
           <p className="text-xs text-ink-soft">{formatDate(invoice.invoiceDate)}</p>

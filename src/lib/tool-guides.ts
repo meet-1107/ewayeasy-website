@@ -27,7 +27,7 @@ const G = {
 const A = {
   invoice: { href: '/invoice-generator', label: 'Free invoice generator (GST and non-GST)' },
   generate: { href: '/eway-bill-generation', label: 'Generate the e-way bill in the app' },
-  pdf: { href: '/invoice-pdf-to-eway-bill', label: 'Invoice PDF to e-way bill in the app' },
+  generator: { href: '/eway-bill-generator', label: 'Make the e-way bill from the invoice itself' },
   manage: { href: '/eway-bill-management-app', label: 'Update Part B, extend or cancel in the app' },
   einvoice: { href: '/einvoice-generation', label: 'Generate the e-invoice (IRN) in the Android app' },
 } satisfies Record<string, L>;
@@ -43,7 +43,7 @@ export const TOOL_GUIDES: Record<string, { guides: L[]; app?: L }> = {
   'gstin-validator': { guides: [G.gstinErrors, G.invoiceRules], app: A.invoice },
   'gst-state-code-list': { guides: [G.cgst, G.invoiceRules], app: A.invoice },
   'bulk-eway-bill-data-checker': { guides: [G.bulk, G.bulkData] },
-  'invoice-vs-eway-bill-checker': { guides: [G.ewbVsInvoice, G.errors], app: A.pdf },
+  'invoice-vs-eway-bill-checker': { guides: [G.ewbVsInvoice, G.errors], app: A.generator },
   'einvoice-applicability-checker': { guides: [G.einvoice, G.einvoiceVsEwb, G.invoiceRules], app: A.einvoice },
   'delivery-challan-generator': { guides: [G.challan, G.jobWork] },
   'quotation-generator': { guides: [G.billReceipt, G.invoiceRules], app: A.invoice },

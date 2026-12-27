@@ -1,13 +1,13 @@
 ---
-title: "How to Make a GST Invoice on Your Phone (Free, Step by Step)"
+title: "How to Make a GST Invoice on Your Phone, Step by Step"
 slug: "how-to-make-gst-invoice-on-mobile"
 excerpt: "Create a GST invoice on your Android phone with the E-Way Easy app: GSTIN auto-fill, saved products with HSN, automatic tax split and an optional e-way bill."
 category: "invoicing"
 tags: ["gst invoice on mobile", "invoice maker app", "android", "e-way easy app", "gst invoice"]
 publishedAt: "2026-11-06"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-27"
 verifiedAt: "2026-11-06"
-seoTitle: "How to Make a GST Invoice on Mobile (Free, Step by Step)"
+seoTitle: "How to Make a GST Invoice on Mobile, Step by Step"
 metaDescription: "Make a GST invoice on your phone, step by step: add your GSTIN, auto-fill buyer details, pick products with HSN, preview and continue to the e-way bill."
 imageAlt: "Android phone showing a GST invoice screen with buyer GSTIN, product lines with HSN codes and CGST and SGST totals"
 sources:
@@ -19,20 +19,18 @@ sources:
     url: "https://www.cbic.gov.in/"
 faq:
   - q: "Can I make a GST invoice on my phone for free?"
-    a: "Yes. Creating, saving, downloading and sharing invoices in the E-Way Easy Android app is free. Credits are used only for e-way bill actions, such as generating or cancelling an e-way bill."
+    a: "Yes. The online invoice generator on this website is free in your phone's browser, with no sign-up and no limit. The E-Way Easy app is free for 1 month with 20 GST invoices; after that, plans with unlimited invoices start at ₹49 a month."
   - q: "How much does an e-way bill cost in the app?"
-    a: "Each e-way bill action uses 5 credits, and 1 credit equals ₹1. Credits are taken only when the action succeeds. If the portal rejects the request, the credits go back to your wallet automatically."
+    a: "There is no charge per bill. The free month has 5 e-way bills, and plans with e-way bills start at ₹149 a month for 20 bills. If the portal rejects a request, it does not count."
   - q: "Do I have to type the buyer's address every time?"
     a: "No. Enter the buyer's GSTIN and their name, address, state and PIN fill automatically. Buyers you have billed before are saved, so a repeat customer is picked from a list."
   - q: "Can I make an invoice for an unregistered buyer on mobile?"
     a: "Yes. Leave the buyer GSTIN empty and enter the name, address, state and PIN yourself. Check the state carefully, because it decides whether CGST + SGST or IGST applies."
   - q: "Is there an iPhone version of the app?"
     a: "The E-Way Easy app is available for Android. On an iPhone or any other device, you can use the free online invoice generator in your phone's browser."
-  - q: "Can the app read an invoice I already made elsewhere?"
-    a: "Yes. Import PDF reads the buyer, GSTIN, items, HSN codes and totals from an existing invoice PDF. You review and correct the extracted details before generating."
 related: ["invoice-with-gst-vs-without-gst", "invoice-vs-bill-vs-receipt"]
 ---
-> **Quick answer:** Install the E-Way Easy Android app, add your GSTIN once, and start an invoice: the buyer's GSTIN fills their name and address, and saved products bring their HSN. The app works out CGST + SGST or IGST, and you preview, save and download the PDF. Creating invoices is free; credits are used only if you go on to an e-way bill.
+> **Quick answer:** Install the E-Way Easy Android app, add your GSTIN once, and start an invoice: the buyer's GSTIN fills their name and address, and saved products bring their HSN. The app works out CGST + SGST or IGST, and you preview, save and download the PDF. The first month is free, with 20 invoices.
 
 Most small traders already run their business from a phone. Orders arrive on WhatsApp and payments come by UPI, yet the invoice often waits for a computer or a bill book.
 
@@ -92,7 +90,7 @@ Preview the invoice before saving. This is where you catch the errors that matte
 
 ### Step 7: Save and download the invoice
 
-Save the invoice and download it as a PDF to send to the buyer, for example on WhatsApp or email. You do not need to generate an e-way bill to keep or send an invoice, and this part is free.
+Save the invoice and download it as a PDF to send to the buyer, for example on WhatsApp or email. You do not need to generate an e-way bill to keep or send an invoice.
 
 ### Step 8 (if goods are moving): Continue to the e-way bill
 
@@ -114,26 +112,26 @@ Here is one inter-state invoice made end to end on a phone. A Rajkot pipe manufa
 | Invoice number | Next number in the manufacturer's own series |
 | E-way bill | Above the general ₹50,000 threshold, so continue to Review EWB; Rajkot-to-Indore distance fills from PIN codes |
 
-Cost for this invoice: nothing. Cost for the e-way bill: 5 credits (₹5).
+In the plan this counts as one invoice and one e-way bill.
 
-## Already have the invoice as a PDF?
+## Already made the invoice in other software?
 
-Import PDF lets you start from an invoice made elsewhere, such as your accounting software. The app reads the buyer, GSTIN, items, HSN codes and totals from the PDF. You then review and correct what it extracted before you generate, because invoice layouts vary and you are responsible for the final details.
+The app does not import invoices from other software. If you need its e-way bill, make the same invoice in the app with the same number, date and values. The buyer's GSTIN fills the name and address, and saved products bring their HSN and rate, so a repeat dispatch takes little typing.
 
-Pay most attention to the GSTIN and the totals. A single misread digit in either will make the e-way bill fail or mismatch your books.
+Check the GSTIN and the totals against the original. A single wrong digit in either will make the e-way bill fail or mismatch your books.
 
 ## What it costs
 
-Making invoices in the E-Way Easy app costs nothing. You pay only for e-way bill actions, at 5 credits each, where 1 credit equals ₹1, with no yearly subscription. Credits are deducted only when the action succeeds, and refunded to your wallet if the portal rejects it.
+The E-Way Easy app is free for the first month, and you do not enter payment details to start. After that you choose a plan. Every plan has unlimited GST invoices, buyers and products; the larger ones add e-way bills, e-invoices, customer orders and stock.
 
-| Action | Cost |
-|---|---|
-| Creating, saving, downloading and sharing invoices | Free |
-| Generate an e-way bill | 5 credits |
-| Update Part B (vehicle), cancel, extend validity, consolidated EWB | 5 credits each |
-| Portal rejects the request | Credits refunded to wallet automatically |
+| What you use | Free month | After it |
+|---|---|---|
+| GST invoices | 20 | Unlimited, from ₹49 a month |
+| E-way bills | 5 | From ₹149 a month, with 20 bills a month |
+| E-invoices | 5 | From ₹299 a month, with 20 a month |
+| Portal rejects the request | Not counted | Not counted |
 
-Buy packs or any amount from the wallet: through Google Play billing in the Android app, or by UPI in the web app. Purchased credits are not refundable, so top up in amounts you expect to use.
+Plans are bought in the Android app through Google Play and renew until you cancel them there. When a plan ends, your saved invoices stay: you can still open, print and share them. Yearly and 6-month prices are on the [pricing page](/pricing).
 
 ## Mistakes to avoid on mobile
 
@@ -176,7 +174,7 @@ Check the With GST switch before you download. It decides whether the tax column
 4. Check the auto-filled state and tax type on that test invoice.
 5. If the goods need an e-way bill, connect your portal API login once before your next dispatch.
 
-If you sell to registered buyers every week, install the app and make your first invoice free. You can get it from the [E-Way Easy download page](/download).
+If you sell to registered buyers every week, install the app and make your first invoices in the free month. You can get it from the [E-Way Easy download page](/download).
 
 ## Official sources
 

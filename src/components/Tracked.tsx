@@ -8,7 +8,7 @@ import { isSignedInHint, signInHref, trackSignInCta } from '@/lib/signin';
  * Conversion events for the marketing pages (GA4 via src/lib/analytics.ts). Parameters are only the
  * placement name and the page path: never a GSTIN, invoice value, e-mail or anything a visitor typed.
  *
- *   hero_signup_click   { placement, page }  the homepage hero "Start Generating Free" button
+ *   hero_signup_click   { placement, page }  the homepage hero "Start Free Trial" button
  *   bulk_cta_click      { placement, page }  any link or button that leads to bulk generation
  *   app_download_click  { placement, page }  a link to /download or a Google Play badge/link
  *   pricing_view        { page }             /pricing was opened

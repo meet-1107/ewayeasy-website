@@ -45,13 +45,14 @@ export function CheckList({ items }: { items: { label: string; text: ReactNode }
   );
 }
 
-/** Card for one e-way bill management action, with credit cost and a link to the rules guide. */
+/** Card for one e-way bill management action, with what it needs and a link to the rules guide. */
 export function ActionCard({
-  title, text, credits, guide, icon,
+  title, text, included, guide, icon,
 }: {
   title: string;
   text: ReactNode;
-  credits: number | null;
+  /** Filed on the portal as part of the plan; false when it needs nothing from the portal. */
+  included: boolean;
   guide?: { href: string; label: string };
   icon: ReactNode;
 }) {
@@ -63,7 +64,7 @@ export function ActionCard({
       <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-ink">{title}</h3>
       <p className="mt-2 text-sm leading-6 text-ink-soft">{text}</p>
       <p className="mt-3 w-fit rounded-full bg-amber-300/25 px-3 py-1 text-xs font-semibold text-amber-600 ring-1 ring-inset ring-amber-500/30">
-        {credits !== null ? `${credits} credits, charged only on success` : 'No credits needed'}
+        {included ? 'Included in your plan' : 'Works without a plan too'}
       </p>
       {guide && (
         <Link href={guide.href} className={`mt-auto pt-4 text-sm ${linkClass}`}>

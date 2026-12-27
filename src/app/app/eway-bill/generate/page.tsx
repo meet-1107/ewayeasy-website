@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { api, ApiError, type ProviderIssue } from '@/webapp/api';
 import { useStore, useScopedRecords } from '@/webapp/store';
 import { formatDate, formatInr, invoiceIssues, invoiceTotals, releasedInvoiceIds, toEwbInput, transportIssues, uid, type EwbRecord, type Invoice } from '@/webapp/shared/domain';
-import { creditCheck, ewbPendingInvoices, initialInvoiceTab, type InvoiceTab } from '@/webapp/flow';
+import { ewbPendingInvoices, initialInvoiceTab, type InvoiceTab } from '@/webapp/flow';
 import PageHeader from '@/webapp/components/PageHeader';
 import InvoiceEditor from '@/webapp/components/InvoiceEditor';
 import { EWayBillPreview, GoodsDetailsTable, PartyDetailsCard, ProgressStepper } from '@/webapp/components/Documents';
@@ -13,8 +13,8 @@ import { TransportForm, transportOf, type TransportFields } from '@/webapp/compo
 import { useDialog } from '@/webapp/components/Dialog';
 import { FormCheckbox, FormSelect } from '@/webapp/components/FormInput';
 import { GoldButton, PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
-import { useBillCost } from '@/webapp/components/WalletCard';
-import { Icon, Notice, Pill, plural, Spinner } from '@/webapp/ui';
+import { usePlan } from '@/webapp/usePlan';
+import { Icon, Notice, Pill, Spinner } from '@/webapp/ui';
 
 type Phase = 'idle' | 'checking' | 'review' | 'submitting' | 'generated' | 'rejected' | 'uncertain';
 const STEPS = ['Invoice Details', 'Transport Details', 'Review & Generate'];
@@ -23,7 +23,7 @@ const sectionLabel: Record<ProviderIssue['section'], string> = { seller: 'Seller
 /**
  * Generate E-Way Bill (web port of the app's invoice → app/ewb/review/[invoiceId].tsx flow):
  * 1 choose a saved invoice that needs a bill, or create one inline · 2 transport (Part-B) ·
- * 3 review with the provider's checks, the cost from GET /config and the balance, then
+ * 3 review with the provider's checks and what is left in the plan, then
  * POST /ewb/generate with the invoice's idempotency key (retries never create a second bill).
  * ?invoice=<id> opens straight on that invoice's transport details.
  */
@@ -33,8 +33,8 @@ export default function GenerateEwbPage() {
   const router = useRouter();
   const requested = useSearchParams().get('invoice');
   const { invoices } = useScopedRecords();
-  const cost = useBillCost();
-  const balance = store.wallet?.balance ?? null;
+  const plan = usePlan();
+  const usage = plan.usageText('ewb');
   const pending = useMemo(() => ewbPendingInvoices(invoices), [invoices]);
   const [selectedId, setSelectedId] = useState<string | null>(requested);
   // A requested or just-created invoice stays selectable even when it belongs to another GSTIN of the account.
@@ -128,15 +128,6 @@ export default function GenerateEwbPage() {
     void check(ready);
   };
 
-  const confirmSpend = async () => {
-    if (!cost) return true;
-    if (balance !== null && balance < cost) {
-      if (await dialog.confirm({ title: 'Not enough credits', message: `Generating this e-way bill uses ${cost} credits. Your wallet has ${balance}.`, confirmLabel: 'Open wallet', cancelLabel: 'Not now', tone: 'warning' })) router.push('/app/wallet');
-      return false;
-    }
-    return dialog.confirm({ title: `Use ${cost} credits?`, message: `Generating this e-way bill uses ${cost} credits.${balance !== null ? ` Balance: ${balance} → ${balance - cost}.` : ''} Credits are refunded automatically if it fails.`, confirmLabel: `Use ${cost} credits` });
-  };
-
   const submit = async (confirmedRetry = false) => {
     if (!stored) return;
     if (loginMissing) { router.push(`/app/api-login?gstin=${encodeURIComponent(sellerGstin)}`); return; }
@@ -145,7 +136,7 @@ export default function GenerateEwbPage() {
     try {
       if (phase === 'uncertain' && !confirmedRetry) {
         if (!(await dialog.confirm({ title: 'Try submitting again?', message: 'We will reuse the same request ID, so the provider returns the existing bill instead of creating a duplicate if the first attempt went through.', confirmLabel: 'Submit again' }))) return;
-      } else if (!(await confirmSpend())) return;
+      } else if (!(await plan.allow('ewb', 1, `/app/eway-bill/generate?invoice=${encodeURIComponent(stored.id)}`))) return;
       setPhase('submitting');
       setProblem(null);
       const key = requestKey.current ?? stored.idempotencyKey ?? uid('ewbreq_');
@@ -156,9 +147,8 @@ export default function GenerateEwbPage() {
         store.upsertEwb(result.ewb);
         setGenerated(result.ewb);
         setPhase('generated');
-        dialog.toast(`E-way bill ${result.ewb.ewbNumber} generated${result.replay || !cost ? '' : ` · ${cost} credits used`}`, 'success');
-        store.setWalletBalance(result.balance);
-        void store.refreshWallet();
+        dialog.toast(`E-way bill ${result.ewb.ewbNumber} generated`, 'success');
+        void store.refreshPlan();
       } catch (error) {
         const apiError = error instanceof ApiError ? error : null;
         if (!apiError || apiError.status === 0 || apiError.status >= 500) {
@@ -178,16 +168,12 @@ export default function GenerateEwbPage() {
           setPhase('review');
           setLoginMissing(true);
           setProblem({ title: 'E-way bill portal login needed', body: apiError.message, login: true });
-        } else if (apiError.code === 'insufficient_credits') {
-          setPhase('review');
-          void store.refreshWallet();
-          if (await dialog.confirm({ title: 'Not enough credits', message: apiError.message, confirmLabel: 'Open wallet', cancelLabel: 'Not now', tone: 'warning' })) router.push('/app/wallet');
         } else if (apiError.code === 'pending') {
           setPhase('uncertain');
           setProblem({ title: 'Already submitting', body: apiError.message });
         } else {
           setPhase('review');
-          setProblem({ title: 'Could not generate', body: apiError.message });
+          if (!(await plan.handleError(apiError))) setProblem({ title: 'Could not generate', body: apiError.message });
         }
       }
     } finally {
@@ -208,7 +194,7 @@ export default function GenerateEwbPage() {
         return;
       }
       setPhase('uncertain');
-      setProblem({ title: 'Not found yet', body: 'No bill is recorded for this invoice yet; the provider may still be processing. Submitting again is safe: it reuses the same request and never creates or charges a second bill.' });
+      setProblem({ title: 'Not found yet', body: 'No bill is recorded for this invoice yet; the provider may still be processing. Submitting again is safe: it reuses the same request and never creates a second bill.' });
     } catch (error) {
       setPhase('uncertain');
       const apiError = error instanceof ApiError ? error : null;
@@ -231,12 +217,11 @@ export default function GenerateEwbPage() {
   };
 
   const editHref = selected ? `/app/sales-invoice/create?id=${encodeURIComponent(selected.id)}&from=ewb` : '/app/sales-invoice/create?from=ewb';
-  const credits = creditCheck(cost, balance);
   const blocking = issues.length > 0 || !provider || store.online === false;
   const busy = phase === 'checking' || phase === 'submitting';
   const verified = store.credentials?.some((item) => item.gstin.toUpperCase() === (sellerGstin || store.activeGstin.toUpperCase()) && item.status === 'verified');
 
-  const header = <PageHeader icon="zap" title="Generate E-Way Bill" subtitle="From your sales invoice in three steps" actions={cost !== null ? <span className="inline-flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2 text-sm font-semibold text-ew-primary"><Icon name="zap" className="h-4 w-4 text-ew-gold" />{plural(cost, 'credit')} per e-way bill</span> : undefined} />;
+  const header = <PageHeader icon="zap" title="Generate E-Way Bill" subtitle="From your sales invoice in three steps" actions={usage ? <span className="inline-flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2 text-sm font-semibold text-ew-primary"><Icon name="zap" className="h-4 w-4 text-ew-gold" />{usage}</span> : undefined} />;
 
   if (tab === null) return <div>{header}<div className="flex items-center gap-3 rounded-2xl border border-ew-line bg-white p-6 text-sm text-ink-soft"><Spinner className="h-5 w-5 text-ew-primary" />Loading your invoices…</div></div>;
 
@@ -359,13 +344,12 @@ export default function GenerateEwbPage() {
                   <Summary title="Transport" onEdit={() => setStep(1)} rows={[['Mode', `${stored.transportMode}${stored.vehicleType === 'odc' ? ' · Over-dimensional' : ''}`], [stored.transportMode === 'Road' ? 'Vehicle' : 'Transport doc', stored.transportMode === 'Road' ? stored.vehicleNumber || 'By transporter (Part-B later)' : `${stored.transportDocNo} · ${stored.transportDocDate}`], ['Distance', stored.distanceKm ? `${stored.distanceKm} km` : '—'], ['Transporter', stored.transporterName ? `${stored.transporterName}${stored.transporterId ? ` · ${stored.transporterId}` : ''}` : '—']]} />
                 </div>
 
-                <div className="grid gap-3 rounded-xl border border-ew-line bg-ew-bg p-4 sm:grid-cols-3">
-                  <div><p className="text-xs text-ink-soft">Cost</p><p className="text-lg font-bold text-ink">{cost === null ? '—' : cost ? plural(cost, 'credit') : 'Free'}</p></div>
-                  <div><p className="text-xs text-ink-soft">Wallet balance</p><p className="text-lg font-bold text-ink">{balance === null ? '—' : plural(balance, 'credit')}</p></div>
-                  <div><p className="text-xs text-ink-soft">After generating</p><p className={`text-lg font-bold ${credits.enough ? 'text-ink' : 'text-red-600'}`}>{credits.after === null ? '—' : plural(credits.after, 'credit')}</p></div>
-                  {!credits.enough ? <div className="sm:col-span-3"><Notice tone="warning" title="Not enough credits" action={<GoldButton href="/app/wallet" icon="plus">Add credits</GoldButton>}>Generating needs {cost} credits; your wallet has {balance}.</Notice></div> : null}
-                  <p className="text-xs text-ink-faint sm:col-span-3">Credits are taken only when the bill is generated, and refunded automatically if the portal rejects it.</p>
-                </div>
+                {usage ? (
+                  <div className="rounded-xl border border-ew-line bg-ew-bg p-4">
+                    <p className="font-bold text-ink">{usage}</p>
+                    <p className="text-xs text-ink-faint">A bill that the portal rejects is not counted.</p>
+                  </div>
+                ) : null}
 
                 <FormCheckbox checked={acknowledged} onChange={setAcknowledged}>I reviewed these invoice and transport details.</FormCheckbox>
 
@@ -379,7 +363,7 @@ export default function GenerateEwbPage() {
                     {loginMissing ? (
                       <GoldButton href={`/app/api-login?gstin=${encodeURIComponent(sellerGstin)}`} icon="key" size="lg">Set up e-way bill portal login</GoldButton>
                     ) : (
-                      <GoldButton icon="zap" iconRight="arrowRight" size="lg" loading={busy} disabled={!acknowledged || blocking || busy || !credits.enough} onClick={() => void submit()}>
+                      <GoldButton icon="zap" iconRight="arrowRight" size="lg" loading={busy} disabled={!acknowledged || blocking || busy} onClick={() => void submit()}>
                         {!provider ? 'EWB provider setup required' : phase === 'submitting' ? 'Submitting…' : phase === 'checking' ? 'Checking…' : 'Generate E-Way Bill'}
                       </GoldButton>
                     )}

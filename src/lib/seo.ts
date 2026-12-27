@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PLAY_STORE_URL, SITE, SITE_URL } from './site';
-import { PRICING, pricesArePublished } from './pricing';
+import { OFFER_TEXT } from './offer';
+import { PLANS } from './plans';
 
 export function absoluteUrl(path = '/') {
   return `${SITE_URL}${path === '/' ? '' : path}`;
@@ -142,14 +143,14 @@ export function breadcrumbLd(crumbs: { name: string; href: string }[], homeName 
 }
 
 const SOFTWARE_APP_DESCRIPTION =
-  'E-way bill generator software for the web and Android: create the GST sales invoice free, generate e-way bills from it one at a time or in bulk, then update Part B, extend or cancel them.';
+  'E-way bill generator software for the web and Android: create the GST sales invoice, generate e-way bills from it one at a time or in bulk, then update Part B, extend or cancel them.';
 
 // Only features verified in content/EDITORIAL_BRIEF.md belong here. Web = ewayeasy.in/app; Android = the Play app.
 const SOFTWARE_APP_FEATURES = [
   'Generate an e-way bill from a GST invoice (web and Android)',
-  'GST sales invoice with live preview, free (web and Android)',
-  'Multiple GSTINs under one business (web and Android)',
-  'Import an invoice PDF and review the extracted details before generating (Android)',
+  'GST sales invoice with live preview (web and Android)',
+  'E-invoice (IRN) with the signed QR on the invoice (Android)',
+  'Product catalogue, customer orders and stock (Android)',
   'Fill buyer details from the GSTIN',
   'Fill HSN codes from saved products',
   'Calculate road distance from PIN codes',
@@ -160,7 +161,7 @@ const SOFTWARE_APP_FEATURES = [
   'Create a consolidated e-way bill',
   'Bulk e-way bills from saved invoices',
   'Print or save the e-way bill PDF and share details on WhatsApp',
-  'Reports and a UPI wallet for credits',
+  'Sales, purchase and party ledger reports',
   'Saved buyers, products, transporters and vehicles',
 ];
 
@@ -169,8 +170,7 @@ const SOFTWARE_APP_FEATURES = [
  * No aggregateRating (there are no verified ratings) and no downloadUrl (the listing isn't public yet).
  */
 export function softwareAppLd(description = SOFTWARE_APP_DESCRIPTION) {
-  const credits = PRICING.creditsPerEwayBill ?? 5;
-  const rupees = credits * PRICING.rupeesPerCredit;
+  const monthly = PLANS.map((plan) => plan.prices.month / 100);
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -184,17 +184,15 @@ export function softwareAppLd(description = SOFTWARE_APP_DESCRIPTION) {
     image: absoluteUrl('/images/product/dashboard-1600.webp'),
     screenshot: ['dashboard', 'invoice', 'generate', 'bulk'].map((s) => absoluteUrl(`/images/product/${s}-1600.webp`)),
     featureList: SOFTWARE_APP_FEATURES,
-    ...(pricesArePublished()
-      ? {
-          offers: {
-            '@type': 'Offer',
-            price: String(rupees),
-            priceCurrency: PRICING.currency,
-            description: `${credits} credits (₹${rupees}) per successful e-way bill action; 1 credit = ₹${PRICING.rupeesPerCredit}; no yearly subscription`,
-            url: absoluteUrl('/pricing'),
-          },
-        }
-      : {}),
+    offers: {
+      '@type': 'AggregateOffer',
+      lowPrice: String(Math.min(...monthly)),
+      highPrice: String(Math.max(...monthly)),
+      offerCount: PLANS.length,
+      priceCurrency: 'INR',
+      description: `${OFFER_TEXT.trial}, then a monthly, 6-month or yearly plan. Prices shown are for one month.`,
+      url: absoluteUrl('/pricing'),
+    },
   };
 }
 

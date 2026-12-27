@@ -8,12 +8,10 @@ import {
   SectionIntro, ProblemGrid, WorkflowMap, ToolCards, ReadingList, FaqList, linkClass, type Faq,
 } from '@/components/solutions/SolutionBlocks';
 import { pageMeta, faqLd } from '@/lib/seo';
-import { PRICING } from '@/lib/pricing';
+import { EWB_PLAN, OFFER_TEXT } from '@/lib/offer';
 import PlayLink from '@/components/PlayLink';
 import DataTable from '@/components/DataTable';
 import { CheckList } from '@/components/feature-pages/FeatureBlocks';
-
-const CREDITS = PRICING.creditsPerEwayBill ?? 5;
 
 export const metadata = pageMeta({
   title: 'E-Way Bill App for Wholesalers & Distributors',
@@ -131,7 +129,7 @@ export default function WholesalersPage() {
                 },
                 {
                   need: 'Keep an eye on the numbers',
-                  app: 'The dashboard shows total sales for the financial year, invoice and e-way bill counts and recent activity. Usage runs on wallet credits.',
+                  app: 'The dashboard shows total sales for the financial year, invoice and e-way bill counts and recent activity.',
                 },
               ]}
             />
@@ -170,7 +168,7 @@ export default function WholesalersPage() {
             </li>
             <li>
               <strong className="text-ink">If an invoice is below the threshold, then</strong> the invoice usually travels
-              alone. Making and sharing invoices in the app is free.
+              alone. You can still make and share it in the app.
             </li>
             <li>
               <strong className="text-ink">If you are tempted to split one order into smaller invoices, then</strong>{' '}
@@ -225,7 +223,7 @@ export default function WholesalersPage() {
 
       <section className="section bg-white" aria-labelledby="example">
         <div className="container">
-          <SectionIntro id="example" eyebrow="Example (illustrative)" title="One route van, six drops, the credit maths">
+          <SectionIntro id="example" eyebrow="Example (illustrative)" title="One route van, six drops, how many e-way bills">
             <p>
               Example (illustrative): a Ludhiana hosiery distributor loads one van for six shops across the district. Four
               invoices are above ₹50,000 and two are below. The example assumes the ₹50,000 limit applies; your state’s
@@ -234,19 +232,19 @@ export default function WholesalersPage() {
           </SectionIntro>
           <div className="mt-8 max-w-3xl">
             <DataTable
-              caption="Credits used for one route van with six drops (illustrative)"
-              columns={['Item', 'What happens', 'Credits']}
+              caption="What one route van with six drops uses from the plan (illustrative)"
+              columns={['Item', 'What happens', 'Counts in the plan as']}
               rows={[
-                { label: '4 invoices above the limit', cells: ['4 e-way bills, picked from saved buyers and products', `${CREDITS * 4}`] },
-                { label: '2 invoices below the limit', cells: ['Invoices saved and shared; no e-way bill', '0'] },
-                { label: 'One vehicle for the trip', cells: ['1 consolidated e-way bill for the 4 e-way bills', `${CREDITS}`] },
-                { label: 'Total', cells: ['', `${CREDITS * 5} credits (₹${CREDITS * 5})`] },
+                { label: '4 invoices above the limit', cells: ['4 e-way bills, picked from saved buyers and products', '4 e-way bills'] },
+                { label: '2 invoices below the limit', cells: ['Invoices saved and shared; no e-way bill', '2 invoices (unlimited)'] },
+                { label: 'One vehicle for the trip', cells: ['1 consolidated e-way bill for the 4 e-way bills', 'Included'] },
+                { label: 'Total', cells: ['', `4 of the month’s e-way bills (${EWB_PLAN.name} has ${EWB_PLAN.count})`] },
               ]}
             />
           </div>
           <p className="mt-4 max-w-3xl text-sm text-ink-soft">
-            The business and values are made up. Any later action, such as a vehicle change, costs {CREDITS} credits each
-            time it succeeds; see the{' '}
+            The business and values are made up. Later actions, such as a vehicle change, are included too.
+            {OFFER_TEXT.friction}. See the{' '}
             <Link href="/eway-bill-management-app" className={linkClass}>e-way bill management features</Link>.
           </p>
         </div>

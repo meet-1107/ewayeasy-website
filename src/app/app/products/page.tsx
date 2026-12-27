@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useStore } from '@/webapp/store';
 import { formatInr, GST_RATES, isServiceProduct, paiseToInput, parseRupees, rateWithoutTax, rateWithTax, toUqc, UNIT_OPTIONS, type Product } from '@/webapp/shared/domain';
+import { usePlan } from '@/webapp/usePlan';
 import PageHeader from '@/webapp/components/PageHeader';
 import ProductImport, { rateText } from '@/webapp/components/ProductImport';
 import { Modal, useDialog } from '@/webapp/components/Dialog';
@@ -23,6 +24,8 @@ export default function ProductsPage() {
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<Draft | null>(null);
   const [importing, setImporting] = useState(false);
+  const plan = usePlan();
+  const add = async () => { if (await plan.allow('product')) setEditing(blank(side)); };
   // Services have a SAC code (99…) or were saved as one, as in the app.
   const [side, setSide] = useState<Side>('goods');
   const counts = useMemo(() => ({ service: store.products.filter(isServiceProduct).length, goods: store.products.filter((product) => !isServiceProduct(product)).length }), [store.products]);
@@ -43,7 +46,7 @@ export default function ProductsPage() {
 
   return (
     <div>
-      <PageHeader icon="box" title="Products" subtitle={`${store.products.length} saved · used to fill invoice lines`} actions={<><SecondaryButton icon="upload" onClick={() => setImporting(true)}>Import CSV</SecondaryButton><PrimaryButton icon="plus" onClick={() => setEditing(blank(side))}>Add {word}</PrimaryButton></>} />
+      <PageHeader icon="box" title="Products" subtitle={`${store.products.length} saved · used to fill invoice lines`} actions={<><SecondaryButton icon="upload" onClick={() => setImporting(true)}>Import CSV</SecondaryButton><PrimaryButton icon="plus" onClick={() => void add()}>Add {word}</PrimaryButton></>} />
       <Segmented label="Products or services" className="mb-4 w-full sm:w-96" value={side} onChange={setSide} options={[{ value: 'goods', label: `Products · ${counts.goods}` }, { value: 'service', label: `Services · ${counts.service}` }]} />
       <div className="relative mb-4 w-full sm:w-80">
         <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-faint"><Icon name="search" className="h-4 w-4" /></span>
@@ -80,7 +83,7 @@ export default function ProductsPage() {
           </table>
         </div>
       ) : (
-        <Empty icon="box" title={counts[side] ? `No ${word}s match` : `No ${word}s yet`} body={counts[side] ? 'Try another search.' : side === 'service' ? 'Save services with their SAC code and GST rate to fill invoice lines in one click.' : 'Add a product here, import many from a CSV file, or save one from an invoice line.'} action={counts[side] ? undefined : <PrimaryButton icon="plus" onClick={() => setEditing(blank(side))}>Add {word}</PrimaryButton>} />
+        <Empty icon="box" title={counts[side] ? `No ${word}s match` : `No ${word}s yet`} body={counts[side] ? 'Try another search.' : side === 'service' ? 'Save services with their SAC code and GST rate to fill invoice lines in one click.' : 'Add a product here, import many from a CSV file, or save one from an invoice line.'} action={counts[side] ? undefined : <PrimaryButton icon="plus" onClick={() => void add()}>Add {word}</PrimaryButton>} />
       )}
       {editing ? <ProductDialog initial={editing} onClose={() => setEditing(null)} /> : null}
       {importing ? <ProductImport onClose={() => setImporting(false)} /> : null}

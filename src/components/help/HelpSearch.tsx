@@ -31,7 +31,7 @@ export default function HelpSearch({ articles }: { articles: HelpArticle[] }) {
         id={inputId}
         type="search"
         className="input"
-        placeholder="For example: GSTIN, distance, credits, cancel"
+        placeholder="For example: GSTIN, distance, plan, cancel"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         aria-describedby={statusId}

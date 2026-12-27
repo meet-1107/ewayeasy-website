@@ -57,7 +57,7 @@ vercel.json             same security headers for Vercel
 
 The person and truck photos are cropped from the E-Way Easy promo creative (`public/images/covers/src/`). To use more people photos, add them to that folder and reference them in `src/app/cover/[slug]/page.tsx`.
 
-**Pricing:** `src/lib/pricing.ts` holds the wallet packs, action costs and notes shown on `/pricing`, the homepage, the download page and the help centre. Keep it in sync with the app wallet. The refund policy (`/refund-policy`) says purchased credits are not refundable, except that a payment that went through without credits being added gets the credits added or the payment refunded.
+**Pricing:** `src/lib/plans.ts` holds the free month and the plans (a copy of the server's list in the app repository, `artifacts/api-server/src/lib/plans.ts`; change both together), and `src/lib/offer.ts` the wording every page uses for the offer. Plans are bought in the Android app through Google Play. The articles in `content/` and `public/llms.txt` quote prices in plain text: search them for `₹` when a price changes.
 
 **Sitemaps:** `/sitemap.xml` is a sitemap index pointing to `/sitemap-pages.xml`, `/sitemap-tools.xml`, `/sitemap-guides.xml` and `/sitemap-blog.xml` (`src/lib/sitemaps.ts`). Pages are discovered from the route folders in `src/app`, tools from `src/lib/tools.ts`, and guides and blog posts from `content/`, so nothing unpublished is listed. Submit `/sitemap.xml` in Search Console.
 
@@ -101,7 +101,7 @@ To move to a headless CMS later (Sanity, Contentful, Decap), replace `getAllPost
 | 7 | Company / legal entity name and address for legal pages | `src/app/privacy-policy`, `terms-and-conditions` | Template text; jurisdiction to be confirmed |
 | 8 | App screenshots | `public/images/app-*.jpg` | Taken from real phone screenshots (show status bar and one real company's GSTIN). Swap for clean marketing screenshots |
 | 9 | Feature claims to confirm in the app | `/features`, homepage | Only features visible in the supplied screenshots and promo are claimed. Confirm bank-details selection and printing inside the app before marking them "In the app" |
-| 10 | Pricing / credit costs | `src/lib/pricing.ts` | ✅ 1 credit = ₹1, 5 credits per action, packs 50–1,000 (from the app wallet). Update this file if wallet prices change |
+| 10 | Plans and prices | `src/lib/plans.ts` | ✅ From the owner's sheet of 26 Dec 2026. Keep in step with the server's list and Google Play |
 | 11 | GA4 ID and consent text | `NEXT_PUBLIC_GA_ID`, `src/components/Consent.tsx` | Analytics off |
 | 12 | Compliance facts to re-check | `src/lib/updates.ts`, guides, articles | See list below |
 

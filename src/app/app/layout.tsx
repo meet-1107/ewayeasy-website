@@ -5,7 +5,7 @@ import AuthenticatedLayout from '@/webapp/layouts/AuthenticatedLayout';
 
 // Private: never indexed, links not followed (also Disallow: /app/ in robots.txt, and not in any sitemap).
 export const metadata: Metadata = {
-  title: { default: 'E-Way Easy app', template: '%s | E-Way Easy app' },
+  title: { default: 'EwayEasy app', template: '%s | EwayEasy app' },
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 

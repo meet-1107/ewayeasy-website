@@ -21,7 +21,6 @@ Blog pagination (/page/N) and the Product Updates category are noindex and not l
 - https://ewayeasy.in/industries
 - https://ewayeasy.in/invoice-format-excel
 - https://ewayeasy.in/invoice-generator
-- https://ewayeasy.in/invoice-pdf-to-eway-bill
 - https://ewayeasy.in/partners
 - https://ewayeasy.in/pricing
 - https://ewayeasy.in/privacy-policy

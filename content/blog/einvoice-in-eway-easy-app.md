@@ -5,10 +5,10 @@ excerpt: "The E-Way Easy Android app now generates e-invoices for B2B invoices, 
 category: "product-updates"
 tags: ["E-Way Easy", "e-invoice", "IRN", "app update"]
 publishedAt: "2026-12-20"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-27"
 verifiedAt: "2026-12-20"
 seoTitle: "E-Invoice (IRN) Now in the E-Way Easy Android App"
-metaDescription: "Generate the IRN and signed QR for B2B invoices, credit and debit notes in the E-Way Easy Android app. 5 credits, or 10 with the e-way bill in one step."
+metaDescription: "Generate the IRN and signed QR for B2B invoices, credit and debit notes in the E-Way Easy Android app, with the e-way bill in the same step if the goods move."
 imageAlt: "A phone showing a B2B tax invoice with its IRN, acknowledgement number and signed QR code"
 sources:
   - title: "E-Invoice System (IRP, official portal)"
@@ -23,12 +23,12 @@ faq:
   - q: "Does E-Way Easy generate the IRN itself?"
     a: "No. The IRN comes from the official e-invoice system (IRP). E-Way Easy sends your invoice there through an authorised GSP, using your own API login, and shows what the IRP returns."
   - q: "What happens if I tap Generate e-invoice twice?"
-    a: "You get the same IRN back and are not charged again. The portal allows one IRN per document number, per GSTIN and document type."
+    a: "You get the same IRN back and it is not counted again. The portal allows one IRN per document number, per GSTIN and document type."
   - q: "Can I make an e-invoice for a credit note or debit note?"
     a: "Yes. B2B tax invoices, credit notes and debit notes to GST-registered buyers can all get an IRN in the app. The buyer's GSTIN is required."
 related: ["einvoice-vs-eway-bill", "how-to-make-gst-invoice-on-mobile"]
 ---
-> **Quick answer:** In the E-Way Easy Android app, turn e-invoice on for your GSTIN, open a saved B2B tax invoice, credit note or debit note, and tap **Generate e-invoice**. The IRN, Ack No., Ack date and signed QR come back from the official IRP and print on the invoice PDF. It costs 5 credits, or 10 with the e-way bill in the same step.
+> **Quick answer:** In the E-Way Easy Android app, turn e-invoice on for your GSTIN, open a saved B2B tax invoice, credit note or debit note, and tap **Generate e-invoice**. The IRN, Ack No., Ack date and signed QR come back from the official IRP and print on the invoice PDF. E-invoices are part of the free month and of plans from ₹299 a month.
 
 If your business is covered by e-invoicing, each B2B invoice needs an IRN before it is a valid tax invoice. Until now that meant a second system next to E-Way Easy. The Android app now does it from the invoice you already saved.
 
@@ -57,8 +57,6 @@ Setup is a one-time step per GSTIN. Update the app from Google Play, open the E-
 3. **Open the E-invoice tab** and turn e-invoice on for that GSTIN.
 4. **Let the app check your API login.** It tries your e-way bill API login once with the e-invoice portal and asks for a separate e-invoice API login only if the portal refuses it.
 
-Have more than one GSTIN? Each one is switched on separately, so turn it on only where e-invoicing applies.
-
 ## How to generate an e-invoice
 
 Open a saved B2B tax invoice, credit note or debit note and tap Generate e-invoice. The app checks the details first and asks for anything missing, such as a SAC code for freight. Choose whether to make the e-way bill in the same step, confirm, and the IRN comes back from the portal.
@@ -74,28 +72,30 @@ Open a saved B2B tax invoice, credit note or debit note and tap Generate e-invoi
 
 A Rajkot hardware manufacturer (GSTIN `24ABCDE1234F1Z5`) saves a tax invoice for a dealer in Ahmedabad, with a freight charge added at the bottom. On **Generate e-invoice**, the app asks for the freight charge's SAC code, which the accounts clerk enters.
 
-The goods leave the same afternoon, so the clerk ticks the e-way bill as well. The IRN and the e-way bill come back together for 10 credits, and the e-way bill appears in the app's e-way bill list.
+The goods leave the same afternoon, so the clerk ticks the e-way bill as well. The IRN and the e-way bill come back together, and the e-way bill appears in the app's e-way bill list.
 
 ## What it costs
 
-E-invoices use the same wallet as e-way bills, where 1 credit is ₹1. An IRN costs 5 credits, an IRN with its e-way bill in one step 5 + 5 = 10, and cancelling an IRN 5. Credits are taken only for what the portal actually made, and refunded automatically if it refuses.
+There is no charge per e-invoice: your plan has a number of them a month. The first month is free, with 5 e-invoices and 5 e-way bills to try.
 
-| Action | Credits |
-| --- | --- |
-| E-invoice (IRN) | 5 |
-| E-invoice with its e-way bill, in one step | 5 + 5 = 10 |
-| Cancel an e-invoice | 5 |
-| The portal refuses the request | 0, refunded automatically |
-| Generate again for the same invoice | 0, the same IRN comes back |
-| The number already has an IRN made outside the app | 0, the app tells you |
+| Plan | E-invoices a month | E-way bills a month | Price a month |
+| --- | --- | --- | --- |
+| Standard | 20 | 20 | ₹299 |
+| Pro | 50 | 50 | ₹399 |
+| Enterprise | 200 | 200 | ₹999 |
 
-If the IRN is made but the portal refuses the e-way bill in the same step, you pay only the 5 credits for the IRN.
+- **Counted once:** an e-invoice counts when the portal makes it. An e-way bill made in the same step counts as one e-way bill.
+- **Refused by the portal:** it does not count. If the IRN is made but the e-way bill is refused, only the e-invoice counts.
+- **Generate again for the same invoice:** the same IRN comes back and nothing more is counted.
+- **An IRN made outside the app:** the app tells you, and nothing is counted.
+
+Everything in each plan, with 6-month and yearly prices, is on the [pricing page](/pricing).
 
 ## Cancelling an e-invoice
 
 You can cancel an e-invoice from the app within 24 hours of the IRN, the portal's limit. If an e-way bill was made with the IRN, cancel the e-way bill first. A cancelled invoice number can never get an IRN again, so issue the invoice under a new number, or use a credit note after 24 hours.
 
-- **Cost:** 5 credits, refunded automatically if the portal refuses the cancellation.
+- **Cost:** nothing extra; cancelling is included in the plan.
 - **Order:** e-way bill first, then the e-invoice.
 - **After 24 hours:** the portal does not cancel the IRN. Correct the sale with a credit note, which can get its own IRN.
 - **Check the same day.** An error found at the next afternoon's review may already be past the 24 hours.
@@ -118,7 +118,7 @@ If the app does ask for a separate login, it takes about ten short steps on the 
 4. Generate the e-invoice for your next B2B invoice, with the e-way bill if the goods move.
 5. Check the IRN, Ack No. and QR on the PDF the same day, while cancellation is still possible.
 
-**Next step:** see every step, credit and portal rule on one page in [e-invoice generation in E-Way Easy](/einvoice-generation). Keep it open beside the app for your first live e-invoice.
+**Next step:** see every step and portal rule on one page in [e-invoice generation in E-Way Easy](/einvoice-generation). Keep it open beside the app for your first live e-invoice.
 
 ## Official sources
 

@@ -7,11 +7,12 @@ import JsonLd from '@/components/JsonLd';
 import ProductShot from '@/components/ProductShot';
 import { pageMeta, softwareAppLd } from '@/lib/seo';
 import PlayLink from '@/components/PlayLink';
+import { FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 
 export const metadata = pageMeta({
   title: 'E-Way Easy Features: Invoice to E-Way Bill, Web & Android',
   description:
-    'E-Way Easy features on the web and Android: GST invoice to e-way bill in 3 steps, Part B updates, extend, cancel, multiple GSTINs, plus PDF import on Android.',
+    'E-Way Easy features on the web and Android: GST invoice to e-way bill in 3 steps, Part B updates, extend, cancel, plus e-invoice, catalogue, orders and stock on Android.',
   path: '/features',
 });
 
@@ -31,7 +32,7 @@ const FEATURES: Feature[] = [
   {
     title: 'Sales Invoice Management',
     where: 'app',
-    text: 'Make GST invoices free in the app: buyer details fill from the GSTIN, saved products bring their HSN and rate, and CGST/SGST or IGST is worked out for you. The invoice is step one of the e-way bill flow, so the same details carry forward instead of being typed twice.',
+    text: 'Make GST invoices in the app: buyer details fill from the GSTIN, saved products bring their HSN and rate, and CGST/SGST or IGST is worked out for you. The invoice is step one of the e-way bill flow, so the same details carry forward instead of being typed twice.',
     cta: { label: 'E-way bill vs sales invoice', href: '/eway-bill-vs-sales-invoice' },
     icon: (
       <g {...S}>
@@ -68,14 +69,49 @@ const FEATURES: Feature[] = [
     ),
   },
   {
-    title: 'Import Invoice PDF',
+    title: 'Product Catalogue',
     where: 'android',
-    text: 'Already made the invoice in your billing software? Import the PDF and the app reads the buyer, GSTIN, items, HSN codes and totals. You review and correct anything it read wrongly, then generate.',
-    cta: { label: 'Invoice PDF to e-way bill', href: '/invoice-pdf-to-eway-bill' },
+    text: 'Tick the products to show and share them as a catalogue PDF with your logo and name, or as a link that opens in any browser.',
+    cta: { label: 'Catalogue in each plan', href: '/pricing' },
     icon: (
       <g {...S}>
-        <path d="M6 3h8l4 4v14H6V3Z" />
-        <path d="M14 3v4h4M12 10v7M9 14l3 3 3-3" />
+        <path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2Z" />
+        <path d="M12 6v14" />
+      </g>
+    ),
+  },
+  {
+    title: 'Customer Orders',
+    where: 'android',
+    text: 'Customers open your link, choose products and quantities and send the order. It comes to Customer orders in the app, and you turn it into an invoice.',
+    cta: { label: 'Orders in each plan', href: '/pricing' },
+    icon: (
+      <g {...S}>
+        <path d="M5 8h14l-1 12H6L5 8Z" />
+        <path d="M9 8V7a3 3 0 0 1 6 0v1M9 13l2 2 4-4" />
+      </g>
+    ),
+  },
+  {
+    title: 'Stock',
+    where: 'android',
+    text: 'Stock goes down with sales and up with purchases, for each product and variant. Set a minimum and the product list marks what is running low.',
+    cta: { label: 'Stock in each plan', href: '/pricing' },
+    icon: (
+      <g {...S}>
+        <path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" />
+        <path d="M4 7l8 4 8-4M12 11v10" />
+      </g>
+    ),
+  },
+  {
+    title: 'Party Ledger and Reports',
+    where: 'app',
+    text: 'See what each customer and supplier owes, send a ledger statement as a PDF, and check sales, purchase, cash and bank reports for any period.',
+    cta: { label: 'See the plans', href: '/pricing' },
+    icon: (
+      <g {...S}>
+        <path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3" />
       </g>
     ),
   },
@@ -206,7 +242,7 @@ const FEATURES: Feature[] = [
   {
     title: 'Bulk E-Way Bills',
     where: 'app',
-    text: 'Many dispatches a day? Tick your saved invoices and their e-way bills are generated one after another, each with the same checks as a single bill and charged only when it succeeds. No upload file to prepare.',
+    text: 'Many dispatches a day? Tick your saved invoices and their e-way bills are generated one after another, each with the same checks as a single bill and counted in your plan only when it succeeds. No upload file to prepare.',
     cta: { label: 'How bulk e-way bills work', href: '/bulk-eway-bill-generation' },
     icon: (
       <g {...S}>
@@ -219,7 +255,7 @@ const FEATURES: Feature[] = [
   {
     title: 'Business Productivity Dashboard',
     where: 'app',
-    text: 'The dashboard shows your business name and GSTIN, total sales for the financial year, invoice and e-way bill counts, and recent activity — plus an Import PDF option.',
+    text: 'The dashboard shows your business name and GSTIN, total sales for the financial year, invoice and e-way bill counts, recent activity, and your plan with the days left.',
     cta: { label: 'See the app screens', href: '#screens' },
     icon: (
       <g {...S}>
@@ -371,7 +407,7 @@ export default function FeaturesPage() {
                 <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white" aria-hidden>1</span>
                 <span>
                   <strong className="text-ink">Dashboard</strong> — business name and GSTIN, financial-year sales, invoice and
-                  e-way bill counts, wallet credits, recent activity and Import PDF.
+                  e-way bill counts, and recent activity.
                 </span>
               </li>
               <li className="flex gap-3">
@@ -384,14 +420,14 @@ export default function FeaturesPage() {
             </ul>
             <p className="mt-6 text-xs text-ink-faint">Real Android app screens · business details blurred. The same account works in the web app.</p>
             <p className="mt-3 text-sm text-ink-faint">
-              Pay as you go: 1 credit = ₹1 and each e-way bill action (generate, Part-B update, consolidate, cancel, extend) costs 5 credits, charged only when it succeeds. See <a className="underline" href="/pricing">pricing</a>.
+              {OFFER_TEXT.trial}, then plans from {FROM_PRICE} a month. No charge per e-way bill. See <a className="underline" href="/pricing">pricing</a>.
             </p>
           </div>
           <div className="relative mx-auto flex w-full max-w-md items-start justify-center gap-4 sm:gap-6">
             <div aria-hidden className="absolute inset-x-4 top-10 bottom-0 rounded-[3rem] bg-gradient-to-br from-amber-400/30 via-brand-400/25 to-transparent blur-2xl" />
             <ProductShot
               name="android-dashboard"
-              alt="E-Way Easy Android app dashboard with wallet credits, total sales for the financial year, Create invoice, Import PDF and invoice and e-way bill counts (business details blurred)"
+              alt="E-Way Easy Android app dashboard with total sales for the financial year, Create invoice, and invoice and e-way bill counts (business details blurred)"
               className="relative w-[210px]"
               caption={false}
             />
@@ -417,8 +453,8 @@ export default function FeaturesPage() {
             </p>
             <p>
               Bulk file upload (Excel/JSON) and an iPhone app are not app features. E-invoices (IRN) are in the Android app
-              only, one invoice at a time, and are filed on the official e-invoice system (IRP) through the same GSP. Invoice
-              PDF import (Android app) needs your review: always check the extracted details before generating. Features can
+              only, one invoice at a time, and are filed on the official e-invoice system (IRP) through the same GSP. Invoices
+              are not imported from other software; products can be imported from a CSV file in the Android app. Features can
               differ between app versions, so check the latest version on Google Play.
             </p>
             <p>

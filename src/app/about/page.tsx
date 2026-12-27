@@ -62,8 +62,8 @@ const BELIEFS = [
     text: 'If it needs a training session, it’s too complicated. One flow: invoice, review, generate.',
   },
   {
-    title: 'Pay only when it works',
-    text: '₹5 per e-way bill action, taken only when the action succeeds. No yearly subscription.',
+    title: 'One clear price',
+    text: 'A free month to try it, then one plan price. No charge per bill, and a bill the portal refuses does not count.',
   },
   {
     title: 'Honest about what we do',
@@ -243,7 +243,7 @@ export default function AboutPage() {
         </div>
 
         <div className="mx-auto mt-12 max-w-5xl">
-          <DownloadCTA placement="about" title="Try what Meet built" text="Make your next sales invoice and e-way bill in one flow, from your phone. ₹5 per action, only when it succeeds." />
+          <DownloadCTA placement="about" title="Try what Meet built" text="Make your next sales invoice and e-way bill in one flow, from your phone. The first month is free." />
         </div>
       </div>
     </>

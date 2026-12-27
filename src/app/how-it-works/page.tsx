@@ -5,6 +5,7 @@ import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import DataTable from '@/components/DataTable';
 import ProductShot from '@/components/ProductShot';
+import { FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 import { absoluteUrl, faqLd, pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -66,7 +67,7 @@ const STEPS: {
     shot: 'ewb-view',
     title: 'Generate and use the result',
     answer:
-      'Step 3 files the e-way bill. When you tap Generate, the app checks the details, files them on the official NIC e-way bill system through an authorised GSP using your API login, and shows the e-way bill number. Credits are taken only if the portal accepts it.',
+      'Step 3 files the e-way bill. When you tap Generate, the app checks the details, files them on the official NIC e-way bill system through an authorised GSP using your API login, and shows the e-way bill number. It counts in your plan only if the portal accepts it.',
     points: [
       'Tap Generate. Details are checked before filing, the bill is filed on the official NIC e-way bill system through an authorised GSP, and the e-way bill number comes back to the app.',
       'Download the e-way bill PDF and share it on WhatsApp or email, or print it. The sales invoice is saved with the same details.',
@@ -75,27 +76,27 @@ const STEPS: {
     check:
       'The e-way bill number and validity shown in the app. Then send the PDF to the driver before the vehicle leaves the gate.',
     wrong:
-      'The portal can reject the request, for example over a GSTIN or document problem. Your 5 credits go back to the wallet automatically; read the error, fix the data and try again.',
+      'The portal can reject the request, for example over a GSTIN or document problem. A refused bill does not count in your plan; read the error, fix the data and try again.',
     alt: 'Step 3: generated e-way bill with its number, validity, Download PDF, Print and Share on WhatsApp (sample data)',
   },
 ];
 
 const ROUTES = [
-  { label: 'Invoice already made in Tally or other software', cells: ['Use Import PDF in step 1, then review every field the app read'] },
+  { label: 'Invoice already made in Tally or other software', cells: ['Make the same invoice in step 1 with the same number, date and values; saved buyers and products make it quick'] },
   { label: 'Buyer is not registered under GST', cells: ['Leave the GSTIN empty and type the name, address, state and PIN'] },
   { label: 'Goods go to a site or godown, not the billing address', cells: ['Set Ship To in step 2, so the delivery PIN and distance are right'] },
   { label: 'Goods leave from your godown, not your registered address', cells: ['Set Dispatch From in step 2'] },
-  { label: 'Consignment value is ₹50,000 or less', cells: ['You may not need an e-way bill; check your state’s rule. You can still save and share the invoice free'] },
+  { label: 'Consignment value is ₹50,000 or less', cells: ['You may not need an e-way bill; check your state’s rule. You can still save and share the invoice'] },
   { label: 'Dozens of invoices to file in one sitting', cells: ['Use bulk generation: tick the saved invoices and their e-way bills are generated one after the other, with no file upload'] },
 ];
 
 const FAQ = [
   { q: 'Is E-Way Easy a government app?', a: 'No. E-Way Easy is an independent private app, not affiliated with the Government of India, GSTN or NIC. E-way bills are filed on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), using your own e-way bill API login.' },
   { q: 'What is the one-time setup?', a: 'Sign up with email or Google, add your business GSTIN, and connect your e-way bill system API login once. The app guides you through it, and the login is stored encrypted. After that, you only create or import invoices and generate.' },
-  { q: 'Do I need to make the sales invoice separately?', a: 'No. The sales invoice is the first step of the same flow, so the invoice and the e-way bill are built from the same details. You can also save, download and share an invoice on its own, free, without generating an e-way bill.' },
-  { q: 'What do I need before I start?', a: 'A computer with a browser or an Android phone, your business GSTIN and your e-way bill system API login. Keep your buyers’ GSTINs, your product list with HSN codes, transport details and some wallet credits ready too.' },
-  { q: 'Can I generate many e-way bills at once in the app?', a: 'Yes. On the bulk screen, in the web app or the Android app, tick your saved invoices and their e-way bills are generated one after the other, each checked and charged like a single bill. There is no Excel or JSON upload; see bulk e-way bill generation.' },
-  { q: 'What if something is wrong after generation?', a: 'E-way bill details cannot be edited, so wrong Part A details mean cancelling within 24 hours and generating again. A vehicle change needs only a Part B update. Each of these actions costs 5 credits, charged only on success.' },
+  { q: 'Do I need to make the sales invoice separately?', a: 'No. The sales invoice is the first step of the same flow, so the invoice and the e-way bill are built from the same details. You can also save, download and share an invoice on its own, without generating an e-way bill.' },
+  { q: 'What do I need before I start?', a: 'A computer with a browser or an Android phone, your business GSTIN and your e-way bill system API login. Keep your buyers’ GSTINs, your product list with HSN codes and transport details ready too.' },
+  { q: 'Can I generate many e-way bills at once in the app?', a: 'Yes. On the bulk screen, in the web app or the Android app, tick your saved invoices and their e-way bills are generated one after the other, each checked like a single bill. There is no Excel or JSON upload; see bulk e-way bill generation.' },
+  { q: 'What if something is wrong after generation?', a: 'E-way bill details cannot be edited, so wrong Part A details mean cancelling within 24 hours and generating again. A vehicle change needs only a Part B update. Neither costs anything extra.' },
 ];
 
 export default function HowItWorks() {
@@ -140,7 +141,7 @@ export default function HowItWorks() {
             </li>
             <li className="flex gap-3 text-ink-soft">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 text-sm font-bold text-brand-700" aria-hidden>C</span>
-              <span><strong className="text-ink">Save your regulars and add credits.</strong> Add frequent buyers and products, set your invoice pre-series, and top up the wallet.</span>
+              <span><strong className="text-ink">Save your regulars.</strong> Add frequent buyers and products, and set your invoice pre-series.</span>
             </li>
           </ol>
           <div className="mt-6 rounded-2xl bg-brand-50 p-4 text-sm leading-6 text-ink-soft">
@@ -219,7 +220,7 @@ export default function HowItWorks() {
             </li>
             <li>
               <strong className="text-ink">Step 3.</strong> He taps Generate, gets the e-way bill number, and shares the PDF with the
-              driver on WhatsApp. Cost: 5 credits (₹5).
+              driver on WhatsApp.
             </li>
           </ol>
           <p className="mt-4 max-w-3xl text-sm text-ink-soft">
@@ -235,7 +236,7 @@ export default function HowItWorks() {
               transporter changes, make one consolidated e-way bill for several consignments in one vehicle, cancel a wrong
               bill within 24 hours, and extend validity when goods are delayed. Saved transporters and vehicles make Part B
               updates quicker. Each action goes to the official e-way bill system, so the portal&rsquo;s own time limits still
-              apply, and each costs 5 credits only if it succeeds.
+              apply. All of them are included in your plan.
             </p>
             <p className="mt-3 text-sm text-ink-soft">
               See <Link className="text-brand-700 underline" href="/eway-bill-management-app">managing e-way bills in the app</Link>{' '}
@@ -273,7 +274,7 @@ export default function HowItWorks() {
             <p>E-Way Easy is a private app, not a government portal, and is not affiliated with GSTN or NIC.</p>
             <p>E-way bills are filed on the official NIC e-way bill system through an authorised GSP. The exact steps can differ by app version.</p>
             <p>Bulk e-way bills are made from your saved invoices, one after the other, with no file upload. E-invoices (IRN) are made one invoice at a time in the Android app, on the official e-invoice system through the same GSP. See <Link className="underline" href="/einvoice-generation">e-invoice generation</Link>.</p>
-            <p>Each e-way bill action costs 5 credits (₹5), taken only when it succeeds. See <Link className="underline" href="/pricing">pricing</Link> and the <Link className="underline" href="/help">help centre</Link>.</p>
+            <p>{OFFER_TEXT.trial}, then plans from {FROM_PRICE} a month, with no charge per e-way bill. See <Link className="underline" href="/pricing">pricing</Link> and the <Link className="underline" href="/help">help centre</Link>.</p>
           </ComplianceNote>
         </section>
 

@@ -119,7 +119,7 @@ function ConsentGate({ children }: { children: ReactNode }) {
       <div className="w-full max-w-lg rounded-2xl border border-ew-line bg-white p-6 text-left shadow-sm">
         <LogoMark className="h-11 w-11" />
         <h1 className="mt-4 text-xl font-bold text-ink">Before you continue</h1>
-        <p className="mt-1 text-sm text-ink-soft">Please read and accept our Terms &amp; Conditions and Privacy Policy to use E-Way Easy.</p>
+        <p className="mt-1 text-sm text-ink-soft">Please read and accept our Terms &amp; Conditions and Privacy Policy to use EwayEasy.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <SecondaryButton href={TERMS_URL} external icon="file">Read Terms &amp; Conditions</SecondaryButton>
           <SecondaryButton href={PRIVACY_URL} external icon="shield">Read Privacy Policy</SecondaryButton>

@@ -11,7 +11,7 @@ import { SITE, SUPPORT_EMAIL } from '@/lib/site';
 export const metadata = pageMeta({
   title: 'Help Centre',
   description:
-    'E-Way Easy help: get started in three steps and fix common problems such as GSTIN details not filling, wrong distance, HSN errors, low wallet credits or a stuck generation.',
+    'E-Way Easy help: get started in three steps and fix common problems such as GSTIN details not filling, wrong distance, HSN errors, plan limits or a stuck generation.',
   path: '/help',
 });
 
@@ -155,7 +155,7 @@ export default function HelpPage() {
               </Link>
             </div>
             <p className="mt-4 text-sm text-ink-faint">
-              Questions about payments or credits? See <Link href="/pricing" className="underline">pricing</Link> and our{' '}
+              Questions about payments or your plan? See <Link href="/pricing" className="underline">pricing</Link> and our{' '}
               <Link href="/refund-policy" className="underline">refund policy</Link>.
             </p>
           </section>

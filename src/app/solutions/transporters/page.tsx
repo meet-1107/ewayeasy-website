@@ -8,7 +8,7 @@ import {
   SectionIntro, ProblemGrid, WorkflowMap, ToolCards, ReadingList, FaqList, linkClass, type Faq,
 } from '@/components/solutions/SolutionBlocks';
 import { pageMeta, faqLd } from '@/lib/seo';
-import { PRICING } from '@/lib/pricing';
+import { OFFER_TEXT } from '@/lib/offer';
 import PlayLink from '@/components/PlayLink';
 
 export const metadata = pageMeta({
@@ -18,8 +18,6 @@ export const metadata = pageMeta({
   path: '/solutions/transporters',
 });
 
-const CREDITS = PRICING.creditsPerEwayBill ?? 5;
-
 const FAQ: Faq[] = [
   {
     q: 'Can a transporter use E-Way Easy?',
@@ -27,11 +25,11 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Can I update the vehicle number when goods are shifted to another truck?',
-    a: `Yes. Update Part B with the new vehicle number in the app before the goods move on. Each Part B update costs ${CREDITS} credits, taken only if the update succeeds.`,
+    a: 'Yes. Update Part B with the new vehicle number in the app before the goods move on. Part B updates are included in your plan, with no charge for each one.',
   },
   {
     q: 'Can I make one consolidated e-way bill for several consignments in my truck?',
-    a: `Yes. When several consignments, each with its own valid e-way bill, travel in one vehicle, you can create a consolidated e-way bill for the trip in the app. It costs ${CREDITS} credits on success.`,
+    a: `Yes. When several consignments, each with its own valid e-way bill, travel in one vehicle, you can create a consolidated e-way bill for the trip in the app. It is included in your plan.`,
   },
   {
     q: 'Does the app support multiple users, such as dispatch staff and drivers?',
@@ -39,7 +37,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'We are not registered under GST. Can we still work with e-way bills?',
-    a: 'Unregistered transporters can enrol on the official e-way bill portal to get a Transporter ID. E-Way Easy setup starts with a business GSTIN, so check whether the app fits your case before buying credits; the official portal is always available.',
+    a: 'Unregistered transporters can enrol on the official e-way bill portal to get a Transporter ID. E-Way Easy setup starts with a business GSTIN, so check whether the app fits your case in the free month before you buy a plan; the official portal is always available.',
   },
 ];
 
@@ -103,8 +101,8 @@ export default function TransportersPage() {
           <div>
             <SectionIntro id="workflow" eyebrow="How the app helps" title="Part B, consolidation and extensions on your phone">
               <p>
-                Each action below is filed on the official e-way bill system using your own API login and costs {CREDITS}{' '}
-                credits, charged only on success. The full list is on the{' '}
+                Each action below is filed on the official e-way bill system using your own API login and is included in
+                your plan. {OFFER_TEXT.friction}. The full list is on the{' '}
                 <Link href="/eway-bill-management-app" className={linkClass}>e-way bill management app page</Link>.
               </p>
             </SectionIntro>

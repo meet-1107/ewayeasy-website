@@ -95,7 +95,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
     faq: [
       {
         q: 'Can I make GST invoices for free?',
-        a: 'Yes. The online invoice generator on this site is free, and creating invoices in the E-Way Easy app is free too. You pay only for e-way bill actions, ₹5 each, charged when the action succeeds.',
+        a: 'Yes. The online invoice generator on this site is free, with no sign-up and no limit. The E-Way Easy app, which also saves your buyers and products and makes the e-way bill, is free for 1 month and then has plans.',
       },
       {
         q: 'Which article should I read first?',

@@ -64,11 +64,11 @@ This guide starts with the shorter E-Way Easy workflow, then walks through the o
 
 E-Way Easy is independent web and Android software, not a government portal. It makes the e-way bill from the invoice, so most of Part A is never typed twice:
 
-1. **Invoice** — create the GST sales invoice (free) or pick a saved one. Enter the buyer's GSTIN and the name, address, state and PIN fill in (leave it empty for an unregistered buyer). Products bring their HSN code and tax rate. In the Android app you can [import an invoice PDF](/invoice-pdf-to-eway-bill) made in other software instead.
+1. **Invoice** — create the GST sales invoice or pick a saved one. Enter the buyer's GSTIN and the name, address, state and PIN fill in (leave it empty for an unregistered buyer). Products bring their HSN code and tax rate.
 2. **Transport details** — choose road, rail, air or ship, enter the vehicle number or transporter ID for Part B, and check the distance, which is filled from the PIN codes.
 3. **Generate** — the bill is filed on the official NIC e-way bill system through an authorised GSP using your own API login, and the 12-digit number and validity come back. Download the PDF, print it or share it on WhatsApp.
 
-Before the first bill you create an e-way bill **API login** once per GSTIN on the portal (Registration → For GSP). It is separate from your normal portal login; the [API login guide](/eway-bill-api-setup) shows each screen. Each generated bill costs 5 credits (₹5), taken only if the portal accepts it.
+Before the first bill you create an e-way bill **API login** once per GSTIN on the portal (Registration → For GSP). It is separate from your normal portal login; the [API login guide](/eway-bill-api-setup) shows each screen. The first month is free, with 5 e-way bills; after it, plans with e-way bills start at ₹149 a month.
 
 For many invoices at once, [bulk generation](/bulk-eway-bill-generation) runs the same steps for each ticked invoice, one after the other. The product page for the [e-way bill generator](/eway-bill-generator) shows the screens. The rest of this guide covers the portal itself.
 
@@ -180,7 +180,7 @@ The official system supports several routes. The exact steps for each are in the
 
 ## After generation, in any tool
 
-Later actions on the same bill (updating Part B, cancelling, consolidating or extending validity) are available on the portal and in software such as E-Way Easy, where each uses 5 wallet credits deducted only when the action succeeds; see [managing e-way bills](/eway-bill-management-app). Whichever tool you use, you can always check an EWB number on the official portal, and the same rules (consignment value, distance margin, Part B) apply.
+Later actions on the same bill (updating Part B, cancelling, consolidating or extending validity) are available on the portal and in software such as E-Way Easy, where they are included in the plan; see [managing e-way bills](/eway-bill-management-app). Whichever tool you use, you can always check an EWB number on the official portal, and the same rules (consignment value, distance margin, Part B) apply.
 
 ## Example (illustrative): intra-state sale
 
@@ -281,7 +281,7 @@ It depends on who has no GSTIN:
 
 Under Rule 138E, the portal blocks e-way bills for a GSTIN that has not filed its returns for two consecutive tax periods (GSTR-3B for regular taxpayers, CMP-08 for composition dealers). The block applies when that GSTIN is the supplier or the recipient. To restore it, file the pending returns; the portal lifts the block after it updates. A taxpayer can also apply to the tax officer for unblocking in Form EWB-05.
 
-**In E-Way Easy:** the app cannot get past a block. The portal rejects the request, and because credits are taken only when a bill is generated, nothing is charged.
+**In E-Way Easy:** the app cannot get past a block. The portal rejects the request, and because only a generated bill is counted, it does not use up your plan.
 
 #### Is the e-way bill amount with GST or without GST?
 
@@ -331,7 +331,7 @@ No. Only the person who generated it can cancel it, within 24 hours. As the buye
 
 Part A of the e-way bill cannot be edited. If the invoice changes (value, items, buyer), cancel the e-way bill within 24 hours and generate a new one from the corrected invoice. After 24 hours, see [what you can fix](/eway-bill-correction).
 
-**In E-Way Easy:** cancel (5 credits), correct the invoice, and generate again from it.
+**In E-Way Easy:** cancel, correct the invoice, and generate again from it.
 
 ## Common mistakes
 

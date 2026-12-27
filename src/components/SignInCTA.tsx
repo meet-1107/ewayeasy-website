@@ -102,7 +102,7 @@ export default function SignInCTA({
         <div className="relative max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-400">{hi ? 'E-Way Easy · वेब और Android' : 'E-Way Easy · web & Android'}</p>
           <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">{title ?? 'Create the invoice and generate the e-way bill in one place'}</h2>
-          <p className="mt-3 text-brand-100/90">{text ?? 'Sign in on your desktop or phone. GST sales invoices are free; an e-way bill uses credits only when it is generated.'}</p>
+          <p className="mt-3 text-brand-100/90">{text ?? 'Sign in on your desktop or phone. The first month is free, with GST invoices, e-way bills and e-invoices to try.'}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">{button}{second}</div>
           {friction || proofLine ? <p className="mt-3 text-xs text-brand-100/75">{proofLine}{proofLine && friction ? ' · ' : null}{friction}</p> : null}
         </div>

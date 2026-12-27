@@ -15,7 +15,7 @@ const UserIcon = () => (
  * English | हिंदी switch. Shown only on a page that has a version in the other language (pairs come from
  * content/hi/guides via the root layout), so it never leads to a missing page. Below md there is no room in
  * the header bar, so it sits at the top of the menu (the article also links to the other version under its title).
- * From xl the nav links fill the bar, so on these pages the switch takes the place of "Start Generating Free"
+ * From xl the nav links fill the bar, so on these pages the switch takes the place of "Start Free Trial"
  * (article pages keep a sign-in button in the sidebar, mid-article and at the end).
  */
 function LangSwitch({ current, other, className = '' }: { current: 'en' | 'hi'; other: string; className?: string }) {
@@ -133,7 +133,7 @@ export default function Header({ hindiPairs = [] }: { hindiPairs?: { en: string;
                 <UserIcon /><span>Sign In</span>
               </Link>
               <Link href={startHref} onClick={() => trackSignInCta('header_start')} rel="nofollow" className={`btn-primary cta-shine relative hidden overflow-hidden whitespace-nowrap px-4 py-2.5 shadow-sm sm:inline-flex ${lang ? 'xl:hidden' : ''}`}>
-                Start Generating Free
+                Start Free Trial
               </Link>
             </>
           )}
@@ -178,7 +178,7 @@ export default function Header({ hindiPairs = [] }: { hindiPairs?: { en: string;
               {!signedIn && (
                 <div className="grid gap-2 border-t border-brand-900/10 p-3 sm:hidden">
                   <Link href={signInHref('mobile_menu_start', { mode: 'register' })} onClick={() => { trackSignInCta('mobile_menu_start'); close(); }} rel="nofollow" className="btn-primary w-full">
-                    Start Generating Free
+                    Start Free Trial
                   </Link>
                 </div>
               )}

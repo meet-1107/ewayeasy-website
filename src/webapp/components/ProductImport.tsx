@@ -5,9 +5,11 @@ import { downloadText } from '../print';
 import { smallPhoto } from '../product-photo';
 import { formatInr, GST_RATES, isServiceProduct, type Product } from '../shared/domain';
 import { stockMoves } from '../stock-moves';
+import { planUsed, productLimitNow } from '../shared/plan';
 import { useStore } from '../store';
+import { usePlan } from '../usePlan';
 import { Icon, Notice, Segmented, Spinner, type IconName } from '../ui';
-import { PrimaryButton, SecondaryButton } from './Buttons';
+import { GoldButton, PrimaryButton, SecondaryButton } from './Buttons';
 import { Modal, useDialog } from './Dialog';
 import { FormSelect } from './FormInput';
 
@@ -29,6 +31,8 @@ const count = (value: number, word = 'product') => `${value} ${word}${value === 
 export default function ProductImport({ onClose }: { onClose: () => void }) {
   const store = useStore();
   const dialog = useDialog();
+  const { info, counts, blockOf } = usePlan();
+  const stockInPlan = !blockOf('stock');
   const input = useRef<HTMLInputElement>(null);
   const [step, setStep] = useState<Step>('choose');
   const [file, setFile] = useState<(CsvFile & { name: string }) | null>(null);
@@ -50,7 +54,12 @@ export default function ProductImport({ onClose }: { onClose: () => void }) {
     return firms.length ? firms.includes(firm) : firm === main;
   }), [store.products, firm, main]);
   const moves = useMemo(() => stockMoves(store.invoices), [store.invoices]);
-  const plan = useMemo(() => (file && step === 'review' ? planCsv(file.rows, { existing, firm, stock: true, moves, taxRate, update: updateKnown }) : null), [file, step, existing, firm, moves, taxRate, updateKnown]);
+  const plan = useMemo(() => (file && step === 'review' ? planCsv(file.rows, { existing, firm, stock: stockInPlan, moves, taxRate, update: updateKnown }) : null), [file, step, existing, firm, stockInPlan, moves, taxRate, updateKnown]);
+  // New products the subscription plan still has room for (null: no limit).
+  const limit = info ? productLimitNow(info) : null;
+  const block = plan?.fresh.length ? blockOf('product', plan.fresh.length) : null;
+  const room = !block ? Infinity : blockOf('product') || limit === null || !info ? 0 : Math.max(0, limit - planUsed(info, 'product', counts));
+  const fresh = plan ? plan.fresh.slice(0, room) : [];
 
   const read = async (chosen: File | undefined) => {
     if (!chosen) return;
@@ -78,10 +87,10 @@ export default function ProductImport({ onClose }: { onClose: () => void }) {
 
   const save = async () => {
     if (!plan) return;
-    const items = [...plan.fresh, ...plan.updated];
+    const items = [...fresh, ...plan.updated];
     if (!items.length) return;
     setSent(0);
-    setResult({ added: plan.fresh.length, updated: plan.updated.length, synced: false, items });
+    setResult({ added: fresh.length, updated: plan.updated.length, synced: false, items });
     setStep('saving');
     let synced = true;
     let done = 0;
@@ -107,9 +116,9 @@ export default function ProductImport({ onClose }: { onClose: () => void }) {
   const footer = step === 'review' && plan ? (
     <>
       <SecondaryButton onClick={() => input.current?.click()}>Choose another file</SecondaryButton>
-      {plan.fresh.length || plan.updated.length ? (
+      {fresh.length || plan.updated.length ? (
         <PrimaryButton icon="check" onClick={() => void save()} data-testid="csv-save">
-          {plan.fresh.length && plan.updated.length ? `Add ${plan.fresh.length} and update ${plan.updated.length}` : plan.fresh.length ? `Add ${count(plan.fresh.length)}` : `Update ${count(plan.updated.length)}`}
+          {fresh.length && plan.updated.length ? `Add ${fresh.length} and update ${plan.updated.length}` : fresh.length ? `Add ${count(fresh.length)}` : `Update ${count(plan.updated.length)}`}
         </PrimaryButton>
       ) : null}
     </>
@@ -182,6 +191,7 @@ export default function ProductImport({ onClose }: { onClose: () => void }) {
               </ul>
             </section>
           ) : null}
+          {block ? <Notice tone="warning" title={block.title} action={<GoldButton href="/app/plan#plans" icon="award">See plans</GoldButton>}>{block.message}{fresh.length ? ` The first ${fresh.length} of ${plan.fresh.length} are added now.` : ''}</Notice> : null}
           {plan.untaxed ? (
             <div className="grid items-end gap-3 rounded-2xl border border-ew-line p-4 sm:grid-cols-[1fr_180px]">
               <p className="text-sm text-ink">{plan.untaxed === 1 ? '1 product has no GST rate in the file.' : `${plan.untaxed} products have no GST rate in the file.`}</p>
@@ -195,13 +205,14 @@ export default function ProductImport({ onClose }: { onClose: () => void }) {
               {updateKnown ? <p className="text-xs text-ink-soft">{plan.updated.length ? `${plan.updated.length} will change. Empty cells change nothing.` : 'Nothing in them is different from the file.'}</p> : null}
             </div>
           ) : null}
-          {plan.notes.length || file.unused.length ? (
+          {plan.notes.length || file.unused.length || (!stockInPlan && file.found.includes('Stock')) ? (
             <ul className="grid gap-1.5 rounded-2xl bg-ew-bg p-4 text-sm">
               {plan.notes.map((note) => <li key={note.text} className="flex gap-2"><Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-ink-faint" /><span>{note.text} <span className="text-ink-faint">{rowsText(note.rows)}</span></span></li>)}
+              {!stockInPlan && file.found.includes('Stock') ? <li className="flex gap-2"><Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-ink-faint" /><span>Stock is not in your plan, so it is not read.</span></li> : null}
               {file.unused.length ? <li className="flex gap-2"><Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-ink-faint" /><span>Columns not used: <span className="text-ink-faint">{file.unused.slice(0, 8).join(', ')}</span></span></li> : null}
             </ul>
           ) : null}
-          {plan.fresh.length || plan.updated.length ? <Preview products={[...plan.fresh, ...plan.updated]} moves={moves} /> : (
+          {fresh.length || plan.updated.length ? <Preview products={[...fresh, ...plan.updated]} moves={moves} /> : block ? null : (
             <Notice title="Nothing new to add from this file">{plan.problems.length ? 'Correct the rows above in the file and choose it again.' : 'All its products are saved already.'}</Notice>
           )}
         </div>

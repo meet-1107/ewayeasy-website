@@ -7,7 +7,7 @@ import PlayBadge from '@/components/PlayBadge';
 import ProductShot from '@/components/ProductShot';
 import { ApiLoginSetup, IndependenceNote, Ticks, WhereBadge, type Where } from '@/components/ProductBits';
 import { SignupButton, TrackedLink } from '@/components/Tracked';
-import { RUPEES_PER_EWAY_BILL, PROOF } from '@/lib/offer';
+import { EWB_PLAN, FROM_PRICE, OFFER_TEXT, PROOF } from '@/lib/offer';
 import { faqLd, pageMeta } from '@/lib/seo';
 
 // Redesign of 12 Dec 2026: real Android screens (business details blurred) instead of drawn phone mock-ups and
@@ -17,25 +17,28 @@ import { faqLd, pageMeta } from '@/lib/seo';
 export const metadata = pageMeta({
   title: 'E-Way Bill App Download for Android & PC | E-Way Easy',
   description:
-    'Download the E-Way Easy e-way bill app for Android, or use it on a PC or laptop in the browser: free GST invoices, e-way bills singly or in bulk, one account.',
+    'Download the E-Way Easy e-way bill app for Android, or use it on a PC or laptop in the browser: GST invoices, e-way bills singly or in bulk. Free for 1 month.',
   path: '/download',
   image: '/images/product/android-dashboard-460.webp',
 });
 
 const FEATURES: { title: string; text: string; where: Where }[] = [
   { title: 'Create the GST sales invoice', text: 'Enter the buyer GSTIN and the name, address, state and PIN fill in. Products bring their HSN code.', where: 'both' },
-  { title: 'Import an invoice PDF', text: 'Made the invoice in Tally or other software? Import the PDF and review what the app read before generating.', where: 'android' },
   { title: 'Generate the e-way bill', text: 'Three steps: invoice, review the e-way bill, generate. Distance is filled from the PIN codes.', where: 'both' },
   { title: 'Bulk e-way bills', text: 'Tick saved invoices and their e-way bills are generated one after the other.', where: 'both' },
   { title: 'Update Part B, extend, cancel', text: 'Change the vehicle on the road, extend near expiry, or cancel within 24 hours.', where: 'both' },
   { title: 'Consolidated e-way bill', text: 'Combine the e-way bills travelling in one vehicle.', where: 'both' },
   { title: 'Share the PDF on WhatsApp', text: 'Send the invoice or e-way bill to the driver or buyer straight from the phone.', where: 'both' },
-  { title: 'Buyers, products, reports, wallet', text: 'Saved buyers and products, sales and e-way bill reports, and your credit balance.', where: 'both' },
+  { title: 'Buyers, products and reports', text: 'Saved buyers and products, party ledgers, and sales, purchase, cash and bank reports.', where: 'both' },
+  { title: 'E-invoice (IRN)', text: 'The IRN and signed QR for B2B invoices, with the e-way bill in the same step.', where: 'android' },
+  { title: 'Product catalogue', text: 'Send your products as a catalogue PDF with your logo, or as a link.', where: 'android' },
+  { title: 'Customer orders', text: 'Customers order from your link, and you turn the order into an invoice.', where: 'android' },
+  { title: 'Stock', text: 'Stock moves with your sales and purchases, with an alert when a product runs low.', where: 'android' },
 ];
 
 const STEPS: { title: string; text: string }[] = [
   { title: 'Install and set up once', text: 'Install E-Way Easy from Google Play, sign in with Google or e-mail, add your GSTIN and connect your e-way bill API login with the in-app guide.' },
-  { title: 'Create or import the invoice', text: 'Tap Create invoice and enter the buyer GSTIN, then add products. Or tap Import PDF and review what the app read.' },
+  { title: 'Create the invoice', text: 'Tap Create invoice, enter the buyer GSTIN and add products. Saved buyers and products are picked from a list.' },
   { title: 'Review the e-way bill', text: 'Check the details taken from the invoice and the distance from the PIN codes; add the vehicle for Part B.' },
   { title: 'Generate and share', text: 'Tap Generate. The e-way bill number comes back from the official NIC system; share the PDF on WhatsApp or print it.' },
 ];
@@ -45,7 +48,7 @@ const NEEDS: { title: string; text: string; icon: ReactNode }[] = [
   { title: 'An Android phone', text: 'On a computer, sign in to the same account at ewayeasy.in.', icon: <g {...S}><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></g> },
   { title: 'Your business GSTIN', text: 'Seller details are saved once and used on every invoice.', icon: <g {...S}><path d="M4 21V8l8-5 8 5v13" /><path d="M9 21v-6h6v6" /></g> },
   { title: 'The e-way bill API login', text: 'Created once per GSTIN on the portal; separate from your normal login.', icon: <g {...S}><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></g> },
-  { title: 'Credits in the wallet', text: `1 credit = ₹1; ${RUPEES_PER_EWAY_BILL} credits per successful e-way bill action.`, icon: <g {...S}><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10h18M16 14.5h2" /></g> },
+  { title: 'Nothing to pay to start', text: `The first month is free. Then plans from ${FROM_PRICE} a month, bought in the app.`, icon: <g {...S}><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10h18M16 14.5h2" /></g> },
 ];
 
 const FAQ: { q: string; a: string }[] = [
@@ -55,15 +58,15 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Is there an e-way bill app for PC or laptop?',
-    a: 'Yes. On a PC or laptop, open ewayeasy.in in any browser and sign in: the web app needs no download. It uses the same account and data as the Android app. Invoice PDF import is only in the Android app.',
+    a: 'Yes. On a PC or laptop, open ewayeasy.in in any browser and sign in: the web app needs no download. It uses the same account and data as the Android app. E-invoices, the catalogue, customer orders and stock are only in the Android app.',
   },
   {
     q: 'Can I generate bulk e-way bills in the Android app?',
-    a: 'Yes. Tick your saved invoices and the app generates their e-way bills one after the other, each checked like a single bill and charged only when it is generated. There is no Excel or JSON upload.',
+    a: 'Yes. Tick your saved invoices and the app generates their e-way bills one after the other, each checked like a single bill and counted in your plan only when it is generated. There is no Excel or JSON upload.',
   },
   {
     q: 'Is it the same account as the web app?',
-    a: 'Yes. Sign in with the same Google account or e-mail and you see the same businesses, invoices, buyers, products and e-way bills on the phone and at ewayeasy.in. Invoice PDF import is only in the Android app.',
+    a: 'Yes. Sign in with the same Google account or e-mail and you see the same businesses, invoices, buyers, products and e-way bills on the phone and at ewayeasy.in. A plan bought in the app works on the web too.',
   },
   {
     q: 'Do I need my e-way bill portal login?',
@@ -71,7 +74,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much does it cost?',
-    a: `There is no subscription. Generating, updating Part B, consolidating, cancelling or extending an e-way bill costs 5 credits (₹${RUPEES_PER_EWAY_BILL}) each, taken only when the action succeeds. Invoices are free.`,
+    a: `The first month is free, with ${OFFER_TEXT.trialHas}. Then plans start at ${FROM_PRICE} a month with unlimited GST invoices, and plans with e-way bills start at ${EWB_PLAN.price} a month. You buy the plan in the Android app through Google Play, and it works on the web too.`,
   },
   {
     q: 'Is E-Way Easy available on iPhone?',
@@ -96,8 +99,7 @@ export default function DownloadPage() {
               E-Way Bill App for Android and PC: Download E-Way Easy
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-brand-50/90">
-              Create the sales invoice, review the e-way bill and generate it on your phone. Import invoice PDFs from other
-              software, generate many bills at once, and update the vehicle from the road.
+              Create the sales invoice, review the e-way bill and generate it on your phone. Generate many bills at once, and update the vehicle from the road.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <div className="rounded-2xl bg-white p-2.5"><PlayBadge placement="download-hero" /></div>
@@ -106,11 +108,11 @@ export default function DownloadPage() {
             <Ticks
               dark
               className="mt-7 text-sm"
-              items={[`${PROOF.installs} installs · rated ${PROOF.rating}★ on Google Play`, `₹${RUPEES_PER_EWAY_BILL} per successful e-way bill, no subscription`, 'Bulk generation and PDF import']}
+              items={[`${PROOF.installs} installs · rated ${PROOF.rating}★ on Google Play`, `${OFFER_TEXT.trial}, then plans from ${FROM_PRICE} a month`, 'Bulk generation, e-invoices and stock']}
             />
           </div>
           <div className="mx-auto grid w-full max-w-[460px] grid-cols-2 items-start gap-4 sm:gap-6">
-            <ProductShot name="android-dashboard" priority dark caption={false} sizes="(min-width: 640px) 220px, 44vw" alt="E-Way Easy Android app home screen: wallet, total sales for the year with Create invoice and Import PDF buttons, invoice and e-way bill counts (business name blurred)" />
+            <ProductShot name="android-dashboard" priority dark caption={false} sizes="(min-width: 640px) 220px, 44vw" alt="E-Way Easy Android app home screen: total sales for the year with the Create invoice button, invoice and e-way bill counts (business name blurred)" />
             <ProductShot name="android-invoice" dark caption={false} className="mt-12" sizes="(min-width: 640px) 220px, 44vw" alt="New invoice screen in the E-Way Easy Android app: steps Invoice, Review EWB and Generated, with the buyer GSTIN field that fills name, address, state and PIN (seller details blurred)" />
             <p className="col-span-2 text-center text-xs text-brand-100/75">Real Android app screens · business details blurred</p>
           </div>

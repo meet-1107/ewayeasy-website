@@ -27,7 +27,7 @@ faq:
   - q: "Can the recipient correct an e-way bill?"
     a: "No. The recipient can accept or reject it within 72 hours or before delivery, whichever is earlier, but cannot change its contents."
   - q: "How do I edit Part A of an e-way bill?"
-    a: "You cannot. Part A is fixed once the e-way bill is generated. If a Part A detail is wrong, cancel the e-way bill within 24 hours (if it has not been verified in transit) and generate a new one with the right details. You can do both in the E-Way Easy app, at 5 credits per action."
+    a: "You cannot. Part A is fixed once the e-way bill is generated. If a Part A detail is wrong, cancel the e-way bill within 24 hours (if it has not been verified in transit) and generate a new one with the right details. You can do both in the E-Way Easy app."
   - q: "How do I change the ship-to address or place of delivery in an e-way bill?"
     a: "The ship-to address and PIN are part of Part A, so they cannot be changed. Cancel within 24 hours and generate a new e-way bill with the correct delivery address; the new PIN also resets the distance and validity. If only the vehicle changes on the way, update Part B instead."
   - q: "How do I change the document date in an e-way bill?"
@@ -51,7 +51,7 @@ updateHistory:
 
 People often search for an "edit e-way bill" button. There is none. The system is designed so that the commercial details in Part A are fixed once the e-way bill is generated. What you can change is the transport side — the vehicle, the transporter and, in limited cases, the validity.
 
-In E-Way Easy, Update Part-B, Extend validity and Cancel are buttons on each e-way bill. Each costs 5 credits and is refunded automatically if the portal refuses it ([managing e-way bills](/eway-bill-management-app)).
+In E-Way Easy, Update Part-B, Extend validity and Cancel are buttons on each e-way bill. All three are included in every plan with e-way bills ([managing e-way bills](/eway-bill-management-app)).
 
 ## Can an e-way bill be edited?
 

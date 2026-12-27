@@ -68,8 +68,3 @@ export function ewbActionWindows(ewb: EwbRecord, now = Date.now()) {
   };
 }
 
-/** Credits for an action against the balance: what the review step shows before Generate. */
-export function creditCheck(cost: number | null, balance: number | null) {
-  if (cost === null || balance === null) return { known: false, enough: true, after: null as number | null };
-  return { known: true, enough: balance >= cost, after: balance - cost };
-}

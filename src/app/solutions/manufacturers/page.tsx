@@ -20,7 +20,7 @@ export const metadata = pageMeta({
 const FAQ: Faq[] = [
   {
     q: 'Can E-Way Easy generate many e-way bills at once for our factory?',
-    a: 'Yes, from your saved invoices. Tick the day’s invoices and E-Way Easy generates their e-way bills one after another, each checked like a single bill and charged only when it is generated. There is no Excel or JSON file upload; if your ERP produces the data, the official portal’s bulk upload is the other route, and our free bulk e-way bill data checker helps you clean that file.',
+    a: 'Yes, from your saved invoices. Tick the day’s invoices and E-Way Easy generates their e-way bills one after another, each checked like a single bill and counted in your plan only when it is generated. There is no Excel or JSON file upload; if your ERP produces the data, the official portal’s bulk upload is the other route, and our free bulk e-way bill data checker helps you clean that file.',
   },
   {
     q: 'Do we still need to make a separate sales invoice?',
@@ -36,7 +36,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'We send material to a job worker. Does the app handle delivery challans?',
-    a: 'The app flow is built around the sales invoice. For job work movements, use the free delivery challan generator on this website and read our job work e-way bill guide to check whether an e-way bill is needed.',
+    a: 'Yes. Choose Delivery challan as the document type and Job work as the reason, and make the e-way bill from it. Our job work e-way bill guide helps you check whether one is needed. Without signing in, you can use the free delivery challan generator on this website.',
   },
 ];
 
@@ -121,7 +121,7 @@ export default function ManufacturersPage() {
                 },
                 {
                   need: 'A view of the year',
-                  app: 'The dashboard shows total sales for the financial year, invoice and e-way bill counts, and recent activity. There is also an Import PDF option and help inside the app.',
+                  app: 'The dashboard shows total sales for the financial year, invoice and e-way bill counts, and recent activity. Help is inside the app.',
                 },
               ]}
             />

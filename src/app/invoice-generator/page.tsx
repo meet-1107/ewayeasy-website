@@ -7,13 +7,12 @@ import InvoiceGeneratorSwitch from '@/components/InvoiceGeneratorSwitch';
 import JsonLd from '@/components/JsonLd';
 import PlayBadge from '@/components/PlayBadge';
 import SignInCTA, { SignInButton } from '@/components/SignInCTA';
-import { OFFER_TEXT } from '@/lib/offer';
+import { EWB_PLAN, FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 import { CheckList, StepList } from '@/components/feature-pages/FeatureBlocks';
 import ProductShot from '@/components/ProductShot';
 import { FaqList, ReadingList, SectionIntro, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
 import { absoluteUrl, faqLd, pageMeta } from '@/lib/seo';
 import { INVOICE_PHOTOS } from '@/lib/industry-photos';
-import { PRICING } from '@/lib/pricing';
 
 const PATH = '/invoice-generator';
 const TITLE = 'Free Invoice Generator Online: GST & Non-GST Bill Maker';
@@ -22,7 +21,6 @@ const DESCRIPTION =
 
 export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
 
-const CREDITS = PRICING.creditsPerEwayBill ?? 5;
 
 const STEPS = [
   {
@@ -74,7 +72,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Can I generate an e-way bill from the same invoice?',
-    a: `Yes. Tap Save & generate e-way bill: after you sign in (Google or e-mail, no mobile number), this invoice opens in the E-Way Easy editor. Save it, review the e-way bill, and the road distance is filled from the PIN codes. ${OFFER_TEXT.perBillLong}; making invoices does not use credits.`,
+    a: `Yes. Tap Save & generate e-way bill: after you sign in (Google or e-mail), this invoice opens in the E-Way Easy editor. Save it, review the e-way bill, and the road distance is filled from the PIN codes. Your first month in E-Way Easy is free, with ${OFFER_TEXT.trialHas}.`,
   },
   {
     q: 'Is an invoice made here valid under GST?',
@@ -83,16 +81,15 @@ const FAQ: Faq[] = [
 ];
 
 const COMPARE_ROWS = [
-  { label: 'Price', cells: ['Free', 'Free to make invoices; e-way bills use credits'] },
+  { label: 'Price', cells: ['Free', `${OFFER_TEXT.trial}, then plans from ${FROM_PRICE} a month`] },
   { label: 'Sign-up', cells: ['Not needed', 'Google or e-mail; business GSTIN once'] },
   { label: 'With and without GST', cells: ['Yes', 'GST invoices'] },
   { label: 'Buyer details from GSTIN', cells: ['Typed by you', 'Filled automatically'] },
   { label: 'Saved products and HSN', cells: ['In this browser', 'In the app'] },
   { label: 'Invoice number series', cells: ['Yes', 'Yes, your own series'] },
   { label: 'Road distance', cells: ['Not needed', 'Filled from PIN codes, editable'] },
-  { label: 'E-way bill from the invoice', cells: ['No', `Yes, ${CREDITS} credits per action`] },
+  { label: 'E-way bill from the invoice', cells: ['No', `Yes, in plans from ${EWB_PLAN.price} a month`] },
   { label: 'Works on', cells: ['Any browser', 'Desktop browser and Android phone'] },
-  { label: 'Invoice PDF import', cells: ['No', 'Android app'] },
 ];
 
 export default function InvoiceGeneratorPage() {
@@ -267,11 +264,8 @@ export default function InvoiceGeneratorPage() {
               <ul className="mt-6 space-y-3 text-brand-100/90">
                 <li>• <strong className="text-white">Auto buyer entry</strong> from GSTIN, or pick a saved buyer.</li>
                 <li>• <strong className="text-white">Auto distance</strong> between PIN codes, editable if your route differs.</li>
-                <li>
-                  • <strong className="text-white">Import PDF (Android app):</strong> made the invoice in other software? The app reads it;{' '}
-                  <Link href="/invoice-pdf-to-eway-bill" className="underline">you review, then generate</Link>.
-                </li>
-                <li>• <strong className="text-white">Free invoices.</strong> Credits are used only for e-way bill actions ({CREDITS} each).</li>
+                <li>• <strong className="text-white">Catalogue, orders and stock</strong> in the Android app.</li>
+                <li>• <strong className="text-white">{OFFER_TEXT.trial}.</strong> Then plans from {FROM_PRICE} a month, with unlimited GST invoices.</li>
               </ul>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <SignInButton placement="invoice_generator_app" />
@@ -298,7 +292,7 @@ export default function InvoiceGeneratorPage() {
         <section className="section" aria-labelledby="compare">
           <div className="container">
             <SectionIntro id="compare" eyebrow="Free tool or account" title="Free online generator vs signing in to E-Way Easy">
-              <p>Use this generator for a quick invoice. Sign in when you bill regularly or move goods: invoices stay free, and the e-way bill is made from the same invoice.</p>
+              <p>Use this generator for a quick invoice. Sign in when you bill regularly or move goods: your invoices, buyers and products are saved, and the e-way bill is made from the same invoice.</p>
             </SectionIntro>
             <div className="mt-8 max-w-4xl">
               <DataTable

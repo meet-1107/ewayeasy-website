@@ -31,7 +31,7 @@ const WORKFLOW: { title: string; text: string }[] = [
   { title: 'Choose our GSP', text: `Add/New → GSP → GSP Name: ${GSP_NAME}.` },
   { title: 'Create API username & password', text: 'Type 3 letters after the grey part (both boxes). New password, up to 15 characters (both boxes): write it down exactly.' },
   { title: 'Tap Add', text: 'The portal confirms the GSP. Note down the API username and password.' },
-  { title: 'Enter it in E-Way Easy', text: 'Come back here, enter the API username and password, tap Save. We verify it with the portal.' },
+  { title: 'Enter it in EwayEasy', text: 'Come back here, enter the API username and password, tap Save. We verify it with the portal.' },
 ];
 
 function GuidePlayer({ frame, setFrame, playing, setPlaying, voice, setVoice }: { frame: number; setFrame: (next: number) => void; playing: boolean; setPlaying: (next: boolean) => void; voice: boolean; setVoice: (next: boolean) => void }) {
@@ -201,11 +201,7 @@ export default function ApiLoginPage() {
     setBusy(true);
     try {
       const response = await saveEwbLogin(target, username.trim(), password);
-      if (response.welcomeCredits) {
-        store.setWalletBalance(response.balance);
-        void store.refreshWallet();
-        setResult({ tone: 'success', title: `${response.welcomeCredits} free credits added`, text: 'Your portal login is saved. Use the free credits to generate your first e-way bills and see how E-Way Easy works.' });
-      } else if (response.checked) {
+      if (response.checked) {
         setResult({ tone: 'success', title: 'Login verified', text: 'Credentials verified successfully. You can now generate e-way bills.' });
       } else {
         setResult({ tone: 'warning', title: response.rateLimited ? 'Saved, not verified yet' : 'Saved, not checked yet', text: response.message || 'Your login is saved and will be checked on your first e-way bill.' });

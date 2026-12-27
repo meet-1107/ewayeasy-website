@@ -42,7 +42,7 @@ export default function OnboardingBanner() {
     ? { title: 'Add your GSTIN to start e-way bills', text: 'Enter your GSTIN once: name, address and state fill in from the GST network. Not GST registered? You can keep making invoices.', href: '/app/setup?addGstin=1', cta: 'Add GSTIN' }
     : credential?.status === 'refused'
       ? { title: 'The portal refused your API login', text: `Fix the API username or password for ${active} to generate e-way bills. The guide shows each step.`, href: `/app/api-login?gstin=${active}`, cta: 'Fix API login' }
-      : { title: 'Last step: connect your e-way bill API login', text: `Create the API username & password on the e-way bill portal for ${active} and save it here. Our step-by-step guide takes 2 minutes.${store.wallet?.welcomeCredits ? ` You get ${store.wallet.welcomeCredits} free credits once the portal accepts it.` : ''}`, href: `/app/api-login?first=1&gstin=${active}`, cta: 'Set up API login' };
+      : { title: 'Last step: connect your e-way bill API login', text: `Create the API username & password on the e-way bill portal for ${active} and save it here. Our step-by-step guide takes 2 minutes.`, href: `/app/api-login?first=1&gstin=${active}`, cta: 'Set up API login' };
 
   return (
     <section className="mb-4 rounded-2xl border border-ew-gold/50 bg-[#FFF8E6] p-4 shadow-sm sm:p-5" aria-label="Finish setup">

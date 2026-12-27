@@ -78,7 +78,7 @@ Open the E-invoice tab in the E-Way Easy Android app, choose your GSTIN and tap 
 3. Enter the **API username** and **API password**, then save.
 4. If the portal refuses it, read the reasons below, fix the login and save again.
 
-For what happens after the login works, from turning e-invoice on to the credits, read [e-invoice (IRN) in the E-Way Easy app](/blog/einvoice-in-eway-easy-app).
+For what happens after the login works, from turning e-invoice on to the first IRN, read [e-invoice (IRN) in the E-Way Easy app](/blog/einvoice-in-eway-easy-app).
 
 ## Why the portal refuses a login
 

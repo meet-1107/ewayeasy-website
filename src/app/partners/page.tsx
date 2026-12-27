@@ -8,7 +8,7 @@ import { Milestone, Stamp, TruckArtBand, RouteLine } from '@/components/HighwayK
 import { SectionIntro, FaqList, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
 import { pageMeta, faqLd } from '@/lib/seo';
 import { SUPPORT_EMAIL } from '@/lib/site';
-import { PRICING } from '@/lib/pricing';
+import { EWB_PLAN, FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 
 export const metadata = pageMeta({
   title: 'E-Way Bill App Partner Program for CAs, Agents & Dealers',
@@ -16,9 +16,6 @@ export const metadata = pageMeta({
     'Become an E-Way Easy partner. CAs, GST practitioners, transport agents, software resellers and trade bodies can bring businesses to the app. Applying is free.',
   path: '/partners',
 });
-
-const CREDITS = PRICING.creditsPerEwayBill ?? 5;
-const RUPEES_PER_ACTION = CREDITS * PRICING.rupeesPerCredit;
 
 const WHO: { title: string; text: string }[] = [
   {
@@ -49,24 +46,24 @@ const WHO: { title: string; text: string }[] = [
 
 const OFFER: { title: string; text: string }[] = [
   {
-    title: `₹${RUPEES_PER_ACTION} per successful action`,
-    text: `Each e-way bill action costs ${CREDITS} credits (1 credit = ₹${PRICING.rupeesPerCredit}): generate, update Part B, extend, cancel or consolidate.`,
+    title: OFFER_TEXT.trial,
+    text: `Your clients try it with ${OFFER_TEXT.trialHas}. ${OFFER_TEXT.noCard}.`,
   },
   {
-    title: 'No yearly subscription',
-    text: 'Your clients buy credits only when they need them: through Google Play billing in the Android app, or by UPI in the web app.',
+    title: OFFER_TEXT.plansFrom,
+    text: `Unlimited GST invoices in every paid plan. Plans with e-way bills start at ${EWB_PLAN.price} a month. Your clients buy them in the Android app through Google Play.`,
   },
   {
-    title: 'Refunded if the portal rejects it',
-    text: 'Credits are taken only when the action succeeds. If the portal rejects it, they go back to the wallet automatically.',
+    title: 'No charge per bill',
+    text: 'Each plan has a number of e-way bills a month. A bill the portal refuses does not count, and updating, extending and cancelling are included.',
   },
   {
     title: 'Android app, mobile-first',
     text: 'Create the GST invoice, review the e-way bill details and tap Generate, all on the phone.',
   },
   {
-    title: 'Import an invoice PDF',
-    text: 'The app reads buyer, GSTIN, items, HSN codes and totals from the PDF. Your client reviews and corrects the details, then generates.',
+    title: 'Catalogue, orders and stock',
+    text: 'Your client shares a product catalogue, takes customer orders from a link and keeps stock, in the Android app.',
   },
   {
     title: 'Manage bills after generation',
@@ -114,7 +111,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'What does the app cost my clients?',
-    a: `Each e-way bill action costs ${CREDITS} credits, which is ₹${RUPEES_PER_ACTION}, and is charged only when the action succeeds. There is no yearly subscription; credits are bought as needed in the app wallet.`,
+    a: `The first month is free. After it, plans start at ${FROM_PRICE} a month, and plans with e-way bills at ${EWB_PLAN.price} a month. Every plan is for 1 company (GSTIN), so each client uses their own account and plan.`,
   },
 ];
 

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useAuth } from '@/webapp/auth';
 import { useStore } from '@/webapp/store';
 import { firmFor, invoiceAccent, relativeTime, templates, type Business } from '@/webapp/shared/domain';
+import type { BusinessKind } from '@/webapp/shared/business-kind';
 import PageHeader from '@/webapp/components/PageHeader';
 import { PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
 import AccountDanger from '@/webapp/components/AccountDanger';
@@ -18,10 +19,11 @@ export default function SettingsPage() {
   const [syncing, setSyncing] = useState(false);
   const dialog = useDialog();
   const business = store.business;
+  const { businessType, businessCategory } = (business ?? {}) as BusinessKind;
   const registrations = business?.gstRegistrations?.length ? business.gstRegistrations : business?.gstin ? [{ gstin: business.gstin, displayName: business.name, state: business.state, isDefault: true }] : [];
   const sync = async () => {
     setSyncing(true);
-    await Promise.allSettled([store.syncNow(), store.refreshEwbs({ full: true }), store.refreshWallet(), store.refreshCredentials()]);
+    await Promise.allSettled([store.syncNow(), store.refreshEwbs({ full: true }), store.refreshPlan(), store.refreshCredentials()]);
     setSyncing(false);
   };
   const saveStyle = async (change: Partial<Business>, message: string) => {
@@ -43,6 +45,7 @@ export default function SettingsPage() {
             <dl className="grid gap-2 text-sm sm:grid-cols-[140px_1fr]">
               <dt className="text-ink-soft">Business name</dt><dd className="font-medium text-ink">{business.name}</dd>
               <dt className="text-ink-soft">GSTIN</dt><dd className="font-medium tracking-wide text-ink">{business.gstin || 'Not GST registered'}{business.verified ? <span className="ml-2"><Pill tone={business.verified.status.toLowerCase() === 'active' ? 'green' : 'red'}>Verified · {business.verified.status}</Pill></span> : null}</dd>
+              <dt className="text-ink-soft">Business type</dt><dd className="text-ink">{[businessType, businessCategory].filter(Boolean).join(' · ') || '—'}</dd>
               <dt className="text-ink-soft">Address</dt><dd className="text-ink">{[business.address, [business.state, business.pincode].filter(Boolean).join(' - ')].filter(Boolean).join(', ') || '—'}</dd>
               <dt className="text-ink-soft">Mobile</dt><dd className="text-ink">{business.phone || '—'}</dd>
               <dt className="text-ink-soft">Billing email</dt><dd className="break-all text-ink">{business.email || '—'}</dd>
@@ -74,7 +77,7 @@ export default function SettingsPage() {
               })}
             </ul>
           ) : <p className="text-sm text-ink-soft">No GSTIN added. E-way bills need one: add it under Business details.</p>}
-          <p className="mt-2 text-xs text-ink-faint">Another GSTIN or firm can be added in the mobile app (Account → GST registrations); it appears here after syncing.</p>
+          <p className="mt-2 text-xs text-ink-faint">Every plan has 1 company (GSTIN).</p>
         </section>
 
         <section className={card}>
@@ -100,7 +103,7 @@ export default function SettingsPage() {
           <h2 className="mb-3 text-base font-bold text-ink">Account</h2>
           <p className="text-sm text-ink-soft">Signed in as <span className="font-medium text-ink">{auth.user?.email ?? '—'}</span></p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <SecondaryButton href="/app/wallet" icon="wallet">Wallet</SecondaryButton>
+            <SecondaryButton href="/app/plan" icon="award">Subscription</SecondaryButton>
             <SecondaryButton icon="logout" onClick={() => void auth.signOut()}>Sign out</SecondaryButton>
           </div>
         </section>

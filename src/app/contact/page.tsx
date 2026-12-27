@@ -44,7 +44,7 @@ export default function ContactPage() {
               <h2 className="font-display text-lg font-semibold text-ink">Help inside the app</h2>
               <p className="mt-2 text-ink-soft">
                 Already using E-Way Easy? Open <strong className="text-ink">Help</strong> inside the app for support with
-                invoices, e-way bill details or your wallet credits.
+                invoices, e-way bill details or your plan.
               </p>
             </div>
 

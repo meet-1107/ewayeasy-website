@@ -104,7 +104,7 @@ export default function EwayBillApiSetupPage() {
                 ['You', 'review the details and tap Generate (or update, extend, cancel, consolidate).'],
                 ['E-Way Easy', 'sends that one request, with your own API login, through an authorised GSP.'],
                 ['Official NIC e-way bill system', 'checks it and issues the e-way bill number, or rejects it with a reason.'],
-                ['The app', 'shows the result. Credits are taken only if the action succeeded.'],
+                ['The app', 'shows the result. A bill the system refuses does not count in your plan.'],
               ].map(([who, what], i) => (
                 <li key={who} className="flex gap-3 text-sm leading-6 text-ink-soft">
                   <span aria-hidden className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white">
@@ -231,12 +231,10 @@ export default function EwayBillApiSetupPage() {
                   ),
                 },
                 {
-                  title: 'Create or import an invoice',
+                  title: 'Create an invoice',
                   text: (
                     <>
-                      Make the sales invoice in the app, or{' '}
-                      <Link href="/invoice-pdf-to-eway-bill" className={linkClass}>import an invoice PDF</Link> and review
-                      the details it reads.
+                      Make the sales invoice in the app or on the web, or pick one you saved. Its details fill the e-way bill.
                     </>
                   ),
                 },
@@ -300,11 +298,11 @@ export default function EwayBillApiSetupPage() {
                 text: 'Your data is yours. You can export it from the app whenever you want.',
               },
               {
-                label: 'Payments through Google Play or UPI',
+                label: 'Payments through Google Play',
                 text: (
                   <>
-                    In the Android app, credits are bought through Google Play’s official billing, with payment details
-                    entered on Google Play’s own screens. In the web app, you pay by UPI from the wallet. See{' '}
+                    Plans are bought in the Android app through Google Play’s official billing, with payment details
+                    entered on Google Play’s own screens. The website takes no payments. See{' '}
                     <Link href="/pricing" className={linkClass}>pricing</Link>.
                   </>
                 ),
@@ -326,7 +324,7 @@ export default function EwayBillApiSetupPage() {
               'Your GST portal password, over phone, WhatsApp, chat or email.',
               'OTPs sent to your registered mobile or email.',
               'Your normal e-way bill portal password. The app needs only the API login you create for GSP filing, entered by you inside the app.',
-              'Card numbers, UPI PINs or bank passwords. Payments go through Google Play or your own UPI app.',
+              'Card numbers, UPI PINs or bank passwords. Payments go through Google Play.',
             ].map((t) => (
               <li key={t} className="flex gap-3">
                 <span aria-hidden className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-red-600 text-[11px] font-bold text-white">✕</span>
@@ -385,8 +383,8 @@ export default function EwayBillApiSetupPage() {
               },
               {
                 href: '/pricing',
-                label: 'Pricing and credits',
-                text: 'Pay-as-you-go credits, 5 per action, charged only on success.',
+                label: 'Pricing',
+                text: 'A free month, then a plan. No charge per e-way bill.',
               },
             ]}
           />

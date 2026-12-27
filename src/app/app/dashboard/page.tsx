@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { SUPPORT_EMAIL, SUPPORT_WHATSAPP } from '@/lib/site';
 import { useStore, useScopedRecords } from '@/webapp/store';
 import { financialYear, formatDate, formatInr, invoiceTotals, istDate, liveEwbStatus, relativeTime, today } from '@/webapp/shared/domain';
@@ -9,18 +9,13 @@ import StatCard from '@/webapp/components/StatCard';
 import QuickActionCard from '@/webapp/components/QuickActionCard';
 import { EWayBillPreview, RecentActivity, type ActivityItem } from '@/webapp/components/Documents';
 import { GoldButton, PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
-import { WalletCard } from '@/webapp/components/WalletCard';
+import { PlanBanner } from '@/webapp/components/PlanParts';
 import { Icon, Notice, plural } from '@/webapp/ui';
 
 export default function DashboardPage() {
   const store = useStore();
   const { invoices, ewbs } = useScopedRecords();
   const fy = financialYear(today());
-
-  useEffect(() => {
-    void store.refreshWallet();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [store.workspaceId]);
 
   // Current financial year, selected GSTIN. Drafts are not sales yet (same rules as the app's dashboard).
   const stats = useMemo(() => {
@@ -68,17 +63,18 @@ export default function DashboardPage() {
   const credential = store.credentials?.find((item) => item.gstin.toUpperCase() === store.activeGstin.toUpperCase());
   const verified = credential?.status === 'verified';
   const showApiBanner = Boolean(store.activeGstin && credential && credential.status !== 'verified' && credential.status !== 'refused' && store.config?.ewbCredentialsRequired !== false);
-  const welcomeCredits = store.wallet?.welcomeCredits;
 
   return (
     <div className="grid gap-4 lg:gap-5">
       {showApiBanner ? (
         <Notice tone="warning" title="API login saved, not verified yet" action={<PrimaryButton href={`/app/api-login?gstin=${store.activeGstin}`} icon="key">Check API login</PrimaryButton>}>
-          Your login for {store.activeGstin} is saved and will be checked by the portal on your first e-way bill, or check it now.{welcomeCredits ? ` You get ${plural(welcomeCredits, 'free credit')} once the portal accepts it.` : ''}
+          Your login for {store.activeGstin} is saved and will be checked by the portal on your first e-way bill, or check it now.
         </Notice>
       ) : null}
       {store.online === false ? <Notice tone="info" title="You're offline">Showing the data saved in this browser. E-way bill generation needs a connection.</Notice> : null}
       {store.storageError ? <Notice tone="danger" title="Storage problem">{store.storageError}</Notice> : null}
+
+      {store.plan ? <PlanBanner info={store.plan} /> : null}
 
       {/* Tiles: real values for the selected GSTIN and the current financial year. */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
@@ -143,7 +139,7 @@ export default function DashboardPage() {
             <QuickActionCard icon="history" label="E-Way Bill History" href="/app/eway-bill/history" />
             <QuickActionCard icon="users" label="Manage Parties" href="/app/parties" />
             <QuickActionCard icon="box" label="Manage Products" href="/app/products" />
-            <QuickActionCard icon="wallet" label="Add Credits" href="/app/wallet" />
+            <QuickActionCard icon="award" label="Subscription" href="/app/plan" />
           </div>
         </section>
 
@@ -156,11 +152,10 @@ export default function DashboardPage() {
         </section>
 
         <div className="grid content-start gap-4 lg:gap-5">
-          <WalletCard />
           <section className="relative overflow-hidden rounded-2xl border border-ew-mint-strong bg-ew-mint p-5">
             <Icon name="help" className="h-8 w-8 text-ew-primary" />
             <h2 className="mt-2 text-lg font-bold text-ink">Need help?</h2>
-            <p className="mt-1 text-sm text-ink-soft">Our support team can help with the API login, credits or any e-way bill question.</p>
+            <p className="mt-1 text-sm text-ink-soft">Our support team can help with the API login, your plan or any e-way bill question.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {SUPPORT_WHATSAPP ? <PrimaryButton href={`https://wa.me/${SUPPORT_WHATSAPP}`} external icon="chat">Chat on WhatsApp</PrimaryButton> : null}
               {SUPPORT_EMAIL ? <SecondaryButton href={`mailto:${SUPPORT_EMAIL}`} external icon="mail">E-mail support</SecondaryButton> : null}

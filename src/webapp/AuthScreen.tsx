@@ -20,6 +20,8 @@ type Method = 'choice' | 'otp' | 'password';
 
 const CODE_PATTERN = /^\d{6}$/;
 const REMEMBER_KEY = 'ewayeasy-web:remember';
+/** Someone agreed to the terms and signed in here before: /login does not ask again (as in the app). */
+const AGREED_KEY = 'ewayeasy-web:agreed';
 /** The passwordless sign-in route answered 404 (not deployed yet): the e-mail-code option is hidden. */
 const OTP_OFF_KEY = 'ewayeasy-web:otp-off';
 
@@ -36,6 +38,8 @@ const write = (key: string, value: string) => { try { localStorage.setItem(key, 
  * passwordless e-mail code (same e-mail = same account), and "Sign in with password" for
  * existing password accounts. Registering with a password keeps the app's flow (6-digit code
  * from our server, then the Firebase account). "Remember this device" picks local or session persistence.
+ * As on the app's first screen, nothing works before the Terms and Privacy Policy box is ticked: every way in here
+ * makes an account for a new e-mail.
  */
 export default function AuthScreen({ mode }: { mode: AuthMode }) {
   const auth = useAuth();
@@ -55,6 +59,9 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
   const [codeSent, setCodeSent] = useState(false);
   const [resendIn, setResendIn] = useState(0);
   const [agreed, setAgreed] = useState(false);
+  const [agreedBefore, setAgreedBefore] = useState(false);
+  /** Something was pressed before the box was ticked: it is marked. */
+  const [askAgree, setAskAgree] = useState(false);
   const [busy, setBusy] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
   const [message, setMessage] = useState<{ text: string; tone: 'info' | 'warning' | 'success' } | null>(null);
@@ -68,6 +75,7 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
 
   useEffect(() => {
     setRemember(read(REMEMBER_KEY) !== '0');
+    setAgreedBefore(read(AGREED_KEY) === '1');
     if (sessionStorage.getItem(OTP_OFF_KEY) === '1') setOtpAvailable(false);
   }, []);
   // Applied when the box changes (not on click), so the Google window opens straight away.
@@ -80,6 +88,7 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
 
   useEffect(() => {
     if (!auth.isLoading && auth.signedIn) {
+      write(AGREED_KEY, '1');
       trackSignInSuccess();
       router.replace(next);
     }
@@ -100,7 +109,14 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
 
   const warn = (text: string) => setMessage({ text, tone: 'warning' });
   const validEmail = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
-  const needsConsent = mode === 'register';
+  const needsConsent = mode === 'register' || (mode === 'sign-in' && !agreedBefore);
+  /** True when the box is ticked, or need not be. */
+  const hasAgreed = () => {
+    if (!needsConsent || agreed) return true;
+    setAskAgree(true);
+    warn(AGREE_FIRST);
+    return false;
+  };
 
   const run = async (step: () => Promise<void>) => {
     if (submitting.current) return;
@@ -118,10 +134,8 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
   };
 
   const continueWithGoogle = async () => {
-    if (needsConsent) {
-      if (!agreed) return warn(AGREE_FIRST);
-      rememberConsent();
-    }
+    if (!hasAgreed()) return;
+    if (needsConsent) rememberConsent();
     write(REMEMBER_KEY, remember ? '1' : '0');
     trackSignInStart('google');
     setGoogleBusy(true);
@@ -137,8 +151,8 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
 
   // Passwordless e-mail code.
   const sendLoginCode = (resend = false) => run(async () => {
+    if (!hasAgreed()) return;
     if (!validEmail()) return warn('Enter a valid email address.');
-    if (needsConsent && !agreed) return warn(AGREE_FIRST);
     if (!resend) trackSignInStart('email_otp');
     try {
       const wait = await auth.sendLoginCode(email);
@@ -164,9 +178,9 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
 
   // Password registration (the app's flow): code to the e-mail, then the Firebase account.
   const sendRegistrationCode = (resend = false) => run(async () => {
+    if (!hasAgreed()) return;
     if (!validEmail()) return warn('Enter a valid email address.');
     if (password.length < 8 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) return warn('Use at least 8 characters with letters and numbers.');
-    if (!agreed) return warn(AGREE_FIRST);
     if (!resend) trackSignInStart('password_register');
     const cooldown = await auth.sendRegistrationCode(email);
     setResendIn(cooldown);
@@ -186,8 +200,10 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
     }
     if (mode === 'sign-in') {
       return run(async () => {
+        if (!hasAgreed()) return;
         if (!validEmail()) return warn('Enter the email address for your account.');
         if (!password) return warn('Enter your password.');
+        if (needsConsent) rememberConsent(email);
         write(REMEMBER_KEY, remember ? '1' : '0');
         trackSignInStart('password');
         await auth.signIn(email, password, remember);
@@ -217,10 +233,10 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
       <div className="flex flex-col items-center text-center">
         <span className="flex items-center gap-2.5">
           <LogoMark className="h-11 w-11" />
-          <span className="text-2xl font-extrabold tracking-tight text-ew-primary">E-Way <span className="text-ew-gold">Easy</span></span>
+          <span className="text-2xl font-extrabold tracking-tight text-ew-primary">Eway<span className="text-ew-gold">Easy</span></span>
         </span>
         <p className="mt-3 text-[15px] text-ink-soft">{heading}</p>
-        {mode !== 'forgot' ? <p className="mt-1.5 text-xs text-ink-faint">{OFFER_TEXT.invoices} · {OFFER_TEXT.perBill} · {OFFER_TEXT.noMobile}</p> : null}
+        {mode !== 'forgot' ? <p className="mt-1.5 text-xs text-ink-faint">{OFFER_TEXT.trial} · {OFFER_TEXT.plansFrom} · {OFFER_TEXT.noCard}</p> : null}
       </div>
       {importingDraft && mode !== 'forgot' ? (
         <p role="status" className="mt-4 rounded-xl bg-ew-mint px-3.5 py-2.5 text-center text-sm text-ew-primary">
@@ -233,9 +249,11 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
       ) : (
         <div className="mt-6 grid gap-4">
           {needsConsent ? (
-            <FormCheckbox checked={agreed} onChange={setAgreed}>
+            <div className={`rounded-xl border p-3 transition ${askAgree && !agreed ? 'border-amber-400 bg-amber-50' : 'border-ew-line bg-ew-bg'}`}>
+            <FormCheckbox checked={agreed} onChange={(next) => { setAgreed(next); setAskAgree(false); if (next) setMessage(null); }}>
               I agree to the <a href={TERMS_URL} target="_blank" rel="noopener" className="font-semibold text-ew-secondary hover:underline">Terms &amp; Conditions</a> and the <a href={PRIVACY_URL} target="_blank" rel="noopener" className="font-semibold text-ew-secondary hover:underline">Privacy Policy</a>.
             </FormCheckbox>
+            </div>
           ) : null}
 
           {mode !== 'forgot' ? (
@@ -248,9 +266,12 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
             <>
               <div className="flex items-center gap-3 text-sm text-ink-faint"><span className="h-px flex-1 bg-ew-line" />or<span className="h-px flex-1 bg-ew-line" /></div>
               {otpAvailable ? <SecondaryButton size="lg" className="w-full" icon="mail" onClick={() => { setMethod('otp'); setMessage(null); }}>Continue with Email OTP</SecondaryButton> : null}
-              <button type="button" onClick={() => { setMethod('password'); setMessage(null); }} className="text-center text-sm font-semibold text-ew-secondary hover:underline">
-                {mode === 'register' ? 'Create an account with a password' : 'Sign in with password'}
-              </button>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-ew-secondary">
+                <button type="button" onClick={() => { setMethod('password'); setMessage(null); }} className="hover:underline">
+                  {mode === 'register' ? 'Create an account with a password' : 'Sign in with password'}
+                </button>
+                <Link href={`/forgot-password${nextQuery}`} className="hover:underline">Forgot password?</Link>
+              </div>
             </>
           ) : null}
 
@@ -293,7 +314,7 @@ export default function AuthScreen({ mode }: { mode: AuthMode }) {
             {mode === 'register' ? <>Already have an account? <Link href={`/login${nextQuery}`} className="font-semibold text-ew-secondary hover:underline">Sign in</Link></> : null}
             {mode === 'forgot' ? <Link href={`/login${nextQuery}`} className="font-semibold text-ew-secondary hover:underline">Back to sign in</Link> : null}
           </p>
-          <p className="text-center text-xs text-ink-faint">The same account works in the E-Way Easy Android app.</p>
+          <p className="text-center text-xs text-ink-faint">The same account works in the EwayEasy Android app.</p>
         </div>
       )}
     </div>

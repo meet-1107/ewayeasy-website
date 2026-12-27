@@ -9,9 +9,9 @@ import { isSignedInHint } from '@/lib/signin';
 
 /** Per-page wording for the bar: the commercial pages ask for the action that page is about. */
 const PAGES: Record<string, { label: string; placement: string; next?: string; event?: CtaEvent; note?: string }> = {
-  '/bulk-eway-bill-generation': { label: 'Generate Bulk Now', placement: 'sticky_bulk', next: '/app/eway-bill/bulk', event: 'bulk_cta_click', note: `No Excel or JSON · ${OFFER_TEXT.perBill}` },
-  '/eway-bill-generator': { label: 'Generate an E-Way Bill Free', placement: 'sticky_generator', next: '/app/eway-bill/generate' },
-  '/pricing': { label: 'Start Free, Pay ₹5 per Bill', placement: 'sticky_pricing' },
+  '/bulk-eway-bill-generation': { label: 'Generate Bulk Now', placement: 'sticky_bulk', next: '/app/eway-bill/bulk', event: 'bulk_cta_click', note: `No Excel or JSON · ${OFFER_TEXT.trial}` },
+  '/eway-bill-generator': { label: 'Generate My First E-Way Bill', placement: 'sticky_generator', next: '/app/eway-bill/generate' },
+  '/pricing': { label: 'Start Free Trial', placement: 'sticky_pricing' },
 };
 
 /**
@@ -46,13 +46,13 @@ export default function StickyCTA() {
           <SignupButton
             placement="sticky_bar"
             className="btn-primary flex-1 justify-center px-3 py-2.5 text-[15px]"
-            label={<><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white"><GoogleG /></span>Start Generating Free</>}
+            label={<><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white"><GoogleG /></span>Start Free Trial</>}
           />
         )}
         <button aria-label="Dismiss" className="p-1.5 text-ink-faint" onClick={() => setDismissed(true)}>✕</button>
       </div>
       <p className="mt-1.5 truncate text-center text-[11px] text-ink-faint">
-        {page?.note ?? (download ? `Rated ${PROOF.rating}★ on Google Play · Same account as the web app` : `${OFFER_TEXT.invoices} · ${OFFER_TEXT.perBill} · ${OFFER_TEXT.noSubscription}`)}
+        {page?.note ?? (download ? `Rated ${PROOF.rating}★ on Google Play · Same account as the web app` : `${OFFER_TEXT.trial} · ${OFFER_TEXT.plansFrom}`)}
       </p>
     </div>
   );

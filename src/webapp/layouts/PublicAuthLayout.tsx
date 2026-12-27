@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { LogoMark } from '@/components/Logo';
+import IndiaMap from '../components/IndiaMap';
 import { Icon, type IconName } from '../ui';
 
 const FEATURES: { icon: IconName; title: string }[] = [
@@ -9,20 +10,6 @@ const FEATURES: { icon: IconName; title: string }[] = [
   { icon: 'cloud', title: 'Sync across mobile & web' },
   { icon: 'shield', title: 'Secure login' },
 ];
-
-/** A laptop showing the real web app dashboard (screenshot of the sample account, public/images/app). */
-function LaptopVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-[520px]">
-      <div className="rounded-t-2xl border-[10px] border-b-0 border-[#1E2A26] bg-[#1E2A26] shadow-2xl">
-        <div className="aspect-[16/10] overflow-hidden rounded-t-md bg-ew-bg">
-          <img src="/images/app/dashboard-desktop.webp" width={1440} height={900} alt="E-Way Easy web app dashboard with invoices, e-way bills and wallet" className="h-full w-full object-cover object-left-top" loading="eager" decoding="async" />
-        </div>
-      </div>
-      <div className="relative mx-[-6%] h-3 rounded-b-xl bg-gradient-to-b from-[#C9D1CE] to-[#9AA6A1]" aria-hidden><span className="absolute left-1/2 top-0 h-1.5 w-20 -translate-x-1/2 rounded-b-md bg-[#87938E]" /></div>
-    </div>
-  );
-}
 
 /** Split screen for /login, /register and /forgot-password: the product on the left, the form card on the right. */
 export default function PublicAuthLayout({ children }: { children: ReactNode }) {
@@ -38,10 +25,10 @@ export default function PublicAuthLayout({ children }: { children: ReactNode }) 
 
       <div className="relative mx-auto grid min-h-[100dvh] max-w-[1320px] gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-10 lg:py-10">
         <section className="order-2 lg:order-1">
-          <Link href="/" className="inline-flex items-center gap-3" aria-label="E-Way Easy home">
+          <Link href="/" className="inline-flex items-center gap-3" aria-label="EwayEasy home">
             <LogoMark className="h-12 w-12" />
             <span>
-              <span className="block text-2xl font-extrabold tracking-tight text-ew-primary">E-Way <span className="text-ew-gold">Easy</span></span>
+              <span className="block text-2xl font-extrabold tracking-tight text-ew-primary">Eway<span className="text-ew-gold">Easy</span></span>
               <span className="block text-sm text-ink-soft">GST invoice &amp; e-way bill app</span>
             </span>
           </Link>
@@ -49,7 +36,7 @@ export default function PublicAuthLayout({ children }: { children: ReactNode }) 
             Generate E-Way Bill &amp; Sales Invoice in <span className="text-ew-gold">One Click</span>
           </h1>
           <p className="mt-3 text-lg text-ink-soft">Fast • Accurate • Compliant</p>
-          <div className="mt-6 grid gap-6 xl:grid-cols-[240px_1fr] xl:items-center">
+          <div className="mt-6 grid gap-6 xl:grid-cols-[230px_1fr] xl:items-center">
             <ul className="grid gap-4">
               {FEATURES.map((feature) => (
                 <li key={feature.title} className="flex items-center gap-3">
@@ -58,7 +45,7 @@ export default function PublicAuthLayout({ children }: { children: ReactNode }) 
                 </li>
               ))}
             </ul>
-            <div className="hidden pb-10 sm:block"><LaptopVisual /></div>
+            <div className="hidden sm:block"><IndiaMap /></div>
           </div>
         </section>
         <section className="order-1 w-full lg:order-2">

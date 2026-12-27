@@ -19,7 +19,7 @@ export default function DownloadCTA({
         <div className="hidden md:block">
           <ProductShot
             name="android-dashboard"
-            alt="E-Way Easy Android app dashboard with wallet, total sales, Create invoice and Import PDF (business details blurred)"
+            alt="E-Way Easy Android app dashboard with total sales and Create invoice (business details blurred)"
             className="w-[170px]"
             caption="Real app screen"
             dark

@@ -8,7 +8,8 @@ import ProductShot from '@/components/ProductShot';
 import { FaqList, IndependenceNote, Ticks } from '@/components/ProductBits';
 import { SignupButton, TrackedLink } from '@/components/Tracked';
 import { formatDate, getGuide } from '@/lib/content';
-import { RUPEES_PER_EWAY_BILL } from '@/lib/offer';
+import { EWB_PLAN, OFFER_TEXT } from '@/lib/offer';
+import { PLANS, TRIAL, planRupees } from '@/lib/plans';
 import { absoluteUrl, articleLd, faqLd, pageMeta } from '@/lib/seo';
 import { AUTHOR } from '@/lib/site';
 
@@ -18,16 +19,16 @@ import { AUTHOR } from '@/lib/site';
 const SLUG = 'bulk-eway-bill-generation';
 const PATH = `/${SLUG}`;
 const TITLE = 'Bulk E-Way Bill Generation Tool: Multiple Bills from Invoices';
-const DESCRIPTION = 'Generate bulk e-way bills from your saved invoices in one go. No Excel or JSON upload is needed. Web and Android app. Pay only ₹5 per successful bill. Free to start.';
+const DESCRIPTION = 'Generate bulk e-way bills from your saved invoices in one go. No Excel or JSON upload is needed. Web and Android app, in every plan with e-way bills. Free for 1 month.';
 
 export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, type: 'article', image: '/images/product/bulk-1600.webp' });
 
 const BULK_NEXT = '/app/eway-bill/bulk';
 
 const STEPS = [
-  { title: 'Save your invoices', text: 'Create the GST sales invoices in E-Way Easy as usual (free), or import invoice PDFs in the Android app. Add the vehicle or transporter on each.' },
+  { title: 'Save your invoices', text: 'Create the GST sales invoices in E-Way Easy as usual, on the web or your phone. Add the vehicle or transporter on each.' },
   { title: 'Open Bulk E-Way Bill', text: 'Every saved invoice without an e-way bill is listed. Ready ones can be ticked; an invoice with missing details shows what is missing and a Fix link.' },
-  { title: 'Tick and generate', text: 'Tick the invoices and press Generate. Before anything is sent you see the credits it will use and your balance afterwards.' },
+  { title: 'Tick and generate', text: 'Tick the invoices and press Generate. Before anything is sent the app checks that your plan has enough e-way bills left this month.' },
   { title: 'Bills are generated one after the other', text: 'Each invoice goes to the official NIC system as its own request, with the same checks and duplicate protection as a single bill. Each row shows its e-way bill number, or the reason it was refused.' },
 ];
 
@@ -37,10 +38,12 @@ const COMPARE: { row: string; easy: string; official: string }[] = [
   { row: 'How bills are sent', easy: 'One request per invoice, one after the other, with your API login', official: 'One JSON file uploaded on the portal, processed record by record' },
   { row: 'Missing or wrong details', easy: 'Shown per invoice before you generate; fix the invoice, then tick it', official: 'Reported per record after upload; fix the rows and upload again' },
   { row: 'Avoiding duplicates', easy: 'Each invoice carries its own duplicate protection, so a retry does not create a second bill', official: 'Remove generated rows before re-uploading; the portal rejects repeated documents' },
-  { row: 'Data from Tally or an ERP', easy: 'Not imported in bulk; create invoices in E-Way Easy or import PDFs one at a time (Android)', official: 'Suited to it: export your data into the template' },
+  { row: 'Data from Tally or an ERP', easy: 'Not imported; create the invoices in E-Way Easy, from saved buyers and products', official: 'Suited to it: export your data into the template' },
   { row: 'Where it works', easy: 'Browser on any computer, and the Android app', official: 'A computer with Excel, then the portal in a browser' },
-  { row: 'Cost', easy: `₹${RUPEES_PER_EWAY_BILL} per successful e-way bill; failed bills are refunded`, official: 'Free (government tool)' },
+  { row: 'Cost', easy: `Part of the plan: ${EWB_PLAN.count} e-way bills a month from ${EWB_PLAN.price}; a refused bill does not count`, official: 'Free (government tool)' },
 ];
+
+const largest = PLANS[PLANS.length - 1]!;
 
 const PRODUCT_FAQ: { q: string; a: string }[] = [
   {
@@ -53,11 +56,11 @@ const PRODUCT_FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'What does bulk generation cost?',
-    a: `The same as single bills: ₹${RUPEES_PER_EWAY_BILL} (5 credits) for each e-way bill that is generated. 20 bills cost 20 × ₹${RUPEES_PER_EWAY_BILL} = ₹${20 * RUPEES_PER_EWAY_BILL}. If the portal refuses a bill, its credits are refunded automatically. Making the invoices is free.`,
+    a: `Nothing extra. Bulk uses the e-way bills in your plan, one for each bill that is generated: ${EWB_PLAN.name} has ${EWB_PLAN.count} a month at ${EWB_PLAN.price}, and the largest plan has ${largest.limits.ewb} a month at ${planRupees(largest.prices.month)}. A bill the portal refuses does not count. The free month has ${TRIAL.limits.ewb} e-way bills to try it.`,
   },
   {
-    q: 'What happens if I close the page or run out of credits midway?',
-    a: 'In the web app, leaving the page stops the run after the bill in progress, so nothing is generated behind your back. If the wallet runs out of credits, or the API login is missing, the run stops and the remaining invoices stay ready for later.',
+    q: 'What happens if I close the page or reach my plan’s limit midway?',
+    a: 'In the web app, leaving the page stops the run after the bill in progress, so nothing is generated behind your back. If your plan has no e-way bills left this month, or the API login is missing, the run stops and the remaining invoices stay ready for later.',
   },
   {
     q: 'Can I make a consolidated e-way bill for the same vehicle?',
@@ -100,7 +103,7 @@ export default function BulkPage() {
         intro={
           <p>
             Tick your saved invoices and E-Way Easy generates their e-way bills on the official NIC system, one after the other. No
-            template to fill, no JSON to upload. ₹{RUPEES_PER_EWAY_BILL} per bill, only when it is generated.
+            template to fill, no JSON to upload. Bulk is part of every plan with e-way bills.
           </p>
         }
         actions={
@@ -109,14 +112,14 @@ export default function BulkPage() {
             <TrackedLink href="/download" event="app_download_click" placement="bulk_hero" className="btn-ghost-dark px-5 py-3.5">Download Android App</TrackedLink>
           </>
         }
-        note={<>Free to start · Invoices free · Failed bills refunded · <Link href="#official-tool" className="underline underline-offset-2">Using the official Excel → JSON tool?</Link></>}
+        note={<>{OFFER_TEXT.trial} · {OFFER_TEXT.ewbFrom} · <Link href="#official-tool" className="underline underline-offset-2">Using the official Excel → JSON tool?</Link></>}
         visual={
           <ProductShot
             name="bulk"
             priority
             dark
             sizes="(min-width: 1200px) 620px, (min-width: 1024px) 52vw, 100vw"
-            alt="Bulk E-Way Bill screen in the E-Way Easy web app: four ready invoices ticked with buyer, vehicle and value, and a Generate 4 e-way bills button using 20 credits (sample data)"
+            alt="Bulk E-Way Bill screen in the E-Way Easy web app: four ready invoices ticked with buyer, vehicle and value, and a Generate 4 e-way bills button (sample data)"
           />
         }
       />
@@ -147,8 +150,8 @@ export default function BulkPage() {
             <Ticks
               items={[
                 'On the web, leaving the page stops the run after the bill in progress.',
-                'The run stops if the wallet runs out of credits or the API login is missing.',
-                'Credits for any bill the portal refuses are refunded automatically.',
+                'The run stops if your plan has no e-way bills left or the API login is missing.',
+                'A bill the portal refuses does not count in your plan.',
               ]}
             />
             <Ticks
@@ -205,14 +208,14 @@ export default function BulkPage() {
         <div className="container grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
             <p className="eyebrow">Pricing</p>
-            <h2 id="price-h" className="h2 mt-2">Bulk costs the same as single bills</h2>
+            <h2 id="price-h" className="h2 mt-2">Bulk costs nothing extra</h2>
             <Ticks
               className="mt-6"
               items={[
-                <><strong>₹{RUPEES_PER_EWAY_BILL} per successful e-way bill</strong> (5 credits; 1 credit = ₹1).</>,
-                'No extra fee for bulk, no subscription.',
-                'Refused by the portal? Those credits go back to your wallet automatically.',
-                'Invoices are free to create, as many as you need.',
+                <><strong>{OFFER_TEXT.ewbFrom}</strong>, with {EWB_PLAN.count} bills a month.</>,
+                'Single or bulk, each generated bill counts once.',
+                'Refused by the portal? It does not count.',
+                `${OFFER_TEXT.invoices}.`,
               ]}
             />
             <Link href="/pricing" className="btn-ghost mt-7">Full pricing</Link>
@@ -221,8 +224,8 @@ export default function BulkPage() {
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-600">Example</p>
             <p className="mt-2 font-display text-3xl font-extrabold text-ink">20 invoices ticked</p>
             <p className="mt-3 text-ink-soft">
-              20 × ₹{RUPEES_PER_EWAY_BILL} = <strong className="text-ink">₹{20 * RUPEES_PER_EWAY_BILL}</strong> if all 20 are generated.
-              If 2 are refused, you pay for 18: <strong className="text-ink">₹{18 * RUPEES_PER_EWAY_BILL}</strong>, and the other ₹{2 * RUPEES_PER_EWAY_BILL} returns to your wallet.
+              If all 20 are generated, they use <strong className="text-ink">20 e-way bills</strong> of your plan. If the portal refuses 2,
+              they use <strong className="text-ink">18</strong>, and the other 2 are still yours this month.
             </p>
             <SignupButton placement="bulk_pricing" next={BULK_NEXT} event="bulk_cta_click" label="Generate Bulk Now" className="btn-green mt-6 px-6 py-3.5 text-base" />
           </div>
@@ -298,7 +301,7 @@ export default function BulkPage() {
             <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
               <div>
                 <h2 className="font-display text-3xl font-bold leading-tight md:text-4xl">Today’s dispatches, all their e-way bills in one go</h2>
-                <p className="mt-3 max-w-xl text-brand-50/90">Sign up free, save your invoices and tick them. ₹{RUPEES_PER_EWAY_BILL} only for each bill that is generated.</p>
+                <p className="mt-3 max-w-xl text-brand-50/90">Save your invoices, tick them and press Generate. The first month is free, with {TRIAL.limits.ewb} e-way bills.</p>
               </div>
               <div className="flex flex-wrap items-center gap-3 lg:justify-end">
                 <SignupButton placement="bulk_final" next={BULK_NEXT} event="bulk_cta_click" label="Generate Bulk Now" className="btn-sand px-6 py-3.5 text-base" />

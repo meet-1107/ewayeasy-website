@@ -1,49 +1,49 @@
-// THE one place for the offer the website advertises. Change a number here and every page,
-// CTA, FAQ and JSON-LD block that quotes it follows (pricing.ts reads the credit numbers from here).
+// THE one place for the offer the website advertises: a free trial, then a plan. The plans, their prices and
+// limits are in src/lib/plans.ts; every page, CTA, FAQ and JSON-LD block that quotes the offer reads it from here.
 //
-// The live rupee price comes from the server and cannot be read by these static pages, so the site
-// states the credit rule: an e-way bill costs CREDITS_PER_EWAY_BILL credits, 1 credit = ₹RUPEES_PER_CREDIT.
-// Facts confirmed by the owner (6 Dec 2026): credits are taken only when the e-way bill is generated,
-// invoices are free, there is no subscription, and new accounts get FREE_CREDITS_AFTER_API_LOGIN
-// credits once the e-way bill API login is verified. No mobile number is needed to sign up
-// (Google or e-mail sign-in; the phone field in business setup is optional).
+// Facts set by the owner (26-27 Dec 2026): a new account gets 1 free month with the trial's limits, then takes a
+// plan. Plans are bought in the Android app through Google Play, renew until cancelled there, and work in the web
+// app too. Credits bought before the plans still work until they are used up. Nothing on the site may promise
+// free invoices, a price per e-way bill or "no subscription" any more. The website's own tools, templates and
+// invoice generator (no sign-in) stay free.
+import { PLANS, TRIAL, planRupees } from './plans';
 
-export const OFFER = {
-  creditsPerEwayBill: 5,
-  rupeesPerCredit: 1,
-  freeCreditsAfterApiLogin: 5,
-  invoicesFree: true,
-  subscription: false,
-  mobileNumberNeeded: false,
-} as const;
+const cheapest = PLANS[0]!;
+const firstWithEwb = PLANS.find((plan) => plan.limits.ewb !== 0)!;
+const firstWithEinvoice = PLANS.find((plan) => plan.limits.einvoice !== 0)!;
 
-const rupeesPerBill = OFFER.creditsPerEwayBill * OFFER.rupeesPerCredit;
+/** "₹49": the lowest price for a month. */
+export const FROM_PRICE = planRupees(cheapest.prices.month);
+/** The cheapest plan with e-way bills, and the cheapest with e-invoices: name, monthly price, how many a month. */
+export const EWB_PLAN = { name: firstWithEwb.name, price: planRupees(firstWithEwb.prices.month), count: firstWithEwb.limits.ewb as number };
+export const EINVOICE_PLAN = { name: firstWithEinvoice.name, price: planRupees(firstWithEinvoice.prices.month), count: firstWithEinvoice.limits.einvoice as number };
 
 /** Ready-made wording, so every page says it the same way. */
 export const OFFER_TEXT = {
-  /** "₹5 per successfully generated e-way bill (1 credit = ₹1)" */
-  perBillLong: `₹${rupeesPerBill} per successfully generated e-way bill (1 credit = ₹${OFFER.rupeesPerCredit})`,
-  /** "₹5 per successful e-way bill" */
-  perBill: `₹${rupeesPerBill} per successful e-way bill`,
-  /** "5 credits" */
-  credits: `${OFFER.creditsPerEwayBill} credits`,
-  invoices: 'Invoices free',
-  noSubscription: 'No subscription',
-  noMobile: 'No mobile number needed',
-  /** "5 free credits after your API login is verified" */
-  freeCredits: `${OFFER.freeCreditsAfterApiLogin} free credits after your API login is verified`,
+  /** "Free for 1 month" */
+  trial: 'Free for 1 month',
+  /** "20 GST invoices, 5 e-way bills and 5 e-invoices" */
+  trialHas: `${TRIAL.limits.invoices} GST invoices, ${TRIAL.limits.ewb} e-way bills and ${TRIAL.limits.einvoice} e-invoices`,
+  /** "Plans from ₹49 a month" */
+  plansFrom: `Plans from ${FROM_PRICE} a month`,
+  /** "E-way bills from ₹149 a month" */
+  ewbFrom: `E-way bills from ${EWB_PLAN.price} a month`,
+  invoices: 'Unlimited GST invoices in every paid plan',
+  noCard: 'No payment details needed to start',
+  /** Where a plan is bought, in one sentence. */
+  buy: 'Plans are bought in the Android app through Google Play and work in the web app too, on the same account.',
+  /** What happens without a plan. */
+  after: 'When the free month or a plan ends, everything you saved stays: you can still see, print and share it.',
   /** Homepage trust line. */
-  trustLine: ['Mobile & desktop', `₹${rupeesPerBill} per successful e-way bill`, 'Invoices free', 'No subscription', 'No mobile number needed'],
+  trustLine: ['Mobile & desktop', 'Free for 1 month', `Plans from ${FROM_PRICE} a month`],
   /** The short line under every sign-in button. */
-  friction: `Free to start · Invoices free · ₹${rupeesPerBill} only per successful e-way bill · No mobile number needed`,
+  friction: `Free for 1 month, no payment details needed · Then plans from ${FROM_PRICE} a month`,
 } as const;
 
 /** The same offer in Hindi, for the /hi/ pages. */
 export const OFFER_TEXT_HI = {
-  friction: `मुफ़्त शुरुआत · इनवॉइस मुफ़्त · हर सफल ई-वे बिल पर सिर्फ़ ₹${rupeesPerBill} · मोबाइल नंबर की ज़रूरत नहीं`,
+  friction: `1 महीना मुफ़्त, पेमेंट की जानकारी देने की ज़रूरत नहीं · फिर प्लान ${FROM_PRICE} महीने से`,
 } as const;
-
-export const RUPEES_PER_EWAY_BILL = rupeesPerBill;
 
 /**
  * Figures confirmed by the owner on 12 Dec 2026 (Google Play listing and app records). Shown as plain text

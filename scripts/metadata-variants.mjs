@@ -2,6 +2,8 @@
 // Run: node scripts/metadata-variants.mjs  → writes docs/metadata-register.md and checks lengths.
 // Rendered title = title + " | E-Way Easy" when the title lacks the brand and the total stays within 65 characters
 // (same rule as pageMeta in src/lib/seo.ts).
+// Record of November 2026: variants that say "₹5", "credits", "free invoice" or "no subscription" are out of date since
+// the plans of 27 Dec 2026 (src/lib/offer.ts). Do not apply them. The same goes for "PDF import" (taken out of the app in 1.3.45) and "multiple GSTINs".
 import fs from 'node:fs';
 
 const SUFFIX = ' | E-Way Easy';

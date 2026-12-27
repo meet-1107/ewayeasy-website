@@ -17,7 +17,7 @@ const PHOTOS = [
 const POINTS = [
   'Designed and built in Nani Bhagedi, Gujarat',
   'Indian GST and e-way bill rules, Indian PIN codes',
-  'Rupee pricing, UPI, cards and net banking',
+  'Rupee prices, with plans from a month to a year',
   'E-way bills filed on the official NIC system',
 ];
 

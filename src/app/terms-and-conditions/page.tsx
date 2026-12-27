@@ -85,13 +85,13 @@ export default function TermsPage() {
               describe and refer to official services.
             </p>
 
-            <h2>6. The app and wallet credits</h2>
+            <h2>6. The app and its plans</h2>
             <p>
               Descriptions of the app on this website are for information. Features may change. Use of the app, including
-              its wallet credits and how any government-system functionality works, is governed by the terms shown in the app
-              and on its store listing. Prices and refunds are explained on our <a href="/pricing">pricing page</a> and in the{' '}
-              <a href="/refund-policy">refund policy</a>: purchased credits are not refundable, except that if a payment is
-              made but the credits are not added, we add the credits or refund that payment.
+              its plans and how any government-system functionality works, is governed by the terms shown in the app
+              and on its store listing. Plans are bought through Google Play and renew until you cancel them there. Prices,
+              cancellation and refunds are explained on our <a href="/pricing">pricing page</a> and in the{' '}
+              <a href="/refund-policy">refund policy</a>.
             </p>
 
             <h2>7. Third-party links</h2>

@@ -11,7 +11,7 @@ const time = (iso: string) => new Date(iso).toLocaleString('en-IN', { day: 'nume
 
 /**
  * Support chat on every signed-in page (same thread as the app's support chat: GET /support,
- * POST /support/messages). The assistant answers common questions at once; the E-Way Easy team
+ * POST /support/messages). The assistant answers common questions at once; the EwayEasy team
  * replies from the admin panel and the reply shows here (and under the bell).
  */
 export default function SupportChat() {
@@ -76,26 +76,26 @@ export default function SupportChat() {
           <header className="flex items-center gap-3 bg-ew-primary px-4 py-3 text-white">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15"><Icon name="chat" className="h-5 w-5" /></span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-bold">E-Way Easy support</span>
+              <span className="block text-sm font-bold">EwayEasy support</span>
               <span className="block text-xs text-white/80">Instant answers · our team replies here</span>
             </span>
             <button onClick={() => setOpen(false)} className="rounded-lg p-1.5 hover:bg-white/10" aria-label="Close chat"><Icon name="x" className="h-4 w-4" /></button>
           </header>
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-ew-bg p-3">
             <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white p-3 text-sm text-ink shadow-sm">
-              Namaste! Ask anything about e-way bills, the API login, credits or payments. Common questions get an instant answer; for the rest our team replies here, usually the same day.
+              Namaste! Ask anything about e-way bills, the API login, your plan or payments. Common questions get an instant answer; for the rest our team replies here, usually the same day.
             </div>
             {messages.map((message) => (
               <div key={message.id} className={`flex ${message.from === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[85%] whitespace-pre-wrap rounded-2xl p-3 text-sm shadow-sm ${message.from === 'user' ? 'rounded-tr-sm bg-ew-primary text-white' : message.from === 'admin' ? 'rounded-tl-sm border border-ew-gold/60 bg-[#FFF8E6] text-ink' : 'rounded-tl-sm bg-white text-ink'}`}>
-                  {message.from === 'admin' ? <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-ew-secondary">E-Way Easy team</span> : null}
+                  {message.from === 'admin' ? <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-ew-secondary">EwayEasy team</span> : null}
                   {message.text}
                   {message.guide === 'ewb_login' ? <Link href="/app/api-login" onClick={() => setOpen(false)} className="mt-2 flex items-center gap-1.5 font-semibold text-ew-primary underline"><Icon name="key" className="h-4 w-4" />Open the API login guide</Link> : null}
                   <span className={`mt-1 block text-[10px] ${message.from === 'user' ? 'text-white/70' : 'text-ink-faint'}`}>{time(message.at)}</span>
                 </div>
               </div>
             ))}
-            {chat?.status === 'open' && messages.length ? <p className="text-center text-xs text-ink-faint">Sent to the E-Way Easy team. You&apos;ll see the reply here and under the bell.</p> : null}
+            {chat?.status === 'open' && messages.length ? <p className="text-center text-xs text-ink-faint">Sent to the EwayEasy team. You&apos;ll see the reply here and under the bell.</p> : null}
           </div>
           <form onSubmit={send} className="border-t border-ew-line bg-white p-3">
             {!messages.length && chat?.topics?.length ? (
