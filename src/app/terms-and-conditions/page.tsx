@@ -10,7 +10,7 @@ export const metadata = pageMeta({
   path: '/terms-and-conditions',
 });
 
-const LAST_UPDATED = '15 October 2026';
+const LAST_UPDATED = '27 December 2026';
 
 export default function TermsPage() {
   return (
@@ -122,7 +122,7 @@ export default function TermsPage() {
             <h2>11. Governing law</h2>
             <p>
               These terms are governed by the laws of India. Any dispute is subject to the exclusive jurisdiction of the
-              courts at Jamnagar, Gujarat.
+              courts at Rajkot, Gujarat.
             </p>
 
             <h2>12. Contact</h2>
