@@ -29,7 +29,7 @@ const A = {
   generate: { href: '/eway-bill-generation', label: 'Generate the e-way bill in the app' },
   generator: { href: '/eway-bill-generator', label: 'Make the e-way bill from the invoice itself' },
   manage: { href: '/eway-bill-management-app', label: 'Update Part B, extend or cancel in the app' },
-  einvoice: { href: '/einvoice-generation', label: 'Generate the e-invoice (IRN) in the Android app' },
+  einvoice: { href: '/einvoice-generation', label: 'Generate the e-invoice (IRN) in EwayEasy' },
 } satisfies Record<string, L>;
 
 export const TOOL_GUIDES: Record<string, { guides: L[]; app?: L }> = {

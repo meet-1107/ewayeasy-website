@@ -49,11 +49,11 @@ const FEATURES: { title: string; text: string; where: Where; href?: string }[] =
   { title: 'Distance from PIN codes', text: 'Road distance is filled from the dispatch and delivery PIN codes; you can still edit it.', where: 'both', href: '/tools/distance-calculator' },
   { title: 'Buyer details from the GSTIN', text: 'Type the buyer’s GSTIN and their registered name, address and state fill in.', where: 'both', href: '/tools/gstin-validator' },
   { title: 'Saved parties and products', text: 'Save buyers and products with HSN and GST rate once, then pick them on every invoice.', where: 'both' },
-  { title: 'E-invoice (IRN)', text: 'The IRN and signed QR for B2B invoices, with the e-way bill in the same step if the goods move.', where: 'android', href: '/einvoice-generation' },
+  { title: 'E-invoice (IRN)', text: 'The IRN and signed QR for B2B invoices, with the e-way bill in the same step if the goods move.', where: 'both', href: '/einvoice-generation' },
   { title: 'PDF, print and WhatsApp share', text: 'Print or save the invoice and e-way bill as PDF and share the details on WhatsApp.', where: 'both' },
   { title: 'Ledger and reports', text: 'Party ledgers with a PDF statement, and sales, purchase, cash and bank reports.', where: 'both' },
-  { title: 'Product catalogue and orders', text: 'Share your catalogue as a PDF or a link, take customer orders and turn an order into an invoice.', where: 'android' },
-  { title: 'Stock', text: 'Stock goes down with sales and up with purchases, with an alert when a product runs low.', where: 'android' },
+  { title: 'Product catalogue and orders', text: 'Share your catalogue as a PDF or a link, take customer orders and turn an order into an invoice.', where: 'both' },
+  { title: 'Stock', text: 'Stock goes down with sales and up with purchases, with an alert when a product runs low.', where: 'both' },
 ];
 
 const WHY = [
@@ -103,7 +103,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Does EwayEasy create e-invoices (IRN)?',
-    a: `Yes, in the Android app. For B2B tax invoices, credit notes and debit notes, EwayEasy generates the e-invoice (IRN) on the official e-invoice system, with the signed QR printed on the invoice and the e-way bill in the same step if you want it. The free month has ${TRIAL.limits.einvoice} e-invoices, and plans from ${EINVOICE_PLAN.price} a month include them. Multi-user team logins are not available.`,
+    a: `Yes, on the web and in the Android app. For B2B tax invoices, credit notes and debit notes, EwayEasy generates the e-invoice (IRN) on the official e-invoice system, with the signed QR printed on the invoice and the e-way bill in the same step if you want it. The free month has ${TRIAL.limits.einvoice} e-invoices, and plans from ${EINVOICE_PLAN.price} a month include them. Multi-user team logins are not available.`,
   },
 ];
 
@@ -251,7 +251,7 @@ export default function Home() {
         <div className="container">
           <p className="eyebrow">Features</p>
           <h2 id="features-h" className="h2 mt-2 max-w-3xl">Everything for e-way bills and GST invoices</h2>
-          <p className="mt-3 max-w-3xl text-ink-soft">Each card says where it works today: in the web app at ewayeasy.in, in the Android app, or both.</p>
+          <p className="mt-3 max-w-3xl text-ink-soft">They work in the web app at ewayeasy.in and in the Android app, with one account.</p>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => {
               const body = (
@@ -275,7 +275,7 @@ export default function Home() {
             })}
           </ul>
           <p className="mt-6 text-sm text-ink-soft">
-            New: <Link href="/einvoice-generation" className="font-semibold text-brand-700 underline">e-invoice (IRN) with the e-way bill in one step</Link>, in the Android app.
+            New: <Link href="/einvoice-generation" className="font-semibold text-brand-700 underline">e-invoice (IRN) with the e-way bill in one step</Link>, on the web and Android.
             Not included: multi-user team logins. See the{' '}
             <Link href="/features" className="font-semibold text-brand-700 underline">full feature list</Link>.
           </p>
@@ -297,7 +297,8 @@ export default function Home() {
               className="mt-6"
               items={[
                 'Web app: open ewayeasy.in in any browser and sign in. Nothing to install.',
-                'Android app: the same account, plus e-invoices, catalogue, customer orders and stock.',
+                'Android app: the same account and data on your phone.',
+                'E-invoices, catalogue, customer orders and stock on both.',
                 'Bulk generation, Part B updates, extensions and cancellations on both.',
               ]}
             />

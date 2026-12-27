@@ -106,17 +106,16 @@ describe('printed invoice', () => {
     expect(html).toContain('Goods value');
     expect(html).toContain('Freight (18% GST)');
     expect(html.indexOf('Subtotal')).toBeGreaterThan(-1);
-    expect(html.indexOf('Cash discount (2%)')).toBeLessThan(html.indexOf('Taxable value'));
+    expect(html.indexOf('Cash discount (2%)')).toBeLessThan(html.indexOf('Taxable amount'));
     expect(html).not.toContain('Total before discount');
   });
 
   it('lists each charge in the tax summary with values after the discount', () => {
     // 2% of ₹1,100 = ₹22: ₹20 off the goods (₹980), ₹2 off freight (₹98).
     const summary = invoiceHtml(invoiceWith({ templateId: 'tax-summary', charges: [charge('Freight', 10_000, 18)], cashDiscountPercent: 2 }));
-    expect(summary).toContain('<td>Freight</td>');
-    expect(summary).toContain('<td>7306</td>');
-    expect(summary).toContain(formatInr(98_000));
-    expect(summary).toContain(formatInr(9_800));
+    const cells = summary.replace(/<[^>]+>/g, '|').replace(/\|[\s|]*/g, '|');
+    expect(cells).toContain('|7306|980.00|9%|88.20|9%|88.20|176.40|');
+    expect(cells).toContain('|Freight|98.00|9%|8.82|9%|8.82|17.64|');
   });
 
   it('reports GST by rate with the charges, after the cash discount', () => {

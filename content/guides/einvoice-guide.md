@@ -139,7 +139,7 @@ Most e-invoice problems come from the wrong turnover test, late reporting and tr
 
 ## Where EwayEasy fits
 
-The EwayEasy Android app generates e-invoices for saved B2B tax invoices, credit notes and debit notes. It files them on the IRP through an authorised GSP, using your own API login. The IRN, Ack No., Ack date and signed QR print on the invoice PDF; the web app at ewayeasy.in does not make e-invoices.
+EwayEasy generates e-invoices, on the web and in the Android app, for saved B2B tax invoices, credit notes and debit notes. It files them on the IRP through an authorised GSP, using your own API login. The IRN, Ack No., Ack date and signed QR print on the invoice PDF.
 
 It is an independent app, not an IRP or a government portal, and you stay responsible for the details you file. Steps and plans are on the [e-invoice generation page](/einvoice-generation).
 

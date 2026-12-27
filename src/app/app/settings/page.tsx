@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useAuth } from '@/webapp/auth';
 import { useStore } from '@/webapp/store';
-import { firmFor, invoiceAccent, relativeTime, templates, type Business } from '@/webapp/shared/domain';
+import { businessAccent, firmFor, invoiceAccent, layoutOf, relativeTime, templates, type Business } from '@/webapp/shared/domain';
 import type { BusinessKind } from '@/webapp/shared/business-kind';
 import PageHeader from '@/webapp/components/PageHeader';
 import { PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
@@ -84,8 +84,12 @@ export default function SettingsPage() {
           <h2 className="mb-3 text-base font-bold text-ink">Invoice style</h2>
           {business ? (
             <div className="grid gap-4">
-              <FormSelect id="f-default-layout" label="Default invoice layout" value={business.defaultTemplateId ?? 'classic'} options={templates.map((item) => ({ value: item.id, label: `${item.name} — ${item.note}` }))} onChange={(event) => { const template = templates.find((item) => item.id === event.target.value); if (template) void saveStyle({ defaultTemplateId: template.id }, `New invoices will use ${template.name}`); }} hint="The layout and colour apply to all your invoices, including ones you already made." />
-              <InvoiceColorPicker label="Default invoice colour" value={business.defaultAccentColor ?? ''} layoutColor={invoiceAccent({ templateId: business.defaultTemplateId ?? 'classic' })} onChange={(hex) => void saveStyle({ defaultAccentColor: hex }, hex ? 'New invoices will print in this colour' : "New invoices will use each layout's own colour")} />
+              <FormSelect id="f-default-layout" label="Default invoice layout" value={layoutOf(business.defaultTemplateId).id} options={templates.map((item) => ({ value: item.id, label: `${item.name} — ${item.note}` }))} onChange={(event) => { const template = templates.find((item) => item.id === event.target.value); if (template) void saveStyle({ defaultTemplateId: template.id }, `New invoices will use ${template.name}`); }} hint="The layout and colour apply to all your invoices, including ones you already made." />
+              <InvoiceColorPicker label="Default invoice colour" value={businessAccent(business)} layoutColor={invoiceAccent({ templateId: layoutOf(business.defaultTemplateId).id })} onChange={(hex) => void saveStyle({ defaultAccentColor: hex }, hex ? 'New invoices will print in this colour' : "New invoices will use each layout's own colour")} />
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ew-line pt-4">
+                <p className="min-w-0 flex-1 basis-56 text-sm text-ink-soft"><span className="block font-medium text-ink">Business logo</span>Prints on your invoices and product catalogue.</p>
+                <SecondaryButton href="/app/catalogue?open=logo" icon="upload">Add or change logo</SecondaryButton>
+              </div>
             </div>
           ) : <p className="text-sm text-ink-soft">No business yet.</p>}
         </section>

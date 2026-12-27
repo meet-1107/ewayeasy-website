@@ -18,6 +18,8 @@ http.createServer((req, res) => {
   const base = path.join(OUT, safe);
   if (!base.startsWith(OUT)) { res.writeHead(403).end(); return; }
   const candidates = [base, `${base}.html`, path.join(base, 'index.html')];
+  // The app's screens have one page for every address under it (firebase.json rewrites).
+  if (urlPath.startsWith('/app-view/')) candidates.push(path.join(OUT, 'app-view', 'index.html'));
   const file = candidates.find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
   if (!file) {
     const notFound = path.join(OUT, '404.html');

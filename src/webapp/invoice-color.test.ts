@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { draftForBusiness, invoiceAccent, newInvoice, templates, withInvoiceStyle, type Business } from './shared/domain';
+import { DEFAULT_LAYOUT, draftForBusiness, invoiceAccent, layoutOf, newInvoice, PLAIN_INVOICE, templates, withInvoiceStyle, type Business } from './shared/domain';
 import { invoiceHtml } from './shared/documents';
 
 const business = { name: 'Sample Traders', gstin: '24AAAZS1234A1ZX', address: '12 Market Yard, Rajkot', state: 'Gujarat', pincode: '360001' } as Business;
@@ -16,16 +16,17 @@ describe('invoice colour', () => {
     expect(invoiceAccent({ ...newInvoice('dispatch'), accentColor: '' })).toBe('#8a3b2e');
   });
 
-  it('ignores anything that is not a 6-digit colour code, since it goes into the printed HTML', () => {
-    expect(invoiceAccent({ ...newInvoice('classic'), accentColor: 'red;}</style><script>' })).toBe('#175b42');
+  it('ignores anything that is not a colour code of ours, since it goes into the printed HTML', () => {
+    expect(invoiceAccent({ ...newInvoice('classic'), accentColor: 'red;}</style><script>' })).toBe(layoutOf('classic').accent);
     expect(invoiceHtml({ ...newInvoice('classic'), accentColor: 'red;}</style><script>' })).not.toContain('<script>');
   });
 
   it("new invoices take the business's default colour and layout", () => {
-    const draft = draftForBusiness({ ...business, defaultTemplateId: 'minimal', defaultAccentColor: '#1e3a8a' }, business.gstin, []);
-    expect(draft.templateId).toBe('minimal');
+    const draft = draftForBusiness({ ...business, defaultTemplateId: 'compact', defaultAccentColor: '#1e3a8a' }, business.gstin, []);
+    expect(draft.templateId).toBe('compact');
     expect(draft.accentColor).toBe('#1e3a8a');
-    expect(draftForBusiness(business, business.gstin, []).accentColor).toBeUndefined();
+    // Nothing chosen yet: the ruled layout with its HSN tax table, in black and white.
+    expect(draftForBusiness(business, business.gstin, [])).toMatchObject({ templateId: DEFAULT_LAYOUT, accentColor: PLAIN_INVOICE });
   });
 
   it('prints old invoices in the layout and colour now chosen in settings', () => {
@@ -34,9 +35,9 @@ describe('invoice colour', () => {
     expect(styled.templateId).toBe('compact');
     expect(invoiceHtml(styled)).toContain('background: #be185d');
     // "Layout colour" in settings: the layout's own colour, even if the invoice once had another.
-    expect(invoiceAccent(withInvoiceStyle({ ...old, accentColor: '#be185d' }, { ...business, defaultTemplateId: 'dispatch' }))).toBe('#8a3b2e');
-    // No settings saved yet: the invoice stays as it is.
-    expect(withInvoiceStyle(old, business).templateId).toBe('classic');
+    expect(invoiceAccent(withInvoiceStyle({ ...old, accentColor: '#be185d' }, { ...business, defaultTemplateId: 'dispatch', defaultAccentColor: '' }))).toBe('#8a3b2e');
+    // Nothing chosen yet: the default layout, in black and white.
+    expect(withInvoiceStyle(old, business)).toMatchObject({ templateId: DEFAULT_LAYOUT, accentColor: PLAIN_INVOICE });
   });
 
   it("keeps a purchase in the seller's own look", () => {

@@ -27,6 +27,9 @@ export type InvoiceLine = {
    */
   rateWithTaxPaise?: number;
   taxRate: number;
+  /** The saved product (and its variant) this line was picked from: a saved bill moves its stock (stockMoves). */
+  productId?: string;
+  variantId?: string;
 };
 
 export type Invoice = {
@@ -40,6 +43,10 @@ export type Invoice = {
   challanType?: string;
   /** Delivery challan of type Others: what it is. */
   challanDesc?: string;
+  /** An invoice made from this delivery challan: the challan already moved the stock, so this one does not. */
+  fromChallanId?: string;
+  /** Saved with "No, keep my stock as it is": its goods are not taken out of stock (stockMoves). Absent: they are. */
+  keepStock?: boolean;
   /**
    * Credit / debit note: the invoice (on a purchase, the bill) it is issued against. `refInvoiceId` when it
    * was picked from the app's invoices; number and date as filled from it or typed by the user.
@@ -105,8 +112,12 @@ export type Invoice = {
   bank?: InvoiceBank | null;
   /** false: the user said this invoice needs no e-way bill. */
   ewbRequired?: boolean;
+  /** The e-invoice (IRN) of this invoice: once it is made the invoice cannot be edited or deleted. */
+  einvoice?: InvoiceEinvoice;
   /** A new invoice not saved from the preview yet: hidden from lists and numbering, deleted if abandoned. */
   unsaved?: boolean;
+  /** Unsaved because the subscription plan had no room for it: it is kept, to go on with once there is a plan. */
+  planWait?: boolean;
   status: InvoiceStatus;
   createdAt: string;
   updatedAt: string;
@@ -115,7 +126,31 @@ export type Invoice = {
 
 export type InvoiceRevision = Omit<Invoice, 'revisionHistory'>;
 
+/** What the e-invoice portal gave for an invoice (IRN, acknowledgement and the signed QR code). */
+export type InvoiceEinvoice = {
+  irn: string;
+  ackNo: string;
+  /** As the portal gave it (IST), e.g. "2026-12-18 10:30:00". */
+  ackDate: string;
+  /** The signed QR code's content, and the provider's picture of it (base64 PNG or a data URL). */
+  signedQr?: string;
+  qrImage?: string;
+  /** The e-way bill made in the same step. */
+  ewbNumber?: string;
+  /** Made in test mode: not filed with the portal. */
+  testMode?: boolean;
+  generatedAt: string;
+  /** The invoice number the IRN was made for. */
+  invoiceNumber?: string;
+  /** Cancelled on the portal: when, and why (NIC reason code 1-4). The number cannot get another IRN. */
+  cancelledAt?: string;
+  cancelReason?: string;
+};
+
 export const isPurchase = (invoice: Pick<Invoice, 'kind'>) => invoice.kind === 'purchase';
+
+/** Most companies (GST registrations) one account can have, on every plan. Accounts that had more before keep them. */
+export const MAX_GST_REGISTRATIONS = 1;
 
 export type GstRegistration = {
   gstin: string;
@@ -130,6 +165,8 @@ export type GstRegistration = {
   name?: string;
   address?: string;
   pincode?: string;
+  /** This firm's own logo, printed on its sales invoices and catalogue in place of the business logo. */
+  logo?: BusinessLogo;
 };
 
 /** The business profile as the firm of `gstin` (its name, address, state and PIN), for headers and reports. */
@@ -161,6 +198,58 @@ export type Signature =
 /** Largest uploaded signature image (base64 data URI), so the profile stays small to sync. */
 export const MAX_SIGNATURE_BYTES = 250_000;
 
+/** The business's logo (PNG or JPG data URI), printed at the top of its sales invoices. */
+export type BusinessLogo = { dataUri: string; updatedAt: string };
+/** Largest logo image, so the profile stays small to sync. */
+export const MAX_LOGO_BYTES = 200_000;
+/**
+ * The business profile syncs as one record (1 MB at most), and the logos are most of it: past this size
+ * a new firm logo is refused.
+ */
+export const MAX_PROFILE_CHARS = 850_000;
+
+const firmKey = (gstin: string | undefined) => (gstin ?? '').trim().toUpperCase();
+
+/** The firms (GSTINs) a product is in: its own list, else the main firm (products from before products per firm). */
+export function productFirms(product: Pick<Product, 'firms'>, business: Pick<Business, 'gstin'> | null | undefined): string[] {
+  const own = (product.firms ?? []).map(firmKey).filter(Boolean);
+  return own.length ? [...new Set(own)] : [firmKey(business?.gstin)];
+}
+
+/** The firm a GSTIN names, with the main firm for an empty one. */
+export function firmOrMain(gstin: string, business: Pick<Business, 'gstin'> | null | undefined): string {
+  return firmKey(gstin) || firmKey(business?.gstin);
+}
+
+/** Whether a product is in the firm `gstin` (empty: the main firm). */
+export function inFirm(product: Pick<Product, 'firms'>, business: Pick<Business, 'gstin'> | null | undefined, gstin: string): boolean {
+  return productFirms(product, business).includes(firmOrMain(gstin, business));
+}
+
+/** The products of the firm `gstin` (empty: the main firm). */
+export function productsOfFirm(products: Product[], business: Pick<Business, 'gstin'> | null | undefined, gstin: string): Product[] {
+  return products.filter((product) => inFirm(product, business, gstin));
+}
+
+/** The product with the firm `gstin` added (one saved product, shown in one more firm). */
+export function withFirm<T extends Pick<Product, 'firms'>>(product: T, business: Pick<Business, 'gstin'> | null | undefined, gstin: string): T {
+  return { ...product, firms: [...new Set([...productFirms(product, business), firmOrMain(gstin, business)])].filter(Boolean) };
+}
+
+/** The product with the firm `gstin` taken out; null when it was its only firm. */
+export function withoutFirm<T extends Pick<Product, 'firms'>>(product: T, business: Pick<Business, 'gstin'> | null | undefined, gstin: string): T | null {
+  const key = firmOrMain(gstin, business);
+  const left = productFirms(product, business).filter((item) => item !== key);
+  return left.length ? { ...product, firms: left } : null;
+}
+
+/** The logo printed for `gstin`: that firm's own logo, else the business logo. */
+export function logoFor(business: Pick<Business, 'logo' | 'gstRegistrations'> | null | undefined, gstin: string): BusinessLogo | undefined {
+  const key = gstin.trim().toUpperCase();
+  const own = key ? business?.gstRegistrations?.find((item) => item.gstin.trim().toUpperCase() === key)?.logo : undefined;
+  return own ?? business?.logo;
+}
+
 /** The signature as HTML for the PDF (inline SVG or image), sized to fit the signatory box. */
 export function signatureHtml(signature: Signature | undefined, color = '#1b2420') {
   if (!signature) return '';
@@ -169,9 +258,32 @@ export function signatureHtml(signature: Signature | undefined, color = '#1b2420
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${signature.width} ${signature.height}" style="height:48px;max-width:160px">${paths}</svg>`;
 }
 
+/** Parts of the product form that its settings (the gear) can turn off. */
+export type ProductFormPart = 'stock' | 'purchase' | 'category' | 'subCategory' | 'packing' | 'details' | 'variants';
+
+/** The business form asks what kind of business it is, then what it deals in. Both may also be the owner's own words. */
+export const BUSINESS_TYPES: readonly string[] = ['Retail', 'Wholesale', 'Manufacturing', 'Trading', 'Distribution', 'Service', 'Construction', 'E-commerce', 'Agriculture', 'Food & Hospitality'];
+export const OTHER_BUSINESS_TYPE = 'Other';
+export const BUSINESS_CATEGORIES: readonly string[] = [
+  'Textile & Garments', 'Hardware & Plumbing', 'Electrical & Electronics', 'Automobile & Spare Parts', 'Medical & Pharmacy', 'Furniture & Interior', 'Jewellery', 'FMCG',
+  'Packaging & Printing', 'Chemical & Industrial Supplies', 'Transport & Logistics', 'Professional Services',
+];
+export const OTHER_BUSINESS_CATEGORY = 'Other Business';
+/** Longest type or category a user can write. */
+export const MAX_BUSINESS_KIND = 40;
+
+/** A type or category as it is saved: one from the list when the words match it, else the user's own. */
+export function cleanBusinessKind(value: string | undefined, list: readonly string[]): string {
+  const words = (value ?? '').trim().replace(/\s+/g, ' ').slice(0, MAX_BUSINESS_KIND).trim();
+  return list.find((item) => item.toLowerCase() === words.toLowerCase()) ?? words;
+}
+
 export type Business = {
   name: string;
   gstin: string;
+  /** Retail, Wholesale…, and Textile & Garments, Hardware & Plumbing…: `BUSINESS_TYPES`, `BUSINESS_CATEGORIES` or the user's own words. */
+  businessType?: string;
+  businessCategory?: string;
   state: string;
   address: string;
   pincode?: string;
@@ -183,6 +295,8 @@ export type Business = {
   defaultTemplateId?: string;
   /** Colour for new invoices. Empty: each layout's own colour. */
   defaultAccentColor?: string;
+  /** Parts of the product form turned off in its settings. Absent: every part shows. */
+  productFormHidden?: ProductFormPart[];
   gstRegistrations?: GstRegistration[];
   defaultGstin?: string;
   verified?: GstinVerification;
@@ -191,6 +305,9 @@ export type Business = {
   defaultBankId?: string;
   /** Printed above "Authorised signatory" on every invoice. */
   signature?: Signature;
+  logo?: BusinessLogo;
+  /** GSTINs that make e-invoices (turnover above ₹5 crore): only their B2B invoices offer one. */
+  einvoiceGstins?: string[];
   updatedAt?: string;
 };
 
@@ -250,11 +367,85 @@ export function defaultBank(business: Business | null | undefined) {
 export type GstinVerification = { legalName: string; tradeName: string; status: string; verifiedAt: string; city?: string };
 /** `role`: what the party was added as; its sales and purchases also count (see partyRoles). */
 export type Party = { id: string; name: string; gstin: string; address: string; state: string; pincode: string; phone: string; updatedAt: string; verified?: GstinVerification; role?: 'customer' | 'supplier' };
+/** `kind`: goods or a service, when the user chose it (see isServiceProduct). */
+/** A size, colour or pack of a product: its own name, and its own item code and rate when they differ. */
 /**
- * `kind`: goods or a service, when the user chose it (see isServiceProduct). `unitPricePaise` is with GST included
- * when `rateIncludesTax`. Products saved in the app carry more than this (variants, discount, packs, stock…).
+ * `stock`: how many of this variant are in hand, in the product's unit (absent: 0); `minStock`: at or below it the
+ * variant shows as low. `purchasePricePaise`: what it is bought at (with GST when the product's `purchaseIncludesTax`).
  */
-export type Product = { id: string; name: string; hsn: string; unit: string; taxRate: number; unitPricePaise: number; updatedAt: string; kind?: 'goods' | 'service'; rateIncludesTax?: boolean };
+export type ProductVariant = { id: string; name: string; itemCode?: string; unitPricePaise?: number; packs?: ProductPack[]; stock?: number; minStock?: number; purchasePricePaise?: number };
+/** A pack a product comes in, and how many of its unit it holds: Pack of 100, Box Pack of 500. */
+export type ProductPack = { name: string; quantity: number };
+/** A detail shown with the product (catalogue): Brand, Material, Size… */
+export type ProductAttribute = { name: string; value: string };
+/** What a product's variants were made from (Size: 1/2 inch, 3/4 inch…), so more choices can be added later. */
+export type VariantOption = { name: string; values: string[] };
+/** Discount on the product's rate, filled in when it is added to an invoice: a percent, or rupees off each unit (paise). */
+export type ProductDiscount = { mode: 'percent' | 'unit'; value: number };
+
+export type Product = {
+  id: string;
+  name: string;
+  hsn: string;
+  unit: string;
+  taxRate: number;
+  /** Sale rate per unit; with GST included when `rateIncludesTax`. */
+  unitPricePaise: number;
+  updatedAt: string;
+  kind?: 'goods' | 'service';
+  itemCode?: string;
+  category?: string;
+  subCategory?: string;
+  rateIncludesTax?: boolean;
+  /**
+   * Purchase rate per unit (what you buy it at); with GST included when `purchaseIncludesTax`. Fills the rate on a
+   * purchase bill. Never shown in the catalogue. With variants each has its own (`ProductVariant.purchasePricePaise`).
+   */
+  purchasePricePaise?: number;
+  purchaseIncludesTax?: boolean;
+  discount?: ProductDiscount;
+  description?: string;
+  attributes?: ProductAttribute[];
+  variants?: ProductVariant[];
+  variantOptions?: VariantOption[];
+  /** The packs it comes in (Pack, Box Pack…), in order. Each variant has its own quantities (`ProductVariant.packs`). */
+  packNames?: string[];
+  /** A one-rate product: how many come in each pack. */
+  packs?: ProductPack[];
+  /**
+   * Goods with one rate: how many are in hand, in its unit. Absent means 0; it never goes below 0.
+   * With variants each variant has its own (`ProductVariant.stock`) and this is unused.
+   */
+  stock?: number;
+  /** Goods with one rate: at or below this stock it shows as low. Absent or 0: no minimum. */
+  minStock?: number;
+  /**
+   * When the photo last changed; absent: no photo. The photo itself is stored and synced apart from the
+   * product (lib/product-photos), so a list of products stays small.
+   */
+  photoAt?: string;
+  /** Left out of the catalogue: ticked off in app/catalogue (Choose products). */
+  hideInCatalogue?: boolean;
+  /**
+   * The firms (GSTINs) the product is in: it shows only while one of them is chosen. A product in several
+   * firms is saved once, so a change to it shows in all of them. Products saved before products per firm
+   * have none and are in the main firm only (the business's own GSTIN).
+   */
+  firms?: string[];
+};
+
+/** A category or sub category as compared: trimmed, in any case. */
+export const groupKey = (value?: string) => (value ?? '').trim().toLowerCase();
+
+/** Products by category, then sub category (those without one after the rest), then name. */
+export function byGroup(a: Pick<Product, 'name' | 'category' | 'subCategory'>, b: Pick<Product, 'name' | 'category' | 'subCategory'>) {
+  for (const field of ['category', 'subCategory'] as const) {
+    const x = groupKey(a[field]);
+    const y = groupKey(b[field]);
+    if (x !== y) return !x ? 1 : !y ? -1 : x.localeCompare(y);
+  }
+  return a.name.localeCompare(b.name);
+}
 
 /** A rate without GST: a rate saved with GST included has the GST taken out (to the paisa). */
 export function rateWithoutTax(paise: number, taxRate: number, includesTax?: boolean) {
@@ -318,7 +509,10 @@ export function partyRoles(invoices: Invoice[]) {
 }
 export type Transporter = { id: string; name: string; transporterId: string; vehicleNumber: string; phone?: string; updatedAt: string };
 
-/** Transporter ID: a GSTIN or a 15-character TRANSIN from the e-way bill portal. */
+/**
+ * Transporter ID: a GSTIN or a 15-character TRANSIN from the e-way bill portal. A TRANSIN need not
+ * start with a state code (many start with 88), so only the shape is checked; the portal checks the rest.
+ */
 export function transporterIdProblem(raw: string) {
   const id = raw.trim().toUpperCase();
   if (!id) return 'Transporter ID is required.';
@@ -383,18 +577,37 @@ export type GstSnapshot = {
   source: string;
 };
 
+/** Invoice PDF layouts (lib/invoice-pdf/layouts.ts draws them). */
 export const templates = [
-  { id: 'classic', name: 'Classic', note: 'Balanced, familiar layout', icon: 'file-text', accent: '#175b42' },
-  { id: 'compact', name: 'Compact', note: 'More room for line items', icon: 'list', accent: '#2d5f8a' },
-  { id: 'tax-summary', name: 'Tax summary', note: 'HSN-wise tax breakdown', icon: 'percent', accent: '#7a4d12' },
-  { id: 'service', name: 'Services', note: 'SAC codes, hours & fees', icon: 'briefcase', accent: '#5b3f8c' },
-  { id: 'dispatch', name: 'Dispatch', note: 'Transport details up front', icon: 'truck', accent: '#8a3b2e' },
-  { id: 'minimal', name: 'Minimal', note: 'Focused on essentials', icon: 'minus-square', accent: '#3c4a43' },
+  { id: 'classic', name: 'Classic', note: 'Logo, details on the right, coloured table', icon: 'file-text', accent: '#1e3a8a' },
+  { id: 'modern', name: 'Modern', note: 'Colour band, soft boxes, bold total', icon: 'star', accent: '#0f766e' },
+  { id: 'elegant', name: 'Elegant', note: 'Centred letterhead, fine lines', icon: 'feather', accent: '#111827' },
+  { id: 'boxed', name: 'Ruled boxes', note: 'Traditional invoice, every part in a box', icon: 'grid', accent: '#5b3f8c' },
+  { id: 'boxed-hsn', name: 'Ruled with HSN tax', note: 'Ruled boxes and an HSN-wise CGST/SGST table', icon: 'percent', accent: '#175b42' },
+  { id: 'four-address', name: 'Four addresses', note: 'Bill from, bill to, ship from, ship to', icon: 'map-pin', accent: '#c2410c' },
+  { id: 'transport', name: 'Transport', note: 'Vehicle, e-way bill and e-invoice QR up top', icon: 'truck', accent: '#8a3b2e' },
+  { id: 'compact', name: 'Compact', note: 'Small text, most products on a page', icon: 'list', accent: '#3c4a43' },
+  { id: 'service', name: 'Services', note: 'SAC codes; quantity only when needed', icon: 'briefcase', accent: '#be185d' },
+  { id: 'service-simple', name: 'Simple services', note: 'Description and amount only', icon: 'edit-3', accent: '#2d5f8a' },
+  { id: 'landscape', name: 'Landscape', note: 'Wide page, CGST and SGST for every item', icon: 'monitor', accent: '#7a4d12' },
 ] as const;
 export type TemplateId = (typeof templates)[number]['id'];
 
+/** Layouts no longer offered, and the one each now prints in. */
+const RETIRED_LAYOUTS: Record<string, TemplateId> = { 'tax-summary': 'boxed-hsn', dispatch: 'transport', minimal: 'elegant' };
+
+/** The layout a business prints in until it picks one: the traditional ruled invoice with its HSN-wise tax table. */
+export const DEFAULT_LAYOUT: TemplateId = 'boxed-hsn';
+
+/** The layout an id prints in: its own, a retired layout's successor, else the default layout. */
+export function layoutOf(id?: string) {
+  const known = RETIRED_LAYOUTS[id ?? ''] ?? id;
+  return templates.find((item) => item.id === known) ?? templates.find((item) => item.id === DEFAULT_LAYOUT)!;
+}
+
 /** Colours an invoice can print in. An empty pick keeps the layout's own colour. */
 export const INVOICE_COLORS: { hex: string; name: string }[] = [
+  { hex: '#fff', name: 'Black & white' },
   { hex: '#175b42', name: 'Green' },
   { hex: '#0f766e', name: 'Teal' },
   { hex: '#2d5f8a', name: 'Blue' },
@@ -409,10 +622,27 @@ export const INVOICE_COLORS: { hex: string; name: string }[] = [
   { hex: '#111827', name: 'Black' },
 ];
 
-/** The colour an invoice prints in: its own pick, else its layout's colour. Only a 6-digit hex is used, because it goes into the printed HTML. */
+/**
+ * Black & white: no colour anywhere, black text and lines on white, for a plain look or a black-and-white
+ * printer. Saved as a 3-digit hex on purpose: an older app version accepts only 6 digits, so on an old
+ * phone signed in to the same business the invoice falls back to its layout's colour instead of printing
+ * white headings on white.
+ */
+export const PLAIN_INVOICE = '#fff';
+
+/**
+ * The business's invoice colour: its own pick, else Black & white (the default). An empty pick is
+ * "Layout colour", chosen on purpose.
+ */
+export function businessAccent(business?: Pick<Business, 'defaultAccentColor'> | null) {
+  return business?.defaultAccentColor ?? PLAIN_INVOICE;
+}
+
+/** The colour an invoice prints in: its own pick, else its layout's colour. Only a 6-digit hex (or PLAIN_INVOICE) is used, because it goes into the printed HTML. */
 export function invoiceAccent(invoice: { templateId: string; accentColor?: string }) {
-  const template = templates.find((item) => item.id === invoice.templateId) ?? templates[0];
-  return invoice.accentColor && /^#[0-9a-f]{6}$/i.test(invoice.accentColor) ? invoice.accentColor : template.accent;
+  const template = layoutOf(invoice.templateId);
+  const own = invoice.accentColor;
+  return own && (own === PLAIN_INVOICE || /^#[0-9a-f]{6}$/i.test(own)) ? own : template.accent;
 }
 
 /**
@@ -422,7 +652,8 @@ export function invoiceAccent(invoice: { templateId: string; accentColor?: strin
  */
 export function withInvoiceStyle<T extends Invoice>(invoice: T, business?: Pick<Business, 'defaultTemplateId' | 'defaultAccentColor'> | null): T {
   if (!business || isPurchase(invoice)) return invoice;
-  return { ...invoice, templateId: business.defaultTemplateId || invoice.templateId, accentColor: business.defaultAccentColor };
+  // A business that never picked a layout prints in the default one (Account shows that one as its layout).
+  return { ...invoice, templateId: business.defaultTemplateId || DEFAULT_LAYOUT, accentColor: businessAccent(business) || undefined };
 }
 
 export const STATES: { code: string; name: string }[] = [
@@ -444,7 +675,8 @@ export const STATES: { code: string; name: string }[] = [
 // 40% applies from 22 Sep 2025; 12% and 28% remain for some goods.
 export const GST_RATES = [0, 3, 5, 12, 18, 28, 40];
 
-export type InvoiceCharge = { id: string; name: string; amountPaise: number; taxRate: number };
+/** `sac`: the charge's SAC code, needed only for e-invoices (the charge is an item there). */
+export type InvoiceCharge = { id: string; name: string; amountPaise: number; taxRate: number; sac?: string };
 /** Charges commonly added to an invoice; any other name can be typed. */
 export const CHARGE_NAMES = ['Freight', 'Packing charges', 'Labour charges', 'Loading charges', 'Unloading charges', 'Insurance', 'Handling charges', 'Other charges'];
 export const chargeTax = (charge: Pick<InvoiceCharge, 'amountPaise' | 'taxRate'>) => Math.round((charge.amountPaise * charge.taxRate) / 100);
@@ -497,6 +729,97 @@ export function stateForGstin(gstin: string) {
 
 const GSTIN_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
+/** How many come in the pack named `name` (in any case); 0 when there is none. */
+export function packQuantity(packs: ProductPack[] | undefined, name: string) {
+  const key = name.trim().toLowerCase();
+  return packs?.find((pack) => pack.name.trim().toLowerCase() === key)?.quantity ?? 0;
+}
+
+/** 100 → "100", 2.5 → "2.5". */
+export const formatQuantity = (quantity: number) => String(Math.round(quantity * 1000) / 1000);
+/** Stock in hand of a one-rate product or of a variant: 0 when none was typed, never below 0. */
+export const stockOf = (item: { stock?: number } | undefined) => Math.max(0, Math.round((Number(item?.stock) || 0) * 1000) / 1000);
+/** How a stock reads: none in hand, at or below its minimum (when one is set), or enough. */
+export function stockLevel(stock: number, minimum = 0): 'out' | 'low' | 'ok' {
+  if (!(stock > 0)) return 'out';
+  return minimum > 0 && stock <= minimum ? 'low' : 'ok';
+}
+/** At or below its minimum stock (none, or 0: never low). */
+export const isLowStock = (item: { stock?: number; minStock?: number } | undefined) => Boolean(item?.minStock && item.minStock > 0 && stockOf(item) <= item.minStock);
+/** A product whose stock is low: its own, or any of its variants'. */
+export const productLowStock = (product: Pick<Product, 'stock' | 'minStock' | 'variants'>) => (product.variants?.length ? product.variants.some(isLowStock) : isLowStock(product));
+/** A product's stock in hand: its own, or with variants all of theirs added up. */
+export const productStock = (product: Pick<Product, 'stock' | 'variants'>) =>
+  product.variants?.length ? Math.round(product.variants.reduce((sum, item) => sum + stockOf(item), 0) * 1000) / 1000 : stockOf(product);
+
+/** Where stockMoves keeps a product's stock, or one variant's. */
+export const stockKey = (productId: string, variantId?: string) => (variantId ? `${productId}:${variantId}` : productId);
+
+const STOCK_SALE: Record<string, number> = { 'credit note': 1, 'debit note': 0, 'proforma invoice': 0 };
+const STOCK_PURCHASE: Record<string, number> = { 'credit note': -1, 'debit note': 0, 'proforma invoice': 0, 'delivery challan': 0 };
+const stockKind = (invoice: Pick<Invoice, 'documentType'>) => (invoice.documentType || 'Tax invoice').trim().toLowerCase();
+const movesStock = (invoice: Invoice) => !invoice.unsaved && invoice.status !== 'draft' && !invoice.keepStock;
+/** A saved delivery challan that took its goods out of stock. */
+const isStockChallan = (invoice: Invoice) => movesStock(invoice) && !isPurchase(invoice) && stockKind(invoice) === 'delivery challan';
+
+/**
+ * Whether saving this sale takes goods out of stock, so the app asks first: a tax invoice, bill of supply or
+ * delivery challan with a quantity of a saved product (not a service), unless its challan already took them out.
+ */
+export function takesStock(invoice: Invoice, products: Product[], invoices: Invoice[]) {
+  if (isPurchase(invoice) || (STOCK_SALE[stockKind(invoice)] ?? -1) >= 0) return false;
+  if (invoice.fromChallanId && invoices.some((other) => other.id === invoice.fromChallanId && isStockChallan(other))) return false;
+  const goods = new Set(products.filter((product) => !isServiceProduct(product)).map((product) => product.id));
+  return invoice.lines.some((line) => Boolean(line.productId && goods.has(line.productId)) && Number(line.quantity) > 0);
+}
+
+/**
+ * What saved bills did to the stock of the products picked on them, by stockKey: a sale (tax invoice, bill of
+ * supply, delivery challan) takes its quantity out, a purchase bill brings it in, and a credit note brings a sale's
+ * goods back (on a purchase, sends them back). Drafts, proforma invoices and debit notes move nothing, nor does an
+ * invoice made from a delivery challan while the challan is saved: the challan took the goods out. A sale saved with
+ * `keepStock` moves nothing either, nor does a credit note picked against it. A bill that is deleted or edited moves
+ * the stock back by itself, and lines typed without picking a product never count.
+ */
+export function stockMoves(invoices: Invoice[]): Map<string, number> {
+  const challans = new Set(invoices.filter(isStockChallan).map((invoice) => invoice.id));
+  const kept = new Set(invoices.filter((invoice) => invoice.keepStock).map((invoice) => invoice.id));
+  const moves = new Map<string, number>();
+  for (const invoice of invoices) {
+    if (!movesStock(invoice) || (invoice.fromChallanId && challans.has(invoice.fromChallanId))) continue;
+    const direction = isPurchase(invoice) ? STOCK_PURCHASE[stockKind(invoice)] ?? 1 : STOCK_SALE[stockKind(invoice)] ?? -1;
+    if (!direction) continue;
+    // Goods returned against an invoice that left the stock alone do not add to it.
+    if (stockKind(invoice) === 'credit note' && invoice.refInvoiceId && kept.has(invoice.refInvoiceId)) continue;
+    for (const line of invoice.lines) {
+      const quantity = Number(line.quantity);
+      if (!line.productId || !(quantity > 0)) continue;
+      const key = stockKey(line.productId, line.variantId);
+      moves.set(key, (moves.get(key) ?? 0) + direction * quantity);
+    }
+  }
+  return moves;
+}
+
+/** The product with its stock in hand now: the stock entered (opening stock and adjustments) plus what saved bills moved. */
+export function liveStock<T extends Pick<Product, 'id' | 'stock' | 'variants'>>(product: T, moves: Map<string, number>): T {
+  if (!moves.size) return product;
+  const moved = (stock: number | undefined, key: string) => (moves.has(key) ? Math.round(((Number(stock) || 0) + (moves.get(key) ?? 0)) * 1000) / 1000 : stock);
+  return {
+    ...product,
+    stock: moved(product.stock, product.id),
+    variants: product.variants?.map((variant) => ({ ...variant, stock: moved(variant.stock, stockKey(product.id, variant.id)) })),
+  };
+}
+
+/** The stock to save so that the stock in hand reads `inHand`: what saved bills moved is taken back out. */
+export const baseStock = (inHand: number, move = 0) => Math.round((inHand - move) * 1000) / 1000;
+
+/** "Pack of 100 · Box Pack of 500"; with the unit, "Pack of 100 NOS". */
+export function packingText(packs: ProductPack[] | undefined, unit?: string) {
+  return (packs ?? []).filter((pack) => pack.quantity > 0).map((pack) => `${pack.name} of ${formatQuantity(pack.quantity)}${unit ? ` ${unit}` : ''}`).join(' · ');
+}
+
 /** An Indian mobile number: 10 digits starting with 6, 7, 8 or 9 (a +91 or 0 in front is fine). */
 export function validMobile(phone?: string | null) {
   return /^[6-9]\d{9}$/.test((phone ?? '').replace(/\D/g, '').slice(-10));
@@ -523,11 +846,11 @@ export function today() {
   return now.toISOString().slice(0, 10);
 }
 
-export function newLine(templateId = 'classic'): InvoiceLine {
-  return { id: uid('l'), description: '', hsn: '', quantity: '1', unit: templateId === 'service' ? 'OTH' : 'NOS', taxablePaise: 0, taxRate: 18 };
+export function newLine(templateId: string = DEFAULT_LAYOUT): InvoiceLine {
+  return { id: uid('l'), description: '', hsn: '', quantity: '1', unit: layoutOf(templateId).id.startsWith('service') ? 'OTH' : 'NOS', taxablePaise: 0, taxRate: 18 };
 }
 
-export function newInvoice(templateId = 'classic'): Invoice {
+export function newInvoice(templateId: string = DEFAULT_LAYOUT): Invoice {
   const now = new Date().toISOString();
   return {
     id: uid('inv_'),
@@ -865,7 +1188,7 @@ export function transportIssues(invoice: Invoice): Issue[] {
   if (!Number.isInteger(distance) || distance < 1 || distance > 4000) add('distanceKm', 'Distance must be 1–4000 km.');
   const vehicle = invoice.vehicleNumber.replace(/[\s-]/g, '').toUpperCase();
   if (invoice.transporterId.trim()) {
-    const problem = gstinProblem(invoice.transporterId);
+    const problem = transporterIdProblem(invoice.transporterId);
     if (problem) add('transporterId', problem);
   }
   if (invoice.transportMode === 'Road') {
@@ -998,9 +1321,26 @@ function latestOfSeries(counted: Invoice[]) {
   return [...(made.length ? made : counted)].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
 }
 
-/** Series of an invoice number: everything except its last run of digits ("INV-05" and "inv-12" share one). */
-function seriesOf(invoiceNumber: string) {
-  const match = NUMBERED.exec(invoiceNumber.trim());
+/** A number that ends in its financial year: "001/26-27", "INV-12/2026-27". */
+const YEAR_LAST = /^(.*?)(\d+)(\D+(\d{2}|\d{4})[-/_](\d{2}|\d{4})\D*)$/;
+
+/**
+ * An invoice number as [all, before, counter, after]. The counter is the last run of digits, except when the
+ * number ends in the invoice's own financial year ("001/26-27" in FY 2026-27): then it is the digits before that.
+ */
+function numberParts({ invoiceNumber, invoiceDate }: Pick<Invoice, 'invoiceNumber' | 'invoiceDate'>) {
+  const number = invoiceNumber.trim();
+  const yearLast = YEAR_LAST.exec(number);
+  if (yearLast && /^\d{4}-\d{2}/.test(invoiceDate)) {
+    const start = Number(financialYear(invoiceDate).from.slice(0, 4));
+    if (Number(yearLast[4]) % 100 === start % 100 && Number(yearLast[5]) % 100 === (start + 1) % 100) return yearLast;
+  }
+  return NUMBERED.exec(number);
+}
+
+/** Series of an invoice number: everything except its counter ("INV-05" and "inv-12" share one). */
+function seriesOf(invoice: Pick<Invoice, 'invoiceNumber' | 'invoiceDate'>) {
+  const match = numberParts(invoice);
   return match ? `${match[1]!.toLowerCase()}#${match[3]!.toLowerCase()}` : null;
 }
 
@@ -1013,6 +1353,12 @@ export const DOCUMENT_TYPES = ['Tax invoice', 'Bill of supply', 'Delivery challa
 export function sameDocumentType(invoice: Pick<Invoice, 'documentType'>, documentType: string) {
   return (invoice.documentType || 'Tax invoice').trim().toLowerCase() === (documentType || 'Tax invoice').trim().toLowerCase();
 }
+
+/** A proforma invoice is only a quote: no e-way bill, e-invoice, sales or balance. */
+export const isProforma = (invoice: Pick<Invoice, 'documentType'>) => sameDocumentType(invoice, 'Proforma invoice');
+
+/** No e-way bill is asked for: marked so when saved, or a proforma invoice (nothing moves on a quote). */
+export const ewbNotNeeded = (invoice: Pick<Invoice, 'documentType' | 'ewbRequired'>) => invoice.ewbRequired === false || isProforma(invoice);
 
 /**
  * When the number does not follow the series of the GSTIN's latest invoice of the
@@ -1028,8 +1374,8 @@ export function invoiceSeriesProblem(invoice: Invoice, others: Invoice[], releas
   const counted = ofFinancialYear(others.filter((other) => other.id !== invoice.id && !isPurchase(other) && sameDocumentType(other, invoice.documentType) && !other.unsaved && !released.has(other.id) && other.invoiceNumber.trim() && sameSeller(other, invoice.sellerGstin)), invoice.invoiceDate);
   const latest = latestOfSeries(counted);
   if (!latest || !invoice.invoiceNumber.trim()) return null;
-  const expected = seriesOf(latest.invoiceNumber);
-  if (!expected || seriesOf(invoice.invoiceNumber) === expected) return null;
+  const expected = seriesOf(latest);
+  if (!expected || seriesOf(invoice) === expected) return null;
   const next = nextInvoiceNumber(counted, new Set(), invoice.invoiceDate);
   const type = invoice.documentType.toLowerCase();
   return { next, latest: latest.invoiceNumber, message: `Number does not follow your last ${type} ${latest.invoiceNumber}. The next number is ${next}.` };
@@ -1040,6 +1386,7 @@ export function invoiceEwbMeta(invoice: Invoice): { label: string; tone: 'green'
   if (isPurchase(invoice)) return invoice.status === 'draft' ? { label: 'Draft · not saved yet', tone: 'neutral', icon: 'edit-3' } : { label: 'Purchase saved', tone: 'green', icon: 'check' };
   if (invoice.status === 'ewb_generated') return { label: 'EWB generated', tone: 'green', icon: 'check' };
   if (invoice.status === 'draft') return { label: 'Draft · not saved yet', tone: 'neutral', icon: 'edit-3' };
+  if (isProforma(invoice)) return { label: 'Proforma · no e-way bill', tone: 'neutral', icon: 'file-text' };
   if (invoice.ewbRequired === false) return { label: 'EWB not required', tone: 'neutral', icon: 'file-text' };
   return { label: 'EWB pending', tone: 'amber', icon: 'file-text' };
 }
@@ -1067,12 +1414,12 @@ function withFinancialYear(text: string, start: number) {
 }
 
 /**
- * First number of a new financial year in the series of `number`: the counter back to 1
+ * First number of a new financial year in the series of `last`: the counter back to 1
  * (INV-250 → INV-001, GR/12 → GR/1: zero-padded numbers and ones of 3+ digits keep their
  * width), and a year written in it moved to the new one (FY25-26/305 → FY26-27/001).
  */
-export function restartedNumber(number: string, start: number) {
-  const match = NUMBERED.exec(number.trim());
+export function restartedNumber(last: Pick<Invoice, 'invoiceNumber' | 'invoiceDate'>, start: number) {
+  const match = numberParts(last);
   if (!match) return '';
   const [, prefix, digits, suffix] = match as unknown as [string, string, string, string];
   const width = digits.startsWith('0') || digits.length >= 3 ? digits.length : 1;
@@ -1090,15 +1437,15 @@ export function nextInvoiceNumber(invoices: Invoice[], released: Set<string> = n
     const fy = financialYear(date);
     const earlier = usable.filter((invoice) => invoice.invoiceDate < fy.from);
     const previous = latestOfSeries(earlier.length ? earlier : usable);
-    return previous ? restartedNumber(previous.invoiceNumber, Number(fy.from.slice(0, 4))) : '';
+    return previous ? restartedNumber(previous, Number(fy.from.slice(0, 4))) : '';
   }
   const latest = latestOfSeries(counted);
-  const match = latest ? NUMBERED.exec(latest.invoiceNumber.trim()) : null;
+  const match = latest ? numberParts(latest) : null;
   if (!match) return '';
   const [, prefix, digits, suffix] = match as unknown as [string, string, string, string];
   let max = 0;
   for (const invoice of counted) {
-    const other = NUMBERED.exec(invoice.invoiceNumber.trim());
+    const other = numberParts(invoice);
     if (other && other[1]!.toLowerCase() === prefix.toLowerCase() && other[3]!.toLowerCase() === suffix.toLowerCase()) max = Math.max(max, Number(other[2]));
   }
   return `${prefix}${String(max + 1).padStart(digits.length, '0')}${suffix}`;
@@ -1147,13 +1494,13 @@ export const GST_STATUS_META: Record<GstSnapshot['providerStatus'], { label: str
 
 /** New draft prefilled with seller details for the selected GST registration. */
 export function draftForBusiness(business: Business, activeGstin: string, invoices: Invoice[], templateId?: string, ewbs: EwbRecord[] = [], invoiceDate = today()): Invoice {
-  const template = templates.some((item) => item.id === templateId) ? templateId! : business.defaultTemplateId ?? 'classic';
+  const template = layoutOf(templates.some((item) => item.id === templateId) ? templateId : business.defaultTemplateId).id;
   const gstin = activeGstin || business.gstin;
   // The selected GSTIN's own firm is the seller (another GSTIN can be another firm).
   const firm = firmFor(business, gstin);
   return {
     ...newInvoice(template),
-    ...(business.defaultAccentColor ? { accentColor: business.defaultAccentColor } : {}),
+    ...(businessAccent(business) ? { accentColor: businessAccent(business) } : {}),
     // A past financial year open in the app: the invoice is dated in it and numbered in its series.
     invoiceDate,
     invoiceNumber: nextNumberForSeller(invoices, gstin, ewbs, 'Tax invoice', invoiceDate),

@@ -12,15 +12,12 @@ import { FROM_PRICE, OFFER_TEXT } from '@/lib/offer';
 export const metadata = pageMeta({
   title: 'EwayEasy Features: Invoice to E-Way Bill, Web & Android',
   description:
-    'EwayEasy features on the web and Android: GST invoice to e-way bill in 3 steps, Part B updates, extend, cancel, plus e-invoice, catalogue, orders and stock on Android.',
+    'EwayEasy features on the web and Android: GST invoice to e-way bill in 3 steps, Part B updates, extend, cancel, plus e-invoice, catalogue, orders and stock.',
   path: '/features',
 });
 
-type Where = 'app' | 'android';
-
 interface Feature {
   title: string;
-  where: Where;
   text: ReactNode;
   cta: { label: string; href: string };
   icon: ReactNode;
@@ -31,7 +28,6 @@ const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLineca
 const FEATURES: Feature[] = [
   {
     title: 'Sales Invoice Management',
-    where: 'app',
     text: 'Make GST invoices in the app: buyer details fill from the GSTIN, saved products bring their HSN and rate, and CGST/SGST or IGST is worked out for you. The invoice is step one of the e-way bill flow, so the same details carry forward instead of being typed twice.',
     cta: { label: 'E-way bill vs sales invoice', href: '/eway-bill-vs-sales-invoice' },
     icon: (
@@ -43,7 +39,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'E-Way Bill Generation Workflow',
-    where: 'app',
     text: 'A clear three-step flow: 1 Invoice → 2 Review EWB → 3 Generated. Details are checked before filing, you review them on screen, and the e-way bill number comes back from the official system.',
     cta: { label: 'How e-way bill generation works', href: '/eway-bill-generation' },
     icon: (
@@ -56,7 +51,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'E-Invoice (IRN) and E-Way Bill in One Step',
-    where: 'android',
     text: 'New: for B2B tax invoices, credit notes and debit notes, generate the e-invoice from the saved invoice. The IRN, Ack No. and signed QR code come back from the official e-invoice system and print on the invoice PDF. Add the e-way bill in the same step if you like. Your e-way bill API login usually works for e-invoices too.',
     cta: { label: 'E-invoice in EwayEasy', href: '/einvoice-generation' },
     icon: (
@@ -70,8 +64,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Product Catalogue',
-    where: 'android',
-    text: 'Tick the products to show and share them as a catalogue PDF with your logo and name, or as a link that opens in any browser.',
+    text: 'Tick the products to show and share them as a catalogue PDF with your logo and name, or as a link that opens in any browser. Add many products at once from a CSV file.',
     cta: { label: 'Catalogue in each plan', href: '/pricing' },
     icon: (
       <g {...S}>
@@ -82,7 +75,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Customer Orders',
-    where: 'android',
     text: 'Customers open your link, choose products and quantities and send the order. It comes to Customer orders in the app, and you turn it into an invoice.',
     cta: { label: 'Orders in each plan', href: '/pricing' },
     icon: (
@@ -94,7 +86,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Stock',
-    where: 'android',
     text: 'Stock goes down with sales and up with purchases, for each product and variant. Set a minimum and the product list marks what is running low.',
     cta: { label: 'Stock in each plan', href: '/pricing' },
     icon: (
@@ -106,7 +97,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Party Ledger and Reports',
-    where: 'app',
     text: 'See what each customer and supplier owes, send a ledger statement as a PDF, and check sales, purchase, cash and bank reports for any period.',
     cta: { label: 'See the plans', href: '/pricing' },
     icon: (
@@ -117,7 +107,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Manage E-Way Bills',
-    where: 'app',
     text: 'After generation: update Part B (vehicle number and transporter), extend validity, cancel, or create a consolidated e-way bill for several consignments in one vehicle. Download the e-way bill PDF and share it on WhatsApp, email or print.',
     cta: { label: 'Manage e-way bills in the app', href: '/eway-bill-management-app' },
     icon: (
@@ -129,7 +118,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'GSTIN Verification & Buyer Auto-fill',
-    where: 'app',
     text: 'Enter the buyer’s GSTIN and the name, address, state and PIN code fill in automatically. For an unregistered buyer, leave the GSTIN empty and enter details yourself.',
     cta: { label: 'Documents needed for an e-way bill', href: '/documents-required-for-eway-bill' },
     icon: (
@@ -142,7 +130,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Bill To / Ship To and Dispatch From',
-    where: 'app',
     text: 'Goods going to a different address from the billing party, or leaving from a godown rather than your main office? Enter separate Bill To / Ship To and Dispatch From details so the e-way bill reflects the actual movement.',
     cta: { label: 'Read the generation guide', href: '/eway-bill-generation' },
     icon: (
@@ -156,7 +143,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'HSN Code Assistance',
-    where: 'app',
     text: 'Save the HSN code with each product once. When you pick the product on an invoice, the HSN fills in automatically — and you can still edit it manually.',
     cta: { label: 'Try the free HSN code lookup', href: '/tools/hsn-code-lookup' },
     icon: (
@@ -167,7 +153,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Distance Calculation',
-    where: 'app',
     text: 'Distance is calculated automatically from the dispatch and delivery PIN codes. If the actual route differs, edit it manually within the limits the e-way bill rules allow.',
     cta: { label: 'Read the distance rules', href: '/eway-bill-distance-rules' },
     icon: (
@@ -180,7 +165,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Product and Rate Selection',
-    where: 'app',
     text: 'Keep a saved product list and search it while creating the invoice. Pick a product instead of retyping its name, HSN and details every time.',
     cta: { label: 'Quantity and tax calculator', href: '/tools/quantity-and-tax-calculator' },
     icon: (
@@ -192,7 +176,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Saved Transporters & Vehicles',
-    where: 'app',
     text: 'Save the transporters and vehicles you use regularly, along with buyers and products. Pick them when filling Part B instead of retyping a Transporter ID or vehicle number.',
     cta: { label: 'For transporters', href: '/solutions/transporters' },
     icon: (
@@ -206,7 +189,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Invoice Number Series',
-    where: 'app',
     text: 'Set an invoice pre-series once and the app numbers invoices in your own series automatically, helping avoid gaps and duplicate numbers.',
     cta: { label: 'Use the GST invoice template', href: '/sales-invoice-templates/gst-tax-invoice' },
     icon: (
@@ -218,7 +200,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Bank Details on Invoices',
-    where: 'app',
     text: 'Add your bank details once and they appear on your GST invoices, along with your business details, HSN codes and tax rates, so buyers know where to pay.',
     cta: { label: 'See a GST invoice layout', href: '/sales-invoice-templates/gst-tax-invoice' },
     icon: (
@@ -229,7 +210,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Invoice Preview and Printing',
-    where: 'app',
     text: 'Preview the sales invoice in the app before saving, so you can catch a wrong quantity, rate or buyer detail before the e-way bill step. Need an invoice from your computer? Use the free online invoice generator, with or without GST.',
     cta: { label: 'Free invoice generator', href: '/invoice-generator' },
     icon: (
@@ -241,7 +221,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Bulk E-Way Bills',
-    where: 'app',
     text: 'Many dispatches a day? Tick your saved invoices and their e-way bills are generated one after another, each with the same checks as a single bill and counted in your plan only when it succeeds. No upload file to prepare.',
     cta: { label: 'How bulk e-way bills work', href: '/bulk-eway-bill-generation' },
     icon: (
@@ -254,7 +233,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Business Productivity Dashboard',
-    where: 'app',
     text: 'The dashboard shows your business name and GSTIN, total sales for the financial year, invoice and e-way bill counts, recent activity, and your plan with the days left.',
     cta: { label: 'See the app screens', href: '#screens' },
     icon: (
@@ -265,7 +243,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Secure Sign-in & API Login',
-    where: 'app',
     text: 'Sign in with email or Google. Connect your e-way bill system API login once with in-app guidance; it is stored encrypted and used only for the bills you ask for. You can export your data at any time.',
     cta: { label: 'E-way bill API login setup', href: '/eway-bill-api-setup' },
     icon: (
@@ -277,7 +254,6 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Desktop and Mobile',
-    where: 'app',
     text: 'Use EwayEasy in any desktop browser at ewayeasy.in or in the Android app, with one account and the same data: make invoices at the desk and update the vehicle from the road. Help is available inside the app.',
     cta: { label: 'Get the Android app', href: '/download' },
     icon: (
@@ -289,14 +265,8 @@ const FEATURES: Feature[] = [
   },
 ];
 
-const TAG: Record<Where, { label: string; className: string }> = {
-  app: { label: 'Web + Android', className: 'bg-brand-50 text-brand-700 ring-brand-500/20' },
-  android: { label: 'Android app', className: 'bg-amber-300/25 text-amber-600 ring-amber-500/30' },
-};
-
 function FeatureCard({ f, index }: { f: Feature; index: number }) {
   const id = `feature-${index}`;
-  const tag = TAG[f.where];
   return (
     <article aria-labelledby={id} className="card group flex h-full flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
       <div className="flex items-start justify-between gap-3">
@@ -306,7 +276,7 @@ function FeatureCard({ f, index }: { f: Feature; index: number }) {
         >
           <svg viewBox="0 0 24 24" className="h-6 w-6">{f.icon}</svg>
         </span>
-        <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${tag.className}`}>{tag.label}</span>
+        <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700 ring-1 ring-inset ring-brand-500/20">Web + Android</span>
       </div>
       <h3 id={id} className="mt-5 font-display text-lg font-semibold leading-snug text-ink">{f.title}</h3>
       <p className="mt-2 text-sm leading-6 text-ink-soft">{f.text}</p>
@@ -322,14 +292,13 @@ function FeatureCard({ f, index }: { f: Feature; index: number }) {
 }
 
 export default function FeaturesPage() {
-  const androidCount = FEATURES.filter((f) => f.where === 'android').length;
   return (
     <>
       <JsonLd data={softwareAppLd()} />
       <PageHeader
         eyebrow="Features"
         title="Everything EwayEasy does — and what it doesn’t"
-        description="From the sales invoice to a generated e-way bill in three steps, in your desktop browser or on your Android phone. Each feature is tagged: on the web and Android, or in the Android app only."
+        description="From the sales invoice to a generated e-way bill in three steps, in your desktop browser or on your Android phone. Every feature here works on both, with one account."
         crumbs={[{ name: 'Features', href: '/features' }]}
       >
         <div className="flex flex-wrap gap-3">
@@ -376,14 +345,6 @@ export default function FeaturesPage() {
               <p className="eyebrow">Features</p>
               <h2 id="features-heading" className="h2 mt-2">Built around the details you type every day</h2>
             </div>
-            <ul className="flex flex-wrap gap-2 text-xs" aria-label="Legend">
-              <li className="rounded-full bg-brand-50 px-3 py-1 font-semibold text-brand-700 ring-1 ring-inset ring-brand-500/20">
-                Web + Android · {FEATURES.length - androidCount}
-              </li>
-              <li className="rounded-full bg-amber-300/25 px-3 py-1 font-semibold text-amber-600 ring-1 ring-inset ring-amber-500/30">
-                Android app only · {androidCount}
-              </li>
-            </ul>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f, i) => (
@@ -449,9 +410,9 @@ export default function FeaturesPage() {
               Government of India, GSTN or NIC.
             </p>
             <p>
-              Bulk file upload (Excel/JSON) and an iPhone app are not app features. E-invoices (IRN) are in the Android app
-              only, one invoice at a time, and are filed on the official e-invoice system (IRP) through the same GSP. Invoices
-              are not imported from other software; products can be imported from a CSV file in the Android app. Features can
+              Bulk file upload (Excel/JSON) and an iPhone app are not app features. E-invoices (IRN) are made
+              one invoice at a time, and are filed on the official e-invoice system (IRP) through the same GSP. Invoices
+              are not imported from other software; products can be imported from a CSV file. Features can
               differ between app versions, so check the latest version on Google Play.
             </p>
             <p>

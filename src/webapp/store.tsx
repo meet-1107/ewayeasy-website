@@ -13,6 +13,8 @@ import {
   type Transporter,
 } from './shared/domain';
 import type { Entry } from './shared/ledger';
+import type { CatalogueOrder } from './shared/orders';
+import { laterThan, syncBatches } from './shared/sync-batches';
 import type { PlanInfo } from './shared/plan';
 import { api, ApiError, MOCK, setApiIdentity, type EwbCredential, type ServiceConfig, type SyncEnvelope } from './api';
 import { useAuth } from './auth';
@@ -20,13 +22,13 @@ import { useAuth } from './auth';
 /**
  * Workspace store for the web app. A port of the Android app's state/app-store.tsx with the
  * SAME record shapes and the SAME POST /sync protocol (collections business/profile, invoices,
- * parties, products, transporters, entries; last write wins per record; tombstones for deletes),
+ * parties, products, transporters, entries and orders; last write wins per record; tombstones for deletes),
  * so the phone and the browser see one account. The browser's localStorage replaces AsyncStorage.
  * Pulls on load, every minute, and when the tab comes back; pushes local changes 2.5 s after an edit.
  */
 
 type SyncState = 'idle' | 'syncing' | 'offline' | 'error';
-type Collections = 'invoices' | 'parties' | 'products' | 'transporters' | 'entries';
+type Collections = 'invoices' | 'parties' | 'products' | 'transporters' | 'entries' | 'orders';
 type Persisted = {
   business: Business | null;
   invoices: Invoice[];
@@ -34,6 +36,8 @@ type Persisted = {
   products: Product[];
   transporters: Transporter[];
   entries: Entry[];
+  /** Orders customers sent through the catalogue link. */
+  orders: CatalogueOrder[];
   activeGstin: string;
   ewbs: EwbRecord[];
   ewbsFetchedAt: string | null;
@@ -65,11 +69,6 @@ type StoreValue = Omit<Persisted, 'tombstones'> & {
   saveParty: (party: Omit<Party, 'id' | 'updatedAt'> & { id?: string }) => Promise<Party>;
   removeParty: (id: string) => Promise<void>;
   saveProduct: (product: Omit<Product, 'id' | 'updatedAt'> & { id?: string }) => Promise<Product>;
-  /** Saves many products at once (a CSV file): resolves when they are in the store, ready for syncNow. */
-  saveProducts: (products: Product[]) => Promise<void>;
-  /** Puts a product's photo in the account; false when it could not be sent. */
-  saveProductPhoto: (productId: string, uri: string) => Promise<boolean>;
-  removeProduct: (id: string) => Promise<void>;
   saveTransporter: (transporter: Omit<Transporter, 'id' | 'updatedAt'> & { id?: string }) => Promise<Transporter>;
   removeTransporter: (id: string) => Promise<void>;
   upsertEwb: (ewb: EwbRecord) => void;
@@ -82,8 +81,7 @@ type StoreValue = Omit<Persisted, 'tombstones'> & {
 
 const StoreContext = createContext<StoreValue | null>(null);
 const STORE_PREFIX = 'ewayeasy-web-v1:';
-/** Now, or just after `was` when that is later (saved on a device whose clock is ahead): the newer one wins. */
-const after = (was?: string) => new Date(Math.max(Date.now(), was ? Date.parse(was) + 1 : 0)).toISOString();
+const now = () => new Date().toISOString();
 const PULL_EVERY_MS = 60_000;
 const OPEN_GAP_MS = 30 * 60_000;
 const EMPTY: Persisted = {
@@ -93,6 +91,7 @@ const EMPTY: Persisted = {
   products: [],
   transporters: [],
   entries: [],
+  orders: [],
   activeGstin: '',
   ewbs: [],
   ewbsFetchedAt: null,
@@ -174,6 +173,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setData({
           ...EMPTY,
           ...parsed,
+          // Saved before this browser kept orders: one full sync brings them.
+          ...(parsed.orders ? {} : { lastSyncAt: null }),
           invoices: (parsed.invoices ?? []).map((invoice) => migrateInvoice(invoice)),
           activeGstin: parsed.activeGstin ?? parsed.business?.defaultGstin ?? parsed.business?.gstin ?? '',
         });
@@ -221,12 +222,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         products: changed(current.products),
         transporters: changed(current.transporters),
         entries: changed(current.entries),
+        orders: changed(current.orders),
         business: current.business && (!pushedAt || (current.business.updatedAt ?? '') >= pushedAt) ? [{ id: 'profile', updatedAt: current.business.updatedAt ?? new Date(0).toISOString(), data: current.business }] : [],
       };
       for (const [name, ids] of Object.entries(current.tombstones)) {
         for (const [id, at] of Object.entries(ids)) (collections[name] ??= []).push({ id, updatedAt: at, deleted: true });
       }
-      const result = await api.sync(since, collections);
+      // A big upload (a long CSV file) goes in several requests; only the last one asks for the changes made elsewhere.
+      const batches = syncBatches(collections);
+      const last = batches.pop()!;
+      for (const batch of batches) {
+        await api.sync(now(), batch);
+        if (startedIn !== generation.current) { setSyncState('idle'); return false; }
+      }
+      const result = await api.sync(since, last);
       setOnline(true);
       if (startedIn !== generation.current) { setSyncState('idle'); return false; }
       update((state) => {
@@ -241,16 +250,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           const incoming = result.changes[key] ?? [];
           if (!incoming.length) return;
           const list = [...(next[key] as unknown as T[])];
+          let changes = false;
           for (const record of incoming) {
             if (pending[key]?.[record.id]) continue;
             const index = list.findIndex((item) => item.id === record.id);
             if (record.deleted) {
-              if (index >= 0 && list[index]!.updatedAt <= record.updatedAt) list.splice(index, 1);
+              if (index >= 0 && list[index]!.updatedAt <= record.updatedAt) { list.splice(index, 1); changes = true; }
             } else if (record.data && (index < 0 || list[index]!.updatedAt < record.updatedAt)) {
               if (index >= 0) list[index] = map(record.data);
               else list.push(map(record.data));
+              changes = true;
             }
           }
+          // The server also sends back what was just sent: with nothing newer the list stays the same object.
+          if (!changes) return;
           next = { ...next, [key]: list.sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '')) };
         };
         merge<Invoice>('invoices', (raw) => migrateInvoice(raw as Invoice));
@@ -258,6 +271,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         merge<Product>('products', (raw) => raw as Product);
         merge<Transporter>('transporters', (raw) => raw as Transporter);
         merge<Entry>('entries', (raw) => raw as Entry);
+        merge<CatalogueOrder>('orders', (raw) => raw as CatalogueOrder);
         const remoteBusiness = result.changes.business?.find((item) => item.id === 'profile');
         if (remoteBusiness?.data && (!next.business || (next.business.updatedAt ?? '') < remoteBusiness.updatedAt)) {
           next.business = remoteBusiness.data as Business;
@@ -373,7 +387,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   // Debounced background sync after local edits.
   const latest = (items: { updatedAt?: string }[]) => items.reduce((max, item) => ((item.updatedAt ?? '') > max ? item.updatedAt ?? '' : max), '');
-  const syncKey = `${data.invoices.length}:${data.invoices[0]?.updatedAt}:${data.parties.length}:${latest(data.parties)}:${data.products.length}:${latest(data.products)}:${data.transporters.length}:${latest(data.transporters)}:${data.entries.length}:${data.entries[0]?.updatedAt}:${data.business?.updatedAt}:${Object.keys(data.tombstones).length}`;
+  const syncKey = `${data.invoices.length}:${data.invoices[0]?.updatedAt}:${data.parties.length}:${latest(data.parties)}:${data.products.length}:${latest(data.products)}:${data.transporters.length}:${latest(data.transporters)}:${data.entries.length}:${data.entries[0]?.updatedAt}:${data.business?.updatedAt}:${data.orders.length}:${latest(data.orders)}:${Object.values(data.tombstones).reduce((sum, ids) => sum + Object.keys(ids).length, 0)}`;
   useEffect(() => {
     if (!ready) return;
     const timer = setTimeout(() => void syncNow(), 2500);
@@ -383,82 +397,67 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const actor = user?.uid ?? 'unknown';
 
   const saveBusiness = useCallback(async (next: Business) => {
-    update((state) => ({
-      ...state,
-      business: { ...next, updatedAt: new Date().toISOString() },
-      activeGstin: state.activeGstin || next.defaultGstin || next.gstin || '',
-    }));
+    update((state) => {
+      // Products without a firm of their own are in the main firm. When another of the user's firms becomes
+      // the main one they stay where they are, so they get the old one's GSTIN first.
+      const main = state.business?.gstin?.trim().toUpperCase();
+      const moved = main && main !== next.gstin?.trim().toUpperCase() && (next.gstRegistrations ?? []).some((item) => item.gstin.trim().toUpperCase() === main);
+      return {
+        ...state,
+        business: { ...next, updatedAt: laterThan(now(), state.lastPushAt, state.business?.updatedAt) },
+        products: moved ? state.products.map((product) => (product.firms?.length ? product : { ...product, firms: [main], updatedAt: laterThan(now(), state.lastPushAt, product.updatedAt) })) : state.products,
+        activeGstin: state.activeGstin || next.defaultGstin || next.gstin || '',
+      };
+    });
   }, [update]);
 
   const saveInvoice = useCallback(async (next: Invoice) => {
     update((state) => {
       const previous = state.invoices.find((item) => item.id === next.id);
-      if (!previous) return { ...state, invoices: [{ ...next, createdBy: next.createdBy ?? actor, updatedBy: actor }, ...state.invoices] };
+      if (!previous) return { ...state, invoices: [{ ...next, updatedAt: laterThan(next.updatedAt, state.lastPushAt), createdBy: next.createdBy ?? actor, updatedBy: actor }, ...state.invoices] };
+      // A generated bill's invoice is immutable; ignore late writes from a stale editor.
       if (previous.status === 'ewb_generated' && next.status !== 'ewb_generated') return state;
       const strip = ({ updatedAt: _u, createdBy: _c, updatedBy: _b, revisionHistory: _h, ...rest }: Invoice) => rest;
       const changed = JSON.stringify(strip(previous)) !== JSON.stringify(strip(next));
       if (!changed && previous.updatedAt === next.updatedAt) return state;
       const { revisionHistory: oldHistory, ...snapshot } = previous;
       const revisionHistory = changed && previous.status !== 'draft' ? [...(oldHistory ?? []), snapshot].slice(-3) : (oldHistory ?? []).slice(-3);
-      const merged = { ...next, createdBy: previous.createdBy ?? actor, updatedBy: actor, revisionHistory };
+      const merged = { ...next, updatedAt: changed ? laterThan(next.updatedAt, state.lastPushAt, previous.updatedAt) : next.updatedAt, createdBy: previous.createdBy ?? actor, updatedBy: actor, revisionHistory };
       return { ...state, invoices: [merged, ...state.invoices.filter((item) => item.id !== next.id)] };
     });
   }, [actor, update]);
 
-  const tombstone = (state: Persisted, collection: string, id: string): Persisted['tombstones'] => ({
+  /** A deletion must be newer than the record's last copy (`was`), or the next sync would bring that back. */
+  const tombstone = (state: Persisted, collection: string, id: string, was?: string): Persisted['tombstones'] => ({
     ...state.tombstones,
-    [collection]: { ...state.tombstones[collection], [id]: new Date().toISOString() },
+    [collection]: { ...state.tombstones[collection], [id]: laterThan(now(), was) },
   });
+  const timeOf = (list: { id: string; updatedAt: string }[], id: string | undefined) => (id ? list.find((item) => item.id === id)?.updatedAt : undefined);
 
   const removeInvoice = useCallback(async (invoiceId: string) => {
-    update((state) => ({ ...state, invoices: state.invoices.filter((item) => item.id !== invoiceId), tombstones: tombstone(state, 'invoices', invoiceId) }));
+    update((state) => ({ ...state, invoices: state.invoices.filter((item) => item.id !== invoiceId), tombstones: tombstone(state, 'invoices', invoiceId, timeOf(state.invoices, invoiceId)) }));
   }, [update]);
 
   const saveParty = useCallback(async (item: Omit<Party, 'id' | 'updatedAt'> & { id?: string }) => {
-    const saved: Party = { ...item, id: item.id ?? uid('pa_'), updatedAt: new Date().toISOString() };
+    const saved: Party = { ...item, id: item.id ?? uid('pa_'), updatedAt: laterThan(now(), dataRef.current.lastPushAt, timeOf(dataRef.current.parties, item.id)) };
     update((state) => ({ ...state, parties: [saved, ...state.parties.filter((existing) => existing.id !== saved.id)] }));
     return saved;
   }, [update]);
   const saveProduct = useCallback(async (item: Omit<Product, 'id' | 'updatedAt'> & { id?: string }) => {
-    const saved: Product = { ...item, id: item.id ?? uid('pr_'), updatedAt: new Date().toISOString() };
+    const saved: Product = { ...item, id: item.id ?? uid('pr_'), updatedAt: laterThan(now(), dataRef.current.lastPushAt, timeOf(dataRef.current.products, item.id)) };
     update((state) => ({ ...state, products: [saved, ...state.products.filter((existing) => existing.id !== saved.id)] }));
     return saved;
   }, [update]);
-  const saveProducts = useCallback(async (items: Product[]) => {
-    if (!items.length) return;
-    const before = dataRef.current;
-    const was = new Map(before.products.map((item) => [item.id, item.updatedAt]));
-    const saved = items.map((item) => ({ ...item, updatedAt: after(was.get(item.id)) }));
-    const ids = new Set(saved.map((item) => item.id));
-    update((state) => ({ ...state, products: [...saved, ...state.products.filter((item) => !ids.has(item.id))] }));
-    for (let wait = 0; wait < 40 && dataRef.current === before; wait += 1) await new Promise((resolve) => setTimeout(resolve, 50));
-  }, [update]);
-  // Photos are not kept in this browser: one goes straight to the account, and the product says when it changed (photoAt).
-  const saveProductPhoto = useCallback(async (productId: string, uri: string) => {
-    const photoOf = (product: Product | undefined) => (product as { photoAt?: string } | undefined)?.photoAt;
-    const at = after(photoOf(dataRef.current.products.find((item) => item.id === productId)));
-    try {
-      await api.sync(at, { photos: [{ id: productId, updatedAt: at, data: { uri } }] });
-    } catch (error) {
-      handleError(error);
-      return false;
-    }
-    update((state) => ({ ...state, products: state.products.map((item) => (item.id === productId ? { ...item, photoAt: at, updatedAt: after(item.updatedAt) } : item)) }));
-    return true;
-  }, [handleError, update]);
   const saveTransporter = useCallback(async (item: Omit<Transporter, 'id' | 'updatedAt'> & { id?: string }) => {
-    const saved: Transporter = { ...item, id: item.id ?? uid('tr_'), updatedAt: new Date().toISOString() };
+    const saved: Transporter = { ...item, id: item.id ?? uid('tr_'), updatedAt: laterThan(now(), dataRef.current.lastPushAt, timeOf(dataRef.current.transporters, item.id)) };
     update((state) => ({ ...state, transporters: [saved, ...state.transporters.filter((existing) => existing.id !== saved.id)] }));
     return saved;
   }, [update]);
   const removeTransporter = useCallback(async (id: string) => {
-    update((state) => ({ ...state, transporters: state.transporters.filter((item) => item.id !== id), tombstones: tombstone(state, 'transporters', id) }));
+    update((state) => ({ ...state, transporters: state.transporters.filter((item) => item.id !== id), tombstones: tombstone(state, 'transporters', id, timeOf(state.transporters, id)) }));
   }, [update]);
   const removeParty = useCallback(async (id: string) => {
-    update((state) => ({ ...state, parties: state.parties.filter((item) => item.id !== id), tombstones: tombstone(state, 'parties', id) }));
-  }, [update]);
-  const removeProduct = useCallback(async (id: string) => {
-    update((state) => ({ ...state, products: state.products.filter((item) => item.id !== id), tombstones: tombstone(state, 'products', id) }));
+    update((state) => ({ ...state, parties: state.parties.filter((item) => item.id !== id), tombstones: tombstone(state, 'parties', id, timeOf(state.parties, id)) }));
   }, [update]);
 
   const setActiveGstin = useCallback(async (gstin: string) => update((state) => ({ ...state, activeGstin: gstin })), [update]);
@@ -477,6 +476,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     products: data.products,
     transporters: data.transporters,
     entries: data.entries,
+    orders: data.orders,
     activeGstin: data.activeGstin,
     ewbs: data.ewbs,
     ewbsFetchedAt: data.ewbsFetchedAt,
@@ -501,9 +501,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     saveParty,
     removeParty,
     saveProduct,
-    saveProducts,
-    saveProductPhoto,
-    removeProduct,
     saveTransporter,
     removeTransporter,
     upsertEwb,
@@ -511,7 +508,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     refreshServices,
     refreshPlan,
     syncNow,
-  }), [data, scope, hydratedScope, storageError, workspaceId, online, syncState, config, credentials, refreshCredentials, saveBusiness, setActiveGstin, saveInvoice, removeInvoice, saveParty, removeParty, saveProduct, saveProducts, saveProductPhoto, removeProduct, saveTransporter, removeTransporter, upsertEwb, refreshEwbs, refreshServices, refreshPlan, syncNow]);
+  }), [data, scope, hydratedScope, storageError, workspaceId, online, syncState, config, credentials, refreshCredentials, saveBusiness, setActiveGstin, saveInvoice, removeInvoice, saveParty, removeParty, saveProduct, saveTransporter, removeTransporter, upsertEwb, refreshEwbs, refreshServices, refreshPlan, syncNow]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

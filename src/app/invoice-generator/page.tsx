@@ -264,7 +264,7 @@ export default function InvoiceGeneratorPage() {
               <ul className="mt-6 space-y-3 text-brand-100/90">
                 <li>• <strong className="text-white">Auto buyer entry</strong> from GSTIN, or pick a saved buyer.</li>
                 <li>• <strong className="text-white">Auto distance</strong> between PIN codes, editable if your route differs.</li>
-                <li>• <strong className="text-white">Catalogue, orders and stock</strong> in the Android app.</li>
+                <li>• <strong className="text-white">Catalogue, orders and stock</strong> in the same account.</li>
                 <li>• <strong className="text-white">{OFFER_TEXT.trial}.</strong> Then plans from {FROM_PRICE} a month, with unlimited GST invoices.</li>
               </ul>
               <div className="mt-8 flex flex-wrap items-center gap-4">

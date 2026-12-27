@@ -164,6 +164,10 @@
       {
         "source": "/c/**",
         "destination": "/catalogue-order.html"
+      },
+      {
+        "source": "/app-view/**",
+        "destination": "/app-view/index.html"
       }
     ],
     "headers": [
@@ -262,6 +266,36 @@
           {
             "key": "Content-Security-Policy",
             "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://apis.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; connect-src 'self' https://ewb---generator.web.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://accounts.google.com/gsi/ https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; frame-src 'self' blob: https://accounts.google.com https://ewb---generator.firebaseapp.com https://apis.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:"
+          }
+        ]
+      },
+      {
+        "source": "/app-view/**",
+        "headers": [
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self'; connect-src 'self' data: blob: https://ewb---generator.web.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' blob:; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' mailto:"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/app-view/@(_expo|assets)/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
           }
         ]
       },

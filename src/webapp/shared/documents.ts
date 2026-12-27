@@ -1,167 +1,45 @@
 // Copied from ewb-vendor-app/lib/documents.ts (keep in sync; do not edit logic here).
 // Only the pure HTML builders: printing, sharing and saving files are native in the app and
-// done in the browser by ../print.ts. cewbHtml prints consolidated bills (app/app/eway-bill/consolidate).
-import {
-  amountInWords,
-  formatDate,
-  formatInr,
-  hasDispatch,
-  hasShipTo,
-  invoiceAccent,
-  invoiceCharges,
-  invoiceTotals,
-  isPurchase,
-  lineTax,
-  noteAgainstText,
-  signatureHtml,
-  type Signature,
-  templates,
-  taxedItems,
-  type EwbRecord,
-  type Invoice,
-} from './domain';
+// done in the browser by ../print.ts.
+import { formatDate, formatInr, formatQuantity, isPurchase, logoFor, roundPaise, stateForGstin, type Business, type EwbRecord, type Invoice, type Product } from './domain';
+import { renderCatalogue, type CatalogueOptions } from './catalogue-pdf';
+import type { InvoiceBrand } from './invoice-pdf/kit';
+import { LANDSCAPE_MARK, renderInvoice } from './invoice-pdf/layouts';
 import { code128Svg } from './code128';
+import { orderBuyer, orderMobile, orderTotals, orderUnitsText, type CatalogueOrder } from './orders';
 import { ewbSheet, nicDate, nicDateTime, qrPath } from './ewb-sheet';
 import type { CewbRecord } from '../api';
 
 const esc = (value: string | number | undefined) =>
   String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 
-const baseCss = (accent: string, compact: boolean) => `
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #17231c; margin: 0; padding: 28px; font-size: ${compact ? 10 : 12}px; }
-  h1 { font-size: ${compact ? 18 : 22}px; margin: 0; letter-spacing: -0.3px; }
-  .muted { color: #5f6a63; }
-  .accent { color: ${accent}; }
-  .row { display: flex; gap: 16px; }
-  .col { flex: 1; }
-  .box { border: 1px solid #dfe2d9; border-radius: 10px; padding: 12px; }
-  .label { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: #5f6a63; margin-bottom: 4px; font-weight: 600; }
-  table { width: 100%; border-collapse: collapse; margin-top: 14px; }
-  th { background: ${accent}; color: #fff; text-align: left; padding: ${compact ? '5px 6px' : '8px'}; font-size: ${compact ? 9 : 10}px; text-transform: uppercase; letter-spacing: .5px; }
-  td { padding: ${compact ? '5px 6px' : '8px'}; border-bottom: 1px solid #ecede6; vertical-align: top; }
-  .num { text-align: right; white-space: nowrap; }
-  .totals td { border: none; padding: 4px 8px; }
-  .grand td { font-size: ${compact ? 13 : 15}px; font-weight: 700; border-top: 2px solid ${accent}; padding-top: 8px; }
-  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 3px solid ${accent}; padding-bottom: 14px; margin-bottom: 16px; }
-  .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; background: ${accent}1a; color: ${accent}; font-weight: 700; font-size: 10px; letter-spacing: .6px; }
-  .foot { margin-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; }
-  .watermark { position: fixed; top: 40%; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 800; color: rgba(184,63,50,.12); transform: rotate(-24deg); pointer-events: none; }
-`;
-
-/** Label printed before the number, so the PDF reads back with its number (and stays clear to people). */
-function numberLabel(invoice: Invoice) {
-  const type = (invoice.documentType || '').toLowerCase();
-  return type.includes('challan') ? 'Challan No.' : type.includes('note') ? 'Note No.' : isPurchase(invoice) ? 'Bill No.' : 'Invoice No.';
+/** What a business adds to its own sales invoices: its saved signature, and the logo of the firm selling (`gstin`). */
+export function invoiceBrand(business: Pick<Business, 'signature' | 'logo' | 'gstRegistrations'> | null | undefined, gstin: string): InvoiceBrand {
+  return { signature: business?.signature, logo: logoFor(business, gstin)?.dataUri };
 }
 
-/** Credit / debit note: the invoice (purchase: the bill) it is issued against, under the note's own number. */
-function noteAgainst(invoice: Invoice) {
-  const text = noteAgainstText(invoice);
-  // Its own line under the header, so a long reference never squeezes the seller's name.
-  return text ? `<div style="margin:-6px 0 12px;padding:6px 10px;border-radius:6px;background:#f1f2ec;font-size:11px;font-weight:600">${esc(text)}</div>` : '';
+/** The invoice in its layout (lib/invoice-pdf/layouts.ts), split into pages. `brand`: see invoiceBrand. */
+export function invoiceHtml(invoice: Invoice, brand: InvoiceBrand = {}) {
+  return renderInvoice(invoice, brand, 1);
 }
 
-/** `signature`: the business's saved signature, printed above "Authorised signatory". */
-export function invoiceHtml(invoice: Invoice, signature?: Signature) {
-  const template = templates.find((item) => item.id === invoice.templateId) ?? templates[0];
-  const minimal = template.id === 'minimal';
-  const compact = template.id === 'compact';
-  const service = template.id === 'service';
-  const accent = invoiceAccent(invoice);
-  const totals = invoiceTotals(invoice);
-  const billPaise = totals.total;
-  const roundOff = totals.roundOff;
-  const lines = invoice.lines.filter((line) => line.description.trim() || line.taxablePaise);
-  const discounted = lines.some((line) => line.discountPaise);
-  const charges = invoiceCharges(invoice);
-  const party = (title: string, name: string, gstin: string, address: string, state: string, pin: string) => `
-    <div class="col box"><div class="label">${title}</div><strong>${esc(name) || '—'}</strong>
-    <div class="muted">${esc(address)}</div><div class="muted">${esc(state)} ${esc(pin)}</div>
-    <div style="margin-top:4px">GSTIN: <strong>${esc(gstin || 'Unregistered')}</strong></div></div>`;
-  const transport = `
-    <div class="box" style="margin-top:12px"><div class="label">Transport</div>
-    <div class="row"><div class="col">Mode: <strong>${esc(invoice.transportMode)}</strong></div>
-    <div class="col">Vehicle: <strong>${esc(invoice.vehicleNumber || '—')}</strong></div>
-    <div class="col">Distance: <strong>${esc(invoice.distanceKm || '—')} km</strong></div>
-    <div class="col">Transporter: <strong>${esc(invoice.transporterName || '—')}</strong></div></div>
-    ${invoice.ewbNumber ? `<div style="margin-top:6px">E-way bill: <strong>${esc(invoice.ewbNumber)}</strong></div>` : ''}</div>`;
-  const hsnSummary = (() => {
-    const groups = new Map<string, { label: string; taxable: number; tax: number; rate: number }>();
-    // Values after the cash discount, so the columns add up to the totals. Additional charges have no HSN:
-    // each shows under its own name.
-    for (const item of taxedItems(invoice).items) {
-      if (item.kind === 'line' && !lines.includes(item.line)) continue;
-      const label = item.kind === 'line' ? item.line.hsn || '—' : item.charge.name || 'Charges';
-      const key = `${item.kind}:${label}@${item.rate}`;
-      const group = groups.get(key) ?? { label, taxable: 0, tax: 0, rate: item.rate };
-      group.taxable += item.taxable;
-      group.tax += item.tax;
-      groups.set(key, group);
-    }
-    // The totals box halves the whole tax once; halving each group would drift by a paisa.
-    // The last group takes the rounding remainder so the CGST column adds up to totals.cgst.
-    const entries = [...groups.entries()];
-    let cgstSoFar = 0;
-    const cgstOf = entries.map(([, group], index) => {
-      const cgst = index === entries.length - 1 ? totals.cgst - cgstSoFar : Math.round(group.tax / 2);
-      cgstSoFar += cgst;
-      return cgst;
-    });
-    return `<table><tr><th>HSN/SAC</th><th class="num">Taxable</th><th class="num">Rate</th>${invoice.supplyType === 'intra' ? '<th class="num">CGST</th><th class="num">SGST</th>' : '<th class="num">IGST</th>'}<th class="num">Total tax</th></tr>
-      ${entries.map(([, group], index) => `<tr><td>${esc(group.label)}</td><td class="num">${formatInr(group.taxable)}</td><td class="num">${group.rate}%</td>${invoice.supplyType === 'intra' ? `<td class="num">${formatInr(cgstOf[index]!)}</td><td class="num">${formatInr(group.tax - cgstOf[index]!)}</td>` : `<td class="num">${formatInr(group.tax)}</td>`}<td class="num">${formatInr(group.tax)}</td></tr>`).join('')}</table>`;
-  })();
+/** The product catalogue (lib/catalogue-pdf.ts), split into pages. */
+export function catalogueHtml(products: Product[], options: Omit<CatalogueOptions, 'scale'>) {
+  return renderCatalogue(products, { ...options, scale: 1 });
+}
 
-  const bank = invoice.bank ? `<div class="label" style="margin-top:10px">Bank details</div>
-    <div><strong>${esc(invoice.bank.accountName)}</strong></div>
-    <div>${esc(invoice.bank.bankName)}${invoice.bank.branch ? `, ${esc(invoice.bank.branch)}` : ''}</div>
-    <div>A/c no: <strong>${esc(invoice.bank.accountNumber)}</strong> · ${esc(invoice.bank.accountType)}</div>
-    <div>IFSC: <strong>${esc(invoice.bank.ifsc)}</strong></div>
-    ${invoice.bank.upiId ? `<div>UPI: <strong>${esc(invoice.bank.upiId)}</strong></div>` : ''}` : '';
+/** Landscape layouts print on a turned sheet. */
+export const landscape = (html: string) => html.includes(LANDSCAPE_MARK);
 
-  // One copy of the invoice, marked for the recipient at the top.
-  const copy = (label: string) => `<div class="copy">
-  <div class="head"><div><h1 class="${minimal ? '' : 'accent'}">${esc(invoice.sellerName)}</h1>
-    <div class="muted">${esc(invoice.sellerAddress)}</div><div class="muted">${esc(invoice.sellerState)} ${esc(invoice.sellerPincode)}${invoice.sellerGstin.trim() ? ` · GSTIN ${esc(invoice.sellerGstin)}` : ''}</div>
-    ${hasDispatch(invoice) ? `<div class="muted">Dispatch from: ${esc(invoice.dispatchFrom || invoice.sellerAddress)}, ${esc(invoice.dispatchState)} ${esc(invoice.dispatchPincode)}</div>` : ''}</div>
-    <div style="text-align:right;flex-shrink:0"><div class="copy-label">${label}</div><span class="badge">${esc(invoice.documentType.toUpperCase())}</span>
-    <div style="margin-top:8px;font-size:14px"><span class="muted" style="font-size:10px">${numberLabel(invoice)} </span><strong>${esc(invoice.invoiceNumber || 'Draft')}</strong></div>
-    <div class="muted">${formatDate(invoice.invoiceDate)}</div></div></div>
-  ${noteAgainst(invoice)}
-  ${template.id === 'dispatch' ? transport : ''}
-  <div class="row" style="margin-top:${template.id === 'dispatch' ? 12 : 0}px">
-    ${party(service ? 'Client' : 'Bill to', invoice.buyerName, invoice.buyerGstin, invoice.buyerAddress, invoice.buyerState, invoice.buyerPincode)}
-    ${minimal ? '' : hasShipTo(invoice)
-      // The consignee may be someone else than the buyer; blank falls back to the buyer.
-      ? party('Ship to', invoice.shipToName?.trim() || invoice.buyerName, invoice.shipToGstin?.trim() || invoice.buyerGstin, invoice.shipTo || invoice.buyerAddress, invoice.shipToState, invoice.shipToPincode)
-      : party('Ship to', invoice.buyerName, invoice.buyerGstin, invoice.buyerAddress, invoice.buyerState, invoice.buyerPincode)}
-  </div>
-  <div class="muted" style="margin-top:8px">Place of supply: <strong>${esc(invoice.placeOfSupply || invoice.buyerState)}</strong> · ${invoice.supplyType === 'intra' ? 'Intra-state (CGST + SGST)' : 'Inter-state (IGST)'}</div>
-  <table><tr><th>#</th><th>${service ? 'Product name' : 'Description'}</th><th>${service ? 'SAC' : 'HSN'}</th><th class="num">${service ? 'Hrs/Qty' : 'Qty'}</th>${minimal ? '' : '<th class="num">Rate</th>'}${discounted ? '<th class="num">Disc.</th>' : ''}<th class="num">Taxable</th><th class="num">GST</th><th class="num">Amount</th></tr>
-  ${lines.map((line, index) => `<tr><td>${index + 1}</td><td>${esc(line.description)}</td><td>${esc(line.hsn)}</td><td class="num">${esc(line.quantity)} ${esc(line.unit)}</td>${minimal ? '' : `<td class="num">${line.unitPricePaise ? formatInr(line.unitPricePaise) : '—'}</td>`}${discounted ? `<td class="num">${line.discountPaise ? formatInr(line.discountPaise) : '—'}</td>` : ''}<td class="num">${formatInr(line.taxablePaise)}</td><td class="num">${line.taxRate}%</td><td class="num">${formatInr(line.taxablePaise + lineTax(line))}</td></tr>`).join('')}
-  </table>
-  ${template.id === 'tax-summary' ? hsnSummary : ''}
-  <div class="row" style="margin-top:12px"><div class="col"><div class="label">Amount in words</div><div>${esc(amountInWords(billPaise))}</div>
-    ${bank}
-    ${invoice.notes ? `<div class="label" style="margin-top:10px">Notes</div><div class="muted">${esc(invoice.notes)}</div>` : ''}</div>
-    <div class="col"><table class="totals">
-      ${charges.length ? `<tr><td class="muted">Goods value</td><td class="num">${formatInr(totals.goodsTaxable)}</td></tr>${charges.map((charge) => `<tr><td class="muted">${esc(charge.name || 'Charges')} (${charge.taxRate}% GST)</td><td class="num">${formatInr(charge.amountPaise)}</td></tr>`).join('')}` : ''}
-      ${totals.cashDiscount ? `<tr><td class="muted">Subtotal</td><td class="num">${formatInr(totals.subtotal)}</td></tr><tr><td class="muted">Cash discount${Number(invoice.cashDiscountPercent) > 0 ? ` (${Number(invoice.cashDiscountPercent)}%)` : ''}</td><td class="num">−${formatInr(totals.cashDiscount)}</td></tr>` : ''}
-      <tr><td class="muted">Taxable value</td><td class="num">${formatInr(totals.taxable)}</td></tr>
-      ${invoice.supplyType === 'intra' ? `<tr><td class="muted">CGST</td><td class="num">${formatInr(totals.cgst)}</td></tr><tr><td class="muted">SGST</td><td class="num">${formatInr(totals.sgst)}</td></tr>` : `<tr><td class="muted">IGST</td><td class="num">${formatInr(totals.igst)}</td></tr>`}
-      ${roundOff ? `<tr><td class="muted">Round off</td><td class="num">${roundOff > 0 ? '+' : '−'}${formatInr(Math.abs(roundOff))}</td></tr>` : ''}
-      <tr class="grand"><td>Total</td><td class="num">${formatInr(billPaise)}</td></tr></table></div></div>
-  ${template.id !== 'dispatch' && !minimal && (invoice.vehicleNumber || invoice.ewbNumber) ? transport : ''}
-  <div class="foot"><div class="muted" style="font-size:9px">Computer-generated document. Layout: ${esc(template.name)}.</div>
-    <div style="text-align:center;min-width:150px"><div style="height:52px;display:flex;align-items:flex-end;justify-content:center">${signatureHtml(signature)}</div><div style="border-top:1px solid #999;padding-top:4px;font-size:10px">For ${esc(invoice.sellerName)}<br/>Authorised signatory</div></div></div>
-  </div>`;
-
-  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(invoice.invoiceNumber || 'Invoice')}</title><style>${baseCss(accent, compact)}
-  .copy + .copy { break-before: page; page-break-before: always; }
-  .copy-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: #5f6a63; margin-bottom: 6px; white-space: nowrap; }
-  </style></head><body>
-  ${copy('ORIGINAL FOR RECIPIENT')}
-  </body></html>`;
+/**
+ * Invoice HTML for an on-screen preview (components/HtmlPreview): each sheet a white page on grey, and the
+ * sheet's width (plus a margin) as the viewport, so a whole page fits the screen's width.
+ */
+export function previewHtml(html: string) {
+  const sheet = landscape(html) ? 1056 : 816;
+  return html
+    .replace('<meta charset="utf-8">', `<meta charset="utf-8"><meta name="viewport" content="width=${sheet + 24}">`)
+    .replace('</style>', `  body { background: #dfe3dc; padding: 12px 0; } .page { width: ${sheet}px; margin: 0 auto 12px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }\n  </style>`);
 }
 
 /** The e-way bill in the NIC portal's print layout (EWB-01), from the same model as the in-app preview. */
@@ -212,7 +90,11 @@ export function ewbHtml(ewb: EwbRecord, sandbox: boolean, invoice?: Invoice | nu
   </body></html>`;
 }
 
-/** Name for an invoice's PDF: its document type and number, e.g. "Tax Invoice-INV-05", "Bill of Supply-12". */
+/**
+ * The consolidated e-way bill (EWB-02) as the portal prints it: the trip (vehicle or
+ * transport document, starting point) and every e-way bill it carries. `bills` are the
+ * workspace's own records; bills entered by number only show their number.
+ */
 export function cewbHtml(cewb: CewbRecord, bills: EwbRecord[], sandbox: boolean, generatorName = '') {
   const byNumber = new Map(bills.map((bill) => [bill.ewbNumber, bill]));
   const rows = cewb.ewbNumbers.map((number) => ({ number, bill: byNumber.get(number) }));
@@ -274,6 +156,89 @@ export function cewbHtml(cewb: CewbRecord, bills: EwbRecord[], sandbox: boolean,
   </body></html>`;
 }
 
+/** The firm an order came to, as its PDF heads it (no phone or email). */
+export type OrderFirm = { name: string; gstin: string; address: string; state: string; pincode: string; logo?: string };
+
+/**
+ * A customer order (Customer orders) as a document to keep or send: the firm it came to, the customer, each
+ * item and how many, the customer's note, and, when the customer saw rates, the amounts at those rates.
+ */
+export function orderHtml(order: CatalogueOrder, firm: OrderFirm) {
+  const customer = order.customer;
+  const totals = order.rates ? orderTotals(order) : null;
+  const rates = Boolean(totals?.total);
+  const place = (state: string, pincode: string) => [state, pincode].filter(Boolean).join(' - ');
+  const customerState = customer.state || (customer.gstin ? stateForGstin(customer.gstin)?.name ?? '' : '');
+  const lines = order.lines.map((line, index) => {
+    const detail = [line.variant, line.itemCode].filter(Boolean).join(' · ');
+    const changed = line.ordered !== undefined && line.ordered !== line.count ? `Customer ordered ${formatQuantity(line.ordered)} ${line.pack ?? line.unit}` : '';
+    const rate = line.ratePaise ? `${esc(formatInr(line.ratePaise))}/${esc(line.unit)}${line.rateIncludesTax ? '<div class="m">incl. GST</div>' : ''}` : '—';
+    const amount = line.ratePaise ? esc(formatInr(roundPaise(line.quantity * line.ratePaise))) : '—';
+    // The quantity in its unit (all of it, "2000 NOS"); ordered in packs, how many packs under it ("4 Box Pack").
+    const quantity = `<b>${esc(`${formatQuantity(line.quantity)} ${line.unit}`)}</b>${line.pack ? `<div class="m">${esc(`${formatQuantity(line.count)} ${line.pack}`)}</div>` : ''}`;
+    return `<tr><td class="n">${index + 1}</td><td><b>${esc(line.name)}</b>${detail ? `<div class="m">${esc(detail)}</div>` : ''}${changed ? `<div class="m">${esc(changed)}</div>` : ''}</td><td class="r q">${quantity}</td>${rates ? `<td class="r rt">${rate}</td><td class="r am">${amount}</td>` : ''}</tr>`;
+  }).join('');
+  const block = (label: string, rows: string[]) => `<div class="label">${esc(label)}</div>${rows.filter(Boolean).join('')}`;
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Order #${order.number} - ${esc(orderBuyer(order))}</title><style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #1b1f1d; -webkit-text-size-adjust: none; text-size-adjust: none; }
+  table { border-collapse: collapse; width: 100%; }
+  .head td { vertical-align: top; }
+  .head { border-bottom: 2px solid #1b1f1d; }
+  .head .lg { width: 96px; padding: 0 12px 10px 0; }
+  .head .lg img { max-width: 90px; max-height: 64px; object-fit: contain; }
+  .firm { padding-bottom: 10px; }
+  .firm h1 { font-size: 18px; margin: 0 0 3px; }
+  .title { text-align: right; padding-bottom: 10px; white-space: nowrap; }
+  .title h2 { font-size: 22px; margin: 0 0 2px; letter-spacing: 1px; }
+  .m { color: #5b625e; font-size: 11px; margin-top: 2px; }
+  .box { margin-top: 12px; border: 1px solid #cfd5d1; border-radius: 6px; padding: 10px 12px; }
+  .label { font-size: 10px; font-weight: bold; color: #5b625e; letter-spacing: .6px; margin-bottom: 4px; }
+  .buyer { font-size: 15px; font-weight: bold; }
+  .items { margin-top: 12px; }
+  .items th { background: #eef1ef; text-align: left; font-size: 11px; padding: 7px 6px; border-bottom: 1px solid #b9c1bc; }
+  .items td { padding: 7px 6px; border-bottom: 1px solid #e3e7e4; vertical-align: top; }
+  .items th.r { text-align: right; }
+  .items .n { width: 28px; color: #5b625e; }
+  .items .q { width: 120px; white-space: nowrap; }
+  .items .rt { width: 105px; white-space: nowrap; }
+  .items .am { width: 110px; white-space: nowrap; }
+  .r { text-align: right; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  .sum { margin-top: 6px; color: #5b625e; font-size: 11px; }
+  .totals { width: 280px; margin: 10px 0 0 auto; }
+  .totals td { padding: 3px 6px; }
+  .totals .t td { font-weight: bold; font-size: 14px; border-top: 1px solid #1b1f1d; padding-top: 6px; }
+  .foot { margin-top: 18px; font-size: 10px; color: #6b736e; }
+  </style></head><body>
+  <table class="head"><tr>
+    ${firm.logo ? `<td class="lg"><img src="${esc(firm.logo)}" alt=""></td>` : ''}
+    <td class="firm"><h1>${esc(firm.name)}</h1>${firm.address ? `<div>${esc(firm.address)}</div>` : ''}${place(firm.state, firm.pincode) ? `<div>${esc(place(firm.state, firm.pincode))}</div>` : ''}${firm.gstin ? `<div>GSTIN: ${esc(firm.gstin)}</div>` : ''}</td>
+    <td class="title"><h2>ORDER</h2><div><b>#${order.number}</b></div><div class="m">${esc(formatDate(order.createdAt, true))}</div></td>
+  </tr></table>
+  <div class="box">${block('CUSTOMER', [
+    `<div class="buyer">${esc(orderBuyer(order))}</div>`,
+    customer.firmName?.trim() ? `<div>${esc(customer.name)}</div>` : '',
+    `<div>Mobile: ${esc(orderMobile(order))}</div>`,
+    customer.gstin ? `<div>GSTIN: ${esc(customer.gstin)}</div>` : '',
+    customer.address ? `<div>${esc(customer.address)}</div>` : '',
+    place(customerState, customer.pincode ?? '') ? `<div>${esc(place(customerState, customer.pincode ?? ''))}</div>` : '',
+  ])}</div>
+  <table class="items"><thead><tr><th class="n">#</th><th>Item</th><th class="r q">Quantity</th>${rates ? '<th class="r rt">Rate</th><th class="r am">Amount</th>' : ''}</tr></thead><tbody>${lines}</tbody></table>
+  <div class="sum">${esc(`${order.lines.length} item${order.lines.length === 1 ? '' : 's'} · ${orderUnitsText(order)}`)}</div>
+  ${rates && totals ? `<table class="totals">
+    <tr><td>Amount</td><td class="r">${esc(formatInr(totals.taxable))}</td></tr>
+    <tr><td>GST</td><td class="r">${esc(formatInr(totals.tax))}</td></tr>
+    <tr class="t"><td>Total (approx.)</td><td class="r">${esc(formatInr(totals.total))}</td></tr>
+  </table><div class="foot r">At the rates shown when the order was placed. The bill may differ.</div>` : ''}
+  ${order.note ? `<div class="box">${block('NOTE FROM THE CUSTOMER', [`<div>${esc(order.note)}</div>`])}</div>` : ''}
+  <div class="foot">Order #${order.number}, placed from the catalogue link on ${esc(formatDate(order.createdAt, true))}.${order.editedAt ? ' Quantities were changed after it was placed.' : ''}</div>
+  </body></html>`;
+}
+
+/** Name for an invoice's PDF: its document type and number, e.g. "Tax Invoice-INV-05", "Bill of Supply-12". */
 export function invoicePdfLabel(invoice: Invoice) {
   const type = isPurchase(invoice) ? 'Purchase' : invoice.documentType || 'Tax invoice';
   const title = type.replace(/\b\w+/g, (word) => (word.toLowerCase() === 'of' ? 'of' : word[0]!.toUpperCase() + word.slice(1)));
@@ -284,4 +249,3 @@ export function invoicePdfLabel(invoice: Invoice) {
 export function pdfFileName(fileLabel: string) {
   return `${fileLabel.replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim() || 'Document'}.pdf`;
 }
-

@@ -149,8 +149,8 @@ const SOFTWARE_APP_DESCRIPTION =
 const SOFTWARE_APP_FEATURES = [
   'Generate an e-way bill from a GST invoice (web and Android)',
   'GST sales invoice with live preview (web and Android)',
-  'E-invoice (IRN) with the signed QR on the invoice (Android)',
-  'Product catalogue, customer orders and stock (Android)',
+  'E-invoice (IRN) with the signed QR on the invoice (web and Android)',
+  'Product catalogue, customer orders and stock (web and Android)',
   'Fill buyer details from the GSTIN',
   'Fill HSN codes from saved products',
   'Calculate road distance from PIN codes',

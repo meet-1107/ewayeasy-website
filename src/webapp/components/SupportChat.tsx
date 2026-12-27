@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, ApiError, type SupportChat as Chat, type SupportTopic } from '../api';
 import { useStore } from '../store';
 import { Icon, Spinner } from '../ui';
+import { isAppScreenPage } from './AppScreens';
 
 const HIDDEN_KEY = 'ew_chat_hidden';
 const time = (iso: string) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
@@ -66,7 +67,7 @@ export default function SupportChat() {
 
   if (!store.workspaceId || hidden) return null;
   const unread = chat?.unread ?? 0;
-  const lifted = pathname === '/app/eway-bill/bulk'; // above that page's sticky action bar
+  const lifted = pathname === '/app/eway-bill/bulk' || isAppScreenPage(pathname); // above those pages' action bars
   const messages = chat?.messages ?? [];
 
   return (

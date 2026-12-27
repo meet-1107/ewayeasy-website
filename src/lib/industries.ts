@@ -453,7 +453,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'EwayEasy has no bulk file upload (bulk e-way bills are made from invoices saved in it) and no ERP or API integration; e-invoices (IRN) are made one invoice at a time in the Android app. Pharma companies and large C&F agents that produce many e-way bills a day should use the official portal’s bulk upload or an API/GSP integration with their ERP; see /bulk-eway-bill-generation and check upload data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller distributors, branch depots, owners, and urgent dispatches away from the billing desk.',
+      'EwayEasy has no bulk file upload (bulk e-way bills are made from invoices saved in it) and no ERP or API integration; e-invoices (IRN) are made one invoice at a time. Pharma companies and large C&F agents that produce many e-way bills a day should use the official portal’s bulk upload or an API/GSP integration with their ERP; see /bulk-eway-bill-generation and check upload data with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller distributors, branch depots, owners, and urgent dispatches away from the billing desk.',
     checklist: [
       'Confirm whether the movement is a sale, an inter-state stock transfer, a same-state transfer or a sample movement.',
       'Use the final invoice value after discounts and schemes for the e-way bill.',
@@ -627,7 +627,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     volumeNote:
-      'EwayEasy has no bulk file upload (bulk e-way bills are made from invoices saved in it) and no ERP or API integration; e-invoices (IRN) are made one invoice at a time in the Android app. Tier-1 suppliers with many dispatches a day usually generate e-way bills from their ERP through an API/GSP route or the official portal’s bulk upload; see /bulk-eway-bill-generation and validate files with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller tier-2 and tier-3 suppliers, owners, and urgent dispatches or vehicle changes when you are away from the desk.',
+      'EwayEasy has no bulk file upload (bulk e-way bills are made from invoices saved in it) and no ERP or API integration; e-invoices (IRN) are made one invoice at a time. Tier-1 suppliers with many dispatches a day usually generate e-way bills from their ERP through an API/GSP route or the official portal’s bulk upload; see /bulk-eway-bill-generation and validate files with /tools/bulk-eway-bill-data-checker. The app suits per-dispatch work: smaller tier-2 and tier-3 suppliers, owners, and urgent dispatches or vehicle changes when you are away from the desk.',
     checklist: [
       'Match invoice number, value and HSN with the OEM’s schedule before generating.',
       'Use the OEM plant address as Ship To when it differs from the billing address.',

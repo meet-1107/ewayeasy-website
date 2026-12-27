@@ -30,10 +30,10 @@ const FEATURES: { title: string; text: string; where: Where }[] = [
   { title: 'Consolidated e-way bill', text: 'Combine the e-way bills travelling in one vehicle.', where: 'both' },
   { title: 'Share the PDF on WhatsApp', text: 'Send the invoice or e-way bill to the driver or buyer straight from the phone.', where: 'both' },
   { title: 'Buyers, products and reports', text: 'Saved buyers and products, party ledgers, and sales, purchase, cash and bank reports.', where: 'both' },
-  { title: 'E-invoice (IRN)', text: 'The IRN and signed QR for B2B invoices, with the e-way bill in the same step.', where: 'android' },
-  { title: 'Product catalogue', text: 'Send your products as a catalogue PDF with your logo, or as a link.', where: 'android' },
-  { title: 'Customer orders', text: 'Customers order from your link, and you turn the order into an invoice.', where: 'android' },
-  { title: 'Stock', text: 'Stock moves with your sales and purchases, with an alert when a product runs low.', where: 'android' },
+  { title: 'E-invoice (IRN)', text: 'The IRN and signed QR for B2B invoices, with the e-way bill in the same step.', where: 'both' },
+  { title: 'Product catalogue', text: 'Send your products as a catalogue PDF with your logo, or as a link.', where: 'both' },
+  { title: 'Customer orders', text: 'Customers order from your link, and you turn the order into an invoice.', where: 'both' },
+  { title: 'Stock', text: 'Stock moves with your sales and purchases, with an alert when a product runs low.', where: 'both' },
 ];
 
 const STEPS: { title: string; text: string }[] = [
@@ -58,7 +58,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Is there an e-way bill app for PC or laptop?',
-    a: 'Yes. On a PC or laptop, open ewayeasy.in in any browser and sign in: the web app needs no download. It uses the same account and data as the Android app. E-invoices, the catalogue, customer orders and stock are only in the Android app.',
+    a: 'Yes. On a PC or laptop, open ewayeasy.in in any browser and sign in: the web app needs no download. It uses the same account and data as the Android app, with invoices, e-way bills, e-invoices, the catalogue, customer orders and stock.',
   },
   {
     q: 'Can I generate bulk e-way bills in the Android app?',
@@ -140,7 +140,7 @@ export default function DownloadPage() {
             ))}
           </ul>
           <p className="mt-5 text-sm text-ink-soft">
-            New in the Android app: <Link href="/einvoice-generation" className="font-semibold text-brand-700 underline">e-invoice (IRN)</Link>, with the e-way bill in the same step.
+            New: <Link href="/einvoice-generation" className="font-semibold text-brand-700 underline">e-invoice (IRN)</Link>, with the e-way bill in the same step.
             Not included: multi-user team logins. Features can differ between app versions; update the app from Google Play.
           </p>
         </div>

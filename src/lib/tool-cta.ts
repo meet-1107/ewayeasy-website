@@ -93,7 +93,7 @@ export const TOOL_CTA: Record<string, ToolCta> = {
   },
   'einvoice-applicability-checker': {
     title: 'E-invoice and e-way bill from one invoice',
-    text: 'In the EwayEasy Android app, a saved B2B invoice gets its IRN, signed QR and, if you want, the e-way bill in one step.',
+    text: 'In EwayEasy, on the web or your Android phone, a saved B2B invoice gets its IRN, signed QR and, if you want, the e-way bill in one step.',
     label: 'Start free — make the invoice and e-invoice',
   },
   'gst-interest-calculator': {

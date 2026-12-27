@@ -1,8 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { useMemo, type ReactNode } from 'react';
-import { LogoMark } from '@/components/Logo';
-import { amountInWords, ewbStatusMeta, formatDate, formatInr, formatRoundOff, hasDispatch, hasShipTo, invoiceAccent, invoiceCharges, invoiceTotals, lineTax, liveEwbStatus, noteAgainstText, type EwbRecord, type Invoice } from '../shared/domain';
+import { useMemo } from 'react';
+import { ewbStatusMeta, formatInr, liveEwbStatus, type EwbRecord, type Invoice } from '../shared/domain';
 import { code128Digits } from '../shared/code128';
 import { ewbSheet, qrPath } from '../shared/ewb-sheet';
 import { Icon, Pill, type IconName } from '../ui';
@@ -170,118 +169,6 @@ export function EWayBillPreview({ ewb, invoice, compact = false }: { ewb: EwbRec
         <span className="text-xs tracking-widest">{ewb.ewbNumber}</span>
       </div>
     </div>
-  );
-}
-
-/**
- * A sales invoice laid out like the app's invoice preview and printed copy (components/InvoicePreview
- * and documents.ts invoiceHtml): seller, document type and number, bill to / ship to, products,
- * totals, amount in words, bank, transport, notes, signatory. Our logo, no other marks.
- */
-export function InvoicePreview({ invoice }: { invoice: Invoice }) {
-  const totals = invoiceTotals(invoice);
-  const charges = invoiceCharges(invoice);
-  const cashPercent = Number(invoice.cashDiscountPercent) || 0;
-  const accent = invoiceAccent(invoice);
-  const lines = invoice.lines.filter((line) => line.description.trim() || line.taxablePaise);
-  const shipTo = hasShipTo(invoice);
-  const party = (title: string, name: string, gstin: string, address: string, state: string, pincode: string) => (
-    <div className="rounded-lg border border-ew-line p-3">
-      <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">{title}</p>
-      <p className="mt-0.5 font-bold text-ink">{name || '—'}</p>
-      {address ? <p className="text-xs text-ink-soft">{address}</p> : null}
-      <p className="text-xs text-ink-soft">{[state, pincode].filter(Boolean).join(' ') || '—'}</p>
-      <p className="mt-0.5 text-xs text-ink">GSTIN: <span className="font-semibold">{gstin || 'Unregistered'}</span></p>
-    </div>
-  );
-  const money = (label: string, value: ReactNode, strong = false) => (
-    <div className={`flex justify-between gap-3 ${strong ? 'mt-1 border-t-2 pt-2 text-base font-bold text-ink' : 'text-ink-soft'}`} style={strong ? { borderColor: accent } : undefined}><span>{label}</span><span className={strong ? '' : 'font-medium text-ink'}>{value}</span></div>
-  );
-  return (
-    <article className="rounded-xl border border-ew-line bg-white p-4 text-sm shadow-sm sm:p-5">
-      <header className="flex flex-wrap items-start justify-between gap-3 border-b-[3px] pb-3" style={{ borderColor: accent }}>
-        <div className="min-w-0 flex-1">
-          <p className="text-lg font-bold" style={{ color: accent }}>{invoice.sellerName || 'Your business'}</p>
-          {invoice.sellerAddress ? <p className="text-xs text-ink-soft">{invoice.sellerAddress}</p> : null}
-          <p className="text-xs text-ink-soft">{invoice.sellerState} {invoice.sellerPincode}{invoice.sellerGstin.trim() ? ` · GSTIN ${invoice.sellerGstin}` : ''}</p>
-          {hasDispatch(invoice) ? <p className="text-xs text-ink-soft">Dispatch from: {invoice.dispatchFrom || invoice.sellerAddress}, {invoice.dispatchState} {invoice.dispatchPincode}</p> : null}
-        </div>
-        <div className="text-right">
-          <span className="mb-1 inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft"><LogoMark className="h-5 w-5" /><span>Eway<span className="text-ew-gold">Easy</span></span></span>
-          <p className="text-base font-extrabold uppercase tracking-wide text-ink">{invoice.documentType || 'Tax invoice'}</p>
-          <p className="font-bold text-ink">{invoice.invoiceNumber || 'No number'}</p>
-          <p className="text-xs text-ink-soft">{formatDate(invoice.invoiceDate)}</p>
-        </div>
-      </header>
-      {/* Credit / debit note: the invoice it is against, on its own line (as on the PDF). */}
-      {noteAgainstText(invoice) ? <p className="mt-2 rounded-md bg-ew-bg px-3 py-1.5 text-xs font-semibold text-ink">{noteAgainstText(invoice)}</p> : null}
-      <section className="mt-3 grid gap-2 sm:grid-cols-2">
-        {party('Bill to', invoice.buyerName, invoice.buyerGstin, invoice.buyerAddress, invoice.buyerState, invoice.buyerPincode)}
-        {party('Ship to', (shipTo && invoice.shipToName?.trim()) || invoice.buyerName, (shipTo && invoice.shipToGstin?.trim()) || invoice.buyerGstin, shipTo ? invoice.shipTo || invoice.buyerAddress : invoice.buyerAddress, shipTo ? invoice.shipToState : invoice.buyerState, shipTo ? invoice.shipToPincode : invoice.buyerPincode)}
-      </section>
-      <p className="mt-2 text-xs text-ink-soft">Place of supply: <span className="font-semibold text-ink">{invoice.placeOfSupply || invoice.buyerState || '—'}</span> · {invoice.supplyType === 'intra' ? 'Intra-state (CGST + SGST)' : 'Inter-state (IGST)'}</p>
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full text-[11px] sm:text-xs">
-          <thead className="bg-ew-primary text-left text-white">
-            <tr>
-              <th className="px-2 py-2 font-semibold">#</th>
-              <th className="px-2 py-2 font-semibold">Description</th>
-              <th className="px-2 py-2 font-semibold">HSN</th>
-              <th className="px-2 py-2 text-right font-semibold">Qty</th>
-              <th className="px-2 py-2 text-right font-semibold">Rate</th>
-              <th className="px-2 py-2 text-right font-semibold">GST</th>
-              <th className="px-2 py-2 text-right font-semibold">Amount</th>
-            </tr>
-          </thead>
-          <tbody>
-            {lines.length ? lines.map((line, index) => (
-              <tr key={line.id} className="border-b border-ew-line">
-                <td className="px-2 py-2 text-ink-soft">{index + 1}</td>
-                <td className="px-2 py-2 text-ink">{line.description || '—'}{line.discountPaise ? <span className="block text-ink-faint">Discount {formatInr(line.discountPaise)}</span> : null}</td>
-                <td className="px-2 py-2 text-ink-soft">{line.hsn}</td>
-                <td className="px-2 py-2 text-right">{line.quantity} {line.unit}</td>
-                <td className="px-2 py-2 text-right">{line.unitPricePaise ? formatInr(line.unitPricePaise) : '—'}</td>
-                <td className="px-2 py-2 text-right">{line.taxRate}%<span className="block text-ink-faint">{formatInr(lineTax(line))}</span></td>
-                <td className="px-2 py-2 text-right font-semibold">{formatInr(line.taxablePaise + lineTax(line))}</td>
-              </tr>
-            )) : <tr><td colSpan={7} className="px-2 py-4 text-center text-ink-faint">No products added.</td></tr>}
-          </tbody>
-        </table>
-      </div>
-      <section className="mt-3 grid gap-4 sm:grid-cols-2">
-        <div className="grid content-start gap-2 text-xs">
-          <div><p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">Amount in words</p><p className="text-ink">{amountInWords(totals.total)}</p></div>
-          {invoice.bank ? (
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">Bank details</p>
-              <p className="font-semibold text-ink">{invoice.bank.accountName}</p>
-              <p className="text-ink-soft">{invoice.bank.bankName}{invoice.bank.branch ? `, ${invoice.bank.branch}` : ''}</p>
-              <p className="text-ink-soft">A/c {invoice.bank.accountNumber} · IFSC {invoice.bank.ifsc}{invoice.bank.upiId ? ` · UPI ${invoice.bank.upiId}` : ''}</p>
-            </div>
-          ) : null}
-          {invoice.notes ? <div><p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">Notes</p><p className="whitespace-pre-line text-ink-soft">{invoice.notes}</p></div> : null}
-        </div>
-        <div className="grid content-start gap-1 rounded-lg bg-ew-bg p-3 text-[13px]">
-          {charges.length ? <>{money('Goods value', formatInr(totals.goodsTaxable))}{charges.map((charge) => <div key={charge.id}>{money(`${charge.name || 'Charges'} (${charge.taxRate}% GST)`, formatInr(charge.amountPaise))}</div>)}</> : null}
-          {totals.cashDiscount ? <>{money('Subtotal', formatInr(totals.subtotal))}{money(cashPercent > 0 ? `Cash discount (${cashPercent}%)` : 'Cash discount', `−${formatInr(totals.cashDiscount)}`)}</> : null}
-          {money('Taxable value', formatInr(totals.taxable))}
-          {invoice.supplyType === 'intra' ? <>{money('CGST', formatInr(totals.cgst))}{money('SGST', formatInr(totals.sgst))}</> : money('IGST', formatInr(totals.igst))}
-          {totals.roundOff ? money('Round off', formatRoundOff(totals.roundOff)) : null}
-          {money('Total', formatInr(totals.total), true)}
-        </div>
-      </section>
-      {invoice.vehicleNumber || invoice.transporterName || invoice.ewbNumber ? (
-        <div className="mt-3 rounded-lg border border-ew-line p-3 text-xs">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">Transport</p>
-          <p className="text-ink">{invoice.transportMode} · Vehicle {invoice.vehicleNumber || '—'} · {invoice.distanceKm || '—'} km{invoice.transporterName ? ` · ${invoice.transporterName}${invoice.transporterId ? ` (${invoice.transporterId})` : ''}` : ''}</p>
-          {invoice.ewbNumber ? <p className="mt-0.5 text-ink">E-way bill: <span className="font-semibold">{invoice.ewbNumber}</span></p> : null}
-        </div>
-      ) : null}
-      <footer className="mt-6 flex items-end justify-between gap-3 text-[11px]">
-        <span className="text-ink-faint">Computer-generated document.</span>
-        <span className="min-w-[150px] border-t border-ink-faint pt-1 text-center text-ink-soft">For {invoice.sellerName || 'your business'}<br />Authorised signatory</span>
-      </footer>
-    </article>
   );
 }
 

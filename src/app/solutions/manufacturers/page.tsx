@@ -254,8 +254,8 @@ export default function ManufacturersPage() {
           <ComplianceNote title="Honest limits">
             <p>
               EwayEasy is not a government portal and is not affiliated with GSTN or NIC. Bulk file upload, multi-user
-              accounts and an iPhone app are not app features today. E-invoices (IRN) are made in the Android app, one
-              invoice at a time.
+              accounts and an iPhone app are not app features today. E-invoices (IRN) are made one invoice at
+              a time.
             </p>
             <p>
               Rules can change, so check the latest position on the{' '}

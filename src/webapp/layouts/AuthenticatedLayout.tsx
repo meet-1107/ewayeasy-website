@@ -7,6 +7,7 @@ import { useAuth } from '../auth';
 import { useStore } from '../store';
 import AppSidebar from '../components/AppSidebar';
 import AppHeader from '../components/AppHeader';
+import AppScreens, { isAppScreenPage } from '../components/AppScreens';
 import OnboardingBanner from '../components/OnboardingBanner';
 import SupportChat from '../components/SupportChat';
 import { PrimaryButton, SecondaryButton } from '../components/Buttons';
@@ -189,18 +190,23 @@ function Chrome({ children }: { children: ReactNode }) {
   const [drawer, setDrawer] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   useEffect(() => setDrawer(false), [pathname]);
+  const appScreen = isAppScreenPage(pathname);
   const toggle = () => {
     if (window.matchMedia('(min-width: 1024px)').matches) setCollapsed((value) => !value);
     else setDrawer(true);
   };
   return (
-    <div className={`min-h-[100dvh] bg-ew-bg ${collapsed ? '' : 'lg:pl-[240px]'}`}>
+    <div className={`bg-ew-bg ${appScreen ? 'flex h-[100dvh] flex-col overflow-hidden' : 'min-h-[100dvh]'} ${collapsed ? '' : 'lg:pl-[240px]'}`}>
       <div className={`fixed inset-0 z-40 bg-black/40 lg:hidden ${drawer ? '' : 'hidden'}`} onClick={() => setDrawer(false)} aria-hidden />
       <aside className={`fixed inset-y-0 left-0 z-50 w-[240px] bg-ew-primary transition-transform ${drawer ? 'translate-x-0' : '-translate-x-full'} ${collapsed ? '' : 'lg:translate-x-0'}`} aria-label="App navigation">
         <AppSidebar onClose={() => setDrawer(false)} />
       </aside>
       <AppHeader onMenu={toggle} />
-      <main id="app-main" className="mx-auto w-full max-w-[1400px] px-3 py-4 sm:px-5 lg:px-6 lg:py-5"><OnboardingBanner />{children}</main>
+      <main id="app-main" className={appScreen ? 'flex min-h-0 flex-1 flex-col' : 'mx-auto w-full max-w-[1400px] px-3 py-4 sm:px-5 lg:px-6 lg:py-5'}>
+        {appScreen ? null : <OnboardingBanner />}
+        {children}
+        <AppScreens />
+      </main>
       <SupportChat />
     </div>
   );

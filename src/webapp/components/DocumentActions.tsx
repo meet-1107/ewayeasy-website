@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { ewbHtml, invoiceHtml, invoicePdfLabel } from '../shared/documents';
+import { ewbHtml, invoiceBrand, invoiceHtml, invoicePdfLabel } from '../shared/documents';
 import { withInvoiceStyle, type Business, type EwbRecord, type Invoice } from '../shared/domain';
 import { ewbShareText, invoiceShareText, whatsappUrl } from '../flow';
 import { printDocument } from '../print';
@@ -14,8 +14,7 @@ type Doc = { kind: 'invoice'; invoice: Invoice } | { kind: 'ewb'; ewb: EwbRecord
 
 /** The printable HTML (the app's own builders) and the PDF's name for a document. */
 function documentOf(doc: Doc, business: Business | null | undefined) {
-  const signature = business?.signature;
-  if (doc.kind === 'invoice') return { html: invoiceHtml(withInvoiceStyle(doc.invoice, business), doc.invoice.kind === 'purchase' ? undefined : signature), label: invoicePdfLabel(doc.invoice), share: invoiceShareText(doc.invoice) };
+  if (doc.kind === 'invoice') return { html: invoiceHtml(withInvoiceStyle(doc.invoice, business), doc.invoice.kind === 'purchase' ? {} : invoiceBrand(business, doc.invoice.sellerGstin)), label: invoicePdfLabel(doc.invoice), share: invoiceShareText(doc.invoice) };
   return { html: ewbHtml(doc.ewb, doc.ewb.provider === 'sandbox', doc.invoice), label: `EWB ${doc.ewb.ewbNumber}`, share: ewbShareText(doc.ewb) };
 }
 

@@ -23,16 +23,16 @@ export const PLANS: PlanOnSale[] = [
   plan('enterprise', 'Enterprise', rupees(999, 4999, 9999), { ewb: 200, einvoice: 200, catalogue: null, orders: null, stock: true }),
 ];
 
-/** What differs between the plans, in the order it is shown. `app`: used in the Android app, not in the web app yet. */
-export const PLAN_FEATURES: { need: PlanNeed; label: string; monthly?: boolean; app?: boolean }[] = [
+/** What differs between the plans, in the order it is shown. All of it works in the web app and in the Android app. */
+export const PLAN_FEATURES: { need: PlanNeed; label: string; monthly?: boolean }[] = [
   { need: 'invoice', label: 'GST invoices' },
   { need: 'party', label: 'Customers and suppliers' },
   { need: 'product', label: 'Products' },
   { need: 'ewb', label: 'E-way bills', monthly: true },
-  { need: 'einvoice', label: 'E-invoices', monthly: true, app: true },
-  { need: 'catalogue', label: 'Products in the catalogue', app: true },
-  { need: 'orders', label: 'Customer orders', monthly: true, app: true },
-  { need: 'stock', label: 'Stock management', app: true },
+  { need: 'einvoice', label: 'E-invoices', monthly: true },
+  { need: 'catalogue', label: 'Products in the catalogue' },
+  { need: 'orders', label: 'Customer orders', monthly: true },
+  { need: 'stock', label: 'Stock management' },
 ];
 
 export const IN_EVERY_PLAN = ['1 company (GSTIN)', 'Party ledger with PDF statement', 'Sales, purchase, cash and bank reports', 'Mobile app and web app', 'Backup & security', 'Help & support'];

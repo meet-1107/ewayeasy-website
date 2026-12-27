@@ -4,15 +4,19 @@ import { usePathname } from 'next/navigation';
 import { LogoMark } from '@/components/Logo';
 import { playStoreHref } from '@/lib/site';
 import { Icon, type IconName } from '../ui';
+import { useStore } from '../store';
+import { openAppScreenHome } from './AppScreens';
 import { SidebarPlanCard } from './PlanParts';
 
 export const APP_NAV: { href: string; label: string; icon: IconName; also?: string[] }[] = [
   { href: '/app/dashboard', label: 'Dashboard', icon: 'home' },
   { href: '/app/eway-bill/generate', label: 'Generate E-Way Bill', icon: 'truck' },
-  { href: '/app/sales-invoice/create', label: 'Sales Invoice', icon: 'file' },
-  { href: '/app/sales-invoice/history', label: 'My Invoices', icon: 'list', also: ['/app/sales-invoice/view'] },
-  { href: '/app/eway-bill/bulk', label: 'Bulk E-Way Bill', icon: 'listChecks', also: ['/app/eway-bill/consolidate'] },
-  { href: '/app/eway-bill/history', label: 'E-Way Bills', icon: 'history', also: ['/app/eway-bill/view'] },
+  // My Invoices is a tab inside GST Invoice, and Bulk and Consolidated inside E-Way Bills (SectionTabs).
+  { href: '/app/sales-invoice/history', label: 'GST Invoice', icon: 'file', also: ['/app/sales-invoice/'] },
+  { href: '/app/eway-bill/history', label: 'E-Way Bills', icon: 'history', also: ['/app/eway-bill/view', '/app/eway-bill/bulk', '/app/eway-bill/consolidate'] },
+  { href: '/app/einvoice', label: 'E-Invoice', icon: 'fileCheck' },
+  { href: '/app/catalogue', label: 'Product Catalogue', icon: 'bookOpen' },
+  { href: '/app/orders', label: 'Customer Orders', icon: 'shoppingBag' },
   { href: '/app/parties', label: 'Saved Parties', icon: 'users' },
   { href: '/app/products', label: 'Products', icon: 'box' },
   { href: '/app/reports', label: 'Reports', icon: 'chart' },
@@ -24,6 +28,7 @@ export const APP_NAV: { href: string; label: string; icon: IconName; also?: stri
 export default function AppSidebar({ onClose }: { onClose: () => void }) {
   const pathname = usePathname();
   const play = playStoreHref('webapp_sidebar');
+  const newOrders = useStore().orders.filter((order) => order.status === 'new').length;
   const isActive = (item: (typeof APP_NAV)[number]) => pathname === item.href || pathname.startsWith(`${item.href}/`) || Boolean(item.also?.some((path) => pathname.startsWith(path)));
   return (
     <div className="flex h-full flex-col">
@@ -40,9 +45,10 @@ export default function AppSidebar({ onClose }: { onClose: () => void }) {
             const active = isActive(item);
             return (
               <li key={item.href}>
-                <Link href={item.href} aria-current={active ? 'page' : undefined} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${active ? 'bg-ew-gold font-semibold text-ink shadow-sm' : 'text-white/90 hover:bg-white/10 hover:text-white'}`}>
+                <Link href={item.href} onClick={() => { if (pathname === item.href) openAppScreenHome(item.href); }} aria-current={active ? 'page' : undefined} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${active ? 'bg-ew-gold font-semibold text-ink shadow-sm' : 'text-white/90 hover:bg-white/10 hover:text-white'}`}>
                   <Icon name={item.icon} className="h-5 w-5" />
-                  {item.label}
+                  <span className="flex-1">{item.label}</span>
+                  {item.href === '/app/orders' && newOrders ? <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${active ? 'bg-ew-primary text-white' : 'bg-ew-gold text-ink'}`} aria-label={`${newOrders} new`}>{newOrders}</span> : null}
                 </Link>
               </li>
             );

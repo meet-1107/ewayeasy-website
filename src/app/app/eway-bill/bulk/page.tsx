@@ -6,6 +6,7 @@ import { api, ApiError } from '@/webapp/api';
 import { useStore, useScopedRecords } from '@/webapp/store';
 import { formatDate, formatInr, invoiceIssues, invoiceTotals, releasedInvoiceIds, toEwbInput, transportIssues, uid, type Invoice } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
+import SectionTabs from '@/webapp/components/SectionTabs';
 import { GoldButton, PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
 import { useDialog } from '@/webapp/components/Dialog';
 import { usePlan } from '@/webapp/usePlan';
@@ -115,7 +116,8 @@ export default function BulkEwbPage() {
 
   return (
     <div className="pb-28">
-      <PageHeader icon="listChecks" title="Bulk E-Way Bill" subtitle="Tick your invoices and generate all their e-way bills in one go." actions={<SecondaryButton href="/app/eway-bill/consolidate" icon="layers">Consolidated e-way bill</SecondaryButton>} />
+      <PageHeader icon="listChecks" title="Bulk E-Way Bill" subtitle="Tick your invoices and generate all their e-way bills in one go." />
+      <SectionTabs section="ewb" />
       <div className="grid gap-3">
         {provider?.sandbox ? <Notice tone="warning" title="Sandbox provider — test only">These bill numbers are not valid for moving goods.</Notice> : null}
         {!provider ? <Notice tone="warning" title="EWB provider setup required">Generation is switched off until a provider is connected.</Notice> : null}

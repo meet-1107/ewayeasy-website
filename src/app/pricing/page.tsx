@@ -85,7 +85,7 @@ function Compare() {
     { label: '6 months', cells: ['–', ...PLANS.map((plan) => planRupees(plan.prices.half))] },
     { label: '1 year', cells: ['–', ...PLANS.map((plan) => planRupees(plan.prices.year))] },
     ...PLAN_FEATURES.map((feature) => ({
-      label: `${feature.label}${feature.app ? ' (Android app)' : ''}`,
+      label: feature.label,
       cells: [
         // The trial's limits are for the whole free month.
         planValue(planLimit(TRIAL.limits, feature.need), { need: feature.need }),
@@ -98,8 +98,8 @@ function Compare() {
       <h2 id="compare-heading" className="mb-5 font-display text-2xl font-bold text-ink">Compare the plans</h2>
       <DataTable caption="EwayEasy plans compared: prices and what each plan has" columns={['', 'Free month', ...PLANS.map((plan) => plan.name)]} rows={rows} width="wide" />
       <p className="mt-4 text-sm text-ink-faint">
-        E-invoices, the product catalogue, customer orders and stock are used in the Android app. If Google Play shows a
-        different price when you buy, the price in Google Play applies.
+        Everything in a plan works in the web app and in the Android app. If Google Play shows a different price when you buy,
+        the price in Google Play applies.
       </p>
     </section>
   );

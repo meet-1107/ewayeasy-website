@@ -24,8 +24,7 @@ export type ArticleCta = { title: string; label: string; endTitle: string; featu
  * Matched on the slug, first rule wins; every claim is a feature of the web app or the Android app.
  */
 const RULES: { test: RegExp; cta: ArticleCta }[] = [
-  // E-invoices are made in the Android app only; the sign-in button leads to the web app, so its label stays on invoices and e-way bills.
-  { test: /einvoice/, cta: { title: 'Making e-invoices for B2B sales?', label: 'Start free — GST invoices and e-way bills', endTitle: 'Save the invoice on desktop or phone, then generate its e-invoice in the Android app', feature: { href: '/einvoice-generation', label: 'E-invoice (IRN) generation in the EwayEasy Android app' } } },
+  { test: /einvoice/, cta: { title: 'Making e-invoices for B2B sales?', label: 'Start free — invoice, e-invoice and e-way bill', endTitle: 'Save the invoice on desktop or phone, then generate its e-invoice', feature: { href: '/einvoice-generation', label: 'E-invoice (IRN) generation in EwayEasy' } } },
   { test: /cancel/, cta: { title: 'Need to cancel an e-way bill?', label: 'Start free — cancel e-way bills in one click', endTitle: 'Cancel e-way bills in one click, within the 24-hour window', feature: {"href":"/eway-bill-management-app","label":"Managing e-way bills in EwayEasy"} } },
   { test: /correction|(^|-)edit(-|$)/, cta: { title: 'Made a mistake on an e-way bill?', label: 'Start free — fix Part B, extend or cancel', endTitle: 'Update Part B, extend or cancel e-way bills from your desk or phone', feature: {"href":"/eway-bill-management-app","label":"Managing e-way bills in EwayEasy"} } },
   { test: /consolidat/, cta: { title: 'Moving several consignments in one vehicle?', label: 'Start free — consolidated e-way bill in one click', endTitle: 'Make the consolidated e-way bill in one click', feature: {"href":"/eway-bill-management-app","label":"Managing e-way bills in EwayEasy"} } },

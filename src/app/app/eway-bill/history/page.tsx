@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useStore, useScopedRecords } from '@/webapp/store';
 import { ewbStatusMeta, formatDate, formatInr, liveEwbStatus, relativeTime } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
+import SectionTabs from '@/webapp/components/SectionTabs';
 import { GoldButton, SecondaryButton } from '@/webapp/components/Buttons';
 import { Empty, Icon, Pill } from '@/webapp/ui';
 
@@ -26,10 +27,9 @@ export default function EwbHistoryPage() {
     <div>
       <PageHeader icon="history" title="E-Way Bills" subtitle={store.ewbsFetchedAt ? `Updated ${relativeTime(store.ewbsFetchedAt)}` : 'Bills generated from the web and the mobile app.'} actions={<>
         <SecondaryButton icon="refresh" loading={refreshing} onClick={() => void refresh()}>Refresh</SecondaryButton>
-        <SecondaryButton href="/app/eway-bill/bulk" icon="listChecks">Bulk</SecondaryButton>
-        <SecondaryButton href="/app/eway-bill/consolidate" icon="layers">Consolidate</SecondaryButton>
         <GoldButton href="/app/eway-bill/generate" icon="zap">Generate</GoldButton>
       </>} />
+      <SectionTabs section="ewb" />
       <div className="relative mb-4 w-full sm:w-80">
         <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-faint"><Icon name="search" className="h-4 w-4" /></span>
         <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="EWB no., invoice, buyer or vehicle" aria-label="Search e-way bills" className="h-10 w-full rounded-xl border border-ew-line bg-white pl-9 pr-3 text-sm focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" />

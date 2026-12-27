@@ -63,7 +63,7 @@ const OFFER: { title: string; text: string }[] = [
   },
   {
     title: 'Catalogue, orders and stock',
-    text: 'Your client shares a product catalogue, takes customer orders from a link and keeps stock, in the Android app.',
+    text: 'Your client shares a product catalogue, takes customer orders from a link and keeps stock.',
   },
   {
     title: 'Manage bills after generation',

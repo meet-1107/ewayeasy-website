@@ -130,7 +130,7 @@ function PlanCard({ plan, period, current }: { plan: PlanOnSale; period: PlanPer
           return (
             <li key={feature.need} className={`flex items-center gap-2.5 text-sm ${has ? 'text-ink' : 'text-ink-faint'}`}>
               {has ? <Tick /> : <span className="grid h-[18px] w-[18px] shrink-0 place-items-center"><Icon name="x" className="h-3.5 w-3.5" /></span>}
-              <span className="flex-1">{feature.label}{feature.app ? <Icon name="phone" className="ml-1 inline h-3.5 w-3.5 align-[-2px] text-ink-faint" /> : null}</span>
+              <span className="flex-1">{feature.label}</span>
               <span className="font-semibold">{planValue(limit, feature)}</span>
             </li>
           );

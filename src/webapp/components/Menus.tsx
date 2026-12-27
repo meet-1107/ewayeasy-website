@@ -27,6 +27,7 @@ export function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, on
 function noticeHref(route: string, targetId?: string) {
   if (route === 'wallet') return '/app/plan';
   if (route === 'ewb' && targetId) return `/app/eway-bill/view?id=${encodeURIComponent(targetId)}`;
+  if (route === 'order') return `/app/orders${targetId ? `?id=${encodeURIComponent(targetId)}` : ''}`;
   if (route === 'setup') return '/app/api-login';
   if (route === 'invoice') return '/app/sales-invoice/create';
   if (route === 'support') return '/help';

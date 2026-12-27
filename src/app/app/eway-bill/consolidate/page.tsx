@@ -7,6 +7,7 @@ import { firmFor, formatDate, formatInr, liveEwbStatus, STATES, today, VEHICLE_P
 import { cewbHtml } from '@/webapp/shared/documents';
 import { printDocument } from '@/webapp/print';
 import PageHeader from '@/webapp/components/PageHeader';
+import SectionTabs from '@/webapp/components/SectionTabs';
 import { GoldButton, PrimaryButton, SecondaryButton } from '@/webapp/components/Buttons';
 import { FormInput, FormSelect } from '@/webapp/components/FormInput';
 import { useDialog } from '@/webapp/components/Dialog';
@@ -121,7 +122,8 @@ export default function ConsolidatePage() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader icon="layers" title="Consolidated E-Way Bill" subtitle="One vehicle, several consignments: put many e-way bills on one consolidated bill." actions={<SecondaryButton href="/app/eway-bill/bulk" icon="listChecks">Bulk e-way bill</SecondaryButton>} />
+      <PageHeader icon="layers" title="Consolidated E-Way Bill" subtitle="One vehicle, several consignments: put many e-way bills on one consolidated bill." />
+      <SectionTabs section="ewb" />
 
       {created ? (
         <section className="mb-5 rounded-2xl border border-ew-mint-strong bg-white p-5 shadow-sm">

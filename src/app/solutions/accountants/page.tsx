@@ -33,7 +33,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Does the app generate e-invoices (IRN)?',
-    a: 'Yes, in the Android app, one invoice at a time: the IRN and signed QR for B2B tax invoices, credit notes and debit notes, with the e-way bill in the same step if needed. For clients who may be covered, the free e-invoice applicability checker gives a preliminary view; confirm against the latest notification.',
+    a: 'Yes, one invoice at a time, on the web or in the Android app: the IRN and signed QR for B2B tax invoices, credit notes and debit notes, with the e-way bill in the same step if needed. For clients who may be covered, the free e-invoice applicability checker gives a preliminary view; confirm against the latest notification.',
   },
   {
     q: 'When should a client use the portal’s bulk upload instead of the app?',

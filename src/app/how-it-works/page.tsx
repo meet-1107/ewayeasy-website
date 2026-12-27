@@ -273,7 +273,7 @@ export default function HowItWorks() {
           <ComplianceNote title="What EwayEasy is, and what it is not">
             <p>EwayEasy is a private app, not a government portal, and is not affiliated with GSTN or NIC.</p>
             <p>E-way bills are filed on the official NIC e-way bill system through an authorised GSP. The exact steps can differ by app version.</p>
-            <p>Bulk e-way bills are made from your saved invoices, one after the other, with no file upload. E-invoices (IRN) are made one invoice at a time in the Android app, on the official e-invoice system through the same GSP. See <Link className="underline" href="/einvoice-generation">e-invoice generation</Link>.</p>
+            <p>Bulk e-way bills are made from your saved invoices, one after the other, with no file upload. E-invoices (IRN) are made one invoice at a time, on the web or in the Android app, on the official e-invoice system through the same GSP. See <Link className="underline" href="/einvoice-generation">e-invoice generation</Link>.</p>
             <p>{OFFER_TEXT.trial}, then plans from {FROM_PRICE} a month, with no charge per e-way bill. See <Link className="underline" href="/pricing">pricing</Link> and the <Link className="underline" href="/help">help centre</Link>.</p>
           </ComplianceNote>
         </section>

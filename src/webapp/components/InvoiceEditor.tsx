@@ -16,12 +16,15 @@ import {
   hasDispatch,
   hasShipTo,
   importIssues,
+  isProforma,
   invoiceBank,
   invoiceIssues,
   invoiceSeriesProblem,
   invoiceTotals,
   formatDate,
   isPurchase,
+  isServiceProduct,
+  liveStock,
   newLine,
   nextNumberForSeller,
   paiseToInput,
@@ -30,28 +33,31 @@ import {
   sameDocumentType,
   STATES,
   stateForGstin,
+  stockOf,
   today,
   toUqc,
   UNIT_OPTIONS,
   type Invoice,
   type InvoiceLine,
   type Party,
-  type Product,
-  withInvoiceStyle,
+  type ProductDiscount,
 } from '../shared/domain';
-import { invoiceHtml, invoicePdfLabel } from '../shared/documents';
+import { invoicePdfLabel } from '../shared/documents';
+import { einvoiceApplies, einvoiceLocks, hasEinvoice } from '../shared/einvoice';
 import { clearHandoff, readHandoff } from '@/lib/invoice-handoff';
 import { applyHandoff } from '../handoff';
-import { changeLine, enteredDiscount, enteredRate, productFromLine, withProduct, type LineChange } from '../lines';
+import { billChallan, convertProforma } from '../convert';
+import { changeLine, choiceRate, enteredDiscount, enteredRate, productChoices, productFromLine, usualDiscount, withProduct, type LineChange, type ProductChoice } from '../lines';
+import { useAskStock, useStockMoves, useStockOn } from '../stock';
 import { useStore } from '../store';
 import { useGstinVerify } from '../useGstinVerify';
 import { planHref, usePlan } from '../usePlan';
 import { Icon, Notice, Pill } from '../ui';
 import { Modal, useDialog } from './Dialog';
-import { InvoicePreview } from './Documents';
 import { DocumentActions } from './DocumentActions';
 import { FormCheckbox, FormInput, FormSelect } from './FormInput';
 import { GoldButton, PrimaryButton, SecondaryButton } from './Buttons';
+import { InvoicePaper } from './InvoicePaper';
 
 /**
  * The sales invoice editor (web port of the app's app/invoice/new.tsx + app/invoice/[id].tsx):
@@ -59,6 +65,9 @@ import { GoldButton, PrimaryButton, SecondaryButton } from './Buttons';
  * its series), and saving runs the app's checks (number series, invoiceIssues), saves through the
  * store's saveInvoice (synced by /sync like the app), remembers new parties and releases a
  * cancelled bill's number exactly as the app does.
+ *
+ * `challanId`: bill that delivery challan (a new invoice). `billAs`: what the invoice becomes: the document type a challan
+ * is billed as, or a proforma invoice (`invoiceId`) is converted to.
  *
  * mode 'page': /app/sales-invoice/create. mode 'ewb': inside Generate E-Way Bill ("Create new
  * invoice"); "Save & continue" hands the saved invoice to the next step.
@@ -78,11 +87,14 @@ const isBlank = (line: InvoiceLine) => !line.description.trim() && !line.taxable
 const CELL = 'h-10 w-full rounded-lg border bg-white px-2 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2';
 const cellCls = (bad?: boolean) => `${CELL} ${bad ? 'border-red-500 focus:ring-red-500/20' : 'border-ew-line focus:border-ew-secondary focus:ring-ew-secondary/20'}`;
 
-export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSaved, importDraft = false }: { invoiceId?: string | null; mode?: 'page' | 'ewb'; returnTo?: 'ewb' | null; onSaved?: (invoice: Invoice) => void; importDraft?: boolean }) {
+export default function InvoiceEditor({ invoiceId, challanId, billAs, mode = 'page', returnTo, onSaved, importDraft = false }: { invoiceId?: string | null; challanId?: string | null; billAs?: string | null; mode?: 'page' | 'ewb'; returnTo?: 'ewb' | null; onSaved?: (invoice: Invoice) => void; importDraft?: boolean }) {
   const store = useStore();
   const router = useRouter();
   const dialog = useDialog();
   const plan = usePlan();
+  const askStock = useAskStock();
+  const stockOn = useStockOn();
+  const moves = useStockMoves();
   const business = store.business;
   const [invoice, setInvoice] = useState<Invoice | null>(null);
   const [missing, setMissing] = useState(false);
@@ -97,7 +109,10 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
   const [inclusiveText, setInclusiveText] = useState<Record<string, boolean>>({});
   /** Each line's discount as it was opened: an empty quantity box would lose it. */
   const discounts = useRef<Record<string, number>>({});
-  const discountOf = (line: InvoiceLine) => (discounts.current[line.id] ??= enteredDiscount(line));
+  /** The usual discount of the product picked on a line: worked out again with its quantity and rate. */
+  const usual = useRef<Record<string, ProductDiscount | undefined>>({});
+  const discountOf = (line: InvoiceLine, quantity = line.quantity, ratePaise = enteredRate(line)) =>
+    (usual.current[line.id]?.value ? usualDiscount(usual.current[line.id], quantity, ratePaise) : (discounts.current[line.id] ??= enteredDiscount(line)));
   const [previewing, setPreviewing] = useState(false);
   const [importedNote, setImportedNote] = useState(false);
   const loaded = useRef(false);
@@ -105,22 +120,28 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
   const keptPdfNumber = useRef('');
   const autoVerifiedBuyer = useRef('');
   const tapLock = useRef(false);
+  /** The invoice as it is now, for code that waited for the server. */
+  const latest = useRef<Invoice | null>(null);
+  latest.current = invoice;
 
-  // Open the invoice: ?id= (a draft or a saved invoice without a bill), or a new one for the selected GSTIN.
+  // Open the invoice: ?id= (a draft or a saved invoice without a bill), one made from a challan, or a new one for the selected GSTIN.
   useEffect(() => {
     if (loaded.current || !store.isHydrated || !business) return;
-    if (invoiceId) {
-      const found = store.invoices.find((item) => item.id === invoiceId);
-      if (!found) {
+    if (invoiceId || challanId) {
+      const source = store.invoices.find((item) => item.id === (challanId || invoiceId));
+      if (!source) {
         // The invoice may still be on its way from the server.
         if (store.lastSyncAt) setMissing(true);
         return;
       }
       loaded.current = true;
       setMissing(false);
+      const found = challanId ? billChallan(source, billAs || 'Tax invoice', store.invoices, store.ewbs)
+        : billAs && isProforma(source) ? convertProforma(source, billAs, store.invoices, store.ewbs) : source;
       setInvoice(found);
+      if (found !== source) setDirty(true);
       autoVerifiedBuyer.current = found.buyerGstin;
-      numberTyped.current = true;
+      numberTyped.current = !challanId;
       setShowDispatch(hasDispatch(found));
       setShowShipTo(hasShipTo(found));
       return;
@@ -139,7 +160,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
       return;
     }
     setInvoice(draft);
-  }, [business, invoiceId, importDraft, store.activeGstin, store.ewbs, store.invoices, store.isHydrated, store.lastSyncAt]);
+  }, [business, invoiceId, challanId, billAs, importDraft, store.activeGstin, store.ewbs, store.invoices, store.isHydrated, store.lastSyncAt]);
 
   // A new invoice opened before the earlier invoices synced has no number yet: fill it once they arrive (app rule).
   useEffect(() => {
@@ -232,6 +253,9 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
   const canVerify = store.config?.gstinVerification !== false;
   const buyerGstinNow = invoice?.buyerGstin ?? '';
   const locked = invoice?.status === 'ewb_generated';
+  /** The saved copy: an e-invoice made for it meanwhile (its own page, a phone) stays with it. */
+  const stored = invoice ? store.invoices.find((item) => item.id === invoice.id) : undefined;
+  const irnLocked = Boolean((stored && einvoiceLocks(stored)) || (invoice && einvoiceLocks(invoice)));
   useEffect(() => {
     if (!invoice || locked || buyerGstinNow.length !== 15 || gstinProblem(buyerGstinNow) || autoVerifiedBuyer.current === buyerGstinNow) return;
     autoVerifiedBuyer.current = buyerGstinNow;
@@ -252,6 +276,8 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
     const current = sideOf(invoice, 'buyer');
     const details = await verify(current.gstin);
     if (!details) return;
+    // Another party was chosen while the GST network answered: these details are not theirs.
+    if (!latest.current || sideOf(latest.current, 'buyer').gstin.trim().toUpperCase() !== current.gstin.trim().toUpperCase()) return;
     patch(toSide('buyer', { name: businessNameOf(details) || current.name, gstin: current.gstin, address: details.address || current.address, pincode: details.pincode || current.pincode, state: details.state || current.state }));
     const existing = store.parties.find((party) => party.gstin === details.gstin);
     // No room in the plan for one more saved party: the invoice still has its details.
@@ -266,21 +292,35 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
   // Products (the app's InvoiceProducts as table rows): quantity × rate − discount = taxable value, less the GST inside an inclusive rate.
   const setLines = (lines: InvoiceLine[]) => patch({ lines });
   const updateLine = (id: string, changes: Partial<InvoiceLine> | ((line: InvoiceLine) => InvoiceLine)) => {
-    if (!invoice) return;
-    setLines(invoice.lines.map((line) => (line.id !== id ? line : typeof changes === 'function' ? changes(line) : { ...line, ...changes })));
+    // The lines as they are now: this may run after a question was answered.
+    const now = latest.current ?? invoice;
+    if (!now) return;
+    setLines(now.lines.map((line) => (line.id !== id ? line : typeof changes === 'function' ? changes(line) : { ...line, ...changes })));
   };
   const isInclusive = (line: InvoiceLine) => inclusiveText[line.id] ?? Boolean(line.rateWithTaxPaise);
   /** Remembers the choice, so a rate that is cleared and typed again stays inclusive (or exclusive). */
   const keepInclusive = (id: string, inclusive: boolean) => setInclusiveText((current) => ({ ...current, [id]: inclusive }));
   /** A new quantity, rate or GST: the line's amount is worked out again. */
-  const recalculate = (id: string, change: LineChange) => updateLine(id, (line) => changeLine(line, { inclusive: isInclusive(line), ...change }, discountOf(line)));
-  /** A bill of supply carries no GST: the product's rate is what the buyer pays. */
-  const taxRateOf = (product: Product) => (invoice && sameDocumentType(invoice, 'Bill of supply') ? 0 : product.taxRate);
-  const addLine = (product?: Product) => {
+  const recalculate = (id: string, change: LineChange) => updateLine(id, (line) => changeLine(line, { inclusive: isInclusive(line), ...change }, discountOf(line, change.quantity, change.ratePaise)));
+  const choices = useMemo(() => productChoices(store.products.map((product) => liveStock(product, moves))), [store.products, moves]);
+  /** What is in hand after the saved bills, shown next to a product; nothing for a service, or with stock off. */
+  const inHand = ({ product, variant }: ProductChoice) => (stockOn && !isServiceProduct(product) ? stockOf(variant ?? product) : undefined);
+  /** The product (or variant) on the line. A bill of supply carries no GST: the rate is what the buyer pays. */
+  const putProduct = (line: InvoiceLine, { product, variant }: ProductChoice) => {
+    const next = withProduct(line, product, invoice && sameDocumentType(invoice, 'Bill of supply') ? 0 : product.taxRate, discountOf(line), variant);
+    usual.current[line.id] = product.discount;
+    return next;
+  };
+  const addLine = (choice?: ProductChoice) => {
     if (!invoice) return;
     const base = newLine(invoice.templateId);
-    const line = product ? withProduct({ ...base, quantity: '1' }, product, taxRateOf(product)) : base;
-    setLines([...invoice.lines.filter((item) => !isBlank(item) || !product), line]);
+    const line = choice ? putProduct({ ...base, quantity: '1' }, choice) : base;
+    setLines([...invoice.lines.filter((item) => !isBlank(item) || !choice), line]);
+  };
+  const removeDiscount = (line: InvoiceLine) => {
+    usual.current[line.id] = undefined;
+    discounts.current[line.id] = 0;
+    recalculate(line.id, { quantity: line.quantity, ratePaise: enteredRate(line) });
   };
   const removeLine = (id: string) => {
     if (!invoice) return;
@@ -288,9 +328,17 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
     setLines(rest.length ? rest : [newLine(invoice.templateId)]);
   };
   const pickProductByName = (id: string, name: string) => {
-    const product = store.products.find((item) => item.name.trim().toLowerCase() === name.trim().toLowerCase());
-    if (!product || !invoice) return updateLine(id, { description: name });
-    updateLine(id, (line) => withProduct(line, product, taxRateOf(product), discountOf(line)));
+    const typed = name.trim().toLowerCase();
+    const choice = choices.find((item) => item.name.trim().toLowerCase() === typed);
+    if (!choice || !invoice) {
+      return updateLine(id, (line) => {
+        // Words added after a picked product's name keep it that product; another name is not it any more (its stock stays).
+        const picked = line.productId ? choices.find((item) => item.product.id === line.productId && item.variant?.id === line.variantId) : undefined;
+        const { productId: _product, variantId: _variant, ...plain } = line;
+        return picked && typed.startsWith(picked.name.trim().toLowerCase()) ? { ...line, description: name } : { ...plain, description: name };
+      });
+    }
+    updateLine(id, (line) => putProduct(line, choice));
     setRateText((current) => { const next = { ...current }; delete next[id]; return next; });
     setInclusiveText((current) => { const next = { ...current }; delete next[id]; return next; });
   };
@@ -300,7 +348,9 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
       return;
     }
     if (!(await plan.allow('product'))) return;
-    await store.saveProduct(productFromLine(line));
+    // The line is this product from now on: the saved invoice moves its stock.
+    const product = await store.saveProduct(productFromLine(line));
+    updateLine(line.id, { productId: product.id, variantId: undefined });
     dialog.toast(`${line.description.trim()} saved to your products`, 'success');
   };
 
@@ -367,7 +417,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
       showProblems(problems.length);
       return null;
     }
-    const done: Invoice = { ...checked, status: 'ready', unsaved: false, ...extra, updatedAt: new Date().toISOString(), extraction: checked.extraction ? { ...checked.extraction, confirmed: true } : undefined };
+    let done: Invoice = { ...checked, einvoice: checked.einvoice ?? stored?.einvoice, status: 'ready', unsaved: false, ...extra, updatedAt: new Date().toISOString(), extraction: checked.extraction ? { ...checked.extraction, confirmed: true } : undefined };
     const need = plan.documentNeed(done);
     if (need) {
       // No room in the plan. A new one is kept as a draft, and the plans open: they say why and lead back to it.
@@ -382,6 +432,10 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
       router.push(planHref(need, 1, `/app/sales-invoice/create?id=${encodeURIComponent(draft.id)}${mode === 'ewb' || returnTo ? '&from=ewb' : ''}`));
       return null;
     }
+    // The goods leave the stock with this invoice, or not: the user says so before it is saved.
+    const answered = await askStock(done);
+    if (!answered) return null;
+    done = answered;
     await store.saveInvoice(done);
     const number = done.invoiceNumber.trim().toLowerCase();
     const replaced = store.invoices.filter((other) => other.id !== done.id && released.has(other.id) && other.status === 'ready' && !isPurchase(other)
@@ -478,8 +532,9 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
     setRateText({});
     setInclusiveText({});
     discounts.current = {};
+    usual.current = {};
     setInvoice(draftForBusiness(business, store.activeGstin, store.invoices, undefined, store.ewbs, today()));
-    if (invoiceId) router.replace('/app/sales-invoice/create');
+    if (invoiceId || challanId) router.replace('/app/sales-invoice/create');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -495,15 +550,23 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
     );
   }
 
+  if (irnLocked) {
+    return (
+      <Notice tone="success" title={`Invoice ${invoice.invoiceNumber} has its e-invoice`} action={<PrimaryButton href={`/app/sales-invoice/view?id=${encodeURIComponent(invoice.id)}`} icon="eye">View invoice</PrimaryButton>}>
+        The e-invoice portal keeps the invoice as filed, so it can no longer be edited. Cancel the e-invoice within 24 hours to bill again with a new number.
+      </Notice>
+    );
+  }
+
   const totals = invoiceTotals(invoice);
   const registrations = business.gstRegistrations?.length ? business.gstRegistrations.map((item) => item.gstin) : [business.gstin].filter(Boolean);
   const gstinOptions = [...new Set([...registrations, invoice.sellerGstin].filter(Boolean))].map((gstin) => ({ value: gstin, label: `${gstin} – ${firmFor(business, gstin).name}${firmFor(business, gstin).state ? `, ${firmFor(business, gstin).state}` : ''}` }));
   const banks = business.bankAccounts ?? [];
   const partyVerified = store.parties.some((item) => item.gstin && item.gstin === invoice.buyerGstin && item.verified);
-  const productNames = store.products.map((product) => product.name);
-  const knownProduct = (line: InvoiceLine) => store.products.some((product) => product.name.trim().toLowerCase() === line.description.trim().toLowerCase());
+  const knownProduct = (line: InvoiceLine) => Boolean(line.productId && store.products.some((product) => product.id === line.productId)) || store.products.some((product) => product.name.trim().toLowerCase() === line.description.trim().toLowerCase());
   const listId = `products-${invoice.id}`;
   const showSaved = mode === 'page' && saved;
+  const needsEinvoice = Boolean(saved && einvoiceApplies(saved, business) && !hasEinvoice(stored ?? saved));
 
   return (
     <div className={`grid items-start gap-5 ${mode === 'page' ? 'xl:grid-cols-[minmax(0,1fr)_minmax(0,430px)]' : '2xl:grid-cols-[minmax(0,1fr)_minmax(0,440px)]'}`}>
@@ -582,7 +645,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
 
         <Block n={3} title="Items / Products">
           {errorFor('lines') ? <p className="text-sm text-red-600">{errorFor('lines')}</p> : null}
-          <datalist id={listId}>{productNames.map((name) => <option key={name} value={name} />)}</datalist>
+          <datalist id={listId}>{choices.map((choice) => <option key={choice.key} value={choice.name} />)}</datalist>
           <div className="-mx-1 overflow-x-auto px-1"><div className="grid gap-2 md:min-w-[636px]">
             <div className="hidden grid-cols-[16px_minmax(120px,2fr)_64px_52px_64px_104px_58px_84px_32px] gap-1.5 rounded-lg bg-ew-bg px-1 py-2 text-xs font-semibold text-ink-soft md:grid">
               <span>#</span><span>Item / product name</span><span>HSN / SAC</span><span className="text-right">Qty</span><span>Unit</span><span className="text-right">Rate (₹)</span><span>GST %</span><span className="text-right">Amount (₹)</span><span />
@@ -594,6 +657,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
                 <div key={line.id} className="grid grid-cols-2 gap-2 rounded-xl border border-ew-line p-3 md:gap-1.5 md:grid-cols-[16px_minmax(120px,2fr)_64px_52px_64px_104px_58px_84px_32px] md:items-start md:rounded-none md:border-0 md:border-b md:px-1 md:py-1.5">
                   <span className="col-span-2 text-xs font-semibold text-ink-soft md:col-span-1 md:pt-2.5 md:text-sm md:font-normal">{index + 1}<span className="md:hidden">. Product</span></span>
                   <Cell label="Item / product name" className="col-span-2 md:col-span-1"><input list={listId} aria-label={`Product ${index + 1} name`} className={cellCls(Boolean(lineError('description')))} aria-invalid={Boolean(lineError('description'))} value={line.description} placeholder={store.products.length ? 'Type or pick a saved product' : 'Product name'} onChange={(event) => pickProductByName(line.id, event.target.value)} />
+                    {line.description.length > 14 ? <span className="mt-0.5 hidden text-[11px] leading-tight text-ink-soft md:block" aria-hidden>{line.description}</span> : null}
                     {line.description.trim() && !knownProduct(line) ? <button type="button" onClick={(event) => { event.preventDefault(); void saveLineAsProduct(line); }} className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-ew-secondary hover:underline" aria-label={`Save ${line.description} to products`}><Icon name="bookmarkPlus" className="h-3.5 w-3.5" />Save to products</button> : null}</Cell>
                   <Cell label="HSN / SAC"><input aria-label={`Product ${index + 1} HSN`} inputMode="numeric" className={cellCls(Boolean(lineError('hsn')))} aria-invalid={Boolean(lineError('hsn'))} value={line.hsn} placeholder="9405" onChange={(event) => updateLine(line.id, { hsn: event.target.value.replace(/\D/g, '').slice(0, 8) })} /></Cell>
                   <Cell label="Qty"><input aria-label={`Product ${index + 1} quantity`} inputMode="decimal" className={`${cellCls(Boolean(lineError('quantity')))} md:text-right`} aria-invalid={Boolean(lineError('quantity'))} value={line.quantity} onChange={(event) => recalculate(line.id, { quantity: event.target.value.replace(/[^0-9.]/g, '').slice(0, 10) })} /></Cell>
@@ -601,7 +665,8 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
                   <Cell label="Rate (₹)"><input aria-label={`Product ${index + 1} rate`} inputMode="decimal" className={`${cellCls(Boolean(lineError('taxablePaise')) || Boolean(lineError('unitPricePaise')))} md:text-right`} aria-invalid={Boolean(lineError('taxablePaise')) || Boolean(lineError('unitPricePaise'))} value={rateText[line.id] ?? paiseToInput(enteredRate(line))} placeholder="0.00" onChange={(event) => { const text = event.target.value.replace(/[^0-9.,]/g, '').slice(0, 12); setRateText((current) => ({ ...current, [line.id]: text })); keepInclusive(line.id, isInclusive(line)); recalculate(line.id, { ratePaise: parseRupees(text) }); }} />
                     <select aria-label={`Product ${index + 1} rate is`} className="mt-1 h-7 w-full rounded-lg border border-ew-line bg-white px-1 text-[11px] text-ink-soft focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" value={isInclusive(line) ? 'inclusive' : 'exclusive'} disabled={invoice.documentType === 'Bill of supply'} onChange={(event) => { const inclusive = event.target.value === 'inclusive'; keepInclusive(line.id, inclusive); recalculate(line.id, { inclusive }); }}><option value="exclusive">Exclusive GST</option><option value="inclusive">Inclusive GST</option></select></Cell>
                   <Cell label="GST %"><select aria-label={`Product ${index + 1} GST rate`} className={cellCls()} value={line.taxRate} disabled={invoice.documentType === 'Bill of supply'} onChange={(event) => recalculate(line.id, { taxRate: Number(event.target.value) })}>{[...new Set([...GST_RATES, line.taxRate])].map((rate) => <option key={rate} value={rate}>{rate}%</option>)}</select></Cell>
-                  <Cell label="Amount (₹)"><span className="block py-2 text-sm font-semibold text-ink md:text-right">{formatInr(line.taxablePaise)}{tax ? <span className="block text-[11px] font-normal text-ink-faint">+ {formatInr(tax)} GST</span> : null}</span></Cell>
+                  <Cell label="Amount (₹)"><span className="block py-2 text-sm font-semibold text-ink md:text-right">{formatInr(line.taxablePaise)}{tax ? <span className="block text-[11px] font-normal text-ink-faint">+ {formatInr(tax)} GST</span> : null}</span>
+                    {line.discountPaise ? <button type="button" onClick={(event) => { event.preventDefault(); removeDiscount(line); }} title="Remove this discount" aria-label={`Remove the discount on product ${index + 1}`} className="block w-full text-[11px] font-medium text-ew-secondary hover:text-red-700 md:text-right">− {formatInr(enteredDiscount(line))} disc. ×</button> : null}</Cell>
                   <div className="col-span-2 flex items-center justify-end gap-1 md:col-span-1 md:pt-1.5">
                     <button type="button" onClick={() => removeLine(line.id)} className="rounded-lg p-1.5 text-red-600 hover:bg-red-50" aria-label={`Remove product ${index + 1}`} title="Remove"><Icon name="trash" className="h-4 w-4" /></button>
                   </div>
@@ -612,12 +677,12 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
           </div></div>
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <button type="button" onClick={() => addLine()} className="inline-flex items-center gap-1.5 rounded-xl border border-ew-secondary px-3.5 py-2 text-sm font-semibold text-ew-primary hover:bg-ew-mint"><Icon name="plus" className="h-4 w-4" />Add item</button>
-            {store.products.length ? (
-              <select aria-label="Add a saved product" value="" onChange={(event) => { const product = store.products.find((item) => item.id === event.target.value); if (product) addLine(product); }} className="h-10 max-w-full rounded-xl border border-ew-line bg-white px-3 text-sm text-ink">
+            {choices.length ? (
+              <select aria-label="Add a saved product" value="" onChange={(event) => { const choice = choices.find((item) => item.key === event.target.value); if (choice) addLine(choice); }} className="h-10 max-w-full rounded-xl border border-ew-line bg-white px-3 text-sm text-ink">
                 <option value="">+ Add from saved products…</option>
-                {[...store.products].sort((a, b) => a.name.localeCompare(b.name)).map((product) => <option key={product.id} value={product.id}>{product.name} · HSN {product.hsn}{product.unitPricePaise ? ` · ${formatInr(product.unitPricePaise)}${product.rateIncludesTax ? ' incl. GST' : ''}` : ''}</option>)}
+                {choices.map((choice) => <option key={choice.key} value={choice.key}>{choice.name} · HSN {choice.product.hsn}{choiceRate(choice) ? ` · ${formatInr(choiceRate(choice))}${choice.product.rateIncludesTax ? ' incl. GST' : ''}` : ''}{inHand(choice) === undefined ? '' : ` · Stock ${inHand(choice)}`}</option>)}
               </select>
-            ) : null}
+            ) : <SecondaryButton href="/app/products" icon="box">Add products or upload a CSV</SecondaryButton>}
           </div>
         </Block>
 
@@ -642,13 +707,24 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
 
         {showSaved ? (
           <div className="grid gap-3 rounded-2xl border border-ew-mint-strong bg-ew-mint p-4">
-            <p className="flex items-center gap-2 font-semibold text-ink"><Icon name="checkCircle" className="h-5 w-5 text-ew-secondary" />Invoice {saved.invoiceNumber} saved. Do you need an e-way bill?</p>
-            <p className="text-sm text-ink-soft">Usually needed when goods worth more than ₹50,000 move. You can also generate it later from this invoice.</p>
-            <div className="flex flex-wrap gap-2">
-              <GoldButton icon="zap" onClick={() => void answerEwb('now')}>Yes, generate e-way bill now</GoldButton>
-              <SecondaryButton icon="clock" onClick={() => void answerEwb('later')}>Yes, but later</SecondaryButton>
-              <SecondaryButton icon="ban" onClick={() => void answerEwb('no')}>No, not required</SecondaryButton>
-            </div>
+            <p className="flex items-center gap-2 font-semibold text-ink"><Icon name="checkCircle" className="h-5 w-5 text-ew-secondary" />{saved.documentType} {saved.invoiceNumber} saved.{isProforma(saved) ? '' : needsEinvoice ? ' Generate the e-invoice now?' : ' Do you need an e-way bill?'}</p>
+            {needsEinvoice ? (
+              <>
+                <p className="text-sm text-ink-soft">The IRN and QR code for this B2B invoice. With the transport details filled, the e-way bill is made in the same step. You can also generate it later from this invoice.</p>
+                <div><GoldButton href={`/app/einvoice?invoice=${encodeURIComponent(saved.id)}`} icon="fileCheck">Generate e-invoice now</GoldButton></div>
+                <p className="border-t border-ew-mint-strong pt-3 font-semibold text-ink">Only an e-way bill?</p>
+              </>
+            ) : null}
+            {isProforma(saved) ? null : (
+              <>
+                <p className="text-sm text-ink-soft">Usually needed when goods worth more than ₹50,000 move. You can also generate it later from this invoice.</p>
+                <div className="flex flex-wrap gap-2">
+                  {needsEinvoice ? <SecondaryButton icon="zap" onClick={() => void answerEwb('now')}>Yes, generate e-way bill now</SecondaryButton> : <GoldButton icon="zap" onClick={() => void answerEwb('now')}>Yes, generate e-way bill now</GoldButton>}
+                  <SecondaryButton icon="clock" onClick={() => void answerEwb('later')}>Yes, but later</SecondaryButton>
+                  <SecondaryButton icon="ban" onClick={() => void answerEwb('no')}>No, not required</SecondaryButton>
+                </div>
+              </>
+            )}
             <div className="flex flex-wrap gap-2 border-t border-ew-mint-strong pt-3">
               <SecondaryButton icon="plus" onClick={startNew}>New invoice</SecondaryButton>
               <SecondaryButton href={`/app/sales-invoice/view?id=${encodeURIComponent(saved.id)}`} icon="eye">Open invoice</SecondaryButton>
@@ -676,7 +752,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
             <h2 className="flex items-center gap-2 font-bold text-ink"><Icon name="file" className="h-5 w-5 text-ew-primary" />Invoice Preview</h2>
             <Pill tone="green"><span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-ew-secondary" />Live Preview</Pill>
           </div>
-          <div className="max-h-none overflow-auto p-3 xl:max-h-[calc(100dvh-220px)]"><InvoicePreview invoice={withInvoiceStyle(invoice, store.business)} /></div>
+          <div className="max-h-none overflow-auto xl:max-h-[calc(100dvh-220px)]"><InvoicePaper invoice={invoice} /></div>
           <div className="border-t border-ew-line p-3">
             {invoice.unsaved ? (
               <p className="text-xs text-ink-soft">Save the invoice to download it as PDF, print it or share it on WhatsApp.</p>
@@ -688,7 +764,7 @@ export default function InvoiceEditor({ invoiceId, mode = 'page', returnTo, onSa
       {previewing ? (
         <Modal title={`Preview · ${invoicePdfLabel(invoice)}`} subtitle="Check everything before saving. This is how it prints." onClose={() => setPreviewing(false)} size="xl"
           footer={<><SecondaryButton icon="pencil" onClick={() => setPreviewing(false)}>Edit</SecondaryButton>{mode === 'page' && !saved ? <PrimaryButton icon="save" onClick={() => { setPreviewing(false); void save(); }}>{invoice.status === 'ready' ? 'Save changes' : 'Save Invoice'}</PrimaryButton> : null}</>}>
-          <iframe title="Invoice preview" srcDoc={invoiceHtml(withInvoiceStyle(invoice, store.business), store.business?.signature)} className="h-[70dvh] w-full rounded-lg border border-ew-line bg-white" sandbox="allow-same-origin" />
+          <InvoicePaper invoice={invoice} className="rounded-lg" />
         </Modal>
       ) : null}
     </div>

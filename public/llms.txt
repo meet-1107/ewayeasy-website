@@ -7,7 +7,7 @@ EwayEasy (written E-Way Easy until December 2026) is e-way bill generator softwa
 - Platforms: web app at https://ewayeasy.in (any desktop or laptop browser) and Android app on Google Play (https://play.google.com/store/apps/details?id=com.ewayeasy.app). There is no native iPhone app. Google Play: 1,000+ installs, rated 4.7 (owner, December 2026). In EwayEasy: 250+ GST invoices made and 100+ e-way bills generated (owner, December 2026).
 - Pricing: 1 month free, then a subscription plan. No payment details are needed for the free month. The free month has 20 GST invoices, 5 e-way bills, 5 e-invoices, 20 parties and 50 products.
 - Plans (price a month / 6 months / a year): Basic ₹49 / ₹249 / ₹499, no e-way bills. Basic+ ₹149 / ₹799 / ₹1,499, 20 e-way bills a month. Standard ₹299 / ₹1,499 / ₹2,999, 20 e-way bills and 20 e-invoices a month. Pro ₹399 / ₹1,999 / ₹3,999, 50 e-way bills and 50 e-invoices a month. Enterprise ₹999 / ₹4,999 / ₹9,999, 200 e-way bills and 200 e-invoices a month.
-- Every paid plan has unlimited GST invoices, parties and products, party ledgers and reports, and works on the web and in the Android app. Customer orders and stock are in Standard and above (Android app). Every plan is for 1 company (GSTIN).
+- Every paid plan has unlimited GST invoices, parties and products, party ledgers and reports, and works on the web and in the Android app. Customer orders and stock are in Standard and above. Every plan is for 1 company (GSTIN).
 - No charge per e-way bill. A bill the government portal refuses does not count in the plan. Updating Part B, extending, cancelling and consolidated e-way bills are included.
 - Buying: in the Android app through Google Play. Plans renew until cancelled in Google Play. The website takes no payments.
 - Without a running plan, saved invoices and e-way bills can still be seen, printed and shared. Credits bought before the plans (December 2026) work until they are used up; new credits are not sold.
@@ -26,7 +26,7 @@ EwayEasy (written E-Way Easy until December 2026) is e-way bill generator softwa
 - Update Part B and vehicle number, extend validity, cancel, and create consolidated e-way bills.
 - Download the e-way bill PDF and share it on WhatsApp or email, or print it.
 - Save buyers, products, transporters and vehicles.
-- Android app only: e-invoice (IRN) for B2B invoices, product catalogue as a PDF or link, customer orders, and stock.
+- E-invoice (IRN) for B2B invoices, product catalogue as a PDF or link, customer orders, and stock, with product variants and a CSV upload of products (web and Android).
 
 ## Free invoice generator (website)
 
@@ -40,7 +40,7 @@ EwayEasy (written E-Way Easy until December 2026) is e-way bill generator softwa
 ## What the app does not do
 
 - No Excel or JSON bulk upload and no import of invoices from other software or PDFs (bulk generation works from invoices saved in EwayEasy).
-- No e-invoices in bulk or in the web app: e-invoices (IRN) are made one invoice at a time in the Android app (see https://ewayeasy.in/einvoice-generation).
+- No e-invoices in bulk: e-invoices (IRN) are made one invoice at a time (see https://ewayeasy.in/einvoice-generation).
 - No multi-user or team accounts.
 - No full accounting.
 - The free website tools help prepare and check data. They do not generate e-way bills.
@@ -54,7 +54,7 @@ EwayEasy (written E-Way Easy until December 2026) is e-way bill generator softwa
 - [How it works](https://ewayeasy.in/how-it-works)
 - [Pricing](https://ewayeasy.in/pricing)
 - [Compare: official portal vs EwayEasy vs accounting software](https://ewayeasy.in/compare)
-- [E-invoice generation (Android app)](https://ewayeasy.in/einvoice-generation)
+- [E-invoice generation](https://ewayeasy.in/einvoice-generation)
 - [Manage e-way bills: Part B, extend, cancel, consolidate](https://ewayeasy.in/eway-bill-management-app)
 - [E-way bill API login setup](https://ewayeasy.in/eway-bill-api-setup)
 - [Download](https://ewayeasy.in/download)

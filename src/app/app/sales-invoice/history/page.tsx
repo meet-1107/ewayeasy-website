@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useScopedRecords } from '@/webapp/store';
 import { formatDate, formatInr, invoiceEwbMeta, invoiceTotals } from '@/webapp/shared/domain';
 import PageHeader from '@/webapp/components/PageHeader';
+import SectionTabs from '@/webapp/components/SectionTabs';
 import { PrimaryButton } from '@/webapp/components/Buttons';
 import { Empty, Icon, Pill } from '@/webapp/ui';
 
@@ -29,7 +30,8 @@ export default function InvoiceHistoryPage() {
   ];
   return (
     <div>
-      <PageHeader icon="list" title="My Invoices" subtitle="Sales invoices of the selected GSTIN, synced with the mobile app." actions={<PrimaryButton href="/app/sales-invoice/create" icon="plus">New invoice</PrimaryButton>} />
+      <PageHeader icon="file" title="GST Invoice" subtitle="Your invoices for the selected GSTIN, synced with the mobile app." actions={<PrimaryButton href="/app/sales-invoice/create" icon="plus">New invoice</PrimaryButton>} />
+      <SectionTabs section="invoice" />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <div className="relative w-full sm:w-80">
           <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-faint"><Icon name="search" className="h-4 w-4" /></span>
@@ -70,7 +72,7 @@ export default function InvoiceHistoryPage() {
           </table>
         </div>
       ) : (
-        <Empty icon="file" title={invoices.length ? 'No invoices match' : 'No invoices yet'} body={invoices.length ? 'Try another search or filter.' : 'Invoices you create here or in the mobile app appear in this list.'} action={invoices.length ? undefined : <PrimaryButton href="/app/sales-invoice/create" icon="plus">Create sales invoice</PrimaryButton>} />
+        <Empty icon="file" title={invoices.length ? 'No invoices match' : 'No invoices yet'} body={invoices.length ? 'Try another search or filter.' : 'Invoices you create here or in the mobile app appear in this list.'} action={invoices.length ? undefined : <PrimaryButton href="/app/sales-invoice/create" icon="plus">Create GST invoice</PrimaryButton>} />
       )}
     </div>
   );

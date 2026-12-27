@@ -55,8 +55,8 @@ const PLATFORM: { feature: string; web: string; android: string }[] = [
   { feature: 'Update Part B, extend, cancel', web: 'Yes', android: 'Yes' },
   { feature: 'Consolidated e-way bill', web: 'Yes', android: 'Yes' },
   { feature: 'GST sales invoice with live preview', web: 'Yes', android: 'Yes' },
-  { feature: 'E-invoice (IRN) with the e-way bill', web: 'No', android: 'Yes' },
-  { feature: 'Catalogue, customer orders and stock', web: 'No', android: 'Yes' },
+  { feature: 'E-invoice (IRN) with the e-way bill', web: 'Yes', android: 'Yes' },
+  { feature: 'Catalogue, customer orders and stock', web: 'Yes', android: 'Yes' },
   { feature: 'PDF, print and WhatsApp share', web: 'Yes', android: 'Yes' },
   { feature: 'Buy or change a plan', web: 'No, in the Android app', android: 'Yes, through Google Play' },
 ];

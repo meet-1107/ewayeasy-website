@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import DownloadCTA from '@/components/DownloadCTA';
 import PlayBadge from '@/components/PlayBadge';
+import { SignupButton } from '@/components/Tracked';
 import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import { SectionIntro, ReadingList, FaqList, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
@@ -15,7 +16,7 @@ const PATH = '/einvoice-generation';
 export const metadata = pageMeta({
   title: 'E-Invoice (IRN) Generation App: IRN, QR and E-Way Bill',
   description:
-    'Generate the e-invoice (IRN) for B2B invoices, credit and debit notes in the EwayEasy Android app, with the signed QR on the PDF and the e-way bill in the same step.',
+    'Generate the e-invoice (IRN) for B2B invoices, credit and debit notes on the web or Android, with the signed QR on the PDF and the e-way bill in the same step.',
   path: PATH,
 });
 
@@ -37,8 +38,8 @@ const FAQ: Faq[] = [
     a: 'Yes, within 24 hours of the IRN, as the portal allows. If an e-way bill was made with it, cancel the e-way bill first. The portal never gives a cancelled invoice number another IRN, so reissue the invoice under a new number. After 24 hours, issue a credit note instead.',
   },
   {
-    q: 'Is the e-invoice made in the web app too?',
-    a: 'No. E-invoices are generated in the EwayEasy Android app. The web app shares the same account and invoices, so an invoice made at the desk can get its IRN from your phone.',
+    q: 'Can I make e-invoices on a computer?',
+    a: 'Yes. Sign in at ewayeasy.in in any browser and open E-Invoice. The web app and the Android app share one account, so an invoice made at the desk can also get its IRN from your phone.',
   },
   {
     q: 'What if I tap Generate twice?',
@@ -51,8 +52,8 @@ export default function EinvoiceGenerationPage() {
     <>
       <JsonLd data={faqLd(FAQ)} />
       <PageHeader
-        eyebrow="New · Android app"
-        title="E-invoice (IRN) from your phone, with the e-way bill in the same step"
+        eyebrow="New · Web and Android"
+        title="E-invoice (IRN) on the web or your phone, with the e-way bill in the same step"
         description="Turn a saved B2B invoice into an e-invoice in EwayEasy. The IRN, Ack No. and signed QR code come back from the official e-invoice system and print on your invoice PDF. Add the e-way bill in the same step if the goods are moving."
         crumbs={[
           { name: 'Features', href: '/features' },
@@ -60,6 +61,7 @@ export default function EinvoiceGenerationPage() {
         ]}
       >
         <div className="flex flex-wrap items-center gap-4">
+          <SignupButton placement="einvoice_hero" label="Start on the web" className="btn-sand px-5 py-3" />
           <PlayBadge placement="einvoice-hero" />
           <a href="#steps" className="btn-ghost-dark">See the steps</a>
         </div>
@@ -113,14 +115,14 @@ export default function EinvoiceGenerationPage() {
           <StepList
             steps={[
               {
-                title: 'Update the app',
-                text: 'Install the latest EwayEasy version from Google Play. E-invoices are in the Android app.',
+                title: 'Open EwayEasy',
+                text: 'Sign in at ewayeasy.in in any browser, or install the latest version of the Android app from Google Play.',
               },
               {
                 title: 'Switch e-invoice on for your GSTIN',
                 text: (
                   <>
-                    In the E-invoice tab, turn it on for the GSTIN that is covered. Not sure if you are? Use the{' '}
+                    Open E-Invoice and turn it on for the GSTIN that is covered. Not sure if you are? Use the{' '}
                     <Link href="/tools/einvoice-applicability-checker" className={linkClass}>e-invoice applicability checker</Link>.
                   </>
                 ),
@@ -137,7 +139,7 @@ export default function EinvoiceGenerationPage() {
               },
               {
                 title: 'Generate e-invoice',
-                text: 'Open a saved B2B tax invoice, credit note or debit note and tap Generate e-invoice, with or without the e-way bill. Share the PDF with the IRN and QR.',
+                text: 'Open a saved B2B tax invoice, credit note or debit note and choose Generate e-invoice, with or without the e-way bill. Share the PDF with the IRN and QR.',
               },
             ]}
           />
@@ -241,7 +243,7 @@ export default function EinvoiceGenerationPage() {
         <DownloadCTA
           placement="einvoice-footer"
           title="E-invoice and e-way bill from one invoice"
-          text="Update EwayEasy on your Android phone, switch e-invoice on for your GSTIN and generate the IRN from any saved B2B invoice."
+          text="Switch e-invoice on for your GSTIN and generate the IRN from any saved B2B invoice, on your Android phone or at ewayeasy.in."
         />
       </div>
     </>

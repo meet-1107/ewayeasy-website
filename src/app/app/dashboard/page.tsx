@@ -139,6 +139,9 @@ export default function DashboardPage() {
             <QuickActionCard icon="history" label="E-Way Bill History" href="/app/eway-bill/history" />
             <QuickActionCard icon="users" label="Manage Parties" href="/app/parties" />
             <QuickActionCard icon="box" label="Manage Products" href="/app/products" />
+            <QuickActionCard icon="fileCheck" label="E-Invoice" href="/app/einvoice" />
+            <QuickActionCard icon="bookOpen" label="Product Catalogue" href="/app/catalogue" />
+            <QuickActionCard icon="shoppingBag" label="Customer Orders" href="/app/orders" />
             <QuickActionCard icon="award" label="Subscription" href="/app/plan" />
           </div>
         </section>

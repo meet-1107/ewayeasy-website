@@ -69,10 +69,16 @@ import {
   ListChecks,
   Volume2,
   VolumeX,
+  BookOpen,
+  ShoppingBag,
+  FileCheck,
 } from 'lucide-react';
 
 /** Lucide icons by short name (one place to swap or add icons). */
 const ICONS = {
+  bookOpen: BookOpen,
+  shoppingBag: ShoppingBag,
+  fileCheck: FileCheck,
   home: House,
   truck: Truck,
   file: FileText,

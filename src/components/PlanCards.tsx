@@ -1,7 +1,6 @@
 import { PLANS, PLAN_FEATURES, planRupees, planValue } from '@/lib/plans';
 import { planLimit } from '@/webapp/shared/plan';
 
-const Phone = () => <svg viewBox="0 0 20 20" className="ml-1.5 inline h-3.5 w-3.5 align-[-2px] text-ink-faint" aria-label="In the Android app" role="img"><rect x="5.5" y="2" width="9" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M9 15.2h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
 const Tick = () => <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden><circle cx="10" cy="10" r="9" fill="#DDF1E6" /><path d="m6 10.3 2.7 2.7L14 7.4" stroke="#0E7655" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const Cross = () => <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0 text-ink-faint" aria-hidden><path d="m7 7 6 6M13 7l-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
 
@@ -23,7 +22,7 @@ export default function PlanCards() {
                 return (
                   <li key={feature.need} className={`flex items-start gap-2 ${limit === 0 ? 'text-ink-faint' : 'text-ink'}`}>
                     {limit === 0 ? <Cross /> : <Tick />}
-                    <span className="flex-1">{feature.label}{feature.app ? <Phone /> : null}<span className="block text-xs font-semibold text-ink-soft">{planValue(limit, feature)}</span></span>
+                    <span className="flex-1">{feature.label}<span className="block text-xs font-semibold text-ink-soft">{planValue(limit, feature)}</span></span>
                   </li>
                 );
               })}

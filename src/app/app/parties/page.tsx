@@ -97,7 +97,9 @@ function PartyDialog({ initial, side, onClose }: { initial: Draft; side: Side; o
   const fill = async () => {
     const details = await verify(draft.gstin);
     if (!details) return;
-    setDraft((current) => ({ ...current, name: businessNameOf(details) || current.name, address: details.address || current.address, state: details.state || current.state, pincode: details.pincode || current.pincode, verified: { legalName: details.legalName, tradeName: details.tradeName, status: details.status, verifiedAt: details.verifiedAt, city: details.city } }));
+    // The GSTIN was changed while the GST network answered: these details are not this party's.
+    const asked = draft.gstin.trim().toUpperCase();
+    setDraft((current) => (current.gstin.trim().toUpperCase() !== asked ? current : { ...current, name: businessNameOf(details) || current.name, address: details.address || current.address, state: details.state || current.state, pincode: details.pincode || current.pincode, verified: { legalName: details.legalName, tradeName: details.tradeName, status: details.status, verifiedAt: details.verifiedAt, city: details.city } }));
   };
   useEffect(() => {
     const gstin = draft.gstin;

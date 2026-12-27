@@ -1,4 +1,4 @@
-import { lineTax, lineTaxable, rateWithoutTax, roundPaise, type InvoiceLine, type Product } from './shared/domain';
+import { lineTax, lineTaxable, rateWithoutTax, roundPaise, type InvoiceLine, type Product, type ProductDiscount, type ProductVariant } from './shared/domain';
 
 /**
  * An invoice line's amounts in the editor, worked out as the app's InvoiceProducts does. A line's rate is either
@@ -50,12 +50,37 @@ export function changeLine(line: InvoiceLine, change: LineChange, discount = ent
   return { ...plain, quantity, taxRate, unitPricePaise: ratePaise || undefined, discountPaise: discount || undefined, taxablePaise: lineTaxable(quantity, ratePaise, discount) };
 }
 
-/** A saved product put on the line, at its rate (exclusive or inclusive of GST). A bill of supply passes `taxRate` 0. */
-export function withProduct(line: InvoiceLine, product: Omit<Product, 'id' | 'updatedAt'>, taxRate = product.taxRate, discount = enteredDiscount(line)): InvoiceLine {
+/** A product's usual discount on this quantity and rate, as entered: a percent of the amount, or rupees off each unit. */
+export function usualDiscount(discount: ProductDiscount | undefined, quantity: string, ratePaise: number) {
+  if (!discount?.value) return 0;
+  const gross = roundPaise((Number(quantity) || 0) * ratePaise);
+  return Math.min(gross, roundPaise(discount.mode === 'percent' ? (gross * discount.value) / 100 : (Number(quantity) || 0) * discount.value));
+}
+
+/** What can be picked for a line: every product, or each of its variants when it has them. */
+export type ProductChoice = { key: string; name: string; product: Product; variant?: ProductVariant };
+export function productChoices(products: Product[]): ProductChoice[] {
+  return [...products].sort((a, b) => a.name.localeCompare(b.name)).flatMap((product): ProductChoice[] => (product.variants?.length
+    ? product.variants.map((variant) => ({ key: `${product.id}/${variant.id}`, name: `${product.name} - ${variant.name}`, product, variant }))
+    : [{ key: product.id, name: product.name, product }]));
+}
+export const choiceRate = ({ product, variant }: Pick<ProductChoice, 'product' | 'variant'>) => variant?.unitPricePaise ?? product.unitPricePaise;
+
+/**
+ * A saved product (or one of its variants) put on the line, at its rate (exclusive or inclusive of GST) and with its
+ * usual discount. The line remembers which product it is: the saved invoice moves its stock. A bill of supply passes `taxRate` 0.
+ */
+export function withProduct(line: InvoiceLine, product: Omit<Product, 'id' | 'updatedAt'> & { id?: string }, taxRate = product.taxRate, discount = enteredDiscount(line), variant?: ProductVariant): InvoiceLine {
+  const { productId: _product, variantId: _variant, ...plain } = line;
+  const quantity = line.quantity || '1';
+  const ratePaise = variant?.unitPricePaise ?? product.unitPricePaise;
   return changeLine(
-    { ...line, description: product.name, hsn: product.hsn, unit: product.unit },
-    { quantity: line.quantity || '1', taxRate, ratePaise: product.unitPricePaise, inclusive: Boolean(product.rateIncludesTax) },
-    discount,
+    {
+      ...plain, description: variant ? `${product.name} - ${variant.name}` : product.name, hsn: product.hsn, unit: product.unit,
+      ...(product.id ? { productId: product.id, ...(variant ? { variantId: variant.id } : {}) } : {}),
+    },
+    { quantity, taxRate, ratePaise, inclusive: Boolean(product.rateIncludesTax) },
+    product.discount?.value ? usualDiscount(product.discount, quantity, ratePaise) : discount,
   );
 }
 

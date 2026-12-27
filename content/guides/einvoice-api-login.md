@@ -71,9 +71,9 @@ When a separate login is needed, you create it once on the e-invoice portal, at 
 
 ## Add the login in EwayEasy
 
-Open the E-invoice tab in the EwayEasy Android app, choose your GSTIN and tap Add login. Enter the API username and password you just made and save. The app checks the login with the e-invoice portal before saving, so you know straight away whether it works.
+Open E-Invoice in EwayEasy, in the web app or the Android app, choose your GSTIN and tap Add login. Enter the API username and password you just made and save. The app checks the login with the e-invoice portal before saving, so you know straight away whether it works.
 
-1. Open the **E-invoice** tab in the Android app. The web app does not have e-invoices.
+1. Open **E-Invoice** in the web app at ewayeasy.in or in the Android app.
 2. Choose your **GSTIN** and tap **Add login**.
 3. Enter the **API username** and **API password**, then save.
 4. If the portal refuses it, read the reasons below, fix the login and save again.
@@ -106,7 +106,7 @@ Many businesses let the accountant handle portal work, and that is fine for an A
 2. If it does, add it in EwayEasy and let the app check it with the e-invoice portal.
 3. If the app asks for a separate login, create an API user on einvoice1.gst.gov.in through our GSP.
 4. Use a password with letters and digits only, and write down the username and password with clear labels.
-5. Add the login in the app's E-invoice tab and save; the app checks it before saving.
+5. Add the login under E-Invoice in EwayEasy and save; the app checks it before saving.
 
 **Next step:** once the login works, the rules on who needs an IRN, the 30-day limit and the 24-hour cancellation are in the [e-invoice guide](/einvoice-guide). Read it before your first live e-invoice.
 

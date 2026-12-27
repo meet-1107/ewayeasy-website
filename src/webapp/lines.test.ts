@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { changeLine, enteredDiscount, enteredRate, productFromLine, withProduct } from './lines';
-import { invoiceTotals, lineTax, lineTaxable, newLine, rateWithoutTax, rateWithTax, type InvoiceLine } from './shared/domain';
+import { changeLine, enteredDiscount, enteredRate, productChoices, productFromLine, usualDiscount, withProduct } from './lines';
+import { invoiceTotals, lineTax, lineTaxable, newLine, rateWithoutTax, rateWithTax, type InvoiceLine, type Product } from './shared/domain';
 
 const fan = { name: 'Ceiling Fan', hsn: '8414', unit: 'NOS', taxRate: 18, unitPricePaise: 10_000, rateIncludesTax: true };
 const pipe = { name: 'PVC Pipe', hsn: '3917', unit: 'NOS', taxRate: 18, unitPricePaise: 10_000 };
@@ -115,5 +115,31 @@ describe('Rates and products', () => {
   it('saves an inclusive line as an inclusive product', () => {
     expect(productFromLine(withProduct(newLine(), fan))).toEqual(fan);
     expect(productFromLine(withProduct(newLine(), pipe))).toEqual(pipe);
+  });
+});
+
+describe('Products with variants and a usual discount', () => {
+  const elbow: Product = {
+    id: 'el', name: 'Elbow', hsn: '3917', unit: 'NOS', taxRate: 18, unitPricePaise: 0, updatedAt: '',
+    variants: [{ id: 'a', name: '1/2 inch', unitPricePaise: 1_200 }, { id: 'b', name: '3/4 inch', unitPricePaise: 1_800 }],
+  };
+  const tape: Product = { id: 't', name: 'Bond tape', hsn: '3919', unit: 'NOS', taxRate: 18, unitPricePaise: 10_000, updatedAt: '', discount: { mode: 'percent', value: 10 } };
+
+  it('lists each variant instead of its product', () => {
+    expect(productChoices([elbow, tape]).map(({ key, name }) => [key, name])).toEqual([['t', 'Bond tape'], ['el/a', 'Elbow - 1/2 inch'], ['el/b', 'Elbow - 3/4 inch']]);
+  });
+
+  it('bills the variant at its own rate and remembers which one it is', () => {
+    const line = withProduct(newLine(), elbow, 18, 0, elbow.variants![1]);
+    expect(line).toMatchObject({ description: 'Elbow - 3/4 inch', productId: 'el', variantId: 'b', unitPricePaise: 1_800, taxablePaise: 1_800 });
+    expect(withProduct(line, tape)).not.toHaveProperty('variantId');
+  });
+
+  it('takes the usual discount off the quantity billed', () => {
+    const line = withProduct({ ...newLine(), quantity: '3' }, tape);
+    expect(amountsOf(line)).toMatchObject({ discountPaise: 3_000, taxablePaise: 27_000 });
+    expect(usualDiscount({ mode: 'unit', value: 250 }, '4', 10_000)).toBe(1_000);
+    expect(usualDiscount({ mode: 'unit', value: 25_000 }, '1', 10_000)).toBe(10_000);
+    expect(usualDiscount(undefined, '4', 10_000)).toBe(0);
   });
 });
