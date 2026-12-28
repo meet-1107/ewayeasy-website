@@ -1,6 +1,6 @@
 // Builds the phone app's own screens for the web (Expo / React Native Web) into public/app-view. The website shows
-// them inside its signed-in pages (src/webapp/components/AppScreens.tsx): products with CSV upload, e-invoice,
-// product catalogue and customer orders. So the app and the website run the same code for them.
+// them inside its signed-in pages (src/webapp/components/AppScreens.tsx): products with CSV upload, stock,
+// e-invoice, product catalogue, customer orders, sales and purchase, cash and bank, party ledger and expenses. So the app and the website run the same code for them.
 //
 //   node scripts/build-app-view.mjs      after a change in the app; then build, check and deploy the website as usual
 //

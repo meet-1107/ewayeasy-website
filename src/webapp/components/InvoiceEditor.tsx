@@ -58,6 +58,7 @@ import { DocumentActions } from './DocumentActions';
 import { FormCheckbox, FormInput, FormSelect } from './FormInput';
 import { GoldButton, PrimaryButton, SecondaryButton } from './Buttons';
 import { InvoicePaper } from './InvoicePaper';
+import InvoiceCharges from './InvoiceCharges';
 
 /**
  * The sales invoice editor (web port of the app's app/invoice/new.tsx + app/invoice/[id].tsx):
@@ -196,6 +197,9 @@ export default function InvoiceEditor({ invoiceId, challanId, billAs, mode = 'pa
       }
       if ((next.documentType || '').trim().toLowerCase() === 'bill of supply' && next.lines.some((line) => line.taxRate !== 0)) {
         next.lines = next.lines.map((line) => (line.taxRate === 0 ? line : changeLine(line, { taxRate: 0 }, discountOf(line))));
+      }
+      if ((next.documentType || '').trim().toLowerCase() === 'bill of supply' && next.charges?.some((charge) => charge.taxRate !== 0)) {
+        next.charges = next.charges.map((charge) => ({ ...charge, taxRate: 0 }));
       }
       return next;
     });
@@ -686,20 +690,26 @@ export default function InvoiceEditor({ invoiceId, challanId, billAs, mode = 'pa
           </div>
         </Block>
 
+        <Block n={4} title="Additional charges & cash discount" optional>
+          <InvoiceCharges key={invoice.id} invoice={invoice} subtotal={totals.subtotal} onChange={patch} />
+        </Block>
+
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
-          <Block n={4} title="Notes" optional>
+          <Block n={5} title="Notes" optional>
             <label htmlFor="f-notes" className="sr-only">Notes (printed on invoice)</label>
-            <textarea id="f-notes" value={invoice.notes} onChange={(event) => patch({ notes: event.target.value })} rows={3} placeholder="Payment terms, delivery notes… (printed on the invoice)" className="w-full rounded-xl border border-ew-line px-3.5 py-2.5 text-sm focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" />
+            <textarea id="f-notes" value={invoice.notes} onChange={(event) => patch({ notes: event.target.value })} rows={3} placeholder="Payment terms, delivery notes… (printed on the invoice)" className="w-full rounded-xl border border-ew-line bg-white px-3.5 py-2.5 text-sm focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" />
             {banks.length ? (
               <FormSelect id="f-bank" label="Bank details on invoice" value={invoice.bank?.id ?? NO_BANK} options={[...banks.map((bank) => ({ value: bank.id, label: `${bank.bankName} · A/c ${bank.accountNumber} · ${bank.ifsc}` })), { value: NO_BANK, label: 'Do not print bank details' }]} onChange={(event) => { const bank = banks.find((item) => item.id === event.target.value); patch({ bank: bank ? invoiceBank(bank) : null }); }} />
             ) : <p className="text-xs text-ink-faint">No bank account saved in your business profile, so none is printed.</p>}
           </Block>
           <div className="grid content-start gap-1.5 self-start rounded-xl border border-ew-line bg-ew-bg p-4 text-sm">
+            {totals.chargesTaxable ? <><Total label="Goods value" value={formatInr(totals.goodsTaxable)} /><Total label="Additional charges" value={formatInr(totals.chargesTaxable)} /></> : null}
+            {totals.cashDiscount ? <Total label="Cash discount" value={`−${formatInr(totals.cashDiscount)}`} /> : null}
             <Total label="Taxable value" value={formatInr(totals.taxable)} />
             {invoice.supplyType === 'intra' ? <><Total label="CGST" value={formatInr(totals.cgst)} /><Total label="SGST" value={formatInr(totals.sgst)} /></> : <Total label="IGST" value={formatInr(totals.igst)} />}
             {totals.roundOff ? <Total label="Round off" value={formatRoundOff(totals.roundOff)} /> : null}
             <div className="mt-1 flex items-center justify-between rounded-lg bg-ew-mint px-3 py-2.5 text-base font-bold text-ink"><span>Total amount</span><span>{formatInr(totals.total)}</span></div>
-            <p className="text-[11px] text-ink-faint">Tax is calculated per line; the total is rounded to the nearest rupee.</p>
+            <p className="text-[11px] text-ink-faint">Tax is calculated per line{totals.chargesTaxable ? ' and charge' : ''}; the total is rounded to the nearest rupee.</p>
           </div>
         </div>
 
@@ -773,7 +783,7 @@ export default function InvoiceEditor({ invoiceId, challanId, billAs, mode = 'pa
 
 function Block({ n, title, optional, action, children }: { n: number; title: string; optional?: boolean; action?: ReactNode; children: ReactNode }) {
   return (
-    <div className="grid min-w-0 gap-3">
+    <div className="grid min-w-0 content-start gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-bold text-ink">{n}. {title}{optional ? <span className="ml-1 text-sm font-normal text-ink-soft">(optional)</span> : null}</h2>
         {action}

@@ -6,6 +6,7 @@ import { useStore } from '../store';
 import { formatDate, formatInr, invoiceTotals, isPurchase } from '../shared/domain';
 import { planLine } from '../shared/plan';
 import { Icon } from '../ui';
+import { ThemeButton } from './ThemeSwitch';
 import { GstinSwitcher, NotificationMenu, UserProfileMenu, useDismiss } from './Menus';
 
 type Hit = { key: string; title: string; detail: string; href: string; kind: 'Invoice' | 'Party' | 'GSTIN' };
@@ -109,6 +110,7 @@ export default function AppHeader({ onMenu }: { onMenu: () => void }) {
           <Icon name="award" className="h-4 w-4" />
           <span className="max-w-[90px] truncate sm:max-w-[160px]">{plan?.plan.name ?? 'Plans'}</span>
         </Link>
+        <ThemeButton className="hidden sm:grid" />
         <NotificationMenu />
         <UserProfileMenu />
       </div>

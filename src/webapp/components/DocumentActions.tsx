@@ -56,7 +56,7 @@ export function DocumentActions({ doc, layout = 'row', show = ['preview', 'downl
       {previewing ? (
         <Modal title={doc.kind === 'invoice' ? `Preview · ${built.label}` : `Preview · e-way bill ${doc.ewb.ewbNumber}`} subtitle="As it prints and saves as PDF" onClose={() => setPreviewing(false)} size="xl"
           footer={<><SecondaryButton icon="download" onClick={() => run(true)}>Download PDF</SecondaryButton><SecondaryButton icon="printer" onClick={() => run(false)}>Print</SecondaryButton></>}>
-          <iframe title={built.label} srcDoc={built.html} className="h-[70dvh] w-full rounded-lg border border-ew-line bg-white" sandbox="allow-same-origin" />
+          <iframe title={built.label} srcDoc={built.html} className="keep-light h-[70dvh] w-full rounded-lg border border-ew-line bg-white" sandbox="allow-same-origin" />
         </Modal>
       ) : null}
     </>

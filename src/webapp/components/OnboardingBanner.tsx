@@ -45,7 +45,7 @@ export default function OnboardingBanner() {
       : { title: 'Last step: connect your e-way bill API login', text: `Create the API username & password on the e-way bill portal for ${active} and save it here. Our step-by-step guide takes 2 minutes.`, href: `/app/api-login?first=1&gstin=${active}`, cta: 'Set up API login' };
 
   return (
-    <section className="mb-4 rounded-2xl border border-ew-gold/50 bg-[#FFF8E6] p-4 shadow-sm sm:p-5" aria-label="Finish setup">
+    <section className="keep-light mb-4 rounded-2xl border border-ew-gold/50 bg-[#FFF8E6] p-4 shadow-sm sm:p-5" aria-label="Finish setup">
       <div className="flex flex-wrap items-start gap-4">
         <div className="min-w-0 flex-1">
           <ol className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">

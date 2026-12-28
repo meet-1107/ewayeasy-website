@@ -72,6 +72,14 @@ import {
   BookOpen,
   ShoppingBag,
   FileCheck,
+  ArrowLeftRight,
+  Landmark,
+  NotebookText,
+  Wallet,
+  Boxes,
+  Sun,
+  Moon,
+  Monitor,
 } from 'lucide-react';
 
 /** Lucide icons by short name (one place to swap or add icons). */
@@ -146,6 +154,14 @@ const ICONS = {
   route: Route,
   layers: Layers,
   listChecks: ListChecks,
+  exchange: ArrowLeftRight,
+  bank: Landmark,
+  ledger: NotebookText,
+  wallet: Wallet,
+  boxes: Boxes,
+  sun: Sun,
+  moon: Moon,
+  monitor: Monitor,
 } as const;
 export type IconName = keyof typeof ICONS;
 

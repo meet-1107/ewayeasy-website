@@ -198,7 +198,7 @@ function Chrome({ children }: { children: ReactNode }) {
   return (
     <div className={`bg-ew-bg ${appScreen ? 'flex h-[100dvh] flex-col overflow-hidden' : 'min-h-[100dvh]'} ${collapsed ? '' : 'lg:pl-[240px]'}`}>
       <div className={`fixed inset-0 z-40 bg-black/40 lg:hidden ${drawer ? '' : 'hidden'}`} onClick={() => setDrawer(false)} aria-hidden />
-      <aside className={`fixed inset-y-0 left-0 z-50 w-[240px] bg-ew-primary transition-transform ${drawer ? 'translate-x-0' : '-translate-x-full'} ${collapsed ? '' : 'lg:translate-x-0'}`} aria-label="App navigation">
+      <aside className={`app-side keep-light fixed inset-y-0 left-0 z-50 w-[240px] bg-ew-primary transition-transform ${drawer ? 'translate-x-0' : '-translate-x-full'} ${collapsed ? '' : 'lg:translate-x-0'}`} aria-label="App navigation">
         <AppSidebar onClose={() => setDrawer(false)} />
       </aside>
       <AppHeader onMenu={toggle} />

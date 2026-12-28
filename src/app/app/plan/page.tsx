@@ -93,7 +93,7 @@ export default function PlanPage() {
 function BuyInApp() {
   const play = playStoreHref('webapp_plan');
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#f7dc93] bg-[#fff8df] p-4 text-[#35240a]">
+    <div className="keep-light flex flex-wrap items-center gap-3 rounded-2xl border border-[#f7dc93] bg-[#fff8df] p-4 text-[#35240a]">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#ffdd80]"><Icon name="phone" /></span>
       <div className="min-w-0 flex-1 basis-64">
         <p className="font-bold">Plans are bought in the Android app</p>

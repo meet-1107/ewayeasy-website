@@ -8,7 +8,7 @@ import { useStore } from '../store';
 import { Icon } from '../ui';
 
 /** Golden yellow of the subscription, the same as in the app (constants/colors.ts: gold… and plan…). */
-const GOLD_CARD = 'bg-gradient-to-br from-[#fff3c4] to-[#ffdd80] text-[#2f1f05]';
+const GOLD_CARD = 'keep-light bg-gradient-to-br from-[#fff3c4] to-[#ffdd80] text-[#2f1f05]';
 const credits = (value: number) => `${value.toLocaleString('en-IN')} credit${value === 1 ? '' : 's'}`;
 
 function PlanDate({ label, value }: { label: string; value: string }) {
@@ -41,7 +41,7 @@ export function PlanBanner({ info }: { info: PlanInfo }) {
     ? info.oldCredits > 0 ? `Your ${credits(info.oldCredits)} still make e-way bills.` : 'Your data is safe. Choose a plan to go on.'
     : info.paymentProblem ? 'Google Play could not take your payment.' : null;
   return (
-    <section className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl border border-[#f7dc93] bg-gradient-to-br from-[#fff8df] to-[#ffe9a8] px-4 py-3 text-[#35240a] sm:px-5" aria-label={`Subscription: ${info.plan.name}. ${planLine(info)}`}>
+    <section className="keep-light flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl border border-[#f7dc93] bg-gradient-to-br from-[#fff8df] to-[#ffe9a8] px-4 py-3 text-[#35240a] sm:px-5" aria-label={`Subscription: ${info.plan.name}. ${planLine(info)}`}>
       <Link href="/app/plan" className="flex min-w-0 items-center gap-3 hover:opacity-85">
         <TimeRing share={share} danger={state !== 'running'} />
         <span className="min-w-0">

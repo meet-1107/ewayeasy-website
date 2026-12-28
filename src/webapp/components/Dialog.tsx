@@ -68,7 +68,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
       ) : null}
       <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[70] flex flex-col items-center gap-2 px-4" aria-live="polite">
         {toasts.map((item) => (
-          <div key={item.id} className={`pointer-events-auto flex max-w-md items-start gap-2 rounded-xl px-4 py-3 text-sm font-medium shadow-lg ${item.tone === 'danger' ? 'bg-red-600 text-white' : item.tone === 'warning' ? 'bg-amber-300 text-ink' : item.tone === 'success' ? 'bg-ew-primary text-white' : 'bg-ink text-white'}`}>
+          <div key={item.id} className={`keep-light pointer-events-auto flex max-w-md items-start gap-2 rounded-xl px-4 py-3 text-sm font-medium shadow-lg ${item.tone === 'danger' ? 'bg-red-600 text-white' : item.tone === 'warning' ? 'bg-amber-300 text-ink' : item.tone === 'success' ? 'bg-ew-primary text-white' : 'bg-ink text-white'}`}>
             <Icon name={item.tone === 'success' ? 'checkCircle' : item.tone === 'info' ? 'bell' : 'alert'} className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{item.text}</span>
           </div>

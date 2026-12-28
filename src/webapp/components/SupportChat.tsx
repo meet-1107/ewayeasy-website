@@ -88,7 +88,7 @@ export default function SupportChat() {
             </div>
             {messages.map((message) => (
               <div key={message.id} className={`flex ${message.from === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[85%] whitespace-pre-wrap rounded-2xl p-3 text-sm shadow-sm ${message.from === 'user' ? 'rounded-tr-sm bg-ew-primary text-white' : message.from === 'admin' ? 'rounded-tl-sm border border-ew-gold/60 bg-[#FFF8E6] text-ink' : 'rounded-tl-sm bg-white text-ink'}`}>
+                <div className={`max-w-[85%] whitespace-pre-wrap rounded-2xl p-3 text-sm shadow-sm ${message.from === 'user' ? 'rounded-tr-sm bg-ew-primary text-white' : message.from === 'admin' ? 'rounded-tl-sm keep-light border border-ew-gold/60 bg-[#FFF8E6] text-ink' : 'rounded-tl-sm bg-white text-ink'}`}>
                   {message.from === 'admin' ? <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-ew-secondary">EwayEasy team</span> : null}
                   {message.text}
                   {message.guide === 'ewb_login' ? <Link href="/app/api-login" onClick={() => setOpen(false)} className="mt-2 flex items-center gap-1.5 font-semibold text-ew-primary underline"><Icon name="key" className="h-4 w-4" />Open the API login guide</Link> : null}
@@ -108,7 +108,7 @@ export default function SupportChat() {
             ) : null}
             {error ? <p className="mb-2 text-xs text-red-600" role="alert">{error}</p> : null}
             <div className="flex items-end gap-2">
-              <textarea value={text} onChange={(event) => setText(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void send(event); } }} rows={2} maxLength={2000} placeholder="Type your question…" aria-label="Your message" className="min-h-[44px] flex-1 resize-none rounded-xl border border-ew-line px-3 py-2 text-sm focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" />
+              <textarea value={text} onChange={(event) => setText(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void send(event); } }} rows={2} maxLength={2000} placeholder="Type your question…" aria-label="Your message" className="min-h-[44px] flex-1 resize-none rounded-xl border border-ew-line bg-white px-3 py-2 text-sm focus:border-ew-secondary focus:outline-none focus:ring-2 focus:ring-ew-secondary/20" />
               <button type="submit" disabled={!text.trim() || sending} className="grid h-11 w-11 place-items-center rounded-xl bg-ew-primary text-white hover:bg-ew-secondary disabled:opacity-50" aria-label="Send">{sending ? <Spinner className="h-4 w-4" /> : <Icon name="send" className="h-4 w-4" />}</button>
             </div>
             <p className="mt-1.5 text-[11px] text-ink-faint">Never share your API password or OTP in chat.</p>

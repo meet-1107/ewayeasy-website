@@ -50,7 +50,7 @@ export function InvoicePaper({ invoice, className = '' }: { invoice: Invoice; cl
 
   const scale = width ? Math.min(1, width / sheet) : 0;
   return (
-    <div ref={box} className={`overflow-hidden bg-[#dfe3dc] ${className}`} style={{ height: scale && height ? Math.ceil(height * scale) : 360 }}>
+    <div ref={box} className={`keep-light overflow-hidden bg-[#dfe3dc] ${className}`} style={{ height: scale && height ? Math.ceil(height * scale) : 360 }}>
       <iframe ref={frame} title={`Invoice ${invoice.invoiceNumber || 'preview'}`} srcDoc={first} sandbox="allow-same-origin" scrolling="no" onLoad={() => setLoaded(true)}
         className="block origin-top-left border-0" style={{ width: sheet, height: height || 1120, transform: `scale(${scale || 1})`, marginLeft: scale === 1 ? (width - sheet) / 2 : 0, visibility: scale ? 'visible' : 'hidden' }} />
     </div>

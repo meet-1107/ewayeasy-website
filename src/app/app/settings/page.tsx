@@ -10,6 +10,7 @@ import AccountDanger from '@/webapp/components/AccountDanger';
 import { FormSelect } from '@/webapp/components/FormInput';
 import { InvoiceColorPicker } from '@/webapp/components/InvoiceColorPicker';
 import { useDialog } from '@/webapp/components/Dialog';
+import { ThemeChoice } from '@/webapp/components/ThemeSwitch';
 import { Icon, Pill } from '@/webapp/ui';
 
 /** Business details, GST registrations, API logins and the account. */
@@ -92,6 +93,12 @@ export default function SettingsPage() {
               </div>
             </div>
           ) : <p className="text-sm text-ink-soft">No business yet.</p>}
+        </section>
+
+        <section className={card}>
+          <h2 className="mb-1 text-base font-bold text-ink">Theme</h2>
+          <p className="mb-3 text-sm text-ink-soft">How EwayEasy looks in this browser. Your invoices, bills and catalogue print the same in every theme.</p>
+          <ThemeChoice className="max-w-md" />
         </section>
 
         <section className={card}>

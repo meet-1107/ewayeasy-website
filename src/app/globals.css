@@ -10,6 +10,30 @@
 @font-face { font-family: 'Noto Serif'; src: url('/fonts/NotoSerif-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
 
 :root { color-scheme: light; }
+/*
+ * Dark theme: the web app's pages (/app) only, when the reader chose it (src/webapp/theme.ts). These are the phone app's
+ * dark colours (its constants/colors.ts); tailwind.config.ts says which classes use them.
+ */
+html[data-app-theme='dark'] { color-scheme: dark; }
+html[data-app-theme='dark'] body { background: #090d0b; }
+html[data-app-theme='dark'] .web-app {
+  --page: 9 13 11; --surface: 24 35 30; --line: 51 67 57;
+  --ink: 243 246 242; --ink-soft: 180 195 186; --ink-faint: 146 164 153;
+  --green: 95 211 160; --fill: 18 104 78; --fill-soft: 22 122 91;
+  --mint: 25 50 38; --mint-strong: 35 72 54; --mint-line: 47 92 70;
+  --warning: 47 36 20; --warning-line: 85 66 31; --warning-text: 245 197 122;
+  --danger: 58 27 23; --danger-line: 102 48 39; --danger-text: 247 160 148;
+}
+/* What stays as it is printed or painted: papers, the golden plan cards and the green menu keep the light colours. */
+html[data-app-theme='dark'] .keep-light, html[data-app-theme='dark'] .web-app .bg-ew-gold { --ink: initial; }
+html[data-app-theme='dark'] .keep-light {
+  color-scheme: light;
+  --page: initial; --surface: initial; --line: initial; --ink-soft: initial; --ink-faint: initial;
+  --green: initial; --fill: initial; --fill-soft: initial; --mint: initial; --mint-strong: initial; --mint-line: initial;
+  --warning: initial; --warning-line: initial; --warning-text: initial; --danger: initial; --danger-line: initial; --danger-text: initial;
+}
+:where(html[data-app-theme='dark'] .keep-light) { color: #16211C; }
+html[data-app-theme='dark'] .web-app aside.app-side { --fill: 11 42 31; }
 html { scroll-behavior: smooth; }
 body { @apply bg-cream text-ink antialiased; }
 :focus-visible { outline: 3px solid #E5A243; outline-offset: 2px; border-radius: 6px; }

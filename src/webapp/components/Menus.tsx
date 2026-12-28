@@ -7,6 +7,7 @@ import { useAuth } from '../auth';
 import { useStore } from '../store';
 import { firmFor, relativeTime } from '../shared/domain';
 import { Icon } from '../ui';
+import { ThemeChoice } from './ThemeSwitch';
 
 /** Closes a popup on an outside click or Escape. */
 export function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, onClose: () => void) {
@@ -114,6 +115,10 @@ export function UserProfileMenu() {
           <Link href="/app/settings" onClick={close} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink hover:bg-ew-bg"><Icon name="settings" className="h-4 w-4" />Settings</Link>
           <Link href="/app/api-login" onClick={close} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink hover:bg-ew-bg"><Icon name="key" className="h-4 w-4" />E-way bill API login</Link>
           <Link href="/app/plan" onClick={close} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink hover:bg-ew-bg"><Icon name="award" className="h-4 w-4" />Subscription</Link>
+          <div className="my-1.5 border-y border-ew-line px-1 py-2">
+            <p className="mb-1.5 px-2 text-xs text-ink-faint">Theme</p>
+            <ThemeChoice />
+          </div>
           <button onClick={() => void auth.signOut()} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"><Icon name="logout" className="h-4 w-4" />Sign out</button>
         </div>
       ) : null}

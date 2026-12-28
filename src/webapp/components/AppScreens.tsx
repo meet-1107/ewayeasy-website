@@ -16,6 +16,12 @@ const SECTIONS = [
   { page: '/app/einvoice', title: 'E-invoice', home: '/einvoice', has: /^\/(einvoice|einvoice\/.+|einvoice-guide|ewb-login)$/ },
   { page: '/app/catalogue', title: 'Product catalogue', home: '/catalogue', has: /^\/(catalogue|logo)$/ },
   { page: '/app/orders', title: 'Customer orders', home: '/orders', has: /^\/(orders|my-orders|order\/.+)$/ },
+  { page: '/app/stock', title: 'Stock', home: '/stock', has: /^\/stock$/ },
+  // A purchase bill is made and opened here: the website has no page of its own for one.
+  { page: '/app/sales-purchase', title: 'Sales and purchase', home: '/sales', has: /^\/(sales|purchases|purchase\/.+)$/ },
+  { page: '/app/cash-bank', title: 'Cash and bank', home: '/cash-entry', has: /^\/(cash-entry|bank-entry|bank-details)$/ },
+  { page: '/app/ledger', title: 'Party ledger', home: '/ledger', has: /^\/ledger(\/.+)?$/ },
+  { page: '/app/expenses', title: 'Expenses', home: '/expenses', has: /^\/expenses$/ },
 ] as const;
 
 /** Screens of the app the website has a page of its own for: those open instead. */
@@ -23,7 +29,8 @@ const WEBSITE_PAGES: Record<string, string> = {
   '/': '/app/dashboard',
   '/more': '/app/dashboard',
   '/invoices': '/app/sales-invoice/history',
-  '/sales': '/app/sales-invoice/history',
+  '/invoice/new': '/app/sales-invoice/create',
+  '/reports': '/app/reports',
   '/ewbs': '/app/eway-bill/history',
   '/buyers': '/app/parties',
   '/subscription': '/app/plan',
@@ -61,11 +68,12 @@ export const openAppScreenHome = (page: string) => window.dispatchEvent(new Cust
 
 /** `then` opens on top of `path`; `sync`: the website saved something, fetch it first. */
 type ToApp = { path?: string; then?: string; sync?: boolean };
-type FromApp = { ewayeasy?: 'screen' | 'saved'; path?: string };
+/** `edit`: the invoice was opened to change it. `full`: a screen (the catalogue's pages) wants the whole window, or no longer (`on`). */
+type FromApp = { ewayeasy?: 'screen' | 'saved' | 'full'; path?: string; edit?: boolean; on?: boolean };
 
 /**
- * The phone app's own screens for products (with the CSV upload), e-invoice, product catalogue and customer orders: the
- * app's code built for the web, in one frame of the same site with the same sign-in. The frame is made when the first of
+ * The phone app's own screens for products (with the CSV upload), stock, e-invoice, product catalogue, customer orders,
+ * sales and purchase, cash and bank, party ledger and expenses: the app's code built for the web, in one frame of the same site with the same sign-in. The frame is made when the first of
  * these pages opens and then kept, so the next one is there at once. The two keep in step by messages (the app's side is
  * its components/WebsiteBridge.tsx) and by the account's sync, as two devices do.
  */
@@ -84,7 +92,9 @@ export default function AppScreens() {
   const [slow, setSlow] = useState(false);
   const [attempt, setAttempt] = useState(0);
   /** The invoice or e-way bill the app opened, until the website has it too. */
-  const [opening, setOpening] = useState<ReturnType<typeof documentIn>>(null);
+  const [opening, setOpening] = useState<(NonNullable<ReturnType<typeof documentIn>> & { edit?: boolean }) | null>(null);
+  /** The screen covers the whole window, over the menu and the header. */
+  const [full, setFull] = useState(false);
   /** The app's screen open now; empty until it has loaded the account. */
   const screen = useRef('');
   const waiting = useRef<ToApp | null>(null);
@@ -98,6 +108,19 @@ export default function AppScreens() {
     }
     frame.current?.contentWindow?.postMessage({ ewayeasy: 'open', ...message, gstin: latest.current.gstin }, window.location.origin);
   }, []);
+
+  const leaveFull = useCallback(() => {
+    setFull(false);
+    frame.current?.contentWindow?.postMessage({ ewayeasy: 'full', on: false }, window.location.origin);
+  }, []);
+  // Escape ends it from the website's side too, and so does another page of the website.
+  useEffect(() => {
+    if (!full) return;
+    const key = (event: KeyboardEvent) => { if (event.key === 'Escape') leaveFull(); };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [full, leaveFull]);
+  useEffect(() => () => leaveFull(), [pathname, leaveFull]);
 
   // A page was opened: the app shows its first screen, or the record the address names.
   useEffect(() => {
@@ -132,6 +155,7 @@ export default function AppScreens() {
       if (event.origin !== window.location.origin || !frame.current || event.source !== frame.current.contentWindow) return;
       const message = event.data as FromApp | null;
       if (message?.ewayeasy === 'saved') void latest.current.syncNow();
+      if (message?.ewayeasy === 'full') setFull(Boolean(message.on) && isAppScreenPage(latest.current.page));
       if (message?.ewayeasy !== 'screen' || !message.path) return;
       const first = !screen.current;
       screen.current = message.path;
@@ -143,13 +167,13 @@ export default function AppScreens() {
       }
       // Moved on inside the app: the menu and the address follow, or the website's own page opens.
       if (!isAppScreenPage(latest.current.page)) return;
-      const document = documentIn(message.path);
+      const own = WEBSITE_PAGES[message.path];
+      const document = own ? null : documentIn(message.path);
       if (document) {
-        setOpening(document);
+        setOpening({ ...document, edit: message.edit });
         void latest.current.syncNow();
         return;
       }
-      const own = WEBSITE_PAGES[message.path];
       const now = SECTIONS.find((item) => item.has.test(message.path!));
       if (own) router.push(own);
       else if (now && now.page !== latest.current.page) router.replace(now.page);
@@ -164,7 +188,7 @@ export default function AppScreens() {
     const invoice = opening.kind === 'invoice' ? invoices.find((item) => item.id === opening.id) : undefined;
     if (!invoice && !(opening.kind === 'ewb' && ewbs.some((item) => item.id === opening.id))) return;
     setOpening(null);
-    const page = !invoice ? 'eway-bill/view' : invoice.status === 'draft' ? 'sales-invoice/create' : 'sales-invoice/view';
+    const page = !invoice ? 'eway-bill/view' : invoice.status === 'draft' || opening.edit ? 'sales-invoice/create' : 'sales-invoice/view';
     router.push(`/app/${page}?id=${encodeURIComponent(opening.id)}`);
   }, [opening, invoices, ewbs, router]);
   useEffect(() => {
@@ -185,14 +209,14 @@ export default function AppScreens() {
   if (!source) return null;
   return (
     // Kept while another page is open, out of sight, so what was open in it is still there.
-    <div className={section ? 'relative min-h-0 flex-1' : 'pointer-events-none invisible fixed inset-0 -z-10'} aria-hidden={!section}>
-      <iframe key={attempt} ref={frame} src={source} title={section?.title ?? 'EwayEasy'} className="block h-full w-full border-0 bg-ew-bg" />
+    <div className={section ? (full ? 'fixed inset-0 z-[60]' : 'relative min-h-0 flex-1') : 'pointer-events-none invisible fixed inset-0 -z-10'} aria-hidden={!section}>
+      <iframe key={attempt} ref={frame} src={source} title={section?.title ?? 'EwayEasy'} className="block h-full w-full border-0 bg-ew-bg [color-scheme:light]" />
       {ready && !opening ? null : (
         <div className="absolute inset-0 grid place-items-center bg-ew-bg p-6 text-center text-ink-soft">
           {slow ? (
             <div className="grid justify-items-center gap-3">
               <p>This is taking longer than usual. Check your internet connection.</p>
-              <PrimaryButton onClick={() => { setSlow(false); setAttempt((value) => value + 1); }}>Try again</PrimaryButton>
+              <PrimaryButton onClick={() => { setSlow(false); setFull(false); setAttempt((value) => value + 1); }}>Try again</PrimaryButton>
             </div>
           ) : <Spinner className="h-6 w-6 text-ew-primary" />}
         </div>

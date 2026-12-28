@@ -135,7 +135,7 @@ export function EWayBillPreview({ ewb, invoice, compact = false }: { ewb: EwbRec
     </div>
   );
   return (
-    <div className="relative overflow-hidden rounded-xl border border-ew-line bg-white text-ink shadow-sm">
+    <div className="keep-light relative overflow-hidden rounded-xl border border-ew-line bg-white text-ink shadow-sm">
       {sheet.stamp ? <div className="pointer-events-none absolute inset-x-0 top-1/3 -rotate-12 text-center text-5xl font-extrabold text-red-600/15" aria-hidden>{sheet.stamp}</div> : null}
       <div className="flex items-center justify-between gap-3 px-3 py-3">
         <div>
