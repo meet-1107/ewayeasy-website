@@ -133,7 +133,7 @@ export default function Page() {
         <li>Rates per unit must exclude GST. Convert inclusive prices first with the <Link href="/tools/gst-calculator">GST calculator</Link> (choose “already includes GST”).</li>
         <li>Discounts are percentages per line, not flat amounts on the bill.</li>
         <li>Freight takes one GST rate that you choose; the tool does not decide it for you.</li>
-        <li>Look up item codes and rates with the <Link href="/tools/hsn-code-lookup">HSN code lookup</Link>, then confirm on CBIC.</li>
+        <li>Find each item’s HSN chapter with the <Link href="/tools/hsn-code-lookup">HSN code lookup</Link>, then confirm the full code and the rate on CBIC.</li>
       </ul>
 
       <h3>Quick checklist</h3>

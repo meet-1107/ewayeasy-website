@@ -135,7 +135,7 @@ export default function BulkPage() {
           <h2 id="how-h" className="h2 mt-2 max-w-3xl">Individual requests, one after the other, not one big upload</h2>
           <p className="mt-4 max-w-3xl text-ink-soft">
             Bulk generation in EwayEasy is the single-bill flow repeated for every invoice you tick. Each bill is checked,
-            charged and protected against duplicates on its own, so one bad invoice never holds up the rest.
+            counted in your plan and protected against duplicates on its own, so one bad invoice never holds up the rest.
           </p>
           <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
@@ -205,7 +205,7 @@ export default function BulkPage() {
 
       {/* 4. Pricing */}
       <section className="section bg-sand/60" aria-labelledby="price-h">
-        <div className="container grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
+        <div className="container grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
             <p className="eyebrow">Pricing</p>
             <h2 id="price-h" className="h2 mt-2">Bulk costs nothing extra</h2>

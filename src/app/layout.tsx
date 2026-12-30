@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import type { CSSProperties } from 'react';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -8,12 +9,18 @@ import StickyCTA from '@/components/StickyCTA';
 import GoogleOneTap from '@/components/GoogleOneTap';
 import HideOnAppRoutes from '@/components/SiteChrome';
 import JsonLd from '@/components/JsonLd';
-import HtmlLang from '@/components/HtmlLang';
-import { hindiPairs } from '@/lib/content';
+import { LANG_TAG } from '@/lib/locale';
 import { FOUNDER, FOUNDER_PROFILES, GSC_VERIFICATION, PLAY_STORE_URL, SITE, SITE_URL, SOCIAL, SUPPORT_EMAIL } from '@/lib/site';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const display = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-display', display: 'swap', weight: ['600', '700', '800'] });
+/** The font stacks with the small ₹ fonts of globals.css in front. */
+const inter = `'Inter Rupee', ${sans.style.fontFamily}`;
+const fonts = {
+  '--inter': inter,
+  '--font-sans': inter,
+  '--font-display': `'Jakarta Rupee', ${display.style.fontFamily}`,
+} as CSSProperties;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -58,11 +65,10 @@ const orgLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${sans.variable} ${display.variable}`}>
+    <html lang={LANG_TAG} className={`${sans.variable} ${display.variable}`} style={fonts}>
       <body className="font-sans">
         <JsonLd data={orgLd} />
-        <HtmlLang />
-        <HideOnAppRoutes><Header hindiPairs={hindiPairs()} /></HideOnAppRoutes>
+        <HideOnAppRoutes><Header /></HideOnAppRoutes>
         <main id="main">{children}</main>
         <HideOnAppRoutes>
           <Footer />

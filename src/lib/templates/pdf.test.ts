@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { buildPdfElement } from '@/components/templates/pdf/PdfDocument';
 import { registerPdfFonts } from '@/components/templates/pdf/fonts';
 import { TEMPLATE_IDS } from './ids';
-import { emptyLine, type DocumentData, type PaperSize } from './model';
+import { emptyLine, LAYOUTS, type DocumentData, type PaperSize } from './model';
 import { PRESETS, SAMPLE_DATE } from './presets';
 
 registerPdfFonts(path.resolve(__dirname, '../../../public/fonts'));
@@ -52,8 +52,8 @@ describe('PDF output', () => {
     }, 60000);
   }
 
-  it('all three layouts, serif font, landscape, custom size and a logo', async () => {
-    for (const layout of ['classic', 'modern', 'compact'] as const) {
+  it('every layout, serif font, landscape, custom size and a logo', async () => {
+    for (const layout of LAYOUTS) {
       const d = PRESETS['gst-tax-invoice'].sample(SAMPLE_DATE);
       d.branding = { ...d.branding, layout, font: layout === 'modern' ? 'serif' : 'sans' };
       d.logo = PNG_1PX;

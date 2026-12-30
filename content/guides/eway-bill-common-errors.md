@@ -3,7 +3,7 @@ title: "Common E-Way Bill Errors and How to Fix Them"
 slug: "eway-bill-common-errors"
 description: "The everyday problems businesses face while generating e-way bills, explained in plain words: GSTIN issues, duplicate documents, distance rejections, tax mismatches, login trouble, expired bills and more, with practical fixes."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-12-15"
 seoTitle: "E-Way Bill Error Codes and Fixes: 702, 604, 311, GSTIN"
 metaDescription: "Find your exact e-way bill error message and fix it: 702 distance too high, 721 distance not available, invalid fromGSTN, invalid consignee GSTIN, 604, 715 and more."
@@ -41,13 +41,15 @@ faq:
   - q: "Why is my vehicle number being rejected?"
     a: "Usually the format is wrong. Enter the number without spaces or hyphens, starting with the state code, exactly as on the registration plate. The official API documentation gives the format TMXXXXXX for temporarily registered vehicles."
   - q: "How do I extend an e-way bill after the expiry window?"
-    a: "You cannot. Extension works only within 8 hours before or after expiry. Once that window has passed, a fresh e-way bill is needed for further movement."
+    a: "You cannot. Extension works only within 8 hours before or after expiry. Once that window has passed, do not move the goods further on that bill. Check the portal and take advice before generating anything new."
   - q: "My login OTP is not coming. What can I do?"
     a: "Check that the registered mobile number is correct and reachable, wait a few minutes, and try again. If the number has changed, it must be updated through the proper process."
   - q: "Why am I blocked from generating e-way bills?"
-    a: "Generation can be blocked for taxpayers who have not filed returns for the prescribed period under Rule 138E. Filing the pending returns is the usual way to restore access."
+    a: "Under Rule 138E, e-way bills for goods going out from a GSTIN can be blocked if its returns for the prescribed period are not filed. Goods coming to it are not covered. Filing the pending returns is the usual way to restore access."
 related: ["eway-bill-correction", "eway-bill-cancellation", "eway-bill-distance-rules", "documents-required-for-eway-bill"]
 updateHistory:
+  - date: "2026-12-30"
+    note: "Corrected which codes and messages are in which official list, what a block for unfiled returns covers, the invoice date line in the checklist, and what to do once the extension window has passed."
   - date: "2026-12-20"
     note: "Merged in our separate article on avoiding invoice and transport errors: a fixable-or-not table, what a wrong recipient GSTIN really does, and a pre-dispatch checklist split into invoice, Part A, Part B and handover."
   - date: "2026-12-15"
@@ -61,7 +63,7 @@ updateHistory:
 
 Most e-way bill problems fall into a few familiar situations. This guide groups them by where you got stuck and phrases each one as the question people ask. Under each question you get the fix first, then the reason.
 
-**About the error codes:** every code shown here was read on the official [API error codes list](https://docs.ewaybillgst.gov.in/apidocs/api-error-codes-list.html) on 2 November 2026. These codes belong to the e-way bill API, which apps and software connected through a GSP use, so on the web portal you may see only a text message. Codes and wording can change with portal updates, so always read the exact message on your screen.
+**About the error codes:** every code shown here was read on the official [API error codes list](https://docs.ewaybillgst.gov.in/apidocs/api-error-codes-list.html) on 2 November 2026, except 4013 and 4029, which are from the [e-way bill error list of the e-invoice system](https://einvoice1.gst.gov.in/others/geterrorcodes/EWB). The other codes belong to the e-way bill API, which apps and software connected through a GSP use, so on the web portal you may see only a text message. Codes and wording can change with portal updates, so always read the exact message on your screen.
 
 ## Quick reference
 
@@ -79,7 +81,7 @@ Most e-way bill problems fall into a few familiar situations. This guide groups 
 | Transporter ID not accepted | 222 | Mistyped or invalid GSTIN/TRANSIN | Confirm ID with transporter |
 | Cannot update Part B | 311, 312, 636 | Bill expired, or you are not the assigned transporter | Check validity and assignment |
 | Distance not allowed | 702 | More than 10% above PIN-to-PIN, or above 4,000 km | Use the portal's figure |
-| Cannot extend | 382, 821 | Outside the 8-hour window, or at the 360-day cap | Generate a fresh EWB if needed |
+| Cannot extend | 382, 821 | Outside the 8-hour window, or at the 360-day cap | Extend inside the window; once it has passed, take advice |
 | Cannot cancel | 315, 316, 728 | Over 24 hours, or verified in transit | See cancellation options |
 | Cannot log in | 101, 102, 108 | Password, OTP or account issue | Reset and check registered mobile |
 
@@ -100,7 +102,7 @@ A wrong recipient GSTIN does more damage than it looks: the e-way bill appears i
 
 ## Exact error messages and what they mean
 
-Press Ctrl+F (or Find in page on a phone) and type the first few words of your message. Each entry says what the message means and how to fix it. The wording comes from the official [API error codes list](https://docs.ewaybillgst.gov.in/apidocs/api-error-codes-list.html) and the [e-way bill error list of the e-invoice system](https://einvoice1.gst.gov.in/others/geterrorcodes/EWB), read on 15 December 2026, except for two messages marked below.
+Press Ctrl+F (or Find in page on a phone) and type the first few words of your message. Each entry says what the message means and how to fix it. The wording comes from the official [API error codes list](https://docs.ewaybillgst.gov.in/apidocs/api-error-codes-list.html) and the [e-way bill error list of the e-invoice system](https://einvoice1.gst.gov.in/others/geterrorcodes/EWB), read on 15 December 2026, except for three messages marked below.
 
 ### Distance messages
 
@@ -176,7 +178,7 @@ Press Ctrl+F (or Find in page on a phone) and type the first few words of your m
 
 #### "The Consignor GSTIN is blocked from e-waybill generation as Return is not filed for past 2 months" (715)
 
-**Means:** the supplier has not filed GST returns for two tax periods in a row, so the portal blocks e-way bills for that GSTIN under Rule 138E. Code 716 is the same message for the buyer (consignee), and 717 for the transporter.
+**Means:** the supplier has not filed GST returns for two tax periods in a row, so the portal blocks e-way bills for goods going out from that GSTIN under Rule 138E. Code 716 is the same message for the buyer (consignee), and 717 for the transporter. Since 18 May 2021 the rule covers only goods going out, not goods coming in.
 
 **Fix:** file the pending returns. The portal lifts the block once it updates. More detail: [why a GSTIN is blocked](#why-is-my-gstin-blocked-from-generating-e-way-bills).
 
@@ -211,6 +213,8 @@ Press Ctrl+F (or Find in page on a phone) and type the first few words of your m
 **Fix:** update Part B with the vehicle number first, then extend. See [how to update vehicle details](/blog/how-to-update-vehicle-details-in-eway-bill).
 
 #### "Please download the new version of Bulk e-Waybill generation tool"
+
+*This wording is not in the published API lists; it is the message people search when the portal refuses a bulk file.*
 
 **Means:** the bulk JSON file was made with an old copy of the official Excel tool.
 
@@ -265,7 +269,7 @@ Our [GSTIN verification checklist](/tools/gstin-validator) covers the full proce
 
 **Official codes:** 715 (consignor GSTIN blocked), 716 (consignee GSTIN blocked) and 717 (transporter GSTIN blocked). The official text for all three gives the reason as "Return is not filed for past 2 months".
 
-**Why:** e-way bill generation can be blocked under Rule 138E if returns are pending for the prescribed period. A suspended or cancelled registration also stops generation.
+**Why:** under Rule 138E, e-way bills for goods going out from your GSTIN can be blocked if returns are pending for the prescribed period. Goods coming to you are not covered. A suspended or cancelled registration also stops generation.
 
 ### Why does the portal say my PIN code does not match the state?
 
@@ -400,7 +404,7 @@ If your actual route is genuinely longer than the auto distance plus 10%, you st
 
 ### How do I extend an e-way bill after the expiry window?
 
-**The fix:** you cannot. If you are outside the window, a fresh e-way bill is needed for further movement. For future consignments, set a reminder a few hours before expiry.
+**The fix:** you cannot. Once the window has passed, do not move the goods further on that bill. Check on the portal what is possible for that document, and take advice before generating anything new. For future consignments, set a reminder a few hours before expiry.
 
 **Official codes:** 382 (extension allowed only 8 hours before or after validity ends), 821 (e-Waybill cannot be extended as the allowed limit is 360 days).
 
@@ -458,7 +462,7 @@ A pre-dispatch checklist takes a couple of minutes per consignment and catches t
 
 **Invoice**
 
-- Invoice number is the next in your series and not used before; the date is the correct dispatch date and not older than 180 days.
+- Invoice number is the next in your series and not used before; the invoice date is correct and not older than 180 days.
 - Buyer picked from saved buyers with a verified GSTIN and legal name (or URP for an unregistered buyer).
 - Billing and shipping addresses are both right; the place of supply matches the tax type: CGST + SGST within the state, IGST across states.
 - HSN code and GST rate come from your product list, not typed fresh; quantities match the packing list or weighbridge slip.

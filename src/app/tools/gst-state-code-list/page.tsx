@@ -57,8 +57,8 @@ export default function Page() {
       </ul>
       <p>
         For goods that move, the place of supply is generally where the movement ends for delivery to the recipient.
-        There are separate rules for services, bill-to-ship-to transactions, imports, exports and SEZ supplies, so check
-        the IGST Act provisions for your situation. For a sale of goods, the{' '}
+        There are separate rules for unregistered buyers, services, bill-to-ship-to transactions, imports, exports and SEZ
+        supplies, so check the IGST Act provisions for your situation. For a sale of goods, the{' '}
         <Link href="/tools/igst-or-cgst-sgst-checker">IGST or CGST + SGST checker</Link> works it out from your state, the
         buyer and the delivery.
       </p>
@@ -79,8 +79,8 @@ export default function Page() {
       <h2>Worked examples</h2>
       <p>
         State codes look simple, but most tax-type errors on invoices start with a wrong place of supply. The examples below
-        show a standard inter-state sale and a bill-to-ship-to case where the buyer’s GSTIN state is not the place of
-        supply. Both businesses and GSTINs are illustrative.
+        show a standard inter-state sale and a bill-to-ship-to sale that carries IGST although the goods stay in one state.
+        Both businesses and GSTINs are illustrative.
       </p>
       <h3>Example (illustrative): Gujarat to Maharashtra</h3>
       <p>
@@ -91,21 +91,22 @@ export default function Page() {
       <h3>Example (illustrative): bill to one state, ship to another</h3>
       <p>
         An Ahmedabad pump maker, GSTIN 24ABCDE1234F1Z5, bills a Mumbai contractor (code 27). The contractor asks for the
-        pumps to be shipped to its site in Vapi, Gujarat.
+        pumps to be delivered straight to its customer in Vapi, Gujarat.
       </p>
       <p>
-        The decoder shows the buyer is in Maharashtra, but that alone does not settle the tax. Bill-to-ship-to cases have
-        their own place of supply rules under the IGST Act, so check them before you choose between IGST and CGST + SGST.
+        When you deliver to someone else on the buyer’s instructions, the place of supply is the buyer’s principal place of
+        business (section 10(1)(b) of the IGST Act). Here that is Maharashtra. Supplier state 24 and place of supply 27
+        differ, so the invoice carries IGST, though the goods never leave Gujarat.
       </p>
 
       <h2>Common mistakes</h2>
       <p>
-        The state code itself rarely changes, so mistakes come from how people use it. Typing a GSTIN by hand, treating the
-        billing address as the place of supply, and forgetting special cases like SEZ supplies cause most wrong tax types.
+        The state code itself rarely changes, so mistakes come from how people use it. Typing a GSTIN by hand, guessing the
+        place of supply on bill-to-ship-to orders, and forgetting special cases like SEZ supplies cause most wrong tax types.
         Check these before you raise the invoice, not after.
       </p>
       <ul>
-        <li>Picking the place of supply from the buyer’s billing address when the goods are shipped to a different state.</li>
+        <li>Taking the delivery state as the place of supply on a bill-to-ship-to order. When you deliver to someone else on the buyer’s instructions, it is the buyer’s principal place of business.</li>
         <li>Charging CGST + SGST to an SEZ unit in the same state. Supplies to SEZ units are treated as inter-state.</li>
         <li>Mixing up similar-looking codes, such as 24 (Gujarat) and 27 (Maharashtra), when typing a GSTIN by hand.</li>
         <li>Saving state codes in Excel as numbers, so 07 (Delhi) turns into 7 and fails an upload.</li>
@@ -127,7 +128,7 @@ export default function Page() {
       <h3>Quick checklist</h3>
       <ul>
         <li>Decode the buyer’s GSTIN and confirm the state.</li>
-        <li>Decide the place of supply from where goods are delivered.</li>
+        <li>Decide the place of supply: where the goods are delivered or, on a bill-to-ship-to order, the buyer’s principal place of business.</li>
         <li>Compare it with your own state to pick the tax type.</li>
         <li>Store codes as two-digit text in your software.</li>
         <li>Check special cases: SEZ, exports, bill-to-ship-to.</li>

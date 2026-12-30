@@ -138,7 +138,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "gst-interest-calculator",
     name: "GST Interest Calculator",
-    description: "Interest on late GST payment under Section 50, day by day, at 18% or 24% per annum.",
+    description: "Interest on late GST payment under Section 50, day by day, at 18% per annum.",
     icon: "clock",
     category: "returns",
     keywords: ["interest","late payment","section 50","18%","delay","gstr-3b"],

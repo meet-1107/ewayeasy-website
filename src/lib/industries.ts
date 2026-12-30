@@ -79,7 +79,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         label: 'Vehicle changed at the last minute',
-        text: 'When the driver or truck changes after generation, Part B must be updated before the vehicle moves, or the e-way bill does not match the vehicle.',
+        text: 'When the truck changes after generation, Part B must be updated before the new vehicle moves, or the e-way bill does not match the vehicle.',
       },
       {
         label: 'Van sales without paperwork',
@@ -96,7 +96,7 @@ export const INDUSTRIES: Industry[] = [
         how: 'Generate a consolidated e-way bill for multiple consignments in the same vehicle from the app.',
       },
       {
-        need: 'Truck or driver changed',
+        need: 'Truck changed',
         how: 'Update Part B with the new vehicle number from your phone, using saved vehicles and transporters.',
       },
       {

@@ -1,14 +1,18 @@
 'use client';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { whenIdle } from '@/lib/idle';
 import { useStore } from '../store';
 import { Spinner } from '../ui';
 import { PrimaryButton } from './Buttons';
+import { AppScreenSkeleton } from './Skeletons';
 
 /** Where the phone app's web build is served from (scripts/build-app-view.mjs). */
 const APP_VIEW = '/app-view';
 /** The app usually opens in a few seconds; after this a "Try again" shows. */
 const SLOW_MS = 30_000;
+/** The dashboard waits this long, then for a quiet moment, before it fetches the app's files ahead. */
+const AHEAD_MS = 2500;
 
 /** The pages of /app that are the phone app's own screens. `home`: the app's screen a page opens with; `has`: its others. */
 const SECTIONS = [
@@ -62,6 +66,41 @@ function recordIn(page: string, params: URLSearchParams): string | null {
 /** Whether this page of /app shows the app's screens (the layout then gives them the whole page). */
 export const isAppScreenPage = (pathname: string) => SECTIONS.some((item) => item.page === pathname);
 
+export const appScreenTitle = (pathname: string) => SECTIONS.find((item) => item.page === pathname)?.title ?? 'EwayEasy';
+
+let fetchedAhead = false;
+/** The script, style and fonts of the app's page (it names them itself as its first needs) come into the browser's cache. */
+async function fetchAhead() {
+  if (fetchedAhead) return;
+  fetchedAhead = true;
+  try {
+    const response = await fetch(`${APP_VIEW}${SECTIONS[0].home}`, { priority: 'low' });
+    if (!response.ok) return;
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    for (const needed of page.querySelectorAll<HTMLLinkElement>('link[rel="preload"]')) {
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.setAttribute('as', needed.getAttribute('as') ?? '');
+      if (needed.hasAttribute('crossorigin')) link.crossOrigin = 'anonymous';
+      link.href = needed.getAttribute('href') ?? '';
+      document.head.appendChild(link);
+    }
+  } catch {
+    // Offline: the first of its pages fetches them.
+  }
+}
+
+/** From the dashboard, one of the app's screens is often next: its files come ahead, unless the connection is slow or data is saved. */
+function useAhead(wanted: boolean) {
+  useEffect(() => {
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
+    if (!wanted || connection?.saveData || connection?.effectiveType?.endsWith('2g')) return;
+    let cancel: (() => void) | undefined;
+    const timer = setTimeout(() => { cancel = whenIdle(() => void fetchAhead()); }, AHEAD_MS);
+    return () => { clearTimeout(timer); cancel?.(); };
+  }, [wanted]);
+}
+
 const HOME_EVENT = 'ew-app-screen-home';
 /** The menu entry of the page already open was clicked: from a product or an order, back to the list. */
 export const openAppScreenHome = (page: string) => window.dispatchEvent(new CustomEvent(HOME_EVENT, { detail: page }));
@@ -88,6 +127,7 @@ export default function AppScreens() {
   const frame = useRef<HTMLIFrameElement>(null);
   /** The frame's first address; empty until one of the pages was opened. */
   const [source, setSource] = useState('');
+  useAhead(pathname === '/app/dashboard' && !source);
   const [ready, setReady] = useState(false);
   const [slow, setSlow] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -206,19 +246,23 @@ export default function AppScreens() {
     return () => clearTimeout(timer);
   }, [source, ready, attempt]);
 
-  if (!source) return null;
+  if (!source && !section) return null;
   return (
     // Kept while another page is open, out of sight, so what was open in it is still there.
     <div className={section ? (full ? 'fixed inset-0 z-[60]' : 'relative min-h-0 flex-1') : 'pointer-events-none invisible fixed inset-0 -z-10'} aria-hidden={!section}>
-      <iframe key={attempt} ref={frame} src={source} title={section?.title ?? 'EwayEasy'} className="block h-full w-full border-0 bg-ew-bg [color-scheme:light]" />
+      {source ? <iframe key={attempt} ref={frame} src={source} title={section?.title ?? 'EwayEasy'} className="block h-full w-full border-0 bg-ew-bg [color-scheme:light]" /> : null}
       {ready && !opening ? null : (
-        <div className="absolute inset-0 grid place-items-center bg-ew-bg p-6 text-center text-ink-soft">
-          {slow ? (
-            <div className="grid justify-items-center gap-3">
-              <p>This is taking longer than usual. Check your internet connection.</p>
-              <PrimaryButton onClick={() => { setSlow(false); setFull(false); setAttempt((value) => value + 1); }}>Try again</PrimaryButton>
+        <div className="absolute inset-0">
+          {!ready && !slow ? <AppScreenSkeleton title={section?.title ?? 'EwayEasy'} /> : (
+            <div className="grid h-full place-items-center bg-ew-bg p-6 text-center text-ink-soft">
+              {ready ? <Spinner className="h-6 w-6 text-ew-primary" /> : (
+                <div className="grid justify-items-center gap-3">
+                  <p>This is taking longer than usual. Check your internet connection.</p>
+                  <PrimaryButton onClick={() => { setSlow(false); setFull(false); setAttempt((value) => value + 1); }}>Try again</PrimaryButton>
+                </div>
+              )}
             </div>
-          ) : <Spinner className="h-6 w-6 text-ew-primary" />}
+          )}
         </div>
       )}
     </div>

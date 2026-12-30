@@ -148,7 +148,7 @@ export default function DownloadPage() {
 
       {/* First bill */}
       <section className="section bg-white" aria-labelledby="first-bill">
-        <div className="container grid items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <div className="container grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <p className="eyebrow">Walkthrough</p>
             <h2 id="first-bill" className="h2 mt-2">Your first e-way bill in 4 steps</h2>
@@ -173,7 +173,7 @@ export default function DownloadPage() {
 
       {/* Web + Android */}
       <section className="section" aria-labelledby="web-h">
-        <div className="container grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
+        <div className="container grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <p className="eyebrow">Web + Android</p>
             <h2 id="web-h" className="h2 mt-2">Same account at your desk</h2>

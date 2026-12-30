@@ -4,6 +4,7 @@ import { formatINR, parseAmount } from '@/lib/money';
 import {
   ENTITY_LABEL, LAST_VERIFIED, OFFICIAL_LINKS, checkEinvoice, type EinvoiceResult, type EntityType,
 } from '@/lib/einvoice';
+import { formText } from '@/lib/formText';
 import { CopyButton, TextField } from './ui';
 
 const STATUS_STYLE: Record<EinvoiceResult['status'], string> = {
@@ -137,7 +138,7 @@ export default function EinvoiceChecker() {
         {result && (
           <div className="no-print flex flex-wrap gap-2">
             <CopyButton text={copyText} className="btn-primary" />
-            <button type="button" className="btn-ghost" onClick={() => window.print()}>Print</button>
+            <button type="button" className="btn-ghost" onClick={() => window.print()}>{formText('Print')}</button>
           </div>
         )}
 

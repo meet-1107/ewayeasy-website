@@ -31,7 +31,7 @@ faq:
   - q: "Can I cancel an e-way bill after 10 days?"
     a: "No. Cancellation works only within 24 hours of generation, whether the bill is 2 days or 10 days old. After that only the recipient can reject it, within 72 hours or before delivery. If the goods never moved, keep records that show why, such as the cancelled order, and check with your tax adviser."
   - q: "What happens if I forget to cancel an e-way bill?"
-    a: "Nothing happens on the portal: the bill stays active until its validity ends and then lapses. It still sits in the e-way bill data that is compared with your returns, so keep records showing the goods never moved, and ask the buyer to reject it if they are still within 72 hours."
+    a: "Nothing happens on the portal: the bill stays active until its validity ends and then lapses. It still sits in the e-way bill data that is compared with your returns, so keep records showing the goods never moved, and ask the buyer to reject it if they are still within 72 hours and the goods are not delivered."
 related: ["eway-bill-correction", "eway-bill-common-errors", "eway-bill-rules"]
 updateHistory:
   - date: "2026-12-20"

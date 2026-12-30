@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
 import { OFFER_TEXT, OFFER_TEXT_HI, SOCIAL_PROOF, SOCIAL_PROOF_HI } from '@/lib/offer';
+import { HINDI } from '@/lib/locale';
 import { isSignedInHint, signInHref, trackSignInCta, type SignInMode } from '@/lib/signin';
 
 /**
@@ -32,8 +33,6 @@ export type SignInCTAProps = {
   secondary?: { href: string; label: string };
   className?: string;
   tone?: 'light' | 'dark';
-  /** 'hi' on the /hi/ pages: the fixed wording around the button is shown in Hindi. */
-  lang?: 'en' | 'hi';
 };
 
 export function GoogleG({ className = 'h-4 w-4' }: { className?: string }) {
@@ -54,9 +53,9 @@ function useSignedIn() {
 }
 
 export function SignInButton({
-  placement, label, mode = 'register', next, className = '', size = 'md', lang = 'en',
-}: { placement: string; label?: string; mode?: SignInMode; next?: string; className?: string; size?: 'md' | 'lg'; lang?: 'en' | 'hi' }) {
-  const hi = lang === 'hi';
+  placement, label, mode = 'register', next, className = '', size = 'md',
+}: { placement: string; label?: string; mode?: SignInMode; next?: string; className?: string; size?: 'md' | 'lg' }) {
+  const hi = HINDI;
   const signedIn = useSignedIn();
   const pad = size === 'lg' ? 'px-5 py-3.5 text-base' : 'px-4 py-3 text-[15px]';
   if (signedIn) {
@@ -75,13 +74,13 @@ export function SignInButton({
 }
 
 export default function SignInCTA({
-  placement, variant = 'card', title, text, label, mode, next, hideFriction, proof, secondary, className = '', tone, lang = 'en',
+  placement, variant = 'card', title, text, label, mode, next, hideFriction, proof, secondary, className = '', tone,
 }: SignInCTAProps) {
-  const hi = lang === 'hi';
+  const hi = HINDI;
   const showProof = Boolean(SOCIAL_PROOF) && (proof ?? variant !== 'button');
   const friction = hideFriction ? null : hi ? OFFER_TEXT_HI.friction : OFFER_TEXT.friction;
   const proofLine = showProof ? <span className="font-semibold">{hi ? SOCIAL_PROOF_HI : SOCIAL_PROOF}</span> : null;
-  const button = <SignInButton placement={placement} label={label} mode={mode} next={next} lang={lang} />;
+  const button = <SignInButton placement={placement} label={label} mode={mode} next={next} />;
   const second = secondary ? (
     <Link href={secondary.href} className={variant === 'banner' || tone === 'dark' ? 'btn-ghost-dark' : 'btn-ghost'}>{secondary.label}</Link>
   ) : null;

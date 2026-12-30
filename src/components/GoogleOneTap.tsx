@@ -2,13 +2,15 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { isAppRoute } from './SiteChrome';
+import { whenIdle } from '@/lib/idle';
 import { isSignedInHint, rememberSrc, trackSignInStart, trackSignInSuccess } from '@/lib/signin';
 
 /**
  * Google One Tap on public pages (Google Identity Services). Off unless NEXT_PUBLIC_GOOGLE_CLIENT_ID
  * (the OAuth *Web* client of the Firebase project) is set. Shown only to signed-out visitors, never on
  * /login, /register or /app/*, and not again for 7 days after the visitor closes it. The script loads
- * only after 5 seconds or the first scroll, so it never slows the first paint.
+ * only after 5 seconds or the first scroll, and then when the page is at rest, so it slows neither the first paint nor the
+ * scrolling.
  * On success: Firebase signInWithCredential(GoogleAuthProvider.credential(idToken)), then /app/dashboard
  * (new accounts are sent on to business setup and the Terms screen by the web app itself).
  */
@@ -16,6 +18,8 @@ const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
 const DISMISS_KEY = 'ewayeasy:onetap-dismissed-at';
 const COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
 const GSI_SRC = 'https://accounts.google.com/gsi/client';
+/** No scrolling for this long: the page is at rest. */
+const REST_MS = 600;
 
 type PromptNote = {
   isSkippedMoment?: () => boolean;
@@ -85,12 +89,25 @@ export default function GoogleOneTap() {
   useEffect(() => {
     if (!CLIENT_ID || isAppRoute(pathname) || isSignedInHint() || coolingDown()) return;
     let done = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    let rest: ReturnType<typeof setTimeout> | undefined;
+    let cancelIdle: (() => void) | undefined;
+    // Every scroll starts the wait anew.
+    const atRest = () => {
+      clearTimeout(rest);
+      cancelIdle?.();
+      rest = setTimeout(() => { cancelIdle = whenIdle(start); }, REST_MS);
+    };
+    const timer = setTimeout(atRest, 5000);
+    const stopWaiting = () => {
+      done = true;
+      window.removeEventListener('scroll', atRest);
+      clearTimeout(timer);
+      clearTimeout(rest);
+      cancelIdle?.();
+    };
     const start = () => {
       if (done) return;
-      done = true;
-      window.removeEventListener('scroll', start);
-      if (timer) clearTimeout(timer);
+      stopWaiting();
       void loadGsi().then((g) => {
         g.accounts.id.initialize({
           client_id: CLIENT_ID,
@@ -109,12 +126,9 @@ export default function GoogleOneTap() {
         });
       }).catch(() => undefined);
     };
-    timer = setTimeout(start, 5000);
-    window.addEventListener('scroll', start, { passive: true, once: true });
+    window.addEventListener('scroll', atRest, { passive: true });
     return () => {
-      done = true;
-      if (timer) clearTimeout(timer);
-      window.removeEventListener('scroll', start);
+      stopWaiting();
       try { window.google?.accounts.id.cancel(); } catch { /* not loaded */ }
     };
   }, [pathname]);

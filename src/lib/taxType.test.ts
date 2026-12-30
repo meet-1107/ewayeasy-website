@@ -69,9 +69,35 @@ describe('checkTaxType', () => {
     expect(r.law).toMatch(/10\(1\)\(d\)/);
   });
 
-  it('unregistered buyer gets the clause (ca) note', () => {
-    const r = checkTaxType({ ...base, buyerType: 'unregistered' })!;
-    expect(r.notes.join(' ')).toMatch(/\(ca\)/);
+  it('unregistered buyer: the address on the invoice is the place of supply', () => {
+    const buyer: TaxTypeInput = { ...base, buyerType: 'unregistered', deliveryCase: 'address-on-invoice' };
+    const other = checkTaxType({ ...buyer, deliveryState: '08' })!;
+    expect(other.head).toBe('igst');
+    expect(other.placeOfSupply).toBe('Rajasthan');
+    expect(other.law).toMatch(/10\(1\)\(ca\).*7\(1\)/);
+    expect(other.notes.join(' ')).toMatch(/209\/3\/2024-GST/);
+    expect(checkTaxType(buyer)!.head).toBe('cgst-sgst');
+    expect(checkTaxType({ ...buyer, deliveryState: '' })).toBeNull();
+  });
+
+  it('unregistered buyer without an address, such as a counter sale: the supplier’s own state', () => {
+    const r = checkTaxType({ ...base, buyerType: 'unregistered', deliveryCase: 'no-address', deliveryState: '' })!;
+    expect(r.head).toBe('cgst-sgst');
+    expect(r.placeOfSupply).toBe('Gujarat');
+    expect(r.law).toMatch(/10\(1\)\(ca\).*8\(1\)/);
+    // A state left over from another choice does not count.
+    expect(checkTaxType({ ...base, buyerType: 'unregistered', deliveryCase: 'no-address', deliveryState: '08' })!.head).toBe('cgst-sgst');
+  });
+
+  it('unregistered buyer: installation still uses the installation state', () => {
+    const r = checkTaxType({ ...base, buyerType: 'unregistered', deliveryCase: 'installation', deliveryState: '29' })!;
+    expect(r.head).toBe('igst');
+    expect(r.law).toMatch(/10\(1\)\(d\)/);
+  });
+
+  it('a case the buyer cannot have falls back to the buyer’s first case', () => {
+    expect(checkTaxType({ ...base, buyerType: 'unregistered', deliveryCase: 'bill-to-ship-to', deliveryState: '08', billToState: '24' })!.placeOfSupply).toBe('Rajasthan');
+    expect(checkTaxType({ ...base, deliveryCase: 'no-address', deliveryState: '08' })!.law).toMatch(/10\(1\)\(a\)/);
   });
 
   it('splits the amount: half CGST and half SGST within the state', () => {

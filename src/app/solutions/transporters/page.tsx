@@ -97,7 +97,7 @@ export default function TransportersPage() {
       </section>
 
       <section id="how-the-app-helps" className="section scroll-mt-20 bg-white" aria-labelledby="workflow">
-        <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="container grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <SectionIntro id="workflow" eyebrow="How the app helps" title="Part B, consolidation and extensions on your phone">
               <p>
@@ -256,7 +256,7 @@ export default function TransportersPage() {
           <h2 id="limits" className="sr-only">What the app does not do</h2>
           <ComplianceNote title="Honest limits">
             <p>
-              EwayEasy is not a government portal and is not affiliated with GSTN or NIC. Bulk e-way bill generation,
+              EwayEasy is not a government portal and is not affiliated with GSTN or NIC. Bulk file upload,
               multi-user accounts for staff or drivers, offline use and an iPhone app are not available today.
             </p>
             <p>

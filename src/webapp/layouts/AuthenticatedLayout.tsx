@@ -1,62 +1,73 @@
 'use client';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { LogoMark } from '@/components/Logo';
-import { api, ApiError } from '../api';
+import { api, API_BASE, ApiError } from '../api';
 import { useAuth } from '../auth';
 import { useStore } from '../store';
 import AppSidebar from '../components/AppSidebar';
 import AppHeader from '../components/AppHeader';
-import AppScreens, { isAppScreenPage } from '../components/AppScreens';
+import AppScreens, { appScreenTitle, isAppScreenPage } from '../components/AppScreens';
 import OnboardingBanner from '../components/OnboardingBanner';
+import { AppScreenSkeleton, HeaderSkeleton, PageSkeleton } from '../components/Skeletons';
 import SupportChat from '../components/SupportChat';
 import { PrimaryButton, SecondaryButton } from '../components/Buttons';
 import { FormCheckbox, FormInput } from '../components/FormInput';
 import { validMobile } from '../shared/domain';
 import { consentKey, LEGAL_VERSION, PENDING_CONSENT_KEY, pendingConsentFor, PRIVACY_URL, TERMS_URL } from '../shared/legal';
-import { Spinner } from '../ui';
+
+/** Whom the sign-in check and the account's data are asked from: the connections are made while the script loads. */
+const ASKED_FIRST = [API_BASE, 'https://identitytoolkit.googleapis.com', 'https://securetoken.googleapis.com'];
 
 function FullScreen({ children }: { children: ReactNode }) {
   return <div className="grid min-h-[100dvh] place-items-center bg-ew-bg p-6 text-center text-ink-soft">{children}</div>;
 }
 
 /**
- * Every /app page: nothing private renders until the sign-in is known. Signed out → /login?next=…;
- * signed in with no business yet → /app/setup; terms not yet accepted → the consent screen.
+ * Every /app page: nothing private renders until the sign-in is known, only the empty frame (menu, header, grey shapes),
+ * which is in the page's HTML. Signed out → /login?next=…; signed in with no business yet → /app/setup; terms not yet
+ * accepted → the consent screen.
+ * No useSearchParams here: with it the HTML would stay empty until the script has run.
  */
 export default function AuthenticatedLayout({ children }: { children: ReactNode }) {
   const auth = useAuth();
   const store = useStore();
   const router = useRouter();
   const pathname = usePathname();
-  const params = useSearchParams();
-  const here = `${pathname}${params.toString() ? `?${params.toString()}` : ''}`;
   const needsBusiness = store.isHydrated && !store.business && store.accountLoaded;
 
   useEffect(() => {
     if (auth.isLoading) return;
-    if (!auth.signedIn) router.replace(`/login?next=${encodeURIComponent(here)}`);
-  }, [auth.isLoading, auth.signedIn, here, router]);
+    if (!auth.signedIn) router.replace(`/login?next=${encodeURIComponent(`${pathname}${window.location.search}`)}`);
+  }, [auth.isLoading, auth.signedIn, pathname, router]);
 
   useEffect(() => {
     if (auth.signedIn && needsBusiness && pathname !== '/app/setup') router.replace('/app/setup');
   }, [auth.signedIn, needsBusiness, pathname, router]);
 
-  if (auth.isLoading || !auth.signedIn) return <FullScreen><Spinner className="h-6 w-6 text-ew-primary" /></FullScreen>;
+  if (auth.isLoading || !auth.signedIn) {
+    return (
+      <>
+        {ASKED_FIRST.map((host) => <link key={host} rel="preconnect" href={host} crossOrigin="anonymous" />)}
+        <Chrome waiting />
+      </>
+    );
+  }
   if (!store.isHydrated || (!store.business && !store.accountLoaded)) {
     const failed = store.syncState === 'error' || store.syncState === 'offline';
+    const signOut = <button className="text-sm font-semibold text-ew-primary hover:underline" onClick={() => void auth.signOut()}>Sign out</button>;
+    if (!failed) return <Chrome waiting={<p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">Loading your account… {signOut}</p>} />;
     return (
       <FullScreen>
         <div className="grid justify-items-center gap-3">
-          {failed ? null : <Spinner className="h-6 w-6 text-ew-primary" />}
-          <p>{failed ? 'Could not load your account. Check your internet connection.' : 'Loading your account…'}</p>
-          {failed ? <PrimaryButton onClick={() => void store.syncNow()}>Try again</PrimaryButton> : null}
-          <button className="text-sm font-semibold text-ew-primary hover:underline" onClick={() => void auth.signOut()}>Sign out</button>
+          <p>Could not load your account. Check your internet connection.</p>
+          <PrimaryButton onClick={() => void store.syncNow()}>Try again</PrimaryButton>
+          {signOut}
         </div>
       </FullScreen>
     );
   }
-  if (needsBusiness && pathname !== '/app/setup') return <FullScreen><Spinner className="h-6 w-6 text-ew-primary" /></FullScreen>;
+  if (needsBusiness && pathname !== '/app/setup') return <Chrome waiting />;
   return (
     <ConsentGate>
       <MobileGate>
@@ -66,12 +77,15 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
   );
 }
 
+/** What this browser remembers under a name; nothing when its storage is blocked. */
+const read = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
+
 /** The current Terms & Privacy Policy must be accepted once per account (same rule as the app's ConsentGate). */
 function ConsentGate({ children }: { children: ReactNode }) {
   const auth = useAuth();
   const store = useStore();
   const workspaceId = store.workspaceId;
-  const [state, setState] = useState<'checking' | 'ok' | 'required'>('checking');
+  const [state, setState] = useState<'checking' | 'ok' | 'required'>(() => (workspaceId && read(consentKey(workspaceId)) === LEGAL_VERSION ? 'ok' : 'checking'));
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -81,7 +95,6 @@ function ConsentGate({ children }: { children: ReactNode }) {
     let active = true;
     (async () => {
       const key = consentKey(workspaceId);
-      const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
       if (read(key) === LEGAL_VERSION) return 'ok' as const;
       try {
         if (pendingConsentFor(read(PENDING_CONSENT_KEY), auth.user?.email)) {
@@ -114,7 +127,7 @@ function ConsentGate({ children }: { children: ReactNode }) {
   };
 
   if (state === 'ok') return <>{children}</>;
-  if (state === 'checking') return <FullScreen><Spinner className="h-6 w-6 text-ew-primary" /></FullScreen>;
+  if (state === 'checking') return <Chrome waiting />;
   return (
     <FullScreen>
       <div className="w-full max-w-lg rounded-2xl border border-ew-line bg-white p-6 text-left shadow-sm">
@@ -184,8 +197,12 @@ function MobileGate({ children }: { children: ReactNode }) {
   );
 }
 
-/** Sidebar + header around every signed-in page. The menu button opens a drawer below 1024 px and collapses the sidebar above. */
-function Chrome({ children }: { children: ReactNode }) {
+/**
+ * Sidebar + header around every signed-in page. The menu button opens a drawer below 1024 px and collapses the sidebar above.
+ * `waiting`: the page is still to come. Then grey shapes stand for it and for what the header says of the account; a text
+ * given with it shows above them.
+ */
+function Chrome({ children, waiting }: { children?: ReactNode; waiting?: ReactNode }) {
   const pathname = usePathname();
   const [drawer, setDrawer] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -201,13 +218,22 @@ function Chrome({ children }: { children: ReactNode }) {
       <aside className={`app-side keep-light fixed inset-y-0 left-0 z-50 w-[240px] bg-ew-primary transition-transform ${drawer ? 'translate-x-0' : '-translate-x-full'} ${collapsed ? '' : 'lg:translate-x-0'}`} aria-label="App navigation">
         <AppSidebar onClose={() => setDrawer(false)} />
       </aside>
-      <AppHeader onMenu={toggle} />
+      {waiting ? <HeaderSkeleton onMenu={toggle} /> : <AppHeader onMenu={toggle} />}
       <main id="app-main" className={appScreen ? 'flex min-h-0 flex-1 flex-col' : 'mx-auto w-full max-w-[1400px] px-3 py-4 sm:px-5 lg:px-6 lg:py-5'}>
-        {appScreen ? null : <OnboardingBanner />}
-        {children}
-        <AppScreens />
+        {waiting ? (
+          <>
+            {waiting === true ? null : <div className={appScreen ? 'px-[18px] py-3' : 'mb-4'}>{waiting}</div>}
+            {appScreen ? <AppScreenSkeleton title={appScreenTitle(pathname)} /> : <PageSkeleton />}
+          </>
+        ) : (
+          <>
+            {appScreen ? null : <OnboardingBanner />}
+            {children}
+            <AppScreens />
+          </>
+        )}
       </main>
-      <SupportChat />
+      {waiting ? null : <SupportChat />}
     </div>
   );
 }

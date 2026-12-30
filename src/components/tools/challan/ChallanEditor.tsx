@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { amountInWords, formatINR, formatRate } from '@/lib/money';
 import { RATE_PRESETS } from '../RatePicker';
+import { formText } from '@/lib/formText';
 import { safeStorage } from '../ui';
 import { Input, PartyFields, Section, StateSelect, TextArea } from '../invoice/InvoiceEditor';
 import { UNITS, emptyItem, formatDate, todayIso, uid, type Item, type Party, type Transport } from '../invoice/model';
@@ -371,13 +372,13 @@ export default function ChallanEditor() {
           <Section title="Transport details">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="dc-mode" className="label">Mode</label>
+                <label htmlFor="dc-mode" className="label">{formText('Mode')}</label>
                 <select id="dc-mode" className="input" value={data.transport.mode} onChange={(e) => setTransport({ mode: e.target.value as Transport['mode'] })}>
                   <option value="">Not specified</option>
-                  <option value="road">Road</option>
-                  <option value="rail">Rail</option>
-                  <option value="air">Air</option>
-                  <option value="ship">Ship</option>
+                  <option value="road">{formText('Road')}</option>
+                  <option value="rail">{formText('Rail')}</option>
+                  <option value="air">{formText('Air')}</option>
+                  <option value="ship">{formText('Ship')}</option>
                 </select>
               </div>
               <Input id="dc-vehicle" label="Vehicle number" value={data.transport.vehicleNo} onChange={(v) => setTransport({ vehicleNo: v.toUpperCase().replace(/\s+/g, '') })} placeholder="e.g. GJ03AB1234" autoCapitalize="characters" />

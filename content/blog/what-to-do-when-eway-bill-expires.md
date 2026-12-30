@@ -5,7 +5,7 @@ excerpt: "Expired before dispatch, on the road, in a warehouse, or past the 8-ho
 category: "eway-bill"
 tags: ["e-way bill", "validity", "extension", "transporter"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-12-20"
 seoTitle: "E-Way Bill Expired? What to Do (In Transit, After 8 Hours)"
 metaDescription: "Expired before dispatch, on the road, or past the 8-hour window? What to do in each case, how to extend on the portal, how many times, and the 360-day cap."
@@ -136,7 +136,7 @@ This is the situation to avoid, because the options are limited:
 - **Set an alert** a few hours before expiry for every long-distance consignment. A shared sheet with e-way bill number, expiry time and driver contact works for small fleets.
 - **Ask drivers to report delays early**, not at the destination.
 - **Enter realistic distance.** The portal auto-calculates PIN-to-PIN distance and allows up to 10% more. Entering too little distance gives you less validity than the route actually needs. Our [distance calculator](/tools/distance-calculator) gives a quick estimate.
-- **Generate the e-way bill close to dispatch**, not the day before. Validity starts at generation, not when the truck leaves.
+- **Generate the e-way bill close to dispatch**, not the day before. Validity counts from when Part B is first entered, not from when the truck leaves.
 
 ## Common mistakes
 

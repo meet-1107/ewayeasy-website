@@ -25,7 +25,7 @@ const faq: Faq[] = [
   },
   {
     q: 'What is the difference between an error and a warning?',
-    a: 'Errors are things that will very likely be rejected or are clearly wrong, such as an invalid GSTIN, a bad PIN or a duplicate document. Warnings need a human look: an unusual vehicle number, missing Part B, or a value under ₹50,000 where an e-way bill may not be needed.',
+    a: 'Errors are things that will very likely be rejected or are clearly wrong, such as an invalid GSTIN, a bad PIN or a duplicate document. Warnings need a human look: an unusual vehicle number, missing Part B, or a value of ₹50,000 or less, where an e-way bill may not be needed.',
   },
   {
     q: 'Is my data uploaded anywhere?',

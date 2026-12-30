@@ -3,7 +3,7 @@ import { safeStorage } from '@/components/tools/ui';
 import { fyToken, financialYearStart } from '@/lib/invoiceSeries';
 import type { TemplateId } from '@/lib/templates/ids';
 import { fromLegacyInvoice, quotationToTaxInvoice } from '@/lib/templates/legacy';
-import { normaliseDocument, todayIso, uid, type DocumentData } from '@/lib/templates/model';
+import { emptyPartyData, isHexColour, LAYOUTS, normaliseDocument, todayIso, uid, type Branding, type DocumentData, type PartyData } from '@/lib/templates/model';
 import { getPreset } from '@/lib/templates/presets';
 
 export const KEYS = {
@@ -11,6 +11,9 @@ export const KEYS = {
   drafts: (id: TemplateId) => `ee-tpl-drafts-${id}`,
   series: (id: TemplateId) => `ee-tpl-series-${id}`,
   products: 'ee-tpl-products',
+  customers: 'ee-tpl-customers',
+  /** Last design chosen for an invoice: { layout, accent, font }. */
+  design: 'ee-tpl-design',
   /** Your logo, shared by all templates (kept out of drafts to save space). */
   logo: 'ee-tpl-logo',
   legacy: {
@@ -23,6 +26,10 @@ export const KEYS = {
 
 export interface Series { prefix: string; next: number }
 export interface Product { id: string; name: string; code: string; code2: string; unit: string; price: string; taxRatePct: string }
+/** A buyer kept for the next invoice, in this browser only. */
+export type Customer = PartyData & { id: string };
+/** Most entries kept in the item list and in the customer list. */
+export const LIST_LIMIT = 500;
 export interface DraftEntry { id: string; savedAt: string; data: DocumentData }
 
 export const seriesNumber = (s: Series) => `${s.prefix}${String(s.next).padStart(4, '0')}`;
@@ -89,6 +96,43 @@ export function loadProducts(): Product[] {
   if (list.length) safeStorage.set(KEYS.products, list);
   return list;
 }
+
+/* ----- customers ----- */
+
+export function loadCustomers(): Customer[] {
+  const raw = safeStorage.get<unknown>(KEYS.customers, []);
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((c) => c && typeof c === 'object' && typeof (c as Customer).name === 'string' && (c as Customer).name.trim()).slice(0, LIST_LIMIT).map((c) => {
+    const x = c as Record<string, unknown>;
+    const party = emptyPartyData();
+    for (const k of Object.keys(party) as (keyof PartyData)[]) if (typeof x[k] === 'string') party[k] = x[k] as string;
+    return { ...party, id: typeof x.id === 'string' && x.id ? x.id : uid('c') };
+  });
+}
+
+/**
+ * The list with this buyer on top. A saved entry with the same name is replaced, unless both have a GSTIN and the
+ * numbers differ: two branches of one firm stay two customers.
+ */
+export function withCustomer(list: Customer[], p: PartyData): Customer[] {
+  const key = (s: string) => s.trim().toLowerCase();
+  const same = (c: Customer) => key(c.name) === key(p.name) && (!key(c.taxId) || !key(p.taxId) || key(c.taxId) === key(p.taxId));
+  return [{ ...p, name: p.name.trim(), taxId: p.taxId.trim().toUpperCase(), id: uid('c') }, ...list.filter((c) => !same(c))].slice(0, LIST_LIMIT);
+}
+
+/* ----- design ----- */
+
+export type DesignChoice = Pick<Branding, 'layout' | 'accent' | 'font'>;
+
+export function loadDesign(): DesignChoice | null {
+  const d = safeStorage.get<unknown>(KEYS.design, null) as Partial<DesignChoice> | null;
+  if (!d || typeof d !== 'object' || !LAYOUTS.includes(d.layout!) || typeof d.accent !== 'string' || !isHexColour(d.accent)) return null;
+  return { layout: d.layout!, accent: d.accent, font: d.font === 'serif' ? 'serif' : 'sans' };
+}
+
+/** True when nothing worth keeping was typed yet: such a document takes the design chosen last. */
+export const isUntouched = (d: DocumentData): boolean =>
+  !d.buyer.name.trim() && !d.items.some((i) => i.description.trim() || i.unitPrice.trim());
 
 /**
  * Initial document for a template: the autosaved draft, else (gst-tax-invoice) the old Invoice Generator

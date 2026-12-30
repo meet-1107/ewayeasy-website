@@ -6,6 +6,7 @@ import ComplianceNote from '@/components/ComplianceNote';
 import JsonLd from '@/components/JsonLd';
 import ToolIcon from './ToolIcon';
 import ToolUsageTracker from './ToolUsageTracker';
+import { LANG_TAG } from '@/lib/locale';
 import { ORG_ID, absoluteUrl, faqLd } from '@/lib/seo';
 import { getTool, toolHref } from '@/lib/tools';
 import { toolGuides } from '@/lib/tool-guides';
@@ -57,7 +58,7 @@ export default function ToolPageLayout({
             operatingSystem: 'Any (web browser)',
             browserRequirements: 'Requires JavaScript',
             isAccessibleForFree: true,
-            inLanguage: 'en-IN',
+            inLanguage: LANG_TAG,
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
             publisher: { '@id': ORG_ID },
           },

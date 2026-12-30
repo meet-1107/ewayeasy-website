@@ -92,13 +92,13 @@ export default function Page() {
       <h2>How to read the e-way bill hint</h2>
       <p>
         Under the form, the tool shows a coloured e-way bill hint based on the reason, the two states and the challan
-        value. It is a first signal, not a ruling. Red means an e-way bill is needed at any value, amber means one is likely,
-        and the neutral hint means you should check the rules for your case.
+        value. It is a first signal, not a ruling. Red means an e-way bill is needed at any value, amber means one is likely
+        needed, and green means one may not be needed, so check the rules for your case.
       </p>
       <ul>
-        <li><strong>“Needs an e-way bill whatever the value”</strong> shows for inter-state job work. Generate the e-way bill with the challan as the document.</li>
-        <li><strong>“Likely needed”</strong> shows when the value is above ₹50,000. Most movements at this value need one, even on a challan.</li>
-        <li><strong>“May not be needed”</strong> shows at ₹50,000 or less. Check your state’s intra-state limit and the special cases before you skip it.</li>
+        <li><strong>Red</strong> shows for inter-state job work. Generate the e-way bill with the challan as the document.</li>
+        <li><strong>Amber</strong> shows when the value is above ₹50,000. Most movements at this value need one, even on a challan.</li>
+        <li><strong>Green</strong> shows at ₹50,000 or less. Check your state’s intra-state limit and the special cases before you skip it.</li>
       </ul>
       <p>
         The hint uses the consignor state and the place of supply. If you leave a state blank, the tool treats the movement

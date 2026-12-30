@@ -107,7 +107,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Can I manage my clients’ e-way bills from one partner account?',
-    a: 'No. The app currently works per business, on that business’s own Android phone, with their own e-way bill portal API login. There is no multi-client dashboard or partner login in the app today.',
+    a: 'No. One EwayEasy account works for one business, on the web and on Android, with that business’s own e-way bill portal API login. There is no multi-client dashboard or partner login today.',
   },
   {
     q: 'What does the app cost my clients?',
@@ -209,9 +209,9 @@ export default function PartnersPage() {
             <div className="mt-6">
               <ComplianceNote title="How the app works today">
                 <p>
-                  EwayEasy works <strong>per business, on a phone</strong>. Each client uses it on their own Android device
-                  with their own e-way bill portal API login. There is no partner dashboard or multi-client login in the app
-                  at present. EwayEasy is independent and not affiliated with GSTN, NIC or any government body.
+                  EwayEasy works <strong>per business, on the web and on Android</strong>. Each client uses their own account
+                  with their own e-way bill portal API login. There is no partner dashboard or multi-client login at present.
+                  EwayEasy is independent and not affiliated with GSTN, NIC or any government body.
                 </p>
               </ComplianceNote>
             </div>

@@ -4,6 +4,7 @@
 import { amountInWords, parseQty, parseRate } from '@/lib/money';
 import { numberToInternationalWords } from '@/lib/words';
 import { checkGstin } from '@/lib/gstin';
+import { inSentence } from '@/lib/formText';
 import { currencyInfo, minorPerMajor } from './currencies';
 import type { DocumentData, LineItem, PartyData, TaxMode } from './model';
 import { TEMPLATE_KIND } from './ids';
@@ -310,12 +311,12 @@ export function validateDocument(
 ): Validation {
   const fe: Validation['fieldErrors'] = {};
   const warnings: string[] = [];
-  if (!data.meta.number.trim()) fe.number = `Enter the ${opts.numberLabel.toLowerCase()}.`;
+  if (!data.meta.number.trim()) fe.number = `Enter the ${inSentence(opts.numberLabel)}.`;
   if (!data.meta.issueDate) fe.issueDate = 'Enter the date.';
   else if (!ISO_DATE.test(data.meta.issueDate)) fe.issueDate = 'Use a valid date.';
   if (data.meta.dueDate && data.meta.issueDate && data.meta.dueDate < data.meta.issueDate) fe.dueDate = 'This is before the document date.';
-  if (!data.seller.name.trim()) fe.sellerName = `Enter the ${opts.sellerLabel.toLowerCase()} name.`;
-  if (!data.buyer.name.trim()) fe.buyerName = `Enter the ${opts.buyerLabel.toLowerCase()} name.`;
+  if (!data.seller.name.trim()) fe.sellerName = `Enter the ${inSentence(opts.sellerLabel)} name.`;
+  if (!data.buyer.name.trim()) fe.buyerName = `Enter the ${inSentence(opts.buyerLabel)} name.`;
   for (const [k, p] of [['email', data.seller.email], ['email', data.buyer.email]] as const) {
     if (p.trim() && !EMAIL.test(p.trim())) fe[k] = 'Check the email address.';
   }
@@ -336,7 +337,7 @@ export function validateDocument(
   if (data.tax.mode === 'india-gst') {
     if (!supplierOf(data).stateCode) {
       if (TEMPLATE_KIND[data.templateId] === 'purchase-order') {
-        warnings.push(`Select the ${opts.buyerLabel.toLowerCase()} state so CGST + SGST or IGST can be worked out.`);
+        warnings.push(`Select the ${inSentence(opts.buyerLabel)} state so CGST + SGST or IGST can be worked out.`);
       } else fe.sellerState = 'Select your state.';
     }
     if (!data.meta.placeOfSupply) fe.placeOfSupply = 'Select the place of supply.';
@@ -346,7 +347,7 @@ export function validateDocument(
     }
     const bg = data.buyer.taxId.trim().toUpperCase();
     if (bg && !fe.buyerTaxId && data.buyer.stateCode && bg.slice(0, 2) !== data.buyer.stateCode) {
-      warnings.push(`The first two digits of the ${opts.buyerLabel.toLowerCase()} GSTIN do not match their state code.`);
+      warnings.push(`The first two digits of the ${inSentence(opts.buyerLabel)} GSTIN do not match their state code.`);
     }
   }
   if (opts.requireIec && data.shipping.iec.trim() && !/^[A-Z0-9]{10}$/i.test(data.shipping.iec.trim())) {

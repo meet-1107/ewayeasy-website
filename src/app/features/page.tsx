@@ -17,6 +17,8 @@ export const metadata = pageMeta({
 });
 
 interface Feature {
+  /** Anchor, for links from other pages (/features#stock). */
+  id?: string;
   title: string;
   text: ReactNode;
   cta: { label: string; href: string };
@@ -65,7 +67,7 @@ const FEATURES: Feature[] = [
   {
     title: 'Product Catalogue',
     text: 'Tick the products to show and share them as a catalogue PDF with your logo and name, or as a link that opens in any browser. Add many products at once from a CSV file.',
-    cta: { label: 'Catalogue in each plan', href: '/pricing' },
+    cta: { label: 'Product catalogue maker', href: '/product-catalogue-maker' },
     icon: (
       <g {...S}>
         <path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2Z" />
@@ -76,7 +78,7 @@ const FEATURES: Feature[] = [
   {
     title: 'Customer Orders',
     text: 'Customers open your link, choose products and quantities and send the order. It comes to Customer orders in the app, and you turn it into an invoice.',
-    cta: { label: 'Orders in each plan', href: '/pricing' },
+    cta: { label: 'How the order link works', href: '/product-catalogue-maker#order-link' },
     icon: (
       <g {...S}>
         <path d="M5 8h14l-1 12H6L5 8Z" />
@@ -85,6 +87,7 @@ const FEATURES: Feature[] = [
     ),
   },
   {
+    id: 'stock',
     title: 'Stock',
     text: 'Stock goes down with sales and up with purchases, for each product and variant. Set a minimum and the product list marks what is running low.',
     cta: { label: 'Stock in each plan', href: '/pricing' },
@@ -96,8 +99,35 @@ const FEATURES: Feature[] = [
     ),
   },
   {
+    id: 'purchases',
+    title: 'Purchases and Expenses',
+    text: 'Enter supplier bills with their GST. The amount goes to the supplier’s ledger and, in plans with stock, the goods go into stock. Record rent, salary, transport and other expenses by category.',
+    cta: { label: 'GST billing software', href: '/gst-billing-software#purchases-payments' },
+    icon: (
+      <g {...S}>
+        <path d="M4 5h2l2 10h9l2-7H7" />
+        <circle cx="9.5" cy="19" r="1.5" />
+        <circle cx="16" cy="19" r="1.5" />
+      </g>
+    ),
+  },
+  {
+    id: 'cash-bank',
+    title: 'Cash and Bank Entries',
+    text: 'Record money you receive and pay, in cash or by bank account, against a bill or on account. Each book shows a running balance, and the party’s balance changes with it.',
+    cta: { label: 'GST billing software', href: '/gst-billing-software#purchases-payments' },
+    icon: (
+      <g {...S}>
+        <rect x="3" y="6" width="18" height="12" rx="2" />
+        <circle cx="12" cy="12" r="2.6" />
+        <path d="M6 9.5v5M18 9.5v5" />
+      </g>
+    ),
+  },
+  {
+    id: 'reports',
     title: 'Party Ledger and Reports',
-    text: 'See what each customer and supplier owes, send a ledger statement as a PDF, and check sales, purchase, cash and bank reports for any period.',
+    text: 'See what each customer owes you and what you owe each supplier, send a ledger statement as a PDF, and check sales, purchase, cash and bank reports for any period.',
     cta: { label: 'See the plans', href: '/pricing' },
     icon: (
       <g {...S}>
@@ -268,7 +298,7 @@ const FEATURES: Feature[] = [
 function FeatureCard({ f, index }: { f: Feature; index: number }) {
   const id = `feature-${index}`;
   return (
-    <article aria-labelledby={id} className="card group flex h-full flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
+    <article id={f.id} aria-labelledby={id} className="card group flex scroll-mt-24 h-full flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
       <div className="flex items-start justify-between gap-3">
         <span
           className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-700 text-white"
@@ -356,7 +386,7 @@ export default function FeaturesPage() {
 
       {/* Screens */}
       <section id="screens" className="section scroll-mt-20" aria-labelledby="screens-heading">
-        <div className="container grid items-center gap-12 lg:grid-cols-2">
+        <div className="container grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow">Real app screens</p>
             <h2 id="screens-heading" className="h2 mt-2">See it before you install</h2>
@@ -378,7 +408,7 @@ export default function FeaturesPage() {
             </ul>
             <p className="mt-6 text-xs text-ink-faint">Real Android app screens · sample data. The same account works in the web app.</p>
             <p className="mt-3 text-sm text-ink-faint">
-              {OFFER_TEXT.trial}, then plans from {FROM_PRICE} a month. No charge per e-way bill. See <a className="underline" href="/pricing">pricing</a>.
+              {OFFER_TEXT.trial}, then plans from {FROM_PRICE} a month. No charge per e-way bill. See <Link className="underline" href="/pricing">pricing</Link>.
             </p>
           </div>
           <div className="relative mx-auto flex w-full max-w-md items-start justify-center gap-4 sm:gap-6">

@@ -87,7 +87,10 @@ export default function QuotationEditor() {
   const warnings = useMemo(() => calc.warnings.map((w) => w
     .replace('Invoice number', 'Quotation number').replace('Invoice date', 'Quotation date')
     .replace('Buyer name', 'Customer name').replace(/buyer/g, 'customer')
-    .replace('Seller name', 'Your business name').replace(/the seller/g, 'your')), [calc.warnings]);
+    .replace('Seller name', 'Your business name').replace(/the seller/g, 'your')
+    // The same words on the Hindi page
+    .normalize('NFC').replace('इनवॉइस', 'कोटेशन').replace(/ख\u093cरीदार/g, 'ग्राहक')
+    .replace('विक्रेता का नाम', 'आपके कारोबार का नाम').replace('विक्रेता का राज्य', 'अपना राज्य').replace(/विक्रेता के/g, 'आपके')), [calc.warnings]);
 
   useEffect(() => {
     if (loaded.current) return;

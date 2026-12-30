@@ -117,7 +117,7 @@ export default function Page() {
         here and much harder to fix after filing, when amendments are the only route.
       </p>
       <ul>
-        <li>Deciding IGST or CGST + SGST from the buyer’s address instead of the place of supply. For goods, the place of supply usually follows where the movement of goods ends.</li>
+        <li>Deciding IGST or CGST + SGST from the buyer’s address instead of the place of supply. For goods, the place of supply usually follows where the movement of goods ends; for an unregistered buyer, it is the address on the invoice.</li>
         <li>Typing a buyer’s GSTIN by hand on each invoice instead of saving it once in a customer master.</li>
         <li>Restarting the invoice series mid-year or using the same number in two branches under one GSTIN.</li>
         <li>Leaving HSN blank on small sales, which leaves gaps in the HSN summary.</li>

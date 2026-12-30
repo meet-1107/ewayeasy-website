@@ -54,7 +54,7 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
     faq: [
       {
         q: 'Where should I start if I am new to e-way bills?',
-        a: 'Read “What is an e-way bill?” first, then the ₹50,000 limit article. Together they tell you whether you need one and who must generate it. Part A and Part B comes next.',
+        a: 'Read the e-way bill guide first, then the ₹50,000 limit article. Together they tell you whether you need one and who must generate it. Part A and Part B comes next.',
       },
       {
         q: 'Are these articles official guidance?',
@@ -75,6 +75,8 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
       { slug: 'how-to-calculate-gst-on-sales-invoice', why: 'Line-by-line GST, discounts, round-off and the CGST/SGST or IGST split.' },
       { slug: 'delivery-challan-vs-tax-invoice', why: 'Moving goods without a sale: job work, approval, branch transfer.' },
       { slug: 'how-to-make-gst-invoice-on-mobile', why: 'Making, saving and sharing a GST invoice from your phone, step by step.' },
+      { slug: 'billing-software-vs-excel', why: 'When a spreadsheet is enough for your invoices, and the signs that it no longer is.' },
+      { slug: 'how-to-make-product-catalogue-pdf', why: 'What to put in a wholesale catalogue, and how to send it and keep it current.' },
     ],
     rules: [
       { when: 'You are GST-registered and the supply is taxable', then: 'Issue a tax invoice with GST shown.' },
@@ -108,7 +110,10 @@ export const CATEGORY_GUIDES: Record<string, CategoryGuide> = {
       'GST compliance on a sales document comes down to three checks: the right tax head (CGST and SGST, or IGST), the right HSN code, and a valid buyer GSTIN. Above ₹5 crore turnover, B2B invoices also need an e-invoice (IRN). These articles explain each check with worked examples and the mistakes that cause mismatches.',
     startHere: [
       { slug: 'hsn-codes-practical-guide', why: 'How many digits you need, how to pick the code and how to keep it consistent.' },
+      { slug: 'einvoice-vs-gst-invoice', why: 'The same sale before and after the IRN, and what a buyer should check.' },
       { slug: 'einvoice-vs-eway-bill', why: 'Which sales need an IRN, which need an e-way bill, and how to make both from one invoice.' },
+      { slug: 'einvoice-cancellation', why: 'The 24-hour limit, the order to cancel in, and what to do after it.' },
+      { slug: 'irn-and-einvoice-qr-code', why: 'What the 64-character IRN is, and three official ways to verify a QR code.' },
     ],
     rules: [
       { when: 'Your location and the place of supply are in the same state', then: 'Charge CGST + SGST (UTGST in Union Territories without a legislature).' },

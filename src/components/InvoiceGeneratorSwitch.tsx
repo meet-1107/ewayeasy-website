@@ -5,8 +5,8 @@ import TemplateEditor from '@/components/templates/TemplateEditor';
 type Mode = 'gst' | 'no-gst';
 
 const MODES: { id: Mode; label: string; sub: string }[] = [
-  { id: 'gst', label: 'With GST', sub: 'Tax invoice · CGST/SGST or IGST' },
-  { id: 'no-gst', label: 'Without GST', sub: 'Simple bill · no tax columns' },
+  { id: 'gst', label: 'With GST', sub: 'CGST/SGST or IGST' },
+  { id: 'no-gst', label: 'Without GST', sub: 'Simple bill, no tax' },
 ];
 
 /** With GST / Without GST switch for the free invoice generator. `#without-gst` in the URL opens the non-GST bill. */
@@ -33,14 +33,14 @@ export default function InvoiceGeneratorSwitch() {
             aria-selected={mode === m.id}
             aria-controls="invoice-editor"
             onClick={() => choose(m.id)}
-            className={`rounded-xl px-3 py-2.5 text-left transition ${mode === m.id ? 'bg-brand-700 text-white shadow' : 'text-ink hover:bg-brand-50'}`}
+            className={`min-w-0 rounded-xl px-3 py-2 text-left transition ${mode === m.id ? 'bg-brand-700 text-white shadow' : 'text-ink hover:bg-brand-50'}`}
           >
-            <span className="block font-display text-sm font-bold sm:text-base">{m.label}</span>
-            <span className={`block text-[11px] leading-4 sm:text-xs ${mode === m.id ? 'text-brand-100' : 'text-ink-faint'}`}>{m.sub}</span>
+            <span className="block truncate font-display text-sm font-bold sm:text-base">{m.label}</span>
+            <span className={`block truncate text-[11px] leading-4 sm:text-xs ${mode === m.id ? 'text-brand-100' : 'text-ink-faint'}`}>{m.sub}</span>
           </button>
         ))}
       </div>
-      <div id="invoice-editor" role="tabpanel" className="mt-5">
+      <div id="invoice-editor" role="tabpanel" className="mt-4">
         {mode === 'gst' ? <TemplateEditor key="gst" templateId="gst-tax-invoice" handoff /> : <TemplateEditor key="no-gst" templateId="simple-sales-invoice" />}
       </div>
     </div>

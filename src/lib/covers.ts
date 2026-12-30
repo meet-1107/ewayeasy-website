@@ -10,6 +10,8 @@ export interface CoverSpec {
   tag: string;
   variant: CoverVariant;
   screen?: ScreenName;
+  /** Variant 'phone': the top of a PDF the app makes (public/images/product) instead of an app screen. */
+  doc?: 'catalogue' | 'einvoice';
   flip?: boolean;
   ribbon?: 'red' | 'amber';
 }
@@ -34,6 +36,12 @@ export const COVERS: Record<string, CoverSpec> = {
   'how-to-make-gst-invoice-on-mobile': { l1: 'GST INVOICE', l2: 'ON MOBILE', tag: 'STEP BY STEP', variant: 'phones', ribbon: 'amber' },
   'einvoice-in-eway-easy-app': { l1: 'E-INVOICE', l2: 'IRN IN APP', tag: 'NEW · ANDROID APP', variant: 'phone', screen: 'invoice', ribbon: 'red' },
   'einvoice-vs-eway-bill': { l1: 'E-INVOICE', l2: 'VS E-WAY BILL', tag: 'WHEN YOU NEED BOTH', variant: 'truck', ribbon: 'amber' },
+  'einvoice-vs-gst-invoice': { l1: 'E-INVOICE', l2: 'VS GST INVOICE', tag: 'SAME BILL + IRN · QR', variant: 'phone', doc: 'einvoice', ribbon: 'amber' },
+  'einvoice-cancellation': { l1: 'CANCEL', l2: 'E-INVOICE', tag: '24-HOUR LIMIT', variant: 'person', screen: 'invoice' },
+  'irn-and-einvoice-qr-code': { l1: 'IRN & QR', l2: 'VERIFY IT', tag: 'E-INVOICE EXPLAINED', variant: 'phone', doc: 'einvoice' },
+  'how-to-make-product-catalogue-pdf': { l1: 'PRODUCT', l2: 'CATALOGUE', tag: 'WHOLESALE PDF', variant: 'phone', doc: 'catalogue', ribbon: 'amber' },
+  'product-variants-sizes-and-prices': { l1: 'ONE PRODUCT', l2: 'MANY SIZES', tag: 'CODES · BRANDS · RATES', variant: 'phone', doc: 'catalogue' },
+  'billing-software-vs-excel': { l1: 'SOFTWARE', l2: 'OR EXCEL?', tag: 'WHEN TO SWITCH', variant: 'phone', screen: 'invoice', ribbon: 'amber' },
   // ---- Guides ----
   'eway-bill-guide': { l1: 'E-WAY BILL', l2: 'MASTER GUIDE', tag: 'EVERYTHING IN ONE', variant: 'truck' },
   'eway-bill-generation': { l1: 'HOW TO', l2: 'GENERATE', tag: 'COMPLETE PROCESS', variant: 'phones' },

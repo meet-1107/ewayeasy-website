@@ -7,7 +7,7 @@ import { isCurrencyCode, type CurrencyCode } from './currencies';
 export const DOCUMENT_VERSION = 1;
 
 export type TaxMode = 'india-gst' | 'single' | 'none' | 'export-zero-rated' | 'export-igst';
-export type Layout = 'classic' | 'modern' | 'compact';
+export type Layout = 'classic' | 'modern' | 'compact' | 'ruled' | 'letterhead';
 export type FontChoice = 'sans' | 'serif';
 export type PaperSize = 'A4' | 'A5' | 'Letter' | 'Legal' | 'Custom';
 export type Orientation = 'portrait' | 'landscape';
@@ -16,7 +16,7 @@ export type TransportMode = '' | 'road' | 'rail' | 'air' | 'ship';
 export type YesNo = '' | 'yes' | 'no';
 
 export const TAX_MODES: TaxMode[] = ['india-gst', 'single', 'none', 'export-zero-rated', 'export-igst'];
-export const LAYOUTS: Layout[] = ['classic', 'modern', 'compact'];
+export const LAYOUTS: Layout[] = ['classic', 'modern', 'compact', 'ruled', 'letterhead'];
 export const PAPER_SIZES: PaperSize[] = ['A4', 'A5', 'Letter', 'Legal', 'Custom'];
 
 export const INCOTERMS_2020 = ['EXW', 'FCA', 'FAS', 'FOB', 'CFR', 'CIF', 'CPT', 'CIP', 'DAP', 'DPU', 'DDP'] as const;
@@ -44,7 +44,7 @@ export interface PartyData {
 export interface LineItem {
   id: string;
   description: string;
-  /** Secondary text printed under the description (specs, drawing no., service details). */
+  /** Secondary text printed under the description (size, brand, colour, specs, drawing no., service details). */
   details: string;
   /** Primary code column: HSN/SAC, SAC, HS code or SKU depending on the template. */
   code: string;
@@ -145,6 +145,10 @@ export interface BankDetails {
   iban: string;
   branch: string;
   upi: string;
+  /** Print a UPI payment QR code when the UPI ID is valid and the currency is INR. */
+  upiQr: boolean;
+  /** Put the document total in the QR code. */
+  upiQrAmount: boolean;
 }
 
 export interface DocumentText {
@@ -243,7 +247,7 @@ export function emptyDocument(templateId: TemplateId): DocumentData {
     schedule: [],
     charges: { freight: '', insurance: '', other: '', otherLabel: 'Other charges', taxRatePct: '' },
     tax: { mode: 'none', label: 'Tax', perLine: true, docRatePct: '', roundOff: false },
-    bank: { accountName: '', bankName: '', accountNo: '', ifsc: '', swift: '', iban: '', branch: '', upi: '' },
+    bank: { accountName: '', bankName: '', accountNo: '', ifsc: '', swift: '', iban: '', branch: '', upi: '', upiQr: false, upiQrAmount: true },
     text: {
       notes: '', terms: '', paymentInstructions: '', declaration: '', qualityTerms: '', tolerance: '', signatureName: '',
       signatureTitle: 'Authorised signatory', approvedBy: '',

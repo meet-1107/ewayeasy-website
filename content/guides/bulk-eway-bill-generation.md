@@ -3,7 +3,7 @@ title: "Bulk E-Way Bill Generation: Complete Guide"
 slug: "bulk-eway-bill-generation"
 description: "Generate bulk e-way bills from invoices saved in EwayEasy, with no Excel or JSON upload, and how the official Excel-to-JSON Bulk Generation Tool compares: data checks, errors and safe retries."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-12-15"
 seoTitle: "Bulk E-Way Bill Generation Tool: Multiple Bills from Invoices"
 metaDescription: "Generate bulk e-way bills from your saved invoices in one go. No Excel or JSON upload is needed. Web and Android app, in every plan with e-way bills. Free for 1 month."
@@ -40,6 +40,8 @@ faq:
     a: "After a bulk upload the portal shows the e-way bill number for each record; download or print each bill from the portal’s print option. You may not need paper at all: the driver can carry the e-way bill number or an RFID mapping instead of a printout, so sharing the numbers is often enough."
 related: ["documents-required-for-eway-bill", "eway-bill-common-errors", "eway-bill-generation", "eway-bill-correction"]
 updateHistory:
+  - date: "2026-12-30"
+    note: "Gave the ERP and API route for large taxpayers a heading of its own."
   - date: "2026-12-20"
     note: "Merged in our separate article on preparing invoice data for bulk processing: spreadsheet traps that change data silently, how to find duplicates before upload, and the freeze-convert-upload-reconcile routine."
   - date: "2026-12-15"
@@ -113,6 +115,8 @@ Delete old copies saved months ago or shared in chat groups, so nobody on the te
 **Can I generate bulk e-way bills from Tally?** Tally has its own e-way bill features, and Tally partners sell TDL add-ons (TDL is Tally's customisation language) that prepare e-way bill data from vouchers. Steps differ by Tally release, such as older Tally.ERP 9 6.x versions and TallyPrime, so follow Tally's help for your release. If it produces a JSON file in the portal's format, upload it through Generate Bulk as above. Install TDL files only from Tally or a partner you trust, because they handle your invoice data.
 
 **Is there a way to skip the Excel file?** Yes. In EwayEasy you tick saved invoices and their e-way bills are generated one after the other, with no Excel tool, no JSON file and no upload.
+
+### ERP and API integration for large taxpayers
 
 Large taxpayers usually connect their ERP to the e-way bill system via **API**, either directly (where eligible) or through a **GST Suvidha Provider (GSP)**. That is system-to-system integration with its own registration, credentials and security requirements. The ERP sends e-way bill data when the invoice is finalised and receives the e-way bill number back, so there is no manual upload at all. In return it needs:
 
@@ -293,7 +297,7 @@ Do not use scripts, browser bots or third-party tools that log in to the portal 
 
 ## Where EwayEasy fits
 
-EwayEasy's bulk screen, described at the top of this page, works from invoices saved in EwayEasy and sends each e-way bill as its own request; each is checked like a single bill and charged only when it is generated. It does not accept Excel or JSON upload files, so for data exported from an ERP, use the official bulk tool or an authorised integration. The free [quantity and tax calculator](/tools/quantity-and-tax-calculator) and [HSN code lookup](/tools/hsn-code-lookup) can help when checking rows in your sheet.
+EwayEasy's bulk screen, described at the top of this page, works from invoices saved in EwayEasy and sends each e-way bill as its own request; each is checked like a single bill and counted in your plan only when it is generated. It does not accept Excel or JSON upload files, so for data exported from an ERP, use the official bulk tool or an authorised integration. The free [quantity and tax calculator](/tools/quantity-and-tax-calculator) and [HSN code lookup](/tools/hsn-code-lookup) can help when checking rows in your sheet.
 
 ## Official sources
 

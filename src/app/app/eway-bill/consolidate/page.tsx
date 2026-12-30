@@ -65,7 +65,8 @@ export default function ConsolidatePage() {
 
   const addOther = () => {
     const number = otherInput.replace(/\D/g, '');
-    if (!/^\d{12}$/.test(number)) return dialog.toast('An e-way bill number has 12 digits', 'danger');
+    // 12 digits; 14 for bills made from January 2027.
+    if (!/^(\d{12}|\d{14})$/.test(number)) return dialog.toast('An e-way bill number has 12 or 14 digits', 'danger');
     const own = eligible.find((ewb) => ewb.ewbNumber === number);
     if (own) setSelected((current) => (current.includes(own.id) ? current : [...current, own.id]));
     else if (ewbs.some((ewb) => ewb.ewbNumber === number)) return dialog.toast(`${number} is cancelled, expired or already consolidated`, 'danger');
@@ -164,7 +165,7 @@ export default function ConsolidatePage() {
           <h2 className="text-base font-bold text-ink">2. Other suppliers&apos; bills <span className="font-normal text-ink-soft">(optional)</span></h2>
           <p className="mt-1 text-sm text-ink-soft">For transporters: add e-way bills made by other suppliers that travel in the same vehicle. You must be their transporter on the portal.</p>
           <div className="mt-3 flex items-end gap-2">
-            <FormInput className="flex-1" label="E-way bill number" inputMode="numeric" maxLength={12} placeholder="12 digits" value={otherInput} onChange={(event) => setOtherInput(event.target.value.replace(/\D/g, ''))} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); addOther(); } }} />
+            <FormInput className="flex-1" label="E-way bill number" inputMode="numeric" maxLength={14} placeholder="12 or 14 digits" value={otherInput} onChange={(event) => setOtherInput(event.target.value.replace(/\D/g, ''))} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); addOther(); } }} />
             <SecondaryButton icon="plus" onClick={addOther}>Add</SecondaryButton>
           </div>
           {others.length ? (

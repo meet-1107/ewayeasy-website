@@ -3,7 +3,7 @@ title: "E-Way Bill Guide: Everything Indian Businesses Need to Know"
 slug: "eway-bill-guide"
 description: "A practical overview of the e-way bill system in India: what it is, when it is required, who generates it, how Part A and Part B work, validity, and links to every detailed guide."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-10-16"
 seoTitle: "E-Way Bill Guide for Indian Businesses (2026)"
 metaDescription: "What an e-way bill is, when it's required, who generates it, Part A vs Part B, validity, cancellation and documents. A practical hub for Indian businesses."
@@ -34,6 +34,8 @@ faq:
     a: "As reported in a GSTN advisory of 4 November 2026, e-way bill numbers move from 12 to 14 digits from 1 January 2027, and consolidated e-way bill numbers from 10 to 11 digits. The rules themselves do not change; confirm on the official portal."
 related: ["eway-bill-generation", "eway-bill-rules", "documents-required-for-eway-bill", "eway-bill-faq"]
 updateHistory:
+  - date: "2026-12-30"
+    note: "The advice on a missed extension window now matches the validity guide: take advice before generating anything new."
   - date: "2026-12-20"
     note: "Merged in our separate 'What is an e-way bill?' article: a worked value example, the kinds of movement that count, and recent changes (180-day document limit, 360-day extension cap, two-factor login, E-Way Bill 2.0 portal)."
   - date: "2026-11-16"
@@ -118,7 +120,7 @@ E-way bill validity is 1 day for every 200 km or part of it for normal cargo, an
 
 ## The e-way bill lifecycle
 
-An e-way bill moves through a fixed sequence: generation, movement with Part B, possible vehicle updates, and then one of extension, cancellation or delivery. Each action has its own time window, and missing a window usually means generating a fresh bill. The table shows who acts and when.
+An e-way bill moves through a fixed sequence: generation, movement with Part B, possible vehicle updates, and then one of extension, cancellation or delivery. Each action has its own time window, and a window that has closed does not open again. The table shows who acts and when.
 
 | Stage | What you can do | Time window |
 |---|---|---|
@@ -128,7 +130,7 @@ An e-way bill moves through a fixed sequence: generation, movement with Part B, 
 | Running late | Extend validity, for exceptional circumstances such as accident or natural calamity | 8 hours before to 8 hours after expiry; total cap of 360 days from generation (from 1 January 2025) |
 | Delivered | Recipient accepts or rejects | Within 72 hours or before delivery, whichever is earlier; otherwise deemed accepted |
 
-Set a reminder for the extension window. Once 8 hours after expiry have passed, the bill cannot be extended, and the goods need a fresh e-way bill before they move further. For fixing errors, see [E-Way Bill Correction](/eway-bill-correction).
+Set a reminder for the extension window. Once 8 hours after expiry have passed, the bill cannot be extended. Do not move the goods further on it; check the portal and take advice before generating anything new. For fixing errors, see [E-Way Bill Correction](/eway-bill-correction).
 
 ## Penalty in plain terms
 

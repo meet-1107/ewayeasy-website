@@ -3,7 +3,7 @@ title: "E-Way Bill Generation: How to Generate an E-Way Bill Online"
 slug: "eway-bill-generation"
 description: "Step-by-step process to generate an e-way bill on the official portal: login, Generate New, transaction type, sub-type, document details, Part A, Part B, submit and print. Also covers SMS, app, API and IRN-based generation."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-12-15"
 seoTitle: "E-Way Bill Generation: How to Generate E-Way Bill Online"
 metaDescription: "E-way bill generation step by step on the portal, a short video, and direct answers: multiple invoices, no GSTIN, blocked GSTIN, private vehicle and more."
@@ -41,6 +41,8 @@ faq:
     a: "On the portal, enter URP (unregistered person) in place of the recipient GSTIN, then type the buyer’s name, address, state and PIN. Everything else, including the ₹50,000 test and Part B, works as for a registered buyer. In the EwayEasy app, leave the buyer GSTIN empty and fill in the details."
 related: ["documents-required-for-eway-bill", "eway-bill-distance-rules", "eway-bill-validity", "eway-bill-common-errors"]
 updateHistory:
+  - date: "2026-12-30"
+    note: "Corrected the answer on blocked GSTINs: since May 2021 the block covers only goods going out from that GSTIN."
   - date: "2026-12-15"
     note: "Added the how-to video and quick answers on multiple invoices and vehicles, timing, generating without a GSTIN, blocked GSTINs, which portal to use, and who can generate or cancel."
   - date: "2026-12-12"
@@ -279,7 +281,7 @@ It depends on who has no GSTIN:
 
 #### Why is e-way bill generation blocked when GST returns are not filed?
 
-Under Rule 138E, the portal blocks e-way bills for a GSTIN that has not filed its returns for two consecutive tax periods (GSTR-3B for regular taxpayers, CMP-08 for composition dealers). The block applies when that GSTIN is the supplier or the recipient. To restore it, file the pending returns; the portal lifts the block after it updates. A taxpayer can also apply to the tax officer for unblocking in Form EWB-05.
+Under Rule 138E, the portal blocks e-way bills for a GSTIN that has not filed its returns for two consecutive tax periods (GSTR-3B for regular taxpayers, CMP-08 for composition dealers). The block covers goods going out from that GSTIN, whoever makes the e-way bill. Since 18 May 2021 (Notification No. 15/2021–Central Tax), goods coming to it are not covered. To restore generation, file the pending returns; the portal lifts the block after it updates. A taxpayer can also apply to the tax officer for unblocking in Form EWB-05.
 
 **In EwayEasy:** the app cannot get past a block. The portal rejects the request, and because only a generated bill is counted, it does not use up your plan.
 

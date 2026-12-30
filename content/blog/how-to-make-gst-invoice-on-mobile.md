@@ -3,9 +3,9 @@ title: "How to Make a GST Invoice on Your Phone, Step by Step"
 slug: "how-to-make-gst-invoice-on-mobile"
 excerpt: "Create a GST invoice on your Android phone with the EwayEasy app: GSTIN auto-fill, saved products with HSN, automatic tax split and an optional e-way bill."
 category: "invoicing"
-tags: ["gst invoice on mobile", "invoice maker app", "android", "e-way easy app", "gst invoice"]
+tags: ["gst invoice on mobile", "invoice maker app", "android", "eway easy app", "gst invoice"]
 publishedAt: "2026-11-06"
-updatedAt: "2026-12-27"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-11-06"
 seoTitle: "How to Make a GST Invoice on Mobile, Step by Step"
 metaDescription: "Make a GST invoice on your phone, step by step: add your GSTIN, auto-fill buyer details, pick products with HSN, preview and continue to the e-way bill."
@@ -25,9 +25,9 @@ faq:
   - q: "Do I have to type the buyer's address every time?"
     a: "No. Enter the buyer's GSTIN and their name, address, state and PIN fill automatically. Buyers you have billed before are saved, so a repeat customer is picked from a list."
   - q: "Can I make an invoice for an unregistered buyer on mobile?"
-    a: "Yes. Leave the buyer GSTIN empty and enter the name, address, state and PIN yourself. Check the state carefully, because it decides whether CGST + SGST or IGST applies."
+    a: "Yes. Leave the buyer GSTIN empty and enter the name, address, state and PIN yourself. If the billing and delivery addresses differ, enter the delivery address: for a buyer without a GSTIN, the state in the address on the invoice decides whether CGST + SGST or IGST applies."
   - q: "Is there an iPhone version of the app?"
-    a: "The EwayEasy app is available for Android. On an iPhone or any other device, you can use the free online invoice generator in your phone's browser."
+    a: "The EwayEasy app is available for Android only. On an iPhone, open the web app at ewayeasy.in in your phone's browser; it uses the same account and saved data. For a one-off bill, the free online invoice generator works in the browser too, without sign-up."
 related: ["invoice-with-gst-vs-without-gst", "invoice-vs-bill-vs-receipt"]
 ---
 > **Quick answer:** Install the EwayEasy Android app, add your GSTIN once, and start an invoice: the buyer's GSTIN fills their name and address, and saved products bring their HSN. The app works out CGST + SGST or IGST, and you preview, save and download the PDF. The first month is free, with 20 invoices.
@@ -63,7 +63,7 @@ Open create invoice and type the buyer's GSTIN. Their **name, address, state and
 
 If the buyer is not registered, leave the GSTIN empty and enter their details by hand. Buyers are saved to your list, so a repeat customer is one tap next time.
 
-If the goods go to a different address, fill **Ship To** as well. The tax type still follows the place of supply, which for a bill-to-ship-to sale of goods is generally the bill-to buyer's location.
+If the goods go to a different address, fill **Ship To** as well. The tax type still follows the place of supply, which for a bill-to-ship-to sale of goods is generally the bill-to buyer's location. For a buyer without a GSTIN, enter the delivery address as the buyer's address, because the address on the invoice decides the tax type.
 
 ### Step 3: Add products
 

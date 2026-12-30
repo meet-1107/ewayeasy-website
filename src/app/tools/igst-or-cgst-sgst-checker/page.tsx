@@ -17,7 +17,11 @@ const faq: Faq[] = [
   },
   {
     q: 'Is it decided by the buyer’s GSTIN state or the delivery address?',
-    a: 'For goods that move, the place of supply is where the movement ends for delivery to the buyer (section 10(1)(a) of the IGST Act). The exception is bill-to-ship-to: when you deliver to someone else on the buyer’s instructions, the place of supply is the buyer’s principal place of business (section 10(1)(b)). So the GSTIN state is often, but not always, the answer.',
+    a: 'For goods that move to a registered buyer, the place of supply is where the movement ends for delivery to the buyer (section 10(1)(a) of the IGST Act). The exception is bill-to-ship-to: when you deliver to someone else on the buyer’s instructions, the place of supply is the buyer’s principal place of business (section 10(1)(b)). So the GSTIN state is often, but not always, the answer.',
+  },
+  {
+    q: 'What if the buyer is not registered under GST?',
+    a: 'Since 1 October 2023, the place of supply is the buyer’s address recorded on the invoice, or your own location if no address is recorded (section 10(1)(ca) of the IGST Act). Writing only the state’s name counts as recording the address. If the billing and delivery addresses differ, record the delivery address and use it.',
   },
   {
     q: 'Is a supply to an SEZ unit in my own state IGST?',
@@ -29,7 +33,7 @@ const faq: Faq[] = [
   },
   {
     q: 'What if the buyer collects the goods from my godown?',
-    a: 'Section 10(1)(a) covers movement by the recipient too, so the place where the movement ends for delivery still decides. Where that is can be unclear for ex-works sales, so record the delivery terms on the invoice and take advice if the buyer is in another state.',
+    a: 'For a registered buyer, section 10(1)(a) covers movement by the recipient too, so the place where the movement ends for delivery still decides. Where that is can be unclear for ex-works sales, so record the delivery terms on the invoice and take advice if the buyer is in another state. For an unregistered buyer, the address on the invoice decides.',
   },
   {
     q: 'What happens if I charge the wrong one?',
@@ -68,6 +72,7 @@ export default function Page() {
       <ol>
         <li><strong>Export or SEZ first.</strong> Both are inter-state by law, whatever the states (section 7(5)).</li>
         <li><strong>Bill-to-ship-to.</strong> If you deliver to another party on the buyer’s instructions, the place of supply is the buyer’s principal place of business (section 10(1)(b)).</li>
+        <li><strong>Buyer not registered.</strong> The place of supply is the buyer’s address recorded on the invoice, or your own location if none is recorded (section 10(1)(ca)). Goods installed at site follow the installation rule below.</li>
         <li><strong>Goods that move.</strong> Otherwise, the place of supply is where the movement ends for delivery to the buyer (section 10(1)(a)), whoever moves the goods.</li>
         <li><strong>No movement or installation.</strong> Where the goods are when handed over (section 10(1)(c)), or the site where they are installed or assembled (section 10(1)(d)).</li>
         <li><strong>Compare with your state.</strong> Same state or UT: CGST + SGST, or CGST + UTGST in a UT without a legislature. Different: IGST (sections 7(1) and 8(1)).</li>
@@ -84,6 +89,7 @@ export default function Page() {
           <tbody>
             <tr><td>Surat distributor, delivered to Surat</td><td>Gujarat</td><td>CGST ₹18,000 + SGST ₹18,000</td></tr>
             <tr><td>Jaipur contractor, delivered to Jaipur</td><td>Rajasthan</td><td>IGST ₹36,000</td></tr>
+            <tr><td>Homeowner in Jaipur without a GSTIN, Jaipur address on the invoice</td><td>Rajasthan (address on the invoice)</td><td>IGST ₹36,000</td></tr>
             <tr><td>Mumbai trader orders, goods go to its customer in Surat</td><td>Maharashtra (bill-to)</td><td>IGST ₹36,000, though the truck stays in Gujarat</td></tr>
             <tr><td>Ahmedabad trader orders, goods go to its customer in Indore</td><td>Gujarat (bill-to)</td><td>CGST ₹18,000 + SGST ₹18,000, though the truck leaves Gujarat</td></tr>
             <tr><td>SEZ unit near Ahmedabad, for authorised operations</td><td>Treated as inter-state</td><td>IGST, zero-rated: nil under LUT</td></tr>

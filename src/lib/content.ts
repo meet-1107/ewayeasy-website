@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { Marked, type Tokens } from 'marked';
+import { LANG_TAG, localePath } from './locale';
 
 const ROOT = path.join(process.cwd(), 'content');
 
@@ -31,10 +32,13 @@ export interface Doc {
   image?: string;
   /** Optional YouTube video shown at the top of the article (our own channel only). */
   video?: DocVideo;
+  cta?: DocCta;
 }
 export interface DocVideo { id: string; title: string; description: string; uploadDate: string; duration: string; caption: string }
 export interface Post extends Doc { category: string; tags: string[] }
 export interface Guide extends Doc { updateHistory: { date: string; note: string }[] }
+/** Wording for the mid-article card and end banner, when the article brings its own (article-cta.ts has the rest). */
+export interface DocCta { title: string; label: string; endTitle: string; feature?: { href: string; label: string } }
 
 export function slugify(text: string) {
   return text
@@ -82,7 +86,11 @@ function render(md: string) {
         const t = title ? ` title="${title}"` : '';
         return external
           ? `<a href="${href}"${t} target="_blank" rel="noopener noreferrer">${inner}</a>`
-          : `<a href="${href}"${t}>${inner}</a>`;
+          : `<a href="${localePath(href)}"${t}>${inner}</a>`;
+      },
+      // Buttons written as HTML in an article: their links need the /hi address too.
+      html({ text }: Tokens.HTML | Tokens.Tag) {
+        return text.replace(/href="(\/[^"]*)"/g, (_, h: string) => `href="${localePath(h)}"`);
       },
       table(token: Tokens.Table) {
         const inline = (cell: Tokens.TableCell) => marked.parseInline(cell.text) as string;
@@ -138,6 +146,7 @@ function base(data: Record<string, unknown>, body: string, file: string): Doc {
     related: (data.related as string[]) ?? [],
     image: coverFor(String(data.slug ?? file)),
     video: data.video ? (data.video as DocVideo) : undefined,
+    cta: data.cta ? (data.cta as DocCta) : undefined,
     ...r,
   };
 }
@@ -177,40 +186,6 @@ export function getAllGuides(): Guide[] {
 }
 
 /**
- * Hindi guides (content/hi/guides/*.md), served at /hi/<slug>. Each one is written by hand from a
- * verified English guide (englishSlug) and says nothing the English guide does not.
- */
-export interface HindiGuide extends Guide {
-  englishSlug: string;
-  /** Hindi wording for the mid-article card and end banner (the English rules in article-cta.ts do not apply). */
-  cta?: { title: string; label: string; endTitle: string; feature?: { href: string; label: string } };
-}
-
-let hindiCache: HindiGuide[] | null = null;
-export function getHindiGuides(): HindiGuide[] {
-  if (!hindiCache) {
-    hindiCache = readDir(path.join('hi', 'guides'), (data, body, file) => ({
-      ...toGuide(data, body, file),
-      englishSlug: String(data.englishSlug ?? file),
-      cta: data.cta as HindiGuide['cta'],
-    }));
-  }
-  return hindiCache;
-}
-export function getHindiGuide(slug: string) {
-  return getHindiGuides().find((g) => g.slug === slug);
-}
-
-/** Every page that has a Hindi version: English path and Hindi path. The language selector uses this list only. */
-export function hindiPairs(): { en: string; hi: string }[] {
-  return getHindiGuides().map((g) => ({ en: `/${g.englishSlug}`, hi: `/hi/${g.slug}` }));
-}
-
-/** hreflang alternates shared by an English page and its Hindi version (English is the default). */
-export function languageAlternates(enPath: string, hiPath: string): Record<string, string> {
-  return { 'en-IN': enPath, 'hi-IN': hiPath, 'x-default': enPath };
-}
-/**
  * Guides whose markdown is rendered inside a dedicated page under src/app instead of the [guide] route
  * (the page owns the URL). They stay in getAllGuides() for listings, the feed and author pages, but
  * [guide] must not build them and the guides sitemap must not list them (the pages sitemap does).
@@ -239,7 +214,7 @@ export function toSummary(p: Post) {
   };
 }
 
-export function formatDate(iso: string, locale: 'en-IN' | 'hi-IN' = 'en-IN') {
+export function formatDate(iso: string, locale: 'en-IN' | 'hi-IN' = LANG_TAG) {
   if (!iso) return '';
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: locale === 'hi-IN' ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' });
 }

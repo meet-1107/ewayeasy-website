@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  DEFAULT_CAPS, calculateInterest, calculateLateFee, daysLate, daysLateISO, parseISODate, splitHalf,
+  DEFAULT_CAPS, INTEREST_RATE_BP, calculateInterest, calculateLateFee, daysLate, daysLateISO, parseISODate, splitHalf,
 } from './gstPenalty';
 
 describe('dates and day count', () => {
@@ -34,10 +34,13 @@ describe('calculateInterest (Section 50)', () => {
     expect(r.interestPaise).toBe(1_479_45); // ₹1,479.45
     expect(r.interestRupeePaise).toBe(1_479_00); // ₹1,479
   });
-  it('24% p.a. on ₹50,000 for 10 days', () => {
-    const r = calculateInterest(50_000_00, 2400, 10);
-    expect(r.interestPaise).toBe(328_77);
-    expect(r.interestRupeePaise).toBe(329_00);
+  it('one rate, 18% p.a., for late tax and for wrong ITC availed and utilised', () => {
+    expect(INTEREST_RATE_BP).toBe(1800);
+  });
+  it('wrong ITC of ₹50,000 used for 10 days at 18% p.a.', () => {
+    const r = calculateInterest(50_000_00, INTEREST_RATE_BP, 10);
+    expect(r.interestPaise).toBe(246_58); // ₹246.575…
+    expect(r.interestRupeePaise).toBe(247_00);
   });
   it('rounds half up to the paisa', () => {
     // 1825 paise × 18% × 5 / 365 = 4.5 paise

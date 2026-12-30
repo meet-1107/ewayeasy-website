@@ -4,6 +4,8 @@
 import type { DocumentData } from '@/lib/templates/model';
 import type { DocumentTotals } from '@/lib/templates/calc';
 import { formatMoney, formatNumberMinor } from '@/lib/templates/currencies';
+import type { QrShape } from '@/lib/templates/qr';
+import { buildView } from '@/lib/templates/render';
 
 export type RollWidth = 58 | 80;
 
@@ -14,7 +16,11 @@ const dmy = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split('-').r
 
 const pct = (bp: number) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, '')}%`;
 
-export function thermalHtml(data: DocumentData, t: DocumentTotals, width: RollWidth): string {
+/** Printed side of the UPI code on a receipt, quiet zone included. */
+const QR_MM = 30;
+
+/** `qr` is the drawn UPI code (qrShape of the document's payment link), when one is printed. */
+export function thermalHtml(data: DocumentData, t: DocumentTotals, width: RollWidth, qr: QrShape | null = null): string {
   const cur = t.currency;
   const money = (m: number) => formatMoney(m, cur);
   const num = (m: number) => formatNumberMinor(m, cur);
@@ -30,6 +36,7 @@ export function thermalHtml(data: DocumentData, t: DocumentTotals, width: RollWi
       .filter(Boolean).join(' · ');
     return `<div class="item">
       <div class="desc">${esc(it.description)}</div>
+      ${it.details.trim() ? `<div class="meta">${esc(it.details.trim())}</div>` : ''}
       ${row(`${qty} × ${num(ln.price)}`, num(gst ? ln.taxable : ln.total))}
       ${meta ? `<div class="meta">${meta}</div>` : ''}
     </div>`;
@@ -47,6 +54,7 @@ export function thermalHtml(data: DocumentData, t: DocumentTotals, width: RollWi
 
   const title = data.meta.title || (gst ? 'Tax Invoice' : 'Bill');
   const upi = data.bank.upi?.trim();
+  const upiView = qr ? buildView(data, t).upi : null;
   const note = (data.text.notes || data.text.terms || '').trim();
   const body = width === 58 ? 48 : 72; // printable width in mm
   const font = width === 58 ? 10 : 11.5;
@@ -61,8 +69,10 @@ export function thermalHtml(data: DocumentData, t: DocumentTotals, width: RollWi
   .hr { border-top: 1px dashed #000; margin: 2mm 0; }
   .row { display: flex; justify-content: space-between; gap: 2mm; }
   .row span:last-child { text-align: right; white-space: nowrap; }
-  .item { margin: 1.2mm 0; } .desc { font-weight: 700; word-break: break-word; }
-  .meta, .small { font-size: 0.85em; }
+  .row span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .qr { width: ${QR_MM}mm; height: ${QR_MM}mm; display: block; margin: 0 auto; }
+  .item { margin: 1.2mm 0; } .desc { font-weight: 700; overflow-wrap: anywhere; }
+  .meta, .small { font-size: 0.85em; overflow-wrap: anywhere; }
   .total { font-weight: 700; font-size: 1.2em; margin-top: 1mm; }
   p { margin: 0.6mm 0; word-break: break-word; }
 </style></head><body>
@@ -83,14 +93,18 @@ export function thermalHtml(data: DocumentData, t: DocumentTotals, width: RollWi
   ${row('TOTAL', money(t.total), 'total')}
   ${t.words ? `<p class="small">${esc(t.words)}</p>` : ''}
   <div class="hr"></div>
-  ${upi ? `<p class="c small">Pay by UPI: ${esc(upi)}</p>` : ''}
-  ${note ? `<p class="c small">${esc(note.slice(0, 240))}</p>` : ''}
+  ${qr && upiView ? `<p class="c b small">${esc(upiView.title)}</p>
+  <svg class="qr" viewBox="0 0 ${qr.size} ${qr.size}" shape-rendering="crispEdges"><rect width="${qr.size}" height="${qr.size}" fill="#fff"/><path d="${qr.d}" fill="#000"/></svg>
+  <p class="c small">${esc(upi)}${upiView.amount ? `<br><b>${esc(upiView.amount)}</b>` : ''}</p>` : upi ? `<p class="c small">Pay by UPI: ${esc(upi)}</p>` : ''}
+  ${note ? `<p class="c small">${esc(note).replace(/\n/g, '<br>')}</p>` : ''}
   <p class="c">Thank you!</p>
 </body></html>`;
 }
 
 /** Prints the receipt through the system print dialog; pick the thermal printer there. */
-export function printThermal(data: DocumentData, totals: DocumentTotals, width: RollWidth): void {
+export async function printThermal(data: DocumentData, totals: DocumentTotals, width: RollWidth): Promise<void> {
+  const link = buildView(data, totals).upi?.link;
+  const qr = link ? (await import('@/lib/templates/qr')).qrShape(link) : null;
   const frame = document.createElement('iframe');
   frame.setAttribute('aria-hidden', 'true');
   frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
@@ -98,7 +112,7 @@ export function printThermal(data: DocumentData, totals: DocumentTotals, width: 
   const doc = frame.contentDocument;
   if (!doc || !frame.contentWindow) { frame.remove(); return; }
   doc.open();
-  doc.write(thermalHtml(data, totals, width));
+  doc.write(thermalHtml(data, totals, width, qr));
   doc.close();
   const win = frame.contentWindow;
   const cleanup = () => setTimeout(() => frame.remove(), 500);

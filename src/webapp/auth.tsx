@@ -52,12 +52,16 @@ async function loadClient(): Promise<AuthClient> {
   return (await import('./firebase')).authClient();
 }
 
+/** Asked for as soon as this file runs, not only once the page has come alive: the sign-in check then starts sooner. */
+let early = typeof window === 'undefined' ? null : loadClient();
+early?.catch(() => { early = null; });
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setLoading] = useState(true);
   const [sessionExpired, setSessionExpired] = useState(false);
   const clientRef = useRef<Promise<AuthClient> | null>(null);
-  const client = () => (clientRef.current ??= loadClient());
+  const client = () => (clientRef.current ??= early ?? loadClient());
 
   useEffect(() => {
     let unsubscribe: (() => void) | undefined;

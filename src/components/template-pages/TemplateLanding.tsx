@@ -9,6 +9,7 @@ import TemplateCard from './TemplateCard';
 import GuidanceBlocks from './GuidanceBlocks';
 import FaqSection from './FaqSection';
 import RelatedResources from './RelatedResources';
+import { LANG_TAG } from '@/lib/locale';
 import { absoluteUrl } from '@/lib/seo';
 import { TEMPLATE_KIND, categoryHref, templateHref, templatesOf, type DocumentKind, type TemplateId } from '@/lib/templates/ids';
 import { CATEGORY_CONTENT, categoryContent, templateContent } from '@/lib/templates/catalog';
@@ -48,7 +49,7 @@ export default function TemplateLanding({ id }: { id: TemplateId }) {
             name: t.h1,
             description: t.metaDescription,
             url: absoluteUrl(path),
-            inLanguage: 'en-IN',
+            inLanguage: LANG_TAG,
             isPartOf: { '@type': 'CollectionPage', name: c.h1, url: absoluteUrl(categoryHref(kind)) },
           },
           {

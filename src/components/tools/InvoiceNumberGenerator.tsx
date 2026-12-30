@@ -5,6 +5,7 @@ import {
   MAX_INVOICE_NO_LENGTH, MAX_SERIES_COUNT, checkSeries, financialYearStart, fyToken, generateSeries,
   type FyStyle, type Separator,
 } from '@/lib/invoiceSeries';
+import { formText } from '@/lib/formText';
 import { CopyButton, Segmented, TextField } from './ui';
 
 type Mode = 'generate' | 'check';
@@ -179,14 +180,14 @@ export default function InvoiceNumberGenerator() {
               <div className="space-y-4">
                 <dl className="grid gap-3 sm:grid-cols-4">
                   {[
-                    ['Numbers checked', checked.rows.length],
+                    [formText('Numbers checked'), checked.rows.length],
                     ['Duplicates', checked.duplicates.length],
                     ['Gaps', checked.gaps.length],
                     ['Out of order', checked.outOfOrder.length],
                   ].map(([k, v]) => (
                     <div key={k} className="card p-4">
                       <dt className="text-xs text-ink-soft">{k}</dt>
-                      <dd className={`font-display text-2xl font-bold tabular-nums ${k !== 'Numbers checked' && Number(v) > 0 ? 'text-red-600' : 'text-ink'}`}>{v}</dd>
+                      <dd className={`font-display text-2xl font-bold tabular-nums ${k !== formText('Numbers checked') && Number(v) > 0 ? 'text-red-600' : 'text-ink'}`}>{v}</dd>
                     </div>
                   ))}
                 </dl>

@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import { PLAY_STORE_URL, SITE, SITE_URL } from './site';
 import { OFFER_TEXT } from './offer';
 import { PLANS } from './plans';
+import { HINDI, LANG_TAG, hasHindi, localePath } from './locale';
 
+/** Full address of a page in the language of this build, or of a file. */
 export function absoluteUrl(path = '/') {
-  return `${SITE_URL}${path === '/' ? '' : path}`;
+  const here = localePath(path);
+  return `${SITE_URL}${here === '/' ? '' : here}`;
 }
 
 export const ORG_ID = `${SITE_URL}/#org`;
@@ -18,7 +21,7 @@ export function websiteLd() {
     name: SITE.name,
     alternateName: ['E-Way Easy', 'Eway Easy', 'ewayeasy.in'],
     url: SITE_URL,
-    inLanguage: 'en-IN',
+    inLanguage: ['en-IN', 'hi-IN'],
     publisher: { '@id': ORG_ID },
   };
 }
@@ -59,7 +62,6 @@ export function articleLd(o: {
   keywords?: string[];
   wordCount?: number;
   author: { name: string; url: string };
-  inLanguage?: 'en-IN' | 'hi-IN';
 }) {
   return {
     '@context': 'https://schema.org',
@@ -75,7 +77,7 @@ export function articleLd(o: {
     ...(o.section ? { articleSection: o.section } : {}),
     ...(o.keywords?.length ? { keywords: o.keywords.join(', ') } : {}),
     ...(o.wordCount ? { wordCount: o.wordCount } : {}),
-    inLanguage: o.inLanguage ?? 'en-IN',
+    inLanguage: LANG_TAG,
     isAccessibleForFree: true,
   };
 }
@@ -93,15 +95,14 @@ export function pageMeta(opts: {
   noindex?: boolean;
   /** With noindex: also ask crawlers not to follow the page's links (private app and sign-in pages). */
   nofollow?: boolean;
-  /** hreflang alternates (language code -> path), for a page that has a version in another language. */
-  languages?: Record<string, string>;
-  /** Open Graph locale, e.g. hi_IN for a Hindi page (default SITE.locale). */
-  locale?: string;
 }): Metadata {
   const url = absoluteUrl(opts.path);
   const image = opts.image ?? '/images/og-default.png';
   // Title links: brand once, and short. Skip the " | EwayEasy" suffix when the title already names the
   // brand or the suffix would push it past ~65 characters (Google shows the site name separately).
+  // hreflang: the English page and its Hindi version name each other; English is the default.
+  const english = `${SITE_URL}${opts.path === '/' ? '' : opts.path}`;
+  const languages = !opts.noindex && hasHindi(opts.path) ? { 'en-IN': english, 'hi-IN': `${SITE_URL}${localePath(opts.path, 'hi')}`, 'x-default': english } : undefined;
   const withSuffix = !opts.title.includes(SITE.name) && opts.title.length + TITLE_SUFFIX.length <= 65;
   return {
     title: withSuffix ? opts.title : { absolute: opts.title },
@@ -110,7 +111,7 @@ export function pageMeta(opts: {
     // Page-level alternates replace the layout's, so the feed link is repeated here.
     alternates: {
       canonical: url,
-      ...(opts.languages ? { languages: Object.fromEntries(Object.entries(opts.languages).map(([k, p]) => [k, absoluteUrl(p)])) } : {}),
+      ...(languages ? { languages } : {}),
       types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'EwayEasy guides and articles' }] },
     },
     openGraph: {
@@ -118,7 +119,7 @@ export function pageMeta(opts: {
       description: opts.description,
       url,
       siteName: SITE.name,
-      locale: opts.locale ?? SITE.locale,
+      locale: HINDI ? 'hi_IN' : SITE.locale,
       type: opts.type ?? 'website',
       images: [{ url: image, ...imageSize(image) }],
       ...(opts.type === 'article'
@@ -143,14 +144,16 @@ export function breadcrumbLd(crumbs: { name: string; href: string }[], homeName 
 }
 
 const SOFTWARE_APP_DESCRIPTION =
-  'E-way bill generator software for the web and Android: create the GST sales invoice, generate e-way bills from it one at a time or in bulk, then update Part B, extend or cancel them.';
+  'GST billing software for the web and Android: make GST invoices, generate e-invoices (IRN) and e-way bills from them, share a product catalogue, take orders, and keep purchases, payments and party ledgers.';
 
 // Only features verified in content/EDITORIAL_BRIEF.md belong here. Web = ewayeasy.in/app; Android = the Play app.
 const SOFTWARE_APP_FEATURES = [
+  'GST invoice, bill of supply, delivery challan, proforma, credit note and debit note (web and Android)',
   'Generate an e-way bill from a GST invoice (web and Android)',
-  'GST sales invoice with live preview (web and Android)',
   'E-invoice (IRN) with the signed QR on the invoice (web and Android)',
-  'Product catalogue, customer orders and stock (web and Android)',
+  'Product catalogue PDF with rates, and an order link for customers (web and Android)',
+  'Customer orders and stock by product and variant (web and Android)',
+  'Purchase bills, expenses, cash and bank entries',
   'Fill buyer details from the GSTIN',
   'Fill HSN codes from saved products',
   'Calculate road distance from PIN codes',
@@ -182,7 +185,7 @@ export function softwareAppLd(description = SOFTWARE_APP_DESCRIPTION) {
     description,
     // Real web-app screens captured on sample data (public/images/product, see ProductShot.tsx).
     image: absoluteUrl('/images/product/dashboard-1600.webp'),
-    screenshot: ['dashboard', 'invoice', 'generate', 'bulk'].map((s) => absoluteUrl(`/images/product/${s}-1600.webp`)),
+    screenshot: ['dashboard', 'invoice', 'generate', 'einvoice', 'catalogue'].map((s) => absoluteUrl(`/images/product/${s}-1600.webp`)),
     featureList: SOFTWARE_APP_FEATURES,
     offers: {
       '@type': 'AggregateOffer',

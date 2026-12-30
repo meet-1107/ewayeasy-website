@@ -7,6 +7,8 @@ import {
   formatDocDate, INCOTERM_NAMES, isHexColour, type DocumentData, type PaperSettings, type PartyData, type SectionKey,
 } from './model';
 import { getPreset, type ColumnDef, type ColumnKey, type TemplatePreset } from './presets';
+import { FOOTER_PT } from './pages';
+import { upiLink, upiPayment } from './upi';
 
 export type Pair = [label: string, value: string];
 
@@ -36,6 +38,17 @@ export interface LineRowView {
   details: string;
 }
 
+/** The UPI payment QR code: what it holds and the text printed under it. The code itself is drawn by qr.ts. */
+export interface UpiView {
+  title: string;
+  link: string;
+  /** UPI ID, cut into lines so no renderer adds a hyphen to it. */
+  idLines: string[];
+  amount: string | null;
+  /** Printed side of the code, quiet zone included. */
+  mm: number;
+}
+
 export interface PaperDims {
   widthMm: number;
   heightMm: number;
@@ -58,6 +71,8 @@ export interface DocumentView {
   accent: string;
   font: 'sans' | 'serif';
   layout: DocumentData['branding']['layout'];
+  /** Body text size in points. */
+  size: number;
   logo: string | null;
   logoWidth: number;
   seller: PartyView;
@@ -75,6 +90,9 @@ export interface DocumentView {
   breakdown: TableView | null;
   words: string | null;
   bankRows: Pair[];
+  upi: UpiView | null;
+  /** Empty ruled space under a short item list (boxed layout), in points. */
+  filler: number;
   textBlocks: { title: string; body: string }[];
   schedule: TableView | null;
   declaration: { title: string; body: string } | null;
@@ -149,6 +167,80 @@ function partyView(title: string, p: PartyData, taxLabel: string, opts: { india:
   const contact = [p.phone.trim() && `Tel: ${p.phone.trim()}`, p.email.trim()].filter(Boolean).join(' · ');
   if (contact) lines.push(contact);
   return { title, name: p.name.trim(), lines };
+}
+
+/* ---------------- layouts ---------------- */
+
+const BODY_PT: Record<DocumentData['branding']['layout'], number> = { classic: 8.2, modern: 8.2, compact: 7.4, ruled: 8, letterhead: 8.3 };
+
+/** Fewest item lines the boxed layout shows; a shorter list gets empty ruled space instead. */
+const RULED_ROWS = 6;
+
+/**
+ * Empty ruled space under a short item list, in points. Only the room that is really left on the sheet is used: the
+ * height of everything else is estimated (a little high), so this space alone never causes a second page.
+ */
+function fillerPt(v: Omit<DocumentView, 'filler'>): number {
+  const missing = RULED_ROWS - v.rows.length;
+  if (v.layout !== 'ruled' || missing <= 0 || v.rows.length === 0 || v.paper.widthMm < 180) return 0;
+  const inner = v.paper.widthPt - 2 * v.paper.marginPt;
+  const line = v.size * 1.38;
+  /** Lines a text takes in a column that is `share` of the sheet wide. */
+  const lines = (text: string, share: number) => text.split('\n').reduce((n, l) => n + Math.max(1, Math.ceil((l.length * v.size * 0.56) / Math.max(20, inner * share - 12))), 0);
+  const all = (list: string[], share: number) => list.reduce((n, l) => n + lines(l, share), 0);
+  const party = (p: PartyView, share: number) => 10 + 1.2 * line * (1 + lines(p.name, share)) + line * all(p.lines, share);
+  const parties = [v.buyer, v.shipTo, v.notify].filter((p): p is PartyView => !!p);
+  const columns = v.columns.reduce((a, c) => a + c.width, 0) || 1;
+  const words = (v.columns.find((c) => c.key === 'description')?.width ?? columns) / columns;
+
+  let used = Math.max(14 + 2 * v.size * 1.4 * lines(v.seller.name, 0.4) + line * all(v.seller.lines, 0.9), v.logo ? 74 : 0) + 1.2 * line + 7;
+  for (const row of pairRows([...v.metaRows, ...v.infoRows, ...v.shippingRows, ...v.transportRows], 2)) used += 4.75 + line * Math.max(...row.map(([k, val]) => lines(`${k}: ${val}`, 0.5)));
+  used += Math.max(...parties.map((p) => party(p, 1 / parties.length)));
+  if (v.taxNote) used += 7 + line * lines(v.taxNote, 1);
+  used += 8 + 2 * line;
+  for (const r of v.rows) used += 6.5 + line * (lines(r.cells.description ?? '', words) + (r.details ? lines(r.details, words) : 0));
+  const table = (t: TableView) => 9 + line + (t.rows.length + 1) * (line + 4.75);
+  if (v.schedule) used += 11 + table(v.schedule);
+  let left = 10;
+  if (v.words) left += line * (1 + lines(v.words, 0.58)) + 2;
+  if (v.breakdown) left += table(v.breakdown);
+  if (v.bankRows.length || v.upi) left += 9 + Math.max(line * (1 + v.bankRows.length), v.upi ? (v.upi.mm * 72) / 25.4 + line * (2 + v.upi.idLines.length) : 0);
+  used += Math.max(left, v.totalsRows.length * (line + 4.75) + 6);
+  for (const b of v.textBlocks) used += 11 + line * (1 + lines(b.body, 1));
+  if (v.declaration || v.signature || v.approval) {
+    used += 11 + Math.max((v.declaration ? line * (1 + lines(v.declaration.body, 0.58)) : 0) + (v.approval ? 38 + line : 0), v.signature ? 28 + 3.2 * line : 0);
+  }
+  const free = v.paper.heightPt - 2 * v.paper.marginPt - FOOTER_PT - used - 12;
+  return Math.round(Math.max(0, Math.min(missing * 15, free)));
+}
+
+/** Line colour of the boxed layout: a softer shade of the accent, like a pre-printed bill book. */
+export const ruleColour = (accent: string): string => tint(accent, 0.4);
+
+/** Seller details for the letterhead: joined with dots into as few centred lines as fit across the sheet. */
+export function headLines(v: Pick<DocumentView, 'seller' | 'paper' | 'size'>): string[] {
+  const max = Math.floor(((v.paper.widthPt - 2 * v.paper.marginPt) * 0.9) / (v.size * 0.55));
+  const out: string[] = [];
+  for (const l of v.seller.lines) {
+    const last = out[out.length - 1];
+    if (last !== undefined && last.length + 5 + l.length <= max) out[out.length - 1] = `${last}  ·  ${l}`;
+    else out.push(l);
+  }
+  return out;
+}
+
+/** Splits pairs into rows of `n` cells for the boxed layout. */
+export function pairRows(pairs: Pair[], n: number): Pair[][] {
+  const out: Pair[][] = [];
+  for (let i = 0; i < pairs.length; i += n) out.push(pairs.slice(i, i + n));
+  return out;
+}
+
+const ID_LINE = 24;
+function idLines(id: string): string[] {
+  if (id.length <= ID_LINE) return [id];
+  const at = id.indexOf('@');
+  return [id.slice(0, at), id.slice(at)].flatMap((s) => s.match(/.{1,24}/g) ?? []);
 }
 
 /* ---------------- main builder ---------------- */
@@ -329,11 +421,18 @@ export function buildView(data: DocumentData, totals: DocumentTotals = computeDo
     };
   }
 
+  const paper = paperDims(data.paper);
+  const payment = on('bank') ? upiPayment(data, totals.total) : null;
+  const upi: UpiView | null = payment ? {
+    title: 'Scan to pay by UPI', link: upiLink(payment), idLines: idLines(payment.pa),
+    amount: payment.amount ? fm(payment.amount) : null, mm: Math.min(paper.widthMm, paper.heightMm) < 160 ? 25 : 27,
+  } : null;
+
   const b = data.bank;
   const bankRows = on('bank') ? nonEmpty([
     ['Account name', b.accountName], ['Bank', b.bankName], ['Account no.', b.accountNo],
     ['IFSC', b.ifsc.toUpperCase()], ['SWIFT / BIC', b.swift.toUpperCase()], ['IBAN', b.iban.toUpperCase()],
-    ['Branch', b.branch], ['UPI ID', b.upi],
+    ['Branch', b.branch], ['UPI ID', upi ? '' : b.upi],
   ]) : [];
 
   const t = data.text;
@@ -356,7 +455,7 @@ export function buildView(data: DocumentData, totals: DocumentTotals = computeDo
     : null;
   const approval = on('approval') ? { prepared: t.signatureName.trim(), approved: t.approvedBy.trim() } : null;
 
-  return {
+  const view: Omit<DocumentView, 'filler'> = {
     preset,
     data,
     totals,
@@ -364,16 +463,18 @@ export function buildView(data: DocumentData, totals: DocumentTotals = computeDo
     accent: isHexColour(data.branding.accent) ? data.branding.accent : '#174F39',
     font: data.branding.font,
     layout: data.branding.layout,
+    size: BODY_PT[data.branding.layout],
     logo: on('logo') && data.logo ? data.logo : null,
     logoWidth: data.branding.logoWidth,
     seller, buyer, shipTo, notify,
     metaRows, infoRows, shippingRows, transportRows, taxNote,
     columns, rows, totalsRows, breakdown,
     words: on('amountInWords') ? totals.words : null,
-    bankRows, textBlocks, schedule, declaration, signature, approval,
-    paper: paperDims(data.paper),
+    bankRows, upi, textBlocks, schedule, declaration, signature, approval,
+    paper,
     emptyMessage: 'Add line items to see them here.',
   };
+  return { ...view, filler: fillerPt(view) };
 }
 
 /** Light tint of the accent colour for table headers etc. */

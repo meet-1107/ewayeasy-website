@@ -92,7 +92,7 @@ export default function ManufacturersPage() {
       </section>
 
       <section className="section bg-white" aria-labelledby="workflow">
-        <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="container grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <SectionIntro id="workflow" eyebrow="How the app helps" title="One flow: Invoice → Review EWB → Generated">
               <p>Here is how each dispatch-day problem maps to what EwayEasy (web app and Android app) actually does.</p>

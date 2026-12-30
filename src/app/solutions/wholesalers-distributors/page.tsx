@@ -35,7 +35,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Can my staff and I use the same account from different phones?',
-    a: 'Multi-user or team accounts are not an app feature today. The app is set up for one business on a phone.',
+    a: 'Multi-user or team accounts are not an app feature today. One account works for one business, on the web and on Android.',
   },
   {
     q: 'Do I need a separate e-way bill for each shop on one delivery route?',
@@ -100,7 +100,7 @@ export default function WholesalersPage() {
       </section>
 
       <section className="section bg-white" aria-labelledby="workflow">
-        <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="container grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <SectionIntro id="workflow" eyebrow="How the app helps" title="Save once, pick every time">
               <p>
@@ -235,15 +235,15 @@ export default function WholesalersPage() {
               caption="What one route van with six drops uses from the plan (illustrative)"
               columns={['Item', 'What happens', 'Counts in the plan as']}
               rows={[
-                { label: '4 invoices above the limit', cells: ['4 e-way bills, picked from saved buyers and products', '4 e-way bills'] },
+                { label: '4 invoices above the limit', cells: ['4 e-way bills, made with saved buyers and products', 'Four e-way bills'] },
                 { label: '2 invoices below the limit', cells: ['Invoices saved and shared; no e-way bill', '2 invoices (unlimited)'] },
-                { label: 'One vehicle for the trip', cells: ['1 consolidated e-way bill for the 4 e-way bills', 'Included'] },
+                { label: 'One vehicle for the trip', cells: ['One consolidated e-way bill covering the 4 e-way bills', 'Included'] },
                 { label: 'Total', cells: ['', `4 of the month’s e-way bills (${EWB_PLAN.name} has ${EWB_PLAN.count})`] },
               ]}
             />
           </div>
           <p className="mt-4 max-w-3xl text-sm text-ink-soft">
-            The business and values are made up. Later actions, such as a vehicle change, are included too.
+            The business and values are made up. Later actions, such as a vehicle change, are included too.{' '}
             {OFFER_TEXT.friction}. See the{' '}
             <Link href="/eway-bill-management-app" className={linkClass}>e-way bill management features</Link>.
           </p>
@@ -371,13 +371,13 @@ export default function WholesalersPage() {
         <div className="mx-auto max-w-3xl">
           <h2 id="limits" className="font-display text-xl font-semibold text-ink">When the app is not the right fit</h2>
           <p className="mt-3 text-ink-soft">
-            EwayEasy makes one invoice and e-way bill at a time, for one business, in the web app or on an Android phone. If your billing
+            EwayEasy works for one business, in the web app or on an Android phone, and makes bulk e-way bills only from invoices saved in it. If your billing
             team raises a hundred invoices a day from an ERP, or several staff need their own logins, the portal’s bulk
             upload or an ERP integration through a GSP will serve you better.
           </p>
           <ComplianceNote title="Honest limits">
             <p>
-              EwayEasy is not a government portal and is not affiliated with GSTN or NIC. Bulk e-way bill generation and
+              EwayEasy is not a government portal and is not affiliated with GSTN or NIC. Bulk file upload and
               multi-user accounts are not app features today.
             </p>
             <p>

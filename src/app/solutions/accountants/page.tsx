@@ -25,7 +25,7 @@ const FAQ: Faq[] = [
   },
   {
     q: 'Can I manage all my clients from one EwayEasy account?',
-    a: 'No. The app currently works per business on a phone. There is no multi-client dashboard or practitioner login today. If that would help your practice, tell us through the contact page.',
+    a: 'No. One account works for one business, on the web and on Android. There is no multi-client dashboard or practitioner login today. If that would help your practice, tell us through the contact page.',
   },
   {
     q: 'Which of my clients would benefit from the app?',
@@ -48,7 +48,7 @@ const FAQ: Faq[] = [
 const ROUTES = [
   {
     label: 'Covered by e-invoicing',
-    cells: ['EwayEasy Android app: the IRN and the e-way bill from the same saved invoice, in one step', 'One invoice at a time; for large volumes from an ERP, an API integration fits better'],
+    cells: ['EwayEasy, on the web or Android: the IRN and the e-way bill from the same saved invoice, in one step', 'One invoice at a time; for large volumes from an ERP, an API integration fits better'],
   },
   {
     label: 'Owner dispatches a few times a day or week',
@@ -237,7 +237,7 @@ export default function AccountantsPage() {
           <ol className="mt-6 max-w-3xl list-decimal space-y-3 pl-6 text-ink-soft">
             <li>
               <strong className="text-ink">A pump manufacturer covered by e-invoicing.</strong> It makes the IRN and the e-way
-              bill together from each saved invoice in the Android app, so the practitioner checks one set of data.
+              bill together from each saved invoice in EwayEasy, so the practitioner checks one set of data.
             </li>
             <li>
               <strong className="text-ink">A hardware distributor whose owner dispatches from the shop.</strong> He uses EwayEasy
@@ -254,7 +254,7 @@ export default function AccountantsPage() {
       </section>
 
       <section className="section bg-white" aria-labelledby="clients">
-        <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="container grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <SectionIntro id="clients" eyebrow="For your clients" title="Recommend EwayEasy to clients who dispatch goods">
               <p>
@@ -286,8 +286,8 @@ export default function AccountantsPage() {
               <ComplianceNote title="How the app works today">
                 <p>
                   EwayEasy currently works <strong>per business</strong>. Each client signs in with their own account, in the browser
-                  or on their Android phone. There is no multi-client dashboard, practitioner login, team accounts, API or bulk generation in the
-                  app at present.
+                  or on their Android phone. There is no multi-client dashboard, practitioner login, team accounts or API at present.
+                  Bulk e-way bills are made from saved invoices, with no file upload.
                 </p>
               </ComplianceNote>
             </div>

@@ -15,6 +15,7 @@ import {
 } from '@/components/solutions/SolutionBlocks';
 import { INDUSTRIES, getIndustry } from '@/lib/industries';
 import { INDUSTRY_PHOTOS } from '@/lib/industry-photos';
+import { LANG_TAG } from '@/lib/locale';
 import { absoluteUrl, faqLd, pageMeta } from '@/lib/seo';
 
 export const dynamicParams = false;
@@ -48,7 +49,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             name: i.h1,
             description: i.metaDescription,
             url: absoluteUrl(path),
-            inLanguage: 'en-IN',
+            inLanguage: LANG_TAG,
             about: { '@type': 'Thing', name: `E-way bills for ${i.name}` },
             isPartOf: { '@type': 'CollectionPage', name: 'E-way bills by industry', url: absoluteUrl('/industries') },
           },
@@ -75,7 +76,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       </section>
 
       <section className="section pb-0" aria-labelledby="docs-h">
-        <div className="container grid items-center gap-8 lg:grid-cols-2">
+        <div className="container grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
           {photo && (
             <figure>
               <div className="relative aspect-[3/2] overflow-hidden rounded-[1.75rem] bg-brand-900 shadow-lift">
@@ -148,7 +149,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       </section>
 
       <section className="section bg-brand-950 text-white" aria-labelledby="fit">
-        <div className="container grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="container grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-400">EwayEasy app</p>
             <h2 id="fit" className="mt-3 font-display text-3xl font-bold md:text-4xl">How EwayEasy helps your dispatch desk</h2>

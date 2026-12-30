@@ -5,7 +5,7 @@ excerpt: "Invoice, bill, receipt, cash memo, receipt voucher: what each word mea
 category: "invoicing"
 tags: ["invoice vs bill", "receipt", "receipt voucher", "cash memo", "tax invoice"]
 publishedAt: "2026-11-06"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-11-06"
 seoTitle: "Tax Invoice vs Bill vs Receipt: What Each Proves"
 metaDescription: "An invoice asks for payment, a receipt confirms it. Learn what each document proves under GST, when a receipt voucher is needed, and which allows ITC."
@@ -23,7 +23,7 @@ faq:
   - q: "What is the difference between an invoice and a receipt?"
     a: "An invoice records a sale and asks for payment. A receipt confirms that payment has been received. One sale can have one invoice and several receipts if the buyer pays in parts."
   - q: "Which document does the buyer need for input tax credit?"
-    a: "A valid tax invoice from a registered supplier, showing GST and the buyer's correct GSTIN. A receipt, cash memo without tax invoice particulars, proforma or bill of supply does not support input tax credit."
+    a: "Normally a valid tax invoice from a registered supplier, showing GST and the buyer's correct GSTIN. A supplier's debit note, a bill of entry for imports and a self-invoice under reverse charge also count. A receipt, cash memo without tax invoice particulars, proforma or bill of supply does not support input tax credit."
   - q: "What is a receipt voucher under GST?"
     a: "It is the document a registered supplier issues when it receives an advance before supplying goods or services, under Rule 50 of the CGST Rules, 2017. The tax invoice is issued later, when the supply is made."
   - q: "Is a cash memo valid under GST?"
@@ -32,7 +32,7 @@ faq:
     a: "No. A proforma invoice is an offer or a request for advance payment, issued before the supply. It creates no GST entry for either side; the tax invoice comes at supply."
 related: ["invoice-with-gst-vs-without-gst", "delivery-challan-vs-tax-invoice"]
 ---
-> **Quick answer:** In daily business, "bill" and "invoice" mean the same thing: the seller's document listing what was sold and the amount due. A receipt is different, because it confirms money has been paid. Under GST, only a valid tax invoice lets a registered buyer claim input tax credit; receipts and vouchers record money, not the supply.
+> **Quick answer:** In daily business, "bill" and "invoice" mean the same thing: the seller's document listing what was sold and the amount due. A receipt is different, because it confirms money has been paid. Under GST, a registered buyer normally claims input tax credit on the supplier's tax invoice; receipts and vouchers record money, not the supply.
 
 Ask ten shopkeepers the difference between a bill and an invoice, and most will say there is none. In practice they are right.
 
@@ -112,7 +112,7 @@ Only the tax invoice at stage 3 supports the boutique's input tax credit. The pr
 
 ## Which document does the buyer need for input tax credit?
 
-A registered buyer needs a valid tax invoice from a registered supplier, showing GST and the buyer's correct GSTIN, to claim input tax credit. Other conditions apply too, such as the supplier reporting the invoice in its return. So the invoice alone does not guarantee credit, but without it there is nothing to claim.
+To claim input tax credit, a registered buyer normally needs a valid tax invoice from a registered supplier, showing GST and the buyer's correct GSTIN. A supplier's debit note, a bill of entry for imports and a self-invoice under reverse charge also count (Rule 36 of the CGST Rules). Other conditions apply too, such as the supplier reporting the invoice in its return, so the document alone does not guarantee credit.
 
 What does not support credit:
 

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import Breadcrumbs, { type Crumb } from './Breadcrumbs';
 import JsonLd from './JsonLd';
+import DispatchChecklist from './DispatchChecklist';
 import SignInCTA, { SignInButton } from './SignInCTA';
 import VideoEmbed from './VideoEmbed';
 import { BlogCover } from './AppGraphics';
@@ -12,11 +13,16 @@ import { ORG_ID, faqLd } from '@/lib/seo';
 import { OFFER_TEXT, OFFER_TEXT_HI } from '@/lib/offer';
 import { articleCta, splitForCta, type ArticleCta } from '@/lib/article-cta';
 import PlayLink from './PlayLink';
+import EwbFixChecker from './tools/EwbFixChecker';
+import { HINDI, LOCALE, hasHindi, localePath } from '@/lib/locale';
 
-/** The fixed words around an article, in English and in Hindi (for the /hi/ guides). */
+/** The fixed words around an article, in English and in Hindi (for the /hi/ pages). */
+// hindi:off
 const LABELS = {
   en: {
     locale: 'en-IN' as const,
+    other: 'इसे हिंदी में पढ़ें',
+    otherLang: 'hi-IN',
     home: 'Home',
     updated: 'Updated',
     published: 'Published',
@@ -46,6 +52,8 @@ const LABELS = {
   },
   hi: {
     locale: 'hi-IN' as const,
+    other: 'Read this in English',
+    otherLang: 'en-IN',
     home: 'होम',
     updated: 'अपडेट',
     published: 'प्रकाशित',
@@ -74,10 +82,22 @@ const LABELS = {
     friction: OFFER_TEXT_HI.friction,
   },
 };
+// hindi:on
 type Lang = keyof typeof LABELS;
 
+/** Interactive parts a guide can place in its text with a line <!-- embed:name -->. */
+const EMBEDS: Record<string, ReactNode> = {
+  'mistake-checker': <EwbFixChecker />,
+  'dispatch-checklist': <DispatchChecklist headingLevel="h3" className="my-10" />,
+};
+
+function Prose({ html }: { html: string }) {
+  // Splitting on the marker leaves its name at every odd place.
+  return html.split(/<!-- embed:([a-z-]+) -->/).map((part, i) => (i % 2 ? <div key={i}>{EMBEDS[part]}</div> : <div key={i} className="prose-content" dangerouslySetInnerHTML={{ __html: part }} />));
+}
+
 export default function ArticleLayout({
-  doc, crumbs, category, eyebrow, placement, updateHistory, after, lang = 'en', cta: ctaOverride, altLang,
+  doc, crumbs, category, eyebrow, placement, updateHistory, after,
 }: {
   doc: Doc;
   crumbs: Crumb[];
@@ -86,21 +106,18 @@ export default function ArticleLayout({
   placement: string;
   updateHistory?: { date: string; note: string }[];
   after?: ReactNode;
-  /** 'hi' for the /hi/ guides: fixed labels, dates and sign-in wording in Hindi. */
-  lang?: Lang;
-  /** Replaces the topic-matched sign-in wording from article-cta.ts (Hindi guides bring their own). */
-  cta?: ArticleCta;
-  /** Link to the same guide in the other language, shown under the byline. */
-  altLang?: { href: string; label: string; hrefLang: string; lang: string };
 }) {
+  const lang: Lang = LOCALE;
   const L = LABELS[lang];
   const hi = lang === 'hi';
   const mid = splitForCta(doc.html);
-  const cta = ctaOverride ?? articleCta(doc.slug, category);
+  const cta = doc.cta ?? articleCta(doc.slug, category);
+  // The same article in the other language, under the byline: a plain link, the two are separate builds.
+  const path = crumbs.at(-1)?.href ?? '/';
   const updated = Boolean(doc.updatedAt) && doc.updatedAt !== doc.publishedAt;
   const date = (iso: string) => formatDate(iso, L.locale);
   return (
-    <article lang={hi ? 'hi-IN' : undefined}>
+    <article>
       {doc.faq.length > 0 && <JsonLd data={faqLd(doc.faq)} />}
       {doc.video && (
         <JsonLd
@@ -140,10 +157,10 @@ export default function ArticleLayout({
                 <span>{L.published} <time dateTime={doc.publishedAt}>{date(doc.publishedAt)}</time></span>
               )}
               <span>{L.minRead(doc.readingMinutes)}</span>
-              {altLang && (
-                <Link href={altLang.href} hrefLang={altLang.hrefLang} lang={altLang.lang} className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 font-semibold text-brand-700 ring-1 ring-amber-300 transition hover:bg-amber-100">
-                  {altLang.label} <span aria-hidden>→</span>
-                </Link>
+              {hasHindi(path) && (
+                <a href={HINDI ? path : localePath(path, 'hi')} hrefLang={L.otherLang} lang={L.otherLang} className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 font-semibold text-brand-700 ring-1 ring-amber-300 transition hover:bg-amber-100">
+                  {L.other} <span aria-hidden>→</span>
+                </a>
               )}
             </div>
             {doc.verifiedAt && (
@@ -179,12 +196,12 @@ export default function ArticleLayout({
           {doc.video && <VideoEmbed video={doc.video} />}
           {mid ? (
             <>
-              <div className="prose-content" dangerouslySetInnerHTML={{ __html: mid[0] }} />
+              <Prose html={mid[0]} />
               <MidArticleCta category={category} cta={cta} placement={`${placement}_mid`} lang={lang} />
-              <div className="prose-content" dangerouslySetInnerHTML={{ __html: mid[1] }} />
+              <Prose html={mid[1]} />
             </>
           ) : (
-            <div className="prose-content" dangerouslySetInnerHTML={{ __html: doc.html }} />
+            <Prose html={doc.html} />
           )}
 
           {doc.faq.length > 0 && (
@@ -261,7 +278,6 @@ export default function ArticleLayout({
               label={cta.label}
               text={L.bannerText}
               secondary={{ href: '/download', label: L.android }}
-              lang={lang}
             />
           </div>
         </div>
@@ -277,7 +293,7 @@ export default function ArticleLayout({
             <div className="rounded-2xl bg-brand-900 p-5 text-white">
               <p className="font-display font-bold">EwayEasy</p>
               <p className="mt-1 text-sm text-brand-100/80">{L.sideText}</p>
-              <SignInButton placement={hi ? 'article_sidebar_hi' : 'article_sidebar'} label={L.sideButton} lang={lang} className="mt-4 w-full justify-center" />
+              <SignInButton placement={hi ? 'article_sidebar_hi' : 'article_sidebar'} label={L.sideButton} className="mt-4 w-full justify-center" />
               <p className="mt-2 text-xs text-brand-100/70">{L.sideNote}</p>
               <PlayLink placement={hi ? 'article_sidebar_hi' : 'article_sidebar'} className="mt-3 block text-center text-xs font-semibold text-amber-300 underline">{L.sidePlay}</PlayLink>
             </div>
@@ -293,6 +309,7 @@ export default function ArticleLayout({
 function MidArticleCta({ category, cta, placement, lang = 'en' }: { category: string; cta: ArticleCta; placement: string; lang?: Lang }) {
   const invoice = category === 'invoicing' || category === 'gst-compliance';
   if (lang === 'hi') return <MidArticleCtaHi invoice={invoice} cta={cta} placement={placement} />;
+  // hindi:off
   return (
     <aside className="no-print my-10 rounded-3xl border border-amber-300 bg-amber-50/70 p-5 md:p-6" aria-label="EwayEasy">
       <p className="font-display text-lg font-bold text-ink">
@@ -314,7 +331,8 @@ function MidArticleCta({ category, cta, placement, lang = 'en' }: { category: st
   );
 }
 
-/** The same card for the /hi/ guides. It states only what the English card states; the product pages it links to are in English. */
+// hindi:on
+/** The same card for the /hi/ pages. It states only what the English card states. */
 function MidArticleCtaHi({ invoice, cta, placement }: { invoice: boolean; cta: ArticleCta; placement: string }) {
   const a = 'font-semibold text-brand-700 underline';
   return (
@@ -330,7 +348,7 @@ function MidArticleCtaHi({ invoice, cta, placement }: { invoice: boolean; cta: A
       {cta.feature && !['/eway-bill-generator', '/invoice-generator'].includes(cta.feature.href) ? (
         <p className="mt-2 text-sm"><Link href={cta.feature.href} className={a}>{cta.feature.label}</Link></p>
       ) : null}
-      <div className="mt-4"><SignInButton placement={placement} label={cta.label} lang="hi" /></div>
+      <div className="mt-4"><SignInButton placement={placement} label={cta.label} /></div>
       <p className="mt-2 text-xs text-ink-faint">{LABELS.hi.friction}</p>
     </aside>
   );

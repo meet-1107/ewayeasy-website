@@ -9,6 +9,18 @@
 @font-face { font-family: 'Noto Serif'; src: url('/fonts/NotoSerif-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Noto Serif'; src: url('/fonts/NotoSerif-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
 
+/* The ₹ of Inter and Plus Jakarta Sans, half a kilobyte per weight. First in the font stacks (layout.tsx), so a page
+   with only this one sign beyond Latin does not fetch their whole "latin-ext" files (107 KB). */
+@font-face { font-family: 'Inter Rupee'; src: url('data:font/woff2;base64,d09GMgABAAAAAAGEAAoAAAAAAtwAAAE+AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwBNgIkAwgEIAWBBAZgByDKdMsGGysCMB4HbqweqE6L6BmhkkNUa9lzt4+ogBNPUD5xbAFQEji20UQuDl3cVxQ5tqSosb7f/zVTJWmrp4cURrm1tjCgtggDzyI/4MEiPND9YHcbQ6F60WtJZ0rxNgQEHQHsKGKAQiEQO/siliMAtwUAGlxl3+hmelYCKmzIAGY0AARM5/9eUHWyQYBrClABNOLohQZ2igJ0RFkQgrBBw0kQFEFS/2LETwkV9DNKG8PEqGaMQdpoo5o2OhijlyaGbxU5F+uqTlYwMEgADX7l4Dx2FmLzDvOjtgEIgKo3ZIAYgg5N9z5HJ0QMxBQvFMmO5xQU5OdlJeOFuTnBYMBvNCaTEvCZ0oUqnPtbmSMffykxty+z2f977tPp80Dr3alBXm9z/4I5aujgn2VtaaJ0nFn3xm6mx6/H/nbthsyBceszAA==') format('woff2'); font-weight: 100 400; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Inter Rupee'; src: url('data:font/woff2;base64,d09GMgABAAAAAAGIAAoAAAAAAuAAAAFCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwBNgIkAwgEIAWBBAZgByDKeMsGGy8CMJ4Fubl4WtoXyJMn7hihksPztd/v3N39pkiy9xHTZhGmi2mnwnRKFEt4wqNnyCZFyZ7/wpCJV2j69JDCKLfW1pYE1BZh4LeTH/BgER7ofrCDbowJahOb6Vji460JCBoBvBgswGAQsHZp8tSEANwWAGgP1LyhnUyvHkyu7QZwogAQcOz/h8EMygkCoQxQARQR9EDBzlCGRowLIRYuKPzEgiGWlH+xE00VzYwxQy9TWLQyywS99NJKL/3MMkInU7+KWou1GZRXbCwSQMGvnOxbuyk273A+KIAAmDbbDWAhaMK191GaOCwQR6RcJD1SVFZWWpKWHCkvLoqNjYm22x0OiYlypJabnJLfxmJ5/vvSojqWG1r7X/a4+TLTfr5Dbk9L/2zFZmRr64eaX62ZallaOZk+a2Eu+dvz2m62zTpYDQA=') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Inter Rupee'; src: url('data:font/woff2;base64,d09GMgABAAAAAAGIAAoAAAAAAuAAAAFAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwBNgIkAwgEIAWBBAZgByDKeMsGGy8CYB6JsY2a7QWVw9SFESo5PM+Pe8997/3vgUnqAOOSgOQmpZW2JVUozqEyqWz/66593SEdT3f5vm/fLgdqizDwLPIA25pfNJE8sPSGjeCSa7hEKwkIGgHcGMIAg0Eg7PggryUIwG0BgHqvjG+0ncrlg8mw3AN2FAACttN/XzBz6wECijKACqAIR3cUWBmS0IhxIAQCAYUngWAIJOpfrPiTRil9jNDKEGGUM8oArbRSTivtjNJDI0NHNm59sjZzqgILjQRQCK1cOQ07Nn3IO+zPahMQAFNnuQfCEDQS+smbmiDCQGzhySKx8XFJSYkJMZGM87zAwAB/q9VmkwA/W3SyyUj8zUiUt3+l/qumcuZX/6c+eFd5cuCQy6PE388E0356+rOnWg8z+ssGlt4Gr1amT6b81N+Fh+X+XJ+gngEAAAA=') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Inter Rupee'; src: url('data:font/woff2;base64,d09GMgABAAAAAAGIAAoAAAAAAuAAAAFDAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwBNgIkAwgEIAWBBAZgByDKeMsGGy8CYJ4Hto1qd4OrZ5KGzXCESg5RrWXP3gaQPZEDVF+vA8guCsioyHcJSwAWDqF4pOO/GyRuPq07pOPpLt/37dvlQG0RBp5FHmBb84smkgeW3rARXHINl2glAcFAAEc0oYBGIxA6H+QuFwG4LQBQ7OINw5bK5YIutArYogAQsFn7F/T0eoCAojSgAijCMDoKrDSJGIi2Q/AGAgpnvEHjTeS/WONJKnk00UElbYRiopMWKqnERCXVdNJAKW1HNm59sqGn1RJWNBJAIbRyZS103vQh77C9UbOAAOgiq0AogoGE8eRNg0BCQWzCkkRi4mITExPioyMY53ne3l6e1tY2NuLlYROVpAsSf+MS5Owf+TS3pHaP/j86nn8fMFvGHWRlLun3IV26vv6zMlsy6jKrR75bdsYGVwYCrP6usTrcli3U0wE=') format('woff2'); font-weight: 700 900; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Jakarta Rupee'; src: url('data:font/woff2;base64,d09GMgABAAAAAAF4AAoAAAAAAtwAAAEwAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwBNgIkAwgEIAWBEAZgByDKaMsGGysCEJ4Htg1ru1AOGw1efjA5QiWH///fr+1zR3F/b8YraskkQRKRUlmkQCbTSBVPEPkfKW47ZEQhJ6EqQvlK0s7Lb/SnhxRGubUoCagtwg58O/kBP/8W4IUOfrC7jaFQXZ+4OsMKWCsCEiFQLsqBqCjBVRgeaQYB2FVgc43+EelvSG0Rdu0dSDIAQnSGKdjPAwRu+QUVMF2sY7CK6hehUYK0wsBUaoWoVoW/jWs2bc62U9tu3NnmrLl3Zd++NfsO3Tuz7eZrY97JkfZk62IECRg+y8GLq5Gqd8S29oAAduwdcCSCZv37rTrh0+e7+/t7c7m07/MN6YHGxob6eDydHpD8mJ4Dqi2Mej9aCH7M68gWp27mH8v08L9J87EbWhxyx0tNXRvDM0eDPnjVpSWovQAAAA==') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Jakarta Rupee'; src: url('data:font/woff2;base64,d09GMgABAAAAAAF0AAoAAAAAAtwAAAEtAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwBNgIkAwgEIAWBEAZgByDKaMsGGysCIB4JdizLWsONg+QIlRz+n5/Tc99P0gGSJlAECkgBsFA1bmoOPZCbsq3f5JKqqs7S7u91h3Q83e07Xb7mbRHWFlgWeVuYBHZLEwo8qJONQb3wSGLlBIRDQAYeNYCHh6DmJYqaPIYARDxkObv/D+cS4BsDu7UkkIIBIPCyojqw54MOgmj6NSrAqMYaBjuPThzyUhFlIMHIogw8ymg5F1DCABOsss8qZ1ywSg3TXHLCJptMs8k2lxx45Wm5zGuws2d7xwckwGBhOfFd85Lynn/4OdoABGAllgRqEA7MXr4uowpq1VHb2tnZ3tRUXysmhfVdRUWFBUFQH0EaXdNdSCWNnVVVnY1hwtzXNbQMXkzFMxX/zyj/prJ9uK3yZra8eql3Yre7KfzRmRnQdgAA') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Jakarta Rupee'; src: url('data:font/woff2;base64,d09GMgABAAAAAAGIAAoAAAAAAtwAAAFCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwBNgIkAwgEIAWBEAZgByDKaMsGGysCED4NbwxJ34syG+5QgukWJ3fZZVpsCz/6GGEK1QiVHJ5gP/fuJq5JPAlmaYkmItHaKqkRKi1Ch8inAwQceBLY7WcyohN6Vp28BPlI7xEXsWf5scKUO2p37XEiCy0BtP5TBOk7AY7D1x3S8XS373Q50LcT1hZYFnmAzdtuaUKB5zaGQnV94uoMK2AtCQgTAW5meWBmJsjXHzkCYE+BnflfmV8ktwC9OtgpAIF5/IP+PAC4xg+oAJWjHYWV2YCJdAciCQPllQSzpPo5q7gFG/Zc2HPv0Z68qSe3jhyZOnLiySUbvzqWO9nUPkywECRA8VkOPtVI1T8sSw6BAHTrN+QJE5r27x9ZFKJf6AwGvWq1VOgXIqVhNBoJW62l0lDEr8m7kQqtVKpVMK4nteW3nn3e/q7YLOmokZyFbTfMyAW1BwA=') format('woff2'); font-weight: 800; font-display: swap; unicode-range: U+20B9; }
+/* The web app and its sign-in pages: the same Inter, with its ₹ (their font class sets both variables again). */
+.font-app.font-app { --font-app: var(--inter); --font-sans: var(--inter); }
+
 :root { color-scheme: light; }
 /*
  * Dark theme: the web app's pages (/app) only, when the reader chose it (src/webapp/theme.ts). These are the phone app's
@@ -113,6 +125,10 @@ body { @apply bg-cream text-ink antialiased; }
   body { background: #fff; }
   .print-area { box-shadow: none !important; border: none !important; }
   @page { margin: 12mm; }
+  /* "Print the checklist" (DispatchChecklist.tsx): that list alone, at the top of the page. */
+  .print-checklist body * { visibility: hidden; }
+  .print-checklist .dispatch-checklist, .print-checklist .dispatch-checklist * { visibility: visible; }
+  .print-checklist .dispatch-checklist { position: fixed; inset: 0 0 auto; margin: 0; border: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -151,3 +167,8 @@ body { @apply bg-cream text-ink antialiased; }
 .flow-pop { animation: flow-pop .4s cubic-bezier(.2, 1.6, .4, 1) both; }
 @keyframes flow-pop { from { transform: scale(0); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .flow-dot { display: none; } .flow-busy, .flow-pop { animation: none; } }
+
+/* Hindi: letters carry signs above and below the line, so headings need more room and no letter spacing. */
+html[lang='hi-IN'] :is(h1, h2, h3, .h2) { line-height: 1.35; letter-spacing: 0; word-spacing: 0.08em; }
+html[lang='hi-IN'] :is(.eyebrow, [class*='tracking-']:not([class*='[-'])) { letter-spacing: 0.01em; }
+html[lang='hi-IN'] .eyebrow { font-size: 0.8125rem; }

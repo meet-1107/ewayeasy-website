@@ -5,7 +5,7 @@ excerpt: "How to send a machine or large order in SKD/CKD condition or in lots: 
 category: "eway-bill"
 tags: ["e-way bill", "SKD CKD", "delivery challan", "machinery", "rule 55"]
 publishedAt: "2026-12-15"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-12-15"
 seoTitle: "E-Way Bill for SKD/CKD Lots: Challan, Value and Steps"
 metaDescription: "SKD/CKD or lots: issue the full invoice first, move each lot on a delivery challan and generate an e-way bill per lot. Portal fields and a worked example."
@@ -96,7 +96,7 @@ The totals match the invoice, so the books, the e-way bills and the buyer's rece
 
 ## Distance and validity for each lot
 
-Each e-way bill gets its own validity, starting when its Part B is entered: 1 day for every 200 km or part of it for normal cargo. A large part can count as over-dimensional cargo (ODC), which gets 1 day for every 20 km, so plan longer for it. Check the route with the [PIN to PIN distance calculator](/tools/distance-calculator) before the trucks are booked.
+Each e-way bill gets its own validity, starting when its Part B is entered: 1 day for every 200 km or part of it for normal cargo. A large part can count as over-dimensional cargo (ODC), which gets 1 day for every 20 km or part of it, so plan longer for it. Check the route with the [PIN to PIN distance calculator](/tools/distance-calculator) before the trucks are booked.
 
 ## Common mistakes
 
@@ -105,7 +105,7 @@ Each e-way bill gets its own validity, starting when its Part B is entered: 1 da
 - **Choosing the sub-type "Supply".** Use SKD/CKD/Lots, so the challan document type makes sense on the portal.
 - **Lot values that do not add up to the invoice.** Keep the lot table and reconcile it when the last lot leaves.
 - **Sending the original invoice with the first truck.** It goes with the last one; earlier lots carry a certified copy.
-- **Forgetting a lot is below ₹50,000.** If a single lot's value is under the threshold, check the current position with your adviser before you skip its e-way bill; many businesses generate one for every lot of a high-value supply.
+- **Skipping the e-way bill because one lot is below ₹50,000.** If a single lot's value is under the threshold, check the current position with your adviser before you skip its e-way bill; many businesses generate one for every lot of a high-value supply.
 
 ## Doing this in EwayEasy
 

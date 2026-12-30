@@ -2,6 +2,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { formatINR, parseAmount, parseRate } from '@/lib/money';
 import { RATE_PRESETS } from '../RatePicker';
+import { formText } from '@/lib/formText';
 import { safeStorage } from '../ui';
 import InvoicePreview from './InvoicePreview';
 import {
@@ -37,7 +38,7 @@ export function Section({ title, children, aside }: { title: string; children: R
   return (
     <section className="card space-y-4 p-5 md:p-6" aria-labelledby={id}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={id} className="font-display text-lg font-bold text-ink">{title}</h2>
+        <h2 id={id} className="font-display text-lg font-bold text-ink">{formText(title)}</h2>
         {aside}
       </div>
       {children}
@@ -53,7 +54,7 @@ export function Input({
   const desc = error ? `${id}-err` : hint ? `${id}-hint` : undefined;
   return (
     <div className={className}>
-      <label htmlFor={id} className="label">{label}</label>
+      <label htmlFor={id} className="label">{formText(label)}</label>
       <input
         id={id}
         className={`input ${error ? 'input-error' : ''}`}
@@ -72,7 +73,7 @@ export function Input({
 export function TextArea({ id, label, value, onChange, rows = 2, placeholder }: { id: string; label: string; value: string; onChange: (v: string) => void; rows?: number; placeholder?: string }) {
   return (
     <div>
-      <label htmlFor={id} className="label">{label}</label>
+      <label htmlFor={id} className="label">{formText(label)}</label>
       <textarea id={id} className="input" rows={rows} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
     </div>
   );
@@ -81,7 +82,7 @@ export function TextArea({ id, label, value, onChange, rows = 2, placeholder }: 
 export function StateSelect({ id, label, value, onChange, hint }: { id: string; label: string; value: string; onChange: (v: string) => void; hint?: string }) {
   return (
     <div>
-      <label htmlFor={id} className="label">{label}</label>
+      <label htmlFor={id} className="label">{formText(label)}</label>
       <select id={id} className="input" value={value} onChange={(e) => onChange(e.target.value)} aria-describedby={hint ? `${id}-hint` : undefined}>
         <option value="">Select state / UT</option>
         {GST_STATES.map((s) => <option key={s.code} value={s.code}>{s.code} — {s.name}</option>)}
@@ -502,7 +503,7 @@ export default function InvoiceEditor({ variant }: { variant: Variant }) {
             <Section title="Transport details">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="tr-mode" className="label">Mode</label>
+                  <label htmlFor="tr-mode" className="label">{formText('Mode')}</label>
                   <select id="tr-mode" className="input" value={data.transport.mode} onChange={(e) => setTransport({ mode: e.target.value as Transport['mode'] })}>
                     <option value="">Not specified</option>
                     <option value="road">Road</option>

@@ -5,7 +5,7 @@ excerpt: "A worked, line-by-line method for calculating GST on a sales invoice �
 category: "invoicing"
 tags: ["gst calculation", "sales invoice", "cgst", "igst", "discount"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-10-16"
 seoTitle: "How to Calculate GST on a Sales Invoice (Worked Example)"
 metaDescription: "Calculate GST on a multi-line sales invoice step by step: discounts, taxable value, CGST + SGST, UTGST or IGST, mixed rates, rounding and common mistakes."
@@ -17,6 +17,8 @@ sources:
     url: "https://www.gst.gov.in/"
   - title: "CBIC"
     url: "https://www.cbic.gov.in/"
+  - title: "CBIC Circular 209/3/2024-GST: goods sold to unregistered persons (PDF)"
+    url: "https://gstcouncil.gov.in/sites/default/files/2024-09/circular-no-209-03-2024.pdf"
 faq:
   - q: "Is GST calculated before or after discount?"
     a: "After. A discount shown on the invoice at the time of supply is deducted first, so tax is charged on the reduced value. Discounts given after the sale follow separate conditions and usually need a credit note."
@@ -54,7 +56,7 @@ GST on a sales invoice is the GST rate applied to the taxable value of each line
 
 If you give one lump-sum discount on a mixed-rate invoice, spread it across the lines in proportion to their value first. A flat deduction from the grand total does not tell anyone which rate the discount reduced.
 
-## Worked example (illustrative): three products, one discount
+## Worked example (illustrative): three products, two discounts {#worked-example-illustrative-three-products-one-discount}
 
 This example follows one invoice from line items to tax. A Rajkot hardware manufacturer (sample GSTIN `24ABCDE1234F1Z5`) sells three items to a dealer, with two GST rates, a percentage discount on one line, a flat discount on another, and freight. We then charge it as an intra-state sale and as an inter-state sale.
 
@@ -66,7 +68,7 @@ This example follows one invoice from line items to tax. A Rajkot hardware manuf
 
 Freight charged on the invoice: ₹2,400. For illustration, it is taxed at the highest rate on the invoice (18%). The correct treatment of freight on a mixed-rate invoice depends on the facts, so check with your adviser.
 
-### Steps 1–2: Taxable value per line
+### Steps 1–3: Taxable value per line {#steps-12-taxable-value-per-line}
 
 | # | Gross (Qty × Rate) | Discount | Taxable value |
 |---|---|---|---|
@@ -76,7 +78,7 @@ Freight charged on the invoice: ₹2,400. For illustration, it is taxed at the h
 | Freight | — | — | **2,400.00** |
 | **Total** | | | **1,31,550.00** |
 
-### Step 3: Group by rate
+### Steps 4–5: Group by rate, then apply the tax type {#step-3-group-by-rate}
 
 | Rate | Taxable value |
 |---|---|
@@ -128,9 +130,12 @@ The total rate is the same either way: 18% is 9% CGST + 9% SGST, or 18% IGST. De
 | Your state ≠ place of supply | IGST |
 | Buyer is an SEZ unit or developer | IGST, even within your state |
 | Goods delivered to a third party on the buyer's direction (bill-to-ship-to) | Generally the bill-to buyer's state, under Section 10(1)(b) of the IGST Act; check the facts |
+| Buyer is not registered under GST | The state in the buyer's address on the invoice, or your own state if no address is recorded, under Section 10(1)(ca) of the IGST Act (since 1 October 2023) |
 | Export or import | IGST |
 
 **Example (illustrative):** a Vadodara switchgear maker sells goods worth ₹2,00,000 at 18%. To a Surat distributor: CGST ₹18,000 + SGST ₹18,000. To a Jaipur contractor: IGST ₹36,000. Now a Mumbai trading company orders the same goods but asks for delivery straight to its customer's site in Surat. The Mumbai company directed the delivery, so its state is generally the place of supply: IGST, even though the truck never leaves Gujarat. Many billing tools pick the tax type from the GSTIN state alone, so check these orders by hand, for example with the free [IGST or CGST + SGST checker](/tools/igst-or-cgst-sgst-checker).
+
+**For a buyer without a GSTIN,** writing only the state's name on the invoice counts as recording the address. If the billing and delivery addresses differ, as in many online orders, record the delivery address: CBIC Circular 209/3/2024-GST treats it as the place of supply.
 
 **If you charge the wrong one,** tax paid under the wrong head does not count as paid under the right one. Generally you pay the correct tax and claim a refund of the wrong one (Section 77 of the CGST Act, Section 19 of the IGST Act), so cash is tied up meanwhile, and the e-way bill usually carries the same mistake. How the tax type shows on e-way bills is in [inter-state vs intra-state e-way bills](/blog/eway-bill-intrastate-movement-considerations).
 

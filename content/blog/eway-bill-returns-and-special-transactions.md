@@ -5,7 +5,7 @@ excerpt: "How to approach e-way bills for sales returns, supply on approval, exh
 category: "eway-bill"
 tags: ["e-way bill", "sales return", "bill to ship to", "delivery challan", "special cases"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-10-16"
 seoTitle: "E-Way Bill for Sales Returns, SKD/CKD Lots and Line Sales"
 metaDescription: "Sales returns, SKD/CKD lots, line sales, supply on approval and exhibitions: the document, reason and generator for each e-way bill, with a summary table."
@@ -23,7 +23,7 @@ faq:
   - q: "Can I reuse the original e-way bill when goods are returned?"
     a: "No. Each movement needs its own e-way bill if the conditions apply. The original e-way bill covered the outward journey only."
   - q: "If the buyer rejects the e-way bill on the portal, does that cover the return of goods?"
-    a: "No. Rejecting an e-way bill within 72 hours is a portal response to the record. If goods physically travel back, that return movement needs its own document and, where the conditions apply, its own e-way bill."
+    a: "No. Rejecting an e-way bill within 72 hours, or before delivery, whichever is earlier, is a portal response to the record. If goods physically travel back, that return movement needs its own document and, where the conditions apply, its own e-way bill."
   - q: "In a bill-to-ship-to deal, which address goes in the e-way bill?"
     a: "The actual place of delivery, the ship-to address and PIN, determines the route and distance. The portal offers transaction types for bill-to-ship-to cases; check the user documentation for how to fill them."
   - q: "Do goods sent for an exhibition need an e-way bill even though nothing is sold yet?"
@@ -59,7 +59,7 @@ A sales return is a new movement in the reverse direction, from buyer back to su
 - **Reason:** the portal provides a sales return option.
 - **Value:** the value of the goods actually coming back, including tax.
 
-Two points get mixed up here. Rejecting an e-way bill on the portal within 72 hours is a response to the record; it does not move goods back. And a partial return is valued on what comes back, not on the original invoice total.
+Two points get mixed up here. Rejecting an e-way bill on the portal within 72 hours, or before delivery, whichever is earlier, is a response to the record; it does not move goods back. And a partial return is valued on what comes back, not on the original invoice total.
 
 ## 2. Supply on approval
 

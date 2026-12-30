@@ -92,11 +92,11 @@ const ROUTES = [
 
 const FAQ = [
   { q: 'Is EwayEasy a government app?', a: 'No. EwayEasy is an independent private app, not affiliated with the Government of India, GSTN or NIC. E-way bills are filed on the official NIC e-way bill system through an authorised GST Suvidha Provider (GSP), using your own e-way bill API login.' },
-  { q: 'What is the one-time setup?', a: 'Sign up with email or Google, add your business GSTIN, and connect your e-way bill system API login once. The app guides you through it, and the login is stored encrypted. After that, you only create or import invoices and generate.' },
+  { q: 'What is the one-time setup?', a: 'Sign up with email or Google, add your business GSTIN, and connect your e-way bill system API login once. The app guides you through it, and the login is stored encrypted. After that, you only make an invoice, or pick a saved one, and generate.' },
   { q: 'Do I need to make the sales invoice separately?', a: 'No. The sales invoice is the first step of the same flow, so the invoice and the e-way bill are built from the same details. You can also save, download and share an invoice on its own, without generating an e-way bill.' },
   { q: 'What do I need before I start?', a: 'A computer with a browser or an Android phone, your business GSTIN and your e-way bill system API login. Keep your buyers’ GSTINs, your product list with HSN codes and transport details ready too.' },
   { q: 'Can I generate many e-way bills at once in the app?', a: 'Yes. On the bulk screen, in the web app or the Android app, tick your saved invoices and their e-way bills are generated one after the other, each checked like a single bill. There is no Excel or JSON upload; see bulk e-way bill generation.' },
-  { q: 'What if something is wrong after generation?', a: 'E-way bill details cannot be edited, so wrong Part A details mean cancelling within 24 hours and generating again. A vehicle change needs only a Part B update. Neither costs anything extra.' },
+  { q: 'What if something is wrong after generation?', a: 'E-way bill details cannot be edited, so wrong Part A details mean cancelling within 24 hours and generating again. A vehicle change needs only a Part B update. Cancelling and Part B updates are included in your plan; a bill generated again counts as another e-way bill.' },
 ];
 
 export default function HowItWorks() {
@@ -181,9 +181,10 @@ export default function HowItWorks() {
         <section className="mt-24" aria-labelledby="routes">
           <h2 id="routes" className="h2">Which path through the flow fits this dispatch?</h2>
           <p className="mt-3 max-w-3xl text-ink-soft">
-            The three steps stay the same, but a few choices change with each dispatch. If the invoice already exists,
-            import it; if the buyer or delivery place is different, set the right fields in step 2. If the value is below
-            the threshold or the batch is large, the app may not be your best route.
+            The three steps stay the same, but a few choices change with each dispatch. If the invoice is already
+            saved, pick it; if the buyer or delivery place is different, set the right fields in step 2. If the value is
+            below the threshold, you may not need an e-way bill. If a very large batch comes from an ERP, an integration
+            through a GSP is the better route.
           </p>
           <div className="mt-8 max-w-4xl">
             <DataTable

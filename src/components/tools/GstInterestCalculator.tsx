@@ -2,8 +2,8 @@
 import { useMemo, useRef, useState } from 'react';
 import { formatINR, parseAmount } from '@/lib/money';
 import {
-  INTEREST_RATE_BP, INTEREST_RATE_LABEL, LAST_VERIFIED, OFFICIAL_LINKS, calculateInterest, daysLateISO, formatISODate,
-  type InterestRate, type InterestResult,
+  INTEREST_RATE_BP, LAST_VERIFIED, OFFICIAL_LINKS, calculateInterest, daysLateISO, formatISODate,
+  type InterestResult,
 } from '@/lib/gstPenalty';
 import { CopyButton, TextField } from './ui';
 
@@ -13,17 +13,16 @@ interface Row {
   tax: string;
   due: string;
   paid: string;
-  rate: InterestRate;
 }
 
 const HEADS = ['IGST', 'CGST', 'SGST / UTGST', 'Cess', 'Other'];
 
-const firstRow: Row = { id: 1, head: 'IGST', tax: '', due: '', paid: '', rate: '18' };
+const firstRow: Row = { id: 1, head: 'IGST', tax: '', due: '', paid: '' };
 
 const SAMPLE: Omit<Row, 'id'>[] = [
-  { head: 'CGST', tax: '42,500', due: '2026-07-20', paid: '2026-08-14', rate: '18' },
-  { head: 'SGST / UTGST', tax: '42,500', due: '2026-07-20', paid: '2026-08-14', rate: '18' },
-  { head: 'IGST', tax: '18,000', due: '2026-07-20', paid: '2026-09-05', rate: '18' },
+  { head: 'CGST', tax: '42,500', due: '2026-07-20', paid: '2026-08-14' },
+  { head: 'SGST / UTGST', tax: '42,500', due: '2026-07-20', paid: '2026-08-14' },
+  { head: 'IGST', tax: '18,000', due: '2026-07-20', paid: '2026-09-05' },
 ];
 
 type RowErrors = Partial<Record<'tax' | 'due' | 'paid', string>>;
@@ -40,7 +39,7 @@ export default function GstInterestCalculator() {
       const last = rs[rs.length - 1];
       const used = new Set(rs.map((r) => r.head));
       const head = HEADS.find((h) => !used.has(h)) ?? 'Other';
-      return [...rs, { id: nextId.current++, head, tax: '', due: last?.due ?? '', paid: last?.paid ?? '', rate: last?.rate ?? '18' }];
+      return [...rs, { id: nextId.current++, head, tax: '', due: last?.due ?? '', paid: last?.paid ?? '' }];
     });
   }
   function removeRow(id: number) {
@@ -68,7 +67,7 @@ export default function GstInterestCalculator() {
       const days = row.due && row.paid ? daysLateISO(row.due, row.paid) : null;
       if (row.due && row.paid && days === null) e.paid = 'Enter valid dates.';
       if (Object.keys(e).length) { errors[row.id] = e; continue; }
-      results.push({ row, tax: tax!, r: calculateInterest(tax!, INTEREST_RATE_BP[row.rate], days!) });
+      results.push({ row, tax: tax!, r: calculateInterest(tax!, INTEREST_RATE_BP, days!) });
     }
     const ok = Object.keys(errors).length === 0 && results.length > 0;
     const totalPaise = results.reduce((a, x) => a + x.r.interestPaise, 0);
@@ -116,7 +115,7 @@ export default function GstInterestCalculator() {
                     Remove
                   </button>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   <div>
                     <label htmlFor={`${p}-head`} className="label">Tax head</label>
                     <select id={`${p}-head`} className="input" value={row.head} onChange={(ev) => update(row.id, { head: ev.target.value })}>
@@ -126,12 +125,6 @@ export default function GstInterestCalculator() {
                   <TextField id={`${p}-tax`} label="Tax paid late" prefix="₹" inputMode="decimal" value={row.tax} onChange={(ev) => update(row.id, { tax: ev.target.value })} error={e.tax} placeholder="e.g. 25,000" />
                   <TextField id={`${p}-due`} label="Due date" type="date" value={row.due} onChange={(ev) => update(row.id, { due: ev.target.value })} error={e.due} />
                   <TextField id={`${p}-paid`} label="Payment date" type="date" value={row.paid} onChange={(ev) => update(row.id, { paid: ev.target.value })} error={e.paid} />
-                  <div>
-                    <label htmlFor={`${p}-rate`} className="label">Interest rate</label>
-                    <select id={`${p}-rate`} className="input" value={row.rate} onChange={(ev) => update(row.id, { rate: ev.target.value as InterestRate })}>
-                      {(Object.keys(INTEREST_RATE_LABEL) as InterestRate[]).map((k) => <option key={k} value={k}>{INTEREST_RATE_LABEL[k]}</option>)}
-                    </select>
-                  </div>
                 </div>
               </li>
             );
@@ -140,8 +133,9 @@ export default function GstInterestCalculator() {
         <button type="button" className="btn-ghost" onClick={addRow}>+ Add row</button>
         <p className="rounded-xl bg-brand-50 px-3.5 py-2.5 text-xs leading-5 text-ink-soft">
           For late payment, enter the tax actually paid in cash (the net liability after ITC), as generally provided by the
-          proviso to Section 50(1) for returns filed late. Use 24% only for input tax credit wrongly availed <em>and</em>{' '}
-          utilised. Rates and conditions can change; verify on{' '}
+          proviso to Section 50(1) for returns filed late. For input tax credit wrongly availed <em>and</em>{' '}
+          utilised, enter the credit used, with the date of use as the due date and the date you reversed or paid it as
+          the payment date. The rate is 18% per annum in both cases. Rates and conditions can change; verify on{' '}
           <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline">CBIC GST</a>.
         </p>
       </form>

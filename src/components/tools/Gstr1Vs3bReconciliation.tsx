@@ -7,6 +7,7 @@ import {
   type MonthFigures, type MonthRecon, type TaxFigures, type TaxHead,
 } from '@/lib/returns';
 import { downloadCsv, PrivacyNote } from './ReturnsDataInput';
+import { formText } from '@/lib/formText';
 import { safeStorage, TextField } from './ui';
 
 type Side = 'g1' | 'g3b';
@@ -145,7 +146,7 @@ export default function Gstr1Vs3bReconciliation() {
           <table className="min-w-[1180px] text-left text-sm">
             <thead className="text-xs uppercase tracking-wide text-ink-faint">
               <tr>
-                <th className="py-1 pr-2" rowSpan={2}>Month</th>
+                <th className="py-1 pr-2" rowSpan={2}>{formText('Month')}</th>
                 <th className="border-b border-brand-900/10 py-1 text-center" colSpan={5}>GSTR-1 (outward supplies)</th>
                 <th className="border-b border-brand-900/10 py-1 text-center" colSpan={5}>GSTR-3B Table 3.1(a)</th>
               </tr>
@@ -190,7 +191,7 @@ export default function Gstr1Vs3bReconciliation() {
           <table className="w-full min-w-[820px] text-left text-sm">
             <thead className="border-b border-brand-900/10 text-xs uppercase tracking-wide text-ink-faint">
               <tr>
-                <th className="py-2 pr-3">Month</th>
+                <th className="py-2 pr-3">{formText('Month')}</th>
                 {TAX_HEADS.map((h) => <th key={h} className="py-2 pr-3 text-right">{HEAD_LABEL[h]}</th>)}
                 <th className="py-2 pr-3 text-right">Total tax</th>
                 <th className="py-2">Status</th>

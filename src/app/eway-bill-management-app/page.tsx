@@ -181,7 +181,7 @@ export default function EwayBillManagementAppPage() {
       </PageHeader>
 
       <section id="generate" className="section scroll-mt-20" aria-labelledby="generate-heading">
-        <div className="container grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
+        <div className="container grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <SectionIntro id="generate-heading" eyebrow="Generated with EwayEasy" title="Every bill you generate stays in one list">
               <p>
@@ -272,7 +272,7 @@ export default function EwayBillManagementAppPage() {
       </section>
 
       <section className="section bg-white" aria-labelledby="where">
-        <div className="container grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
+        <div className="container grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1fr]">
           <div>
             <SectionIntro id="where" eyebrow="On the road" title="When the vehicle changes mid-way">
               <p>
@@ -346,7 +346,7 @@ export default function EwayBillManagementAppPage() {
             items={[
               {
                 title: 'Cancelling when only the vehicle changed',
-                text: 'You throw away a valid e-way bill and pay for a fresh one. A vehicle change needs a Part B update, not a cancellation.',
+                text: 'You throw away a valid e-way bill and use another one from your plan. A vehicle change needs a Part B update, not a cancellation.',
               },
               {
                 title: 'Waiting for the e-way bill to expire',

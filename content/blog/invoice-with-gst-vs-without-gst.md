@@ -5,7 +5,7 @@ excerpt: "Who must charge GST on an invoice, who issues a bill of supply instead
 category: "invoicing"
 tags: ["bill of supply", "tax invoice", "invoice without gst", "composition scheme", "non gst invoice"]
 publishedAt: "2026-11-06"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-11-06"
 seoTitle: "Invoice Without GST: When a Bill of Supply Is Allowed"
 metaDescription: "Registered and selling taxable goods? You must charge GST. Composition, exempt or unregistered? Learn when a bill of supply replaces a tax invoice."
@@ -27,7 +27,7 @@ faq:
   - q: "What must a composition dealer write on a bill of supply?"
     a: "The words \"composition taxable person, not eligible to collect tax on supplies\" at the top of the bill of supply. No GST amount may be shown on it."
   - q: "Can the buyer claim input tax credit on a bill of supply?"
-    a: "No. A bill of supply carries no GST, so there is no tax for the buyer to claim. Input tax credit needs a valid tax invoice with GST shown on it."
+    a: "No. A bill of supply carries no GST, so there is no tax for the buyer to claim. Input tax credit needs a document that shows the GST charged, normally the supplier's tax invoice."
   - q: "Is an export invoice without IGST a bill of supply?"
     a: "No. A zero-rated supply made under bond or LUT without paying IGST still goes on a tax invoice. The invoice carries an endorsement that the supply is made without payment of integrated tax."
 related: ["invoice-vs-bill-vs-receipt", "how-to-calculate-gst-on-sales-invoice"]
@@ -82,7 +82,7 @@ The main differences between a tax invoice, a bill of supply and a plain bill ar
 | Taxable value | Shown | Value of supply shown | Price shown |
 | CGST / SGST / IGST columns | Rate and amount shown | Not shown | Not shown |
 | Place of supply | Required for inter-state supply | Not a tax-charging field | Not needed |
-| Special declaration | Reverse charge statement where applicable; LUT endorsement for zero-rated supplies | Composition dealers: "composition taxable person, not eligible to collect tax on supplies" | None |
+| Special declaration | Reverse charge statement where applicable; bond or LUT endorsement for zero-rated supplies | Composition dealers: "composition taxable person, not eligible to collect tax on supplies" | None |
 | Buyer can claim ITC? | Yes, if other conditions are met | No | No |
 
 The field-by-field requirements, including HSN digit rules, are in the [GST invoice rules guide](/gst-invoice-rules).
@@ -115,7 +115,7 @@ The right document follows from your registration status and the item's tax stat
 - **If** you are registered under the composition scheme → **then** issue a bill of supply with the composition declaration and no tax.
 - **If** you are a regular registered person and the item is exempt → **then** issue a bill of supply.
 - **If** you are a regular registered person and the item is taxable → **then** issue a tax invoice with GST, whatever the buyer's status.
-- **If** you export or supply to an SEZ under bond or LUT → **then** issue a tax invoice with the LUT endorsement and no IGST.
+- **If** you export or supply to an SEZ under bond or LUT → **then** issue a tax invoice with the bond or LUT endorsement and no IGST.
 - **If** one sale has both taxable and exempt items and the buyer is unregistered → **then** you may issue an invoice-cum-bill of supply under Rule 46A.
 - **If** you are unsure whether an item is exempt → **then** check the HSN and rate notification on the official portal first.
 

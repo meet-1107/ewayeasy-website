@@ -3,7 +3,7 @@ title: "E-Way Bill Rules in India (Rule 138 Explained)"
 slug: "eway-bill-rules"
 description: "Rule 138 of the CGST Rules explained in plain language: legal basis, the ₹50,000 threshold, consignment value, who generates, Part A and Part B, exemptions, validity, cancellation, acceptance, verification and penalties."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-10-16"
 seoTitle: "Rule 138 of CGST Rules 2017: E-Way Bill Rules"
 metaDescription: "Rule 138 in plain words: the ₹50,000 consignment value, who generates, Part A and B, validity, cancellation, exemptions, and penalties under Sections 122 and 129."
@@ -32,6 +32,8 @@ faq:
     a: "Goods and the vehicle can be detained or seized and a penalty imposed under Section 129 of the CGST Act. General penalty provisions under Section 122 can also apply."
 related: ["eway-bill-guide", "eway-bill-validity", "eway-bill-distance-rules", "eway-bill-cancellation"]
 updateHistory:
+  - date: "2026-12-30"
+    note: "Corrected Rule 138E: since May 2021 the block covers only goods going out from the GSTIN with unfiled returns. The transport document number is now listed under Part B, where it belongs."
   - date: "2026-12-12"
     note: "Sharper title and description; links to the EwayEasy pages that do each step."
   - date: "2026-11-25"
@@ -96,8 +98,8 @@ In practice, agree in writing — in the purchase order or transport contract �
 
 ## Form GST EWB-01: Part A and Part B
 
-- **Part A:** GSTIN of supplier and recipient, place of delivery (PIN), document number and date, value of goods, HSN code, reason for transportation, transport document number.
-- **Part B:** vehicle number for road, or transport document details for rail, air and ship.
+- **Part A:** GSTIN of supplier and recipient, place of delivery (PIN), document number and date, value of goods, HSN code, reason for transportation.
+- **Part B:** vehicle number for road, or the transport document number for rail, air and ship.
 
 The e-way bill is valid for movement only after Part B is filled. For movement by rail, air or ship, the supplier or recipient generates the e-way bill and the transport document number is furnished in Part B.
 
@@ -158,7 +160,7 @@ The list has many conditions. Read the current text for your specific goods befo
 
 ## Blocking of generation (Rule 138E)
 
-A taxpayer who has not filed returns for the prescribed period can be blocked from generating e-way bills as consignor or consignee. Keep returns filed on time.
+If a taxpayer has not filed returns for the prescribed period, e-way bills can be blocked for goods going out from that GSTIN, whoever generates them. Goods coming to it are not covered: Notification No. 15/2021–Central Tax (18 May 2021) limited the rule to outward movement. Keep returns filed on time.
 
 ## Recent changes to note
 
@@ -186,7 +188,7 @@ A Surat textile unit sends grey fabric worth ₹38,000 plus GST to a job worker 
 | Part A wrong | Cancel within 24 hours, generate a new one |
 | Vehicle changed | Update Part B before moving |
 | Running late | Extend within 8 hours before or after expiry |
-| Wrong bill raised against your GSTIN | Recipient rejects within 72 hours |
+| Wrong bill raised against your GSTIN | Recipient rejects within 72 hours, or before delivery if earlier |
 
 ## Common mistakes
 
@@ -197,7 +199,7 @@ A Surat textile unit sends grey fabric worth ₹38,000 plus GST to a job worker 
 - Relying on a state's intra-state threshold for an inter-state movement.
 - Not updating Part B on change of vehicle.
 - Missing the 8-hour extension window.
-- Not rejecting wrong bills — silence counts as acceptance after 72 hours.
+- Not rejecting wrong bills — silence counts as acceptance after 72 hours, or at delivery if that is earlier.
 
 ## Limitations
 
@@ -209,9 +211,9 @@ This guide summarises the general rules. Imports, exports, exhibitions, SKD/CKD 
 
 - **कौन बनाता है:** पंजीकृत सप्लायर, खरीदार या ट्रांसपोर्टर।
 - **भाग A और भाग B:** भाग A में बिल, GSTIN, HSN और पिन कोड; भाग B में वाहन या परिवहन दस्तावेज़ का नंबर।
-- **वैधता:** सामान्य माल के लिए हर 200 किमी पर 1 दिन।
+- **वैधता:** सामान्य माल के लिए हर 200 किमी या उसके हिस्से पर 1 दिन।
 - **रद्द करना:** बनाने के 24 घंटे के भीतर, अगर रास्ते में जाँच न हुई हो।
-- **स्वीकृति (नियम 138(12)):** प्राप्तकर्ता 72 घंटे में स्वीकार या अस्वीकार कर सकता है; कुछ न करने पर स्वीकृत माना जाता है।
+- **स्वीकृति (नियम 138(12)):** प्राप्तकर्ता 72 घंटे में या डिलीवरी से पहले, जो भी पहले हो, स्वीकार या अस्वीकार कर सकता है; कुछ न करने पर स्वीकृत माना जाता है।
 
 यह सामान्य जानकारी है; ताज़ा नियम आधिकारिक पोर्टल पर देखें।
 

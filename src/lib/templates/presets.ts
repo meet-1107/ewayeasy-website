@@ -137,6 +137,8 @@ function define(def: Def): TemplatePreset {
     d.meta.issueDate = today;
     d.meta.currency = def.defaultCurrency;
     d.sections = Object.fromEntries(def.toggles.map((k) => [k, true]));
+    // A sales invoice prints a UPI QR code as soon as a UPI ID is typed; other documents only when it is switched on.
+    d.bank.upiQr = TEMPLATE_KIND[def.id] === 'sales-invoice';
     setup(d, today);
     return d;
   };
@@ -281,7 +283,7 @@ const serviceInvoice = define({
       { description: 'Front-end development', code: '998314', qty: '64', unit: 'HRS', unitPrice: '1500', taxRatePct: '18' },
       { description: 'Monthly hosting & maintenance retainer', code: '998315', qty: '1', unit: 'NOS', unitPrice: '12000', discountPct: '10', taxRatePct: '18' },
     ]);
-    d.bank = { ...d.bank, accountName: 'Brightline Digital Services LLP', bankName: 'Sample Bank', accountNo: '50200000000000', ifsc: 'SAMP0000529', branch: 'Indiranagar', upi: 'brightline@upi' };
+    d.bank = { ...d.bank, accountName: 'Brightline Digital Services LLP', bankName: 'Sample Bank', accountNo: '50200000000000', ifsc: 'SAMP0000529', branch: 'Indiranagar', upi: 'brightline@upi', upiQr: false };
     d.text.notes = 'Hours as per the shared timesheet for the period.';
   },
 });

@@ -1,6 +1,6 @@
 # EwayEasy
 
-EwayEasy (written E-Way Easy until December 2026) is e-way bill generator software for GST-registered traders, manufacturers, wholesalers, distributors and transporters in India. It runs in the browser at https://ewayeasy.in (web app) and as an Android app, with one account and the same data on both. It creates the GST sales invoice, generates the e-way bill from it on the official NIC e-way bill system, one at a time or in bulk from saved invoices, and manages bills afterwards (Part B, extend, cancel, consolidate). The website also has a free online invoice generator (with or without GST), free Excel invoice formats, free GST tools and plain-English guides on e-way bills and GST invoices.
+EwayEasy (written E-Way Easy until December 2026) is GST billing software for GST-registered traders, manufacturers, wholesalers, distributors and transporters in India. It runs in the browser at https://ewayeasy.in (web app) and as an Android app, with one account and the same data on both. It creates the GST sales invoice, generates the e-way bill from it on the official NIC e-way bill system, one at a time or in bulk from saved invoices, and manages bills afterwards (Part B, extend, cancel, consolidate). The website also has a free online invoice generator (with or without GST), free Excel invoice formats, free GST tools and plain-English guides on e-way bills and GST invoices.
 
 ## Key facts
 
@@ -19,6 +19,7 @@ EwayEasy (written E-Way Easy until December 2026) is e-way bill generator softwa
 
 ## What the app does
 
+- Make GST invoices, bills of supply, delivery challans, proforma invoices, credit notes and debit notes, with CGST/SGST or IGST worked out from the place of supply.
 - Generate an e-way bill from a GST invoice created in the app (web and Android).
 - Bulk e-way bills: tick saved invoices and their e-way bills are generated one after the other, each as its own request with the same checks; no Excel or JSON upload (web and Android).
 - Fill buyer details from the GSTIN, HSN codes from saved products, and road distance from PIN codes.
@@ -27,6 +28,7 @@ EwayEasy (written E-Way Easy until December 2026) is e-way bill generator softwa
 - Download the e-way bill PDF and share it on WhatsApp or email, or print it.
 - Save buyers, products, transporters and vehicles.
 - E-invoice (IRN) for B2B invoices, product catalogue as a PDF or link, customer orders, and stock, with product variants and a CSV upload of products (web and Android).
+- Purchase bills, expenses, cash and bank entries, party ledger, and sales, purchase and account reports as PDF (web and Android).
 
 ## Free invoice generator (website)
 
@@ -48,13 +50,15 @@ EwayEasy (written E-Way Easy until December 2026) is e-way bill generator softwa
 ## Product
 
 - [Home](https://ewayeasy.in/)
+- [GST billing software](https://ewayeasy.in/gst-billing-software)
+- [E-invoice software: IRN and QR code from a saved invoice](https://ewayeasy.in/einvoice-generation)
+- [Product catalogue maker: PDF, price list and order link](https://ewayeasy.in/product-catalogue-maker)
 - [E-way bill generator](https://ewayeasy.in/eway-bill-generator)
 - [Bulk e-way bill generation](https://ewayeasy.in/bulk-eway-bill-generation)
 - [Features](https://ewayeasy.in/features)
 - [How it works](https://ewayeasy.in/how-it-works)
 - [Pricing](https://ewayeasy.in/pricing)
 - [Compare: official portal vs EwayEasy vs accounting software](https://ewayeasy.in/compare)
-- [E-invoice generation](https://ewayeasy.in/einvoice-generation)
 - [Manage e-way bills: Part B, extend, cancel, consolidate](https://ewayeasy.in/eway-bill-management-app)
 - [E-way bill API login setup](https://ewayeasy.in/eway-bill-api-setup)
 - [Download](https://ewayeasy.in/download)
@@ -116,7 +120,7 @@ Sector guides with the goods movements, e-way bill rules and a dispatch checklis
 - [Common e-way bill errors, with exact error messages (702, 721, invalid fromGSTN, invalid consignee GSTIN, 604, 715) and fixes](https://ewayeasy.in/eway-bill-common-errors)
 - [E-way bill vs sales invoice](https://ewayeasy.in/eway-bill-vs-sales-invoice)
 - [E-way bill FAQ](https://ewayeasy.in/eway-bill-faq)
-- [E-way bill login: portal sign-in, registration and fixes](https://ewayeasy.in/eway-bill-login)
+- [E-way bill login: official portal steps, registration and fixes](https://ewayeasy.in/eway-bill-login)
 
 ## E-way bill articles
 

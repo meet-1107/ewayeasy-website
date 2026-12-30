@@ -5,7 +5,7 @@ excerpt: "An e-invoice registers a B2B sale; an e-way bill covers goods on the r
 category: "gst-compliance"
 tags: ["e-invoice", "e-way bill", "IRN", "GST compliance"]
 publishedAt: "2026-12-20"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-12-20"
 seoTitle: "E-Invoice vs E-Way Bill: Differences and When You Need Both"
 metaDescription: "E-invoice vs e-way bill: what each covers, the two tests, when you need both, generating the e-way bill from the IRN, and the mistakes that cause trouble."
@@ -45,7 +45,7 @@ An e-invoice is about the sale document; an e-way bill is about goods in transit
 | **Who makes it** | The supplier whose turnover crossed the limit | The supplier, the recipient or the transporter |
 | **The test** | Aggregate turnover above ₹5 crore in any year from 2017-18, B2B or export supply, entity not exempt | Consignment value above ₹50,000, or a state's own limit within that state, unless an exception applies |
 | **Services** | Covered, for B2B services | Not covered: goods only |
-| **What you get** | IRN, Ack No., Ack date and a signed QR code | A 12-digit e-way bill number (14 digits from 1 January 2027, as reported by GSTN) |
+| **What you get** | IRN, Ack No., Ack date and a signed QR code | An e-way bill number: 12 digits, or 14 digits from 1 January 2027 under the GSTN advisory |
 | **Time to cancel** | Within 24 hours of the IRN | Within 24 hours of generation, unless verified in transit |
 | **Expiry** | None. It is the invoice itself | Valid by distance: 1 day per 200 km for normal cargo |
 | **Travels with the goods?** | The invoice does, carrying the IRN and QR | Yes, as a copy, the number or mapped to an RFID tag |

@@ -76,7 +76,7 @@ export default function SolutionsHubPage() {
       />
 
       <section className="section" aria-labelledby="solutions-list">
-        <div className="container grid items-start gap-12 lg:grid-cols-[1fr_auto]">
+        <div className="container grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_auto]">
           <div>
             <h2 id="solutions-list" className="h2">Choose your business type</h2>
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">

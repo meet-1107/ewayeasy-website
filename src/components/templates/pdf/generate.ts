@@ -2,6 +2,7 @@
 // "Download PDF", so @react-pdf/renderer (~500 KB) is a separate chunk.
 import { pdf } from '@react-pdf/renderer';
 import type { DocumentData } from '@/lib/templates/model';
+import { pdfPageCount } from '@/lib/templates/pages';
 import { fileBaseName } from '@/lib/templates/render';
 import { registerPdfFonts } from './fonts';
 import { buildPdfElement } from './PdfDocument';
@@ -28,14 +29,21 @@ async function pdfSafeLogo(dataUrl: string): Promise<string> {
   }
 }
 
-export async function makePdfBlob(data: DocumentData): Promise<Blob> {
-  registerPdfFonts('/fonts');
-  const logo = await pdfSafeLogo(data.logo);
-  return pdf(buildPdfElement({ ...data, logo })).toBlob();
+export interface MadePdf {
+  blob: Blob;
+  /** Real number of pages in the file. */
+  pages: number;
 }
 
-export async function downloadPdf(data: DocumentData): Promise<string> {
-  const blob = await makePdfBlob(data);
+export async function makePdf(data: DocumentData): Promise<MadePdf> {
+  registerPdfFonts('/fonts');
+  const logo = await pdfSafeLogo(data.logo);
+  const blob = await pdf(buildPdfElement({ ...data, logo })).toBlob();
+  return { blob, pages: pdfPageCount(await blob.text()) };
+}
+
+export async function downloadPdf(data: DocumentData): Promise<{ name: string; pages: number }> {
+  const { blob, pages } = await makePdf(data);
   const name = `${fileBaseName(data)}.pdf`;
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -46,5 +54,5 @@ export async function downloadPdf(data: DocumentData): Promise<string> {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
-  return name;
+  return { name, pages };
 }

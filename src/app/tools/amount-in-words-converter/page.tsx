@@ -21,7 +21,7 @@ const faq: Faq[] = [
   },
   {
     q: 'What is the difference between the Indian and international systems?',
-    a: 'The Indian system groups digits as thousand, lakh (1,00,000) and crore (1,00,00,000). The international system uses thousand, million (10,00,000) and billion (100,00,00,000). So ₹10,00,00,000 is “Ten Crore” or “One Hundred Million”.',
+    a: 'The Indian system groups digits as thousand, lakh (1,00,000) and crore (1,00,00,000). The international system uses thousand, million (10,00,000) and billion (1,00,00,00,000, which is 100 crore). So ₹10,00,00,000 is “Ten Crore” or “One Hundred Million”.',
   },
   {
     q: 'Why write “Only” at the end?',

@@ -14,6 +14,7 @@ const pages = [];
   }
 })(OUT);
 
+const LETTERS = new Intl.Segmenter('hi', { granularity: 'grapheme' });
 // Owner-approved exceptions to the description length check (see docs/seo/2026-12-positioning-and-signin.md).
 // The homepage description was supplied word for word in the 6 Dec 2026 positioning brief (183 characters).
 const LONG_DESC_OK = new Set(['/']);
@@ -34,7 +35,10 @@ for (const file of pages) {
   if (!desc) problems.push(`${url}: missing meta description`);
   if (h1 !== 1) problems.push(`${url}: ${h1} <h1> elements`);
   if (!canonical) problems.push(`${url}: missing canonical`);
-  if (desc && (desc.length < 70 || desc.length > 175) && !LONG_DESC_OK.has(url)) problems.push(`${url}: description length ${desc.length}`);
+  // Hindi vowel signs are separate characters that take no room of their own, so Hindi is counted in whole letters.
+  const hindi = url === '/hi' || url.startsWith('/hi/');
+  const len = hindi ? [...LETTERS.segment(desc ?? '')].length : desc?.length;
+  if (desc && (len < (hindi ? 40 : 70) || len > 175) && !LONG_DESC_OK.has(url)) problems.push(`${url}: description length ${len}`);
   (titles.get(title) ?? titles.set(title, []).get(title)).push(url);
   (descs.get(desc) ?? descs.set(desc, []).get(desc)).push(url);
 }

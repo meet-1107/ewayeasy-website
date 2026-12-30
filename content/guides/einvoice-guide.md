@@ -3,7 +3,7 @@ title: "E-Invoice Under GST: IRN, Signed QR and Who Needs It"
 slug: "einvoice-guide"
 description: "What an e-invoice, IRN and signed QR code are, who must issue e-invoices under GST, how the Invoice Registration Portal works, the 30-day reporting limit, the 24-hour cancellation rule and the e-way bill from the IRN."
 publishedAt: "2026-12-20"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-12-20"
 seoTitle: "E-Invoice Under GST: IRN, QR Code, ₹5 Crore Limit, Rules"
 metaDescription: "E-invoicing explained: IRN and signed QR, the ₹5 crore turnover test, exempt entities, the 30-day reporting limit, 24-hour cancellation and the e-way bill."
@@ -15,6 +15,8 @@ sources:
     url: "https://www.gst.gov.in/"
   - title: "CBIC GST (Acts, Rules and notifications)"
     url: "https://cbic-gst.gov.in/"
+  - title: "Notification No. 04/2026-Central Tax (GST portal PDF)"
+    url: "https://tutorial.gst.gov.in/einvoice/files/Notification_No._04_2026.pdf"
   - title: "E-Way Bill System (official portal)"
     url: "https://ewaybillgst.gov.in/"
 faq:
@@ -30,6 +32,8 @@ faq:
     a: "No. The e-invoice registers the sale; the e-way bill covers goods on the move. If an e-way bill is required, it can be generated using the IRN, and Part B is added before the goods leave."
 related: ["einvoice-api-login", "gst-invoice-rules", "eway-bill-cancellation"]
 updateHistory:
+  - date: "2026-12-30"
+    note: "Added the self-invoices that need an IRN from 1 January 2027 (Notification 04/2026-Central Tax)."
   - date: "2026-12-20"
     note: "First published, with the ₹5 crore test, the 30-day reporting limit, the 24-hour cancellation rule and the e-way bill from the IRN."
 ---
@@ -69,6 +73,8 @@ Three decision rules settle most cases:
 - **If** your turnover exceeded ₹5 crore in a financial year, **then** e-invoicing generally applies from the following financial year. Confirm the start date in the notification for your case.
 - **If** your turnover later falls below ₹5 crore, **then** e-invoicing generally continues, because the test is "any year" from 2017-18.
 - **If** you sell only to consumers, **then** you need no IRN. Above ₹500 crore turnover, B2C invoices generally need a dynamic QR code, which is a separate rule.
+
+**New from 1 January 2027:** Notification No. 04/2026-Central Tax adds two kinds of self-invoice for businesses already covered. They are reverse-charge purchases from unregistered persons, and import of services. The turnover test does not change. EwayEasy makes e-invoices for sales only, so ask your accountant how you will report these.
 
 For a first answer with your own figures, use the free [e-invoice applicability checker](/tools/einvoice-applicability-checker).
 

@@ -3,7 +3,7 @@ title: "GST Invoice Rules: Format, Mandatory Fields and Time Limits"
 slug: "gst-invoice-rules"
 description: "GST invoice rules in plain language: the mandatory fields of a tax invoice under Rule 46, invoice numbering, HSN digits, time limits, copies, bill of supply, invoice-cum-bill of supply, the ₹200 exception, e-invoicing and common mistakes."
 publishedAt: "2026-11-06"
-updatedAt: "2026-11-06"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-11-06"
 seoTitle: "GST Invoice Rules: Format, Mandatory Fields & Time Limits"
 metaDescription: "What a GST tax invoice must show under Rule 46, how to number it, when to issue it, how many copies, and when to use a bill of supply instead. With a checklist."
@@ -17,6 +17,8 @@ sources:
     url: "https://einvoice1.gst.gov.in/"
   - title: "CBIC"
     url: "https://www.cbic.gov.in/"
+  - title: "CBIC Circular 209/3/2024-GST: goods sold to unregistered persons (PDF)"
+    url: "https://gstcouncil.gov.in/sites/default/files/2024-09/circular-no-209-03-2024.pdf"
 faq:
   - q: "Which rule lists the mandatory fields of a GST invoice?"
     a: "Rule 46 of the CGST Rules, 2017 lists the particulars of a tax invoice. Section 31 of the CGST Act sets the obligation to issue one for a taxable supply."
@@ -36,6 +38,8 @@ faq:
     a: "No template guarantees compliance. It gives you the fields; you are responsible for the details, tax rates and any e-invoicing requirement that applies to your business."
 related: ["eway-bill-vs-sales-invoice", "documents-required-for-eway-bill", "eway-bill-rules"]
 updateHistory:
+  - date: "2026-12-30"
+    note: "Added the place of supply for goods sold to an unregistered buyer: the address on the invoice, under Section 10(1)(ca) of the IGST Act."
   - date: "2026-11-06"
     note: "First published."
 ---
@@ -82,6 +86,8 @@ Every tax invoice for a taxable supply must carry the following. Some apply only
 | 16 | Signature or digital signature | Of the supplier or authorised representative |
 
 For an unregistered buyer below ₹50,000, the rule also provides for recording the name, address and delivery details if the buyer asks for them. Exports and certain notified categories have extra or different particulars; check the current rule if they apply to you.
+
+For goods sold to an unregistered buyer, the address on the invoice also decides the tax. Since 1 October 2023, the place of supply is that address, and the state's name alone counts as one; if no address is recorded, it is your own location (Section 10(1)(ca) of the IGST Act). If the billing and delivery addresses differ, record the delivery address and use it (CBIC Circular 209/3/2024-GST).
 
 The fields that most often cause trouble are the buyer's GSTIN (one wrong character and the credit goes nowhere) and the place of supply (which decides CGST + SGST or IGST). Check a GSTIN's format with the [GSTIN validator](/tools/gstin-validator) before you issue the invoice.
 

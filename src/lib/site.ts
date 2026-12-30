@@ -16,7 +16,7 @@ export const SITE = {
   name: 'EwayEasy',
   tagline: 'Invoice Bana. EwayEasy Se Bhejo.',
   description:
-    'EwayEasy is e-way bill and GST sales invoice software for Indian businesses, on the web and on Android: create the sales invoice, then generate, update, extend or cancel the e-way bill from your desktop or phone. Free GST tools and e-way bill guides.',
+    'EwayEasy is GST billing software for Indian businesses, on the web and on Android: make GST invoices, e-invoices (IRN) and e-way bills, share a product catalogue, take orders, and keep purchases, cash and party ledgers. Free GST tools and guides.',
   locale: 'en_IN',
 };
 
@@ -74,9 +74,10 @@ export function playStoreHref(placement: string): string | null {
 
 // Primary navigation (Dec 2026 redesign): product pages first; tools, blog and the rest live in the footer.
 export const NAV = [
-  { label: 'E-Way Bill Generator', href: '/eway-bill-generator' },
-  { label: 'Bulk Generation', href: '/bulk-eway-bill-generation' },
-  { label: 'GST Invoice', href: '/invoice-generator' },
+  { label: 'E-Way Bill', href: '/eway-bill-generator' },
+  { label: 'GST Billing', href: '/gst-billing-software' },
+  { label: 'E-Invoice', href: '/einvoice-generation' },
+  { label: 'Catalogue', href: '/product-catalogue-maker' },
   { label: 'Features', href: '/features' },
   { label: 'Industries', href: '/industries' },
   { label: 'Guides', href: '/guides' },

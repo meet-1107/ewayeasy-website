@@ -3,12 +3,15 @@
 //    sample-data mode (src/webapp/mock.ts: "Sample Traders", GSTINs no real business can hold),
 //    so no customer's name, GSTIN, address, amount or e-mail appears;
 //  - Android shots are the app itself at phone size, with the same sample data.
+//  - the catalogue and e-invoice shots are the top of the PDFs the app makes (its own lib/catalogue-pdf.ts and
+//    lib/invoice-pdf), for "Sample Traders"; the IRN and QR on the e-invoice say "sample".
 // Each web shot exists at 800 and 1600 px wide (16:10); Android shots at 300 and 460 px.
 
 type WebShot = 'dashboard' | 'invoice' | 'generate' | 'bulk' | 'invoices' | 'ewb-view' | 'reports' | 'parties' | 'ewbs';
-type Shot = WebShot | 'api-login' | 'android-dashboard' | 'android-invoice';
+type DocShot = 'catalogue' | 'einvoice';
+type Shot = WebShot | DocShot | 'api-login' | 'android-dashboard' | 'android-invoice';
 
-const SIZES: Record<Shot, { widths: [number, number]; ratio: number; kind: 'web' | 'crop' | 'android' }> = {
+const SIZES: Record<Shot, { widths: [number, number]; ratio: number; kind: 'web' | 'crop' | 'android' | 'doc' }> = {
   dashboard: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
   invoice: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
   generate: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
@@ -18,6 +21,8 @@ const SIZES: Record<Shot, { widths: [number, number]; ratio: number; kind: 'web'
   reports: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
   parties: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
   ewbs: { widths: [800, 1600], ratio: 0.625, kind: 'web' },
+  catalogue: { widths: [800, 1600], ratio: 0.625, kind: 'doc' },
+  einvoice: { widths: [800, 1600], ratio: 0.625, kind: 'doc' },
   'api-login': { widths: [600, 900], ratio: 1077 / 900, kind: 'crop' },
   'android-dashboard': { widths: [300, 460], ratio: 947 / 460, kind: 'android' },
   'android-invoice': { widths: [300, 460], ratio: 847 / 460, kind: 'android' },
@@ -27,6 +32,7 @@ export const SHOT_CAPTION = {
   web: 'Real EwayEasy web app screen · sample data',
   crop: 'Real EwayEasy web app screen · sample data',
   android: 'Real Android app screen · sample data',
+  doc: 'Real PDF made by EwayEasy · sample data',
 } as const;
 
 export function shotSrc(name: Shot, big = true) {

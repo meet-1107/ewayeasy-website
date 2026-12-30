@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { formatINR, parseAmount } from '@/lib/money';
 import {
-  BUYER_LABEL, DELIVERY_LABEL, STATE_OPTIONS, TAX_TYPE_LAST_VERIFIED, TAX_TYPE_LINKS, checkTaxType,
+  BUYER_LABEL, DELIVERY_CASES, DELIVERY_LABEL, STATE_OPTIONS, TAX_TYPE_LAST_VERIFIED, TAX_TYPE_LINKS, checkTaxType, deliveryCaseFor,
   type BuyerType, type DeliveryCase,
 } from '@/lib/taxType';
 import RatePicker, { DEFAULT_RATE, resolveRate, type RateState } from './RatePicker';
@@ -51,7 +51,8 @@ export default function TaxTypeChecker() {
   );
 
   const deliveryLabel =
-    deliveryCase === 'installation' ? 'State where the goods are installed'
+    deliveryCase === 'address-on-invoice' ? 'State in the buyer’s address on the invoice'
+    : deliveryCase === 'installation' ? 'State where the goods are installed'
     : deliveryCase === 'no-movement' ? 'State where the goods are handed over'
     : deliveryCase === 'bill-to-ship-to' ? 'Ship-to state (where the goods are delivered)'
     : 'State where the movement ends (delivery state)';
@@ -89,14 +90,14 @@ export default function TaxTypeChecker() {
           name="tt-buyer"
           legend="Who is the buyer?"
           value={buyerType}
-          onChange={setBuyer}
+          onChange={(b) => { setBuyer(b); setDelivery(deliveryCaseFor(b, deliveryCase)); }}
           options={(Object.keys(BUYER_LABEL) as BuyerType[]).map((b) => ({ value: b, label: BUYER_LABEL[b] }))}
         />
         {inIndia && (
           <div>
-            <label htmlFor="tt-delivery" className="label">How do the goods reach the buyer?</label>
+            <label htmlFor="tt-delivery" className="label">{buyerType === 'unregistered' ? 'Which case fits this sale?' : 'How do the goods reach the buyer?'}</label>
             <select id="tt-delivery" className="input" value={deliveryCase} onChange={(e) => setDelivery(e.target.value as DeliveryCase)}>
-              {(Object.keys(DELIVERY_LABEL) as DeliveryCase[]).map((d) => <option key={d} value={d}>{DELIVERY_LABEL[d]}</option>)}
+              {DELIVERY_CASES[buyerType].map((d) => <option key={d} value={d}>{DELIVERY_LABEL[d]}</option>)}
             </select>
           </div>
         )}
@@ -109,8 +110,14 @@ export default function TaxTypeChecker() {
             onChange={setBillTo}
           />
         )}
-        {buyerType !== 'export' && (
-          <StateSelect id="tt-delivery-state" label={buyerType === 'sez' ? 'State of the SEZ' : deliveryLabel} value={deliveryState} onChange={setDeliveryState} />
+        {buyerType !== 'export' && !(inIndia && deliveryCase === 'no-address') && (
+          <StateSelect
+            id="tt-delivery-state"
+            label={buyerType === 'sez' ? 'State of the SEZ' : deliveryLabel}
+            hint={inIndia && deliveryCase === 'address-on-invoice' ? 'If the billing and delivery addresses differ, choose the delivery state.' : undefined}
+            value={deliveryState}
+            onChange={setDeliveryState}
+          />
         )}
         <div className="rounded-2xl border border-brand-900/10 bg-brand-50/40 p-4">
           <p className="text-sm font-semibold text-ink">Optional: split the tax</p>

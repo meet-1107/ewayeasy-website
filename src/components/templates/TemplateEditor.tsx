@@ -2,30 +2,43 @@
 /** @jsxRuntime automatic */
 // One editor for every business document template: form on the left, live preview on the right,
 // browser print and real PDF download. Everything stays in this browser (localStorage); nothing is uploaded.
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { safeStorage } from '@/components/tools/ui';
+import { formText } from '@/lib/formText';
 import { computeDocument, hasTax, supplierOf, validateDocument } from '@/lib/templates/calc';
 import { CURRENCIES, CURRENCY_CODES, formatMoney, type CurrencyCode } from '@/lib/templates/currencies';
+import { designOf, INVOICE_DESIGNS, type DesignId, type InvoiceDesign } from '@/lib/templates/designs';
 import { TEMPLATE_KIND, type TemplateId } from '@/lib/templates/ids';
 import {
   addDays, emptyLine, emptyScheduleRow, INCOTERM_NAMES, INCOTERMS_2020, isSafeLogo, todayIso, uid,
-  type DocumentData, type LineItem, type PartyData, type SectionKey, type TaxMode,
+  type Branding, type DocumentData, type LineItem, type PartyData, type SectionKey, type TaxMode,
 } from '@/lib/templates/model';
 import { getPreset, REASONS_FOR_EXPORT, TAX_MODE_LABEL } from '@/lib/templates/presets';
 import { fileBaseName, sectionOn } from '@/lib/templates/render';
+import { canPrintUpiQr, isUpiId, upiPayment } from '@/lib/templates/upi';
+import DesignGallery from './DesignGallery';
 import { Area, Card, Check, Choice, Field, Select, STATE_OPTIONS } from './fields';
 import LineItemsEditor from './LineItemsEditor';
-import { PrintPortal, ScaledPreview } from './PreviewPane';
+import PhoneBar from './PhoneBar';
+import { PrintPortal, ScaledPreview, useDrawQr } from './PreviewPane';
+import TotalExplained from './TotalExplained';
 import { printThermal, type RollWidth } from './thermal';
 import { downloadAndOpenWhatsApp, sharePdf, waMessage } from './share';
 import {
-  KEYS, loadDrafts, loadInitial, loadProducts, loadSeries, saveDraft, saveDrafts, seriesNumber,
-  type DraftEntry, type Product, type Series,
+  isUntouched, KEYS, LIST_LIMIT, loadCustomers, loadDesign, loadDrafts, loadInitial, loadProducts, loadSeries, saveDraft, saveDrafts, seriesNumber,
+  withCustomer, type Customer, type DraftEntry, type Product, type Series,
 } from './storage';
 import { HANDOFF_NEXT, saveHandoff, toHandoff } from '@/lib/invoice-handoff';
 import { isSignedInHint, signInHref, trackSignInCta } from '@/lib/signin';
 import { OFFER_TEXT } from '@/lib/offer';
+
+const LAYOUT_OPTIONS: { value: Branding['layout']; label: string }[] = [
+  { value: 'classic', label: 'Classic' }, { value: 'modern', label: 'Modern' }, { value: 'compact', label: 'Compact' },
+  { value: 'ruled', label: 'Boxed' }, { value: 'letterhead', label: 'Letterhead' },
+];
+/** Same width as Tailwind's `lg`: below it the form and the preview are two views. */
+const PHONE = '(max-width: 1023px)';
 
 const SECTION_LABEL: Record<SectionKey, string> = {
   logo: 'Logo', shipTo: 'Ship-to / delivery address', notify: 'Notify party / importer', transport: 'Transport details',
@@ -39,6 +52,10 @@ const SHIPPING_LABEL: Record<string, string> = {
   grossWeight: 'Gross weight', netWeight: 'Net weight', packages: 'No. & kind of packages', marks: 'Marks & numbers',
   reasonForExport: 'Reason for export', exchangeRate: 'Exchange rate (₹ per 1 unit of invoice currency)',
 };
+/** Toolbar buttons: a full 44 px high, and never on two lines. */
+const BUTTON = 'min-h-[44px] !px-3 !py-2 whitespace-nowrap xl:!px-4';
+const SMALL_BUTTON = 'inline-flex min-h-[44px] items-center rounded-full border border-brand-900/15 bg-white px-3 text-[13px] font-semibold text-brand-700 hover:border-brand-700 lg:min-h-[32px]';
+const DESIGN_OPTIONS = INVOICE_DESIGNS.map((d) => ({ value: d.id, label: d.label }));
 const ACCENTS = ['#174F39', '#1F3A5F', '#7A2E2E', '#5B3A87', '#B45309', '#0F766E', '#111827'];
 const LOGO_TYPES = ['image/png', 'image/jpeg', 'image/svg+xml', 'image/webp'];
 const MAX_LOGO_BYTES = 1024 * 1024;
@@ -60,15 +77,23 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
   const L = preset.labels;
   const kind = TEMPLATE_KIND[templateId];
   const isPo = kind === 'purchase-order';
+  const isSalesInvoice = kind === 'sales-invoice';
+  /** Invoices get the strip of ready designs; other documents only the layout choice in the Design card. */
+  const gallery = isSalesInvoice && (handoff || templateId === 'simple-sales-invoice');
 
   // Static first render (same on server and client); browser data is loaded after mount.
-  const [data, setData] = useState<DocumentData>(() => preset.empty('2026-01-01'));
+  // Row ids are random, so the first ones get fixed values: the server's HTML and the browser's must agree.
+  const [data, setData] = useState<DocumentData>(() => {
+    const d = preset.empty('2026-01-01');
+    return { ...d, items: d.items.map((it, i) => ({ ...it, id: `first-${i}` })), schedule: d.schedule.map((r, i) => ({ ...r, id: `first-${i}` })) };
+  });
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState('');
   const [series, setSeries] = useState<Series>({ prefix: '', next: 1 });
   const [drafts, setDrafts] = useState<DraftEntry[]>([]);
   const [draftId, setDraftId] = useState<string | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
+  const [customers, setCustomers] = useState<Customer[]>([]);
   const [logoError, setLogoError] = useState('');
   const [printing, setPrinting] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -82,13 +107,36 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
   const [savedAt, setSavedAt] = useState<string>('');
   // Inline "required" errors appear only after the user tries to save, print or download.
   const [showRequired, setShowRequired] = useState(false);
+  /** Goes up with every try to save, print or download, so a folded card with an error opens again. */
+  const [attempts, setAttempts] = useState(0);
+  const [checkOpen, setCheckOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [pages, setPages] = useState(1);
+  /** Real page count of the last PDF, valid while the document is unchanged. */
+  const [made, setMade] = useState<{ data: DocumentData; pages: number } | null>(null);
+  const [fullSize, setFullSize] = useState(false);
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia(PHONE);
+    const sync = () => setPhone(q.matches);
+    sync();
+    q.addEventListener('change', sync);
+    return () => q.removeEventListener('change', sync);
+  }, []);
+  const editorRef = useRef<HTMLDivElement>(null);
+  const viewsRef = useRef<HTMLDivElement>(null);
+  const formScroll = useRef(0);
   const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const announce = useCallback((msg: string) => {
     setStatus('');
     if (statusTimer.current) clearTimeout(statusTimer.current);
-    statusTimer.current = setTimeout(() => setStatus(msg), 30);
+    statusTimer.current = setTimeout(() => {
+      setStatus(msg);
+      statusTimer.current = setTimeout(() => setStatus(''), 8000);
+    }, 30);
   }, []);
+  useEffect(() => () => { if (statusTimer.current) clearTimeout(statusTimer.current); }, []);
 
   /* ---------- load from this browser ---------- */
   useEffect(() => {
@@ -96,6 +144,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
     const s = loadSeries(templateId);
     setSeries(s);
     setProducts(loadProducts());
+    if (isSalesInvoice) setCustomers(loadCustomers());
     const { doc, imported } = loadInitial(templateId);
     setDrafts(loadDrafts(templateId));
     const logo = safeStorage.get<string>(KEYS.logo, '');
@@ -104,10 +153,12 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
       e.meta.number = seriesNumber(s);
       return e;
     })();
-    setData({ ...base, logo: typeof logo === 'string' && isSafeLogo(logo) ? logo : '' });
+    // The design chosen last time is used again, but never changes an invoice that is already being filled in.
+    const design = gallery && isUntouched(base) ? loadDesign() : null;
+    setData({ ...base, logo: typeof logo === 'string' && isSafeLogo(logo) ? logo : '', branding: { ...base.branding, ...design } });
     setReady(true);
     if (imported) announce('Your draft from the old invoice generator was imported. Check it before printing.');
-  }, [templateId, preset, announce]);
+  }, [templateId, preset, announce, gallery, isSalesInvoice]);
 
   /* ---------- autosave (debounced) ---------- */
   useEffect(() => {
@@ -133,12 +184,28 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
   const on = (k: SectionKey) => sectionOn(data, preset, k);
   const currency = data.meta.currency;
   const gst = data.tax.mode === 'india-gst';
+  /** What the preview draws: it may lag behind the form for a moment, so typing never waits for it. */
+  const shown = useDeferredValue(data);
+  const shownTotals = useDeferredValue(totals);
+  const drawQr = useDrawQr(useMemo(() => !!upiPayment(data, totals.total), [data, totals]));
+  const issues = useMemo(() => [...new Set([...Object.values(validation.fieldErrors), ...validation.warnings])] as string[], [validation]);
   const showTaxRate = data.tax.mode === 'india-gst' || data.tax.mode === 'export-igst' || (data.tax.mode === 'single' && data.tax.perLine);
 
   /* ---------- updaters ---------- */
   const patch = (p: Partial<DocumentData>) => setData((d) => ({ ...d, ...p }));
   const patchIn = <K extends 'meta' | 'transport' | 'shipping' | 'charges' | 'tax' | 'bank' | 'text' | 'branding' | 'paper'>(k: K, p: Partial<DocumentData[K]>) =>
     setData((d) => ({ ...d, [k]: { ...d[k], ...p } }));
+  const updateItems = useCallback((change: (items: LineItem[]) => LineItem[]) => setData((d) => ({ ...d, items: change(d.items) })), []);
+  const chooseDesign = useCallback(({ layout, accent, font }: InvoiceDesign) => {
+    setData((d) => ({ ...d, branding: { ...d.branding, layout, accent, font } }));
+    safeStorage.set(KEYS.design, { layout, accent, font });
+  }, []);
+  /** Colour, font or layout changed by hand; kept for the next invoice like a design from the strip. */
+  const patchDesign = (p: Partial<Branding>) => {
+    patchIn('branding', p);
+    const { layout, accent, font } = { ...data.branding, ...p };
+    if (gallery) safeStorage.set(KEYS.design, { layout, accent, font });
+  };
   const setSection = (k: SectionKey, v: boolean) => setData((d) => ({ ...d, sections: { ...d.sections, [k]: v } }));
   const setParty = (role: 'seller' | 'buyer' | 'shipTo' | 'notify', p: PartyData) => setData((d) => {
     const next = { ...d, [role]: p };
@@ -150,6 +217,20 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
   });
 
   /* ---------- actions ---------- */
+  /** Before saving, printing or downloading: show what is missing, without stopping the user. */
+  function check() {
+    setShowRequired(true);
+    setAttempts((n) => n + 1);
+    setCheckOpen(Object.keys(validation.fieldErrors).length > 0);
+    setPdfError('');
+  }
+  function toggleView() {
+    const preview = mobileView === 'form';
+    if (preview) formScroll.current = window.scrollY;
+    flushSync(() => setMobileView(preview ? 'preview' : 'form'));
+    if (preview) viewsRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else window.scrollTo({ top: formScroll.current, behavior: 'instant' });
+  }
   function persistSeries(s: Series) {
     setSeries(s);
     safeStorage.set(KEYS.series(templateId), s);
@@ -173,12 +254,12 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
     if (!window.confirm('Clear this document and start again from the blank template? Your saved drafts list is not affected.')) return;
     const e = preset.empty(todayIso());
     e.meta.number = seriesNumber(series);
-    setData({ ...e, logo: data.logo });
+    setData({ ...e, logo: data.logo, branding: { ...e.branding, ...(gallery ? loadDesign() : null) } });
     setDraftId(null);
     announce('Document reset to the blank template.');
   }
   function saveToList() {
-    setShowRequired(true);
+    check();
     const id = draftId ?? uid('d');
     const list = [{ id, savedAt: new Date().toISOString(), data }, ...drafts.filter((d) => d.id !== id)].slice(0, 50);
     if (!saveDrafts(templateId, list)) return announce('Could not save: browser storage is unavailable or full.');
@@ -220,13 +301,15 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
   }
 
   /* ----- product list ----- */
-  function saveProduct(line: LineItem) {
+  const productsRef = useRef(products);
+  productsRef.current = products;
+  const saveProduct = useCallback((line: LineItem) => {
     const p: Product = { id: uid('p'), name: line.description.trim(), code: line.code, code2: line.code2, unit: line.unit, price: line.unitPrice, taxRatePct: line.taxRatePct };
-    const list = [p, ...products.filter((x) => x.name.toLowerCase() !== p.name.toLowerCase())].slice(0, 500);
+    const list = [p, ...productsRef.current.filter((x) => x.name.toLowerCase() !== p.name.toLowerCase())].slice(0, LIST_LIMIT);
     setProducts(list);
     const ok = safeStorage.set(KEYS.products, list);
     announce(ok ? `${p.name} saved to your item list.` : 'Item kept for this session only (browser storage unavailable).');
-  }
+  }, [announce]);
   function addFromProduct(id: string) {
     const p = products.find((x) => x.id === id);
     if (!p) return;
@@ -241,6 +324,26 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
     const list = products.filter((p) => p.id !== id);
     setProducts(list);
     safeStorage.set(KEYS.products, list);
+  }
+
+  /* ----- customer list ----- */
+  function saveCustomer() {
+    const list = withCustomer(customers, data.buyer);
+    setCustomers(list);
+    const ok = safeStorage.set(KEYS.customers, list);
+    announce(ok ? `${list[0].name} saved to your customer list.` : 'Customer kept for this session only (browser storage unavailable).');
+  }
+  function pickCustomer(id: string) {
+    const c = customers.find((x) => x.id === id);
+    if (!c) return;
+    const { id: _id, ...party } = c;
+    setParty('buyer', party);
+    announce(`${c.name} filled in.`);
+  }
+  function removeCustomer(id: string) {
+    const list = customers.filter((c) => c.id !== id);
+    setCustomers(list);
+    safeStorage.set(KEYS.customers, list);
   }
 
   /* ----- logo ----- */
@@ -276,7 +379,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
     return () => { window.removeEventListener('beforeprint', before); window.removeEventListener('afterprint', after); };
   }, []);
   function print() {
-    setShowRequired(true);
+    check();
     const prev = document.title;
     document.title = fileBaseName(data);
     printingRef.current = true;
@@ -287,12 +390,12 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
     setTimeout(restore, 1500);
   }
   async function downloadPdf() {
-    setShowRequired(true);
+    check();
     setPdfBusy(true);
-    setPdfError('');
     try {
       const { downloadPdf: run } = await import('./pdf/generate');
-      const name = await run(data);
+      const { name, pages: count } = await run(data);
+      setMade({ data, pages: count });
       announce(`${name} downloaded.`);
     } catch (err) {
       console.error(err);
@@ -302,9 +405,9 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
     }
   }
 
-  function thermalPrint() {
-    setShowRequired(true);
-    printThermal(data, totals, roll);
+  async function thermalPrint() {
+    check();
+    await printThermal(data, totals, roll);
     announce(`Printing an ${roll} mm receipt. Choose your thermal printer in the print dialog.`);
   }
   function chooseRoll(w: RollWidth) {
@@ -312,15 +415,15 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
     safeStorage.set('ee-thermal-roll', w);
   }
   async function shareWhatsApp() {
-    setShowRequired(true);
-    setPdfError('');
+    check();
     const text = waMessage(data, totals);
     try {
       let file = sharePending;
       if (!file) {
         setShareBusy(true);
-        const { makePdfBlob } = await import('./pdf/generate');
-        const blob = await makePdfBlob(data);
+        const { makePdf } = await import('./pdf/generate');
+        const { blob, pages: count } = await makePdf(data);
+        setMade({ data, pages: count });
         file = new File([blob], `${fileBaseName(data)}.pdf`, { type: 'application/pdf' });
       }
       const result = await sharePdf(file, text);
@@ -368,7 +471,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
         )}
         {showCountry && <Field id={`${id}-country`} label="Country" value={p.country} onChange={set('country')} maxLength={60} />}
         <Field id={`${id}-tax`} label={taxLabel} value={p.taxId} onChange={set('taxId')} error={taxErr} maxLength={30} spellCheck={false}
-          hint={preset.india && taxLabel === 'GSTIN' && role !== 'seller' ? 'Leave empty if unregistered.' : undefined} />
+          autoCapitalize="characters" hint={preset.india && taxLabel === 'GSTIN' && role !== 'seller' ? 'Leave empty if unregistered.' : undefined} />
         <Field id={`${id}-contact`} label="Contact person" value={p.contact} onChange={set('contact')} maxLength={80} />
         <Field id={`${id}-phone`} type="tel" label="Phone" value={p.phone} onChange={set('phone')} maxLength={40} />
         <Field id={`${id}-email`} type="email" label="Email" value={p.email} onChange={set('email')} maxLength={120} />
@@ -379,34 +482,44 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
   const meta = data.meta;
   const mf = new Set(preset.metaFields);
   const taxModeOptions = preset.taxModes.map((m) => ({ value: m, label: TAX_MODE_LABEL[m] }));
+  const blankText = useMemo(() => preset.empty('2026-01-01').text, [preset]);
   const supplyText = totals.supply === 'inter' ? 'Inter-state supply: IGST' : 'Intra-state supply: CGST + SGST/UTGST';
 
-  const isSalesInvoice = kind === 'sales-invoice';
+  const downloadButton = (
+    <button type="button" className={`btn-primary ${BUTTON}`} onClick={downloadPdf} disabled={pdfBusy} aria-busy={pdfBusy}>
+      {pdfBusy ? 'Creating PDF…' : 'Download PDF'}
+    </button>
+  );
+  const printButton = <button type="button" className={`btn-ghost ${BUTTON}`} onClick={print}>{formText('Print')}</button>;
   const shareButton = (
-    <button type="button" className="btn !bg-[#25D366] !px-4 !py-2.5 !text-white hover:!bg-[#1EBE5A]" onClick={shareWhatsApp} disabled={shareBusy} aria-busy={shareBusy}>
-      <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z" /></svg>
+    <button type="button" className={`btn ${BUTTON} !bg-[#25D366] !text-brand-950 hover:!bg-[#1EBE5A]`} onClick={shareWhatsApp} disabled={shareBusy} aria-busy={shareBusy}>
+      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z" /></svg>
       {shareBusy ? 'Preparing…' : sharePending ? 'Send on WhatsApp' : 'Share on WhatsApp'}
     </button>
   );
-  const thermalControls = isSalesInvoice && (
-    <span className="inline-flex items-stretch overflow-hidden rounded-full border border-brand-900/15 bg-white">
-      <button type="button" className="px-4 py-2.5 text-sm font-semibold text-ink hover:text-brand-700" onClick={thermalPrint}>
-        Thermal print
-      </button>
-      <label className="sr-only" htmlFor="thermal-roll">Receipt roll width</label>
-      <select id="thermal-roll" value={roll} onChange={(e) => chooseRoll(Number(e.target.value) as RollWidth)}
-        className="border-l border-brand-900/15 bg-cream px-2 text-sm font-semibold text-ink focus:outline-none">
-        <option value={80}>80 mm</option>
-        <option value={58}>58 mm</option>
-      </select>
-    </span>
+  /** Receipt printer buttons. They stand in two places, so each gets its own id. */
+  const thermalControls = (place: string) => isSalesInvoice && (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <span className="inline-flex items-stretch overflow-hidden rounded-full border border-brand-900/15 bg-white">
+        <button type="button" className="min-h-[44px] px-4 text-sm font-semibold text-ink hover:text-brand-700" onClick={thermalPrint}>
+          Thermal print
+        </button>
+        <label className="sr-only" htmlFor={`thermal-roll-${place}`}>Receipt roll width</label>
+        <select id={`thermal-roll-${place}`} value={roll} onChange={(e) => chooseRoll(Number(e.target.value) as RollWidth)}
+          className="border-l border-brand-900/15 bg-cream px-2 text-[16px] font-semibold text-ink focus:outline-none lg:text-sm">
+          <option value={80}>80 mm</option>
+          <option value={58}>58 mm</option>
+        </select>
+      </span>
+      <span className="min-w-[180px] flex-1 text-xs leading-5 text-ink-faint">On the receipt, long names wrap to the next line and nothing is cut.</span>
+    </div>
   );
 
   // "Save & generate e-way bill": hands this invoice to the web app (sessionStorage), then sign-in.
   const canHandoff = handoff && isSalesInvoice && gst;
   function handToApp() {
     if (!data.buyer.name.trim() && !data.items.some((it) => it.description.trim())) {
-      setShowRequired(true);
+      check();
       return announce('Add the buyer and at least one item first, then save it to generate the e-way bill.');
     }
     saveDraft(data);
@@ -416,80 +529,134 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
     window.location.assign(signInHref('invoice_generator_handoff', { next: HANDOFF_NEXT, extra: { import: 'draft' } }));
   }
   const handoffButton = canHandoff ? (
-    <button type="button" className="btn-amber !px-4 !py-2.5" onClick={handToApp}>
+    <button type="button" className={`btn-amber ${BUTTON}`} onClick={handToApp}>
       Save &amp; generate e-way bill <span aria-hidden>→</span>
     </button>
   ) : null;
 
-  const toolbar = (
-    <div className="flex flex-wrap gap-2">
-      <button type="button" className="btn-ghost !px-4 !py-2.5" onClick={loadSample}>Load sample</button>
-      <button type="button" className="btn-ghost !px-4 !py-2.5" onClick={resetToTemplate}>Reset to template</button>
-      <button type="button" className="btn-ghost !px-4 !py-2.5" onClick={saveToList}>Save draft</button>
-      <button type="button" className="btn-ghost !px-4 !py-2.5" onClick={newDocument}>New</button>
-      <button type="button" className="btn-ghost !px-4 !py-2.5" onClick={duplicateDocument}>Duplicate</button>
-      <button type="button" className="btn-ghost !px-4 !py-2.5" onClick={print}>Print</button>
-      {thermalControls}
-      <button type="button" className="btn-primary !px-4 !py-2.5" onClick={downloadPdf} disabled={pdfBusy} aria-busy={pdfBusy}>
-        {pdfBusy ? 'Creating PDF…' : 'Download PDF'}
-      </button>
-      {shareButton}
-      {handoffButton}
+  const handoffNote = canHandoff && (
+    <p className="text-xs leading-5 text-ink-faint">
+      <strong className="text-ink">Need the e-way bill too?</strong> Save &amp; generate e-way bill keeps this invoice in this browser tab,
+      asks you to sign in (Google or e-mail), and opens it in the EwayEasy editor. {OFFER_TEXT.friction}.
+    </p>
+  );
+
+  /** Everything needed once the document is filled in. Under the preview, and on phones under the form too. */
+  const finish = (place: string) => (
+    <div className="no-print space-y-3">
+      <div className="flex flex-wrap gap-2 max-sm:[&>button]:flex-1">
+        {downloadButton}
+        {printButton}
+        {shareButton}
+        {handoffButton}
+      </div>
+      {thermalControls(place)}
+      {handoffNote}
     </div>
   );
 
-  return (
-    <div className="space-y-5" data-template={templateId} data-clarity-mask="True">
-      {printing && <PrintPortal data={data} />}
+  const pageCount = made?.data === data ? made.pages : pages;
+  const pageText = pageCount === 1 ? 'Prints on 1 page' : made?.data === data ? `Prints on ${pageCount} pages` : `Prints on about ${pageCount} pages`;
+  const lessPaper: { key: string; label: string; apply: () => void }[] = pageCount === 1 ? [] : [
+    ...(data.branding.layout !== 'compact' ? [{ key: 'compact', label: 'Compact design', apply: () => patchIn('branding', { layout: 'compact' }) }] : []),
+    ...(data.paper.margin !== 'narrow' ? [{ key: 'narrow', label: 'Narrow margins', apply: () => patchIn('paper', { margin: 'narrow' }) }] : []),
+    ...(data.paper.size === 'A5' ? [{ key: 'a4', label: 'A4 instead of A5', apply: () => patchIn('paper', { size: 'A4' }) }] : []),
+  ];
 
-      <div className="no-print card flex flex-col gap-3 p-4 md:p-5">
-        <p className="text-sm text-ink-soft">
-          <strong className="text-ink">Everything stays in your browser; nothing is uploaded.</strong>{' '}
-          Drafts, your logo, item list and number series are saved only in this browser&apos;s storage
-          {savedAt && <span className="text-ink-faint"> · autosaved {savedAt}</span>}.
-        </p>
-        {toolbar}
-        {pdfError && <p className="text-sm font-medium text-red-600" role="alert">{pdfError}</p>}
-        {canHandoff && (
-          <p className="text-xs leading-5 text-ink-faint">
-            <strong className="text-ink">Need the e-way bill too?</strong> Save &amp; generate e-way bill keeps this invoice in this browser tab,
-            asks you to sign in (Google or e-mail), and opens it in the EwayEasy editor. {OFFER_TEXT.friction}.
-          </p>
+  const upi = data.bank.upi.trim();
+  const upiFields = (
+    <>
+      <Field id="b-upi" label={isSalesInvoice ? 'UPI ID (to print a payment QR code)' : 'UPI ID'} value={data.bank.upi} maxLength={60} autoComplete="off" inputMode="email" autoCapitalize="none" spellCheck={false}
+        className={isSalesInvoice ? 'sm:col-span-2' : ''} placeholder={isSalesInvoice ? 'yourname@bank' : undefined}
+        onChange={(v) => setData((d) => ({
+          ...d,
+          bank: { ...d.bank, upi: v },
+          // The code is printed with the bank details, so typing a UPI ID switches that section on.
+          sections: v.trim() && !d.bank.upi.trim() ? { ...d.sections, bank: true } : d.sections,
+        }))}
+        hint={upi && !isUpiId(upi) ? 'A UPI ID looks like yourname@bank, without spaces.' : upi && currency !== 'INR' ? 'The UPI QR code is printed only when the currency is INR.' : undefined} />
+      {canPrintUpiQr(data) && on('bank') && (
+        <div className="rounded-2xl bg-cream p-3.5 sm:col-span-2">
+          <div className="grid lg:gap-2.5">
+            <Check id="b-upi-qr" label="Print a UPI QR code" checked={data.bank.upiQr} onChange={(v) => patchIn('bank', { upiQr: v })} />
+            {data.bank.upiQr && <Check id="b-upi-amount" label="Include the invoice amount" checked={data.bank.upiQrAmount} onChange={(v) => patchIn('bank', { upiQrAmount: v })} />}
+          </div>
+          {data.bank.upiQr && (
+            <p className="mt-1.5 text-xs leading-5 text-ink-faint">
+              Scan the code once with your own UPI app before you send the invoice. The money goes straight to your UPI ID; EwayEasy does not handle the payment.
+              Banks limit how much can be paid by UPI, so print your bank details too on a large bill.
+            </p>
+          )}
+        </div>
+      )}
+    </>
+  );
+
+  const anyOf = (o: object) => Object.values(o).some((v) => typeof v === 'string' && v.trim() !== '');
+  const { upiQr: _qr, upiQrAmount: _qa, ...bankText } = data.bank;
+  const textChanged = (Object.keys(blankText) as (keyof DocumentData['text'])[]).some((k) => data.text[k] !== blankText[k]);
+
+  return (
+    <div ref={editorRef} className="space-y-4" data-template={templateId} data-clarity-mask="True">
+      {printing && <PrintPortal data={data} drawQr={drawQr} />}
+
+      {gallery && <DesignGallery layout={data.branding.layout} accent={data.branding.accent} font={data.branding.font} gst={templateId !== 'simple-sales-invoice'} onChoose={chooseDesign} />}
+
+      <div className="no-print card space-y-2.5 p-3 lg:p-4">
+        <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-2 lg:flex">
+          {downloadButton}
+          {printButton}
+          {shareButton}
+          <button type="button" className={`btn-ghost ${BUTTON} lg:order-last`} aria-expanded={moreOpen} aria-controls="editor-more" onClick={() => setMoreOpen(!moreOpen)}>Drafts &amp; more</button>
+          <button type="button" className={`btn-ghost ${BUTTON} max-lg:hidden`} onClick={saveToList}>Save draft</button>
+          {canHandoff && <span className="contents max-lg:hidden">{handoffButton}</span>}
+        </div>
+        {moreOpen && (
+          <div id="editor-more" className="space-y-3 rounded-2xl bg-cream p-3">
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className={`btn-ghost ${BUTTON}`} onClick={saveToList}>Save draft</button>
+              <button type="button" className={`btn-ghost ${BUTTON}`} onClick={newDocument}>New</button>
+              <button type="button" className={`btn-ghost ${BUTTON}`} onClick={duplicateDocument}>Duplicate</button>
+              <button type="button" className={`btn-ghost ${BUTTON}`} onClick={loadSample}>Load sample</button>
+              <button type="button" className={`btn-ghost ${BUTTON}`} onClick={resetToTemplate}>Reset to template</button>
+            </div>
+            {thermalControls('more')}
+            <div>
+              <p className="text-sm font-semibold text-ink">Saved drafts ({drafts.length})</p>
+              {drafts.length === 0 ? <p className="mt-1 text-sm text-ink-soft">Nothing saved yet. Save draft keeps a copy of this document in this browser.</p> : (
+                <ul className="mt-1 max-h-72 divide-y divide-brand-900/10 overflow-y-auto">
+                  {drafts.map((d) => (
+                    <li key={d.id} className="flex flex-wrap items-center justify-between gap-x-2 py-1 text-sm">
+                      <span>
+                        <span className="font-semibold text-ink">{d.data.meta.number || 'No number'}</span>
+                        <span className="text-ink-soft"> · {d.data.buyer.name || '—'} · {formatMoney(computeDocument(d.data).total, d.data.meta.currency)} · {d.data.meta.issueDate}</span>
+                        {draftId === d.id && <span className="chip ml-2">Open</span>}
+                      </span>
+                      <span className="flex gap-1">
+                        <button type="button" className="min-h-[44px] px-2 font-semibold text-brand-700 underline" onClick={() => openDraft(d)}>Open</button>
+                        <button type="button" className="min-h-[44px] px-2 font-semibold text-ink-soft underline" onClick={() => deleteDraft(d.id)} aria-label={`Delete draft ${d.data.meta.number}`}>Delete</button>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
         )}
+        {/* Three lines on a phone and one on a computer, whatever they say, so nothing below ever moves. */}
+        <div className="grid text-[13px] leading-5 text-ink-soft lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-x-4">
+          <p className="max-lg:min-h-10 lg:truncate"><strong className="text-ink">Everything stays in your browser; nothing is uploaded.</strong></p>
+          {pdfError
+            ? <p className="font-medium text-red-600 lg:text-right" role="alert">{pdfError}</p>
+            : <p className={`truncate lg:text-right ${status ? 'font-medium text-brand-700' : 'text-ink-faint'}`} aria-hidden={!!status}>{status || (savedAt ? `Saved in this browser at ${savedAt}` : 'Your work is saved in this browser as you type.')}</p>}
+        </div>
       </div>
       <p className="sr-only" role="status" aria-live="polite">{status}</p>
-      {status && <p className="no-print -mt-2 text-sm font-medium text-brand-700" aria-hidden>{status}</p>}
 
-      {drafts.length > 0 && (
-        <details className="no-print card p-4 md:p-5">
-          <summary className="cursor-pointer font-semibold text-ink">Saved drafts ({drafts.length})</summary>
-          <ul className="mt-3 divide-y divide-brand-900/10">
-            {drafts.map((d) => (
-              <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
-                <span>
-                  <span className="font-semibold text-ink">{d.data.meta.number || 'No number'}</span>
-                  <span className="text-ink-soft"> · {d.data.buyer.name || '—'} · {formatMoney(computeDocument(d.data).total, d.data.meta.currency)} · {d.data.meta.issueDate}</span>
-                  {draftId === d.id && <span className="chip ml-2">Open</span>}
-                </span>
-                <span className="flex gap-3">
-                  <button type="button" className="font-semibold text-brand-700 underline" onClick={() => openDraft(d)}>Open</button>
-                  <button type="button" className="font-semibold text-ink-soft underline" onClick={() => deleteDraft(d.id)} aria-label={`Delete draft ${d.data.meta.number}`}>Delete</button>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-
-      <div className="no-print flex gap-2 lg:hidden" role="group" aria-label="Show form or preview">
-        <button type="button" className={mobileView === 'form' ? 'btn-primary flex-1' : 'btn-ghost flex-1'} aria-pressed={mobileView === 'form'} onClick={() => setMobileView('form')}>Edit</button>
-        <button type="button" className={mobileView === 'preview' ? 'btn-primary flex-1' : 'btn-ghost flex-1'} aria-pressed={mobileView === 'preview'} onClick={() => setMobileView('preview')}>Preview</button>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div ref={viewsRef} className="grid scroll-mt-20 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <form className={`no-print min-w-0 space-y-4 ${mobileView === 'preview' ? 'hidden lg:block' : ''}`} onSubmit={(e) => e.preventDefault()} noValidate aria-label={`${preset.name} details`}>
 
-          <Card title={isPo ? 'Your business (buyer)' : kind === 'commercial-invoice' ? `Your business (${L.seller.toLowerCase()})` : 'Your business'}>
+          <Card title={isPo ? 'Your business (buyer)' : kind === 'commercial-invoice' ? `Your business (${formText(L.seller).toLowerCase()})` : 'Your business'}>
             {partyFields('seller', L.sellerTaxId)}
             <div className="rounded-2xl bg-cream p-3.5">
               <p className="label">Logo <span className="font-normal text-ink-faint">(optional, PNG/JPG/SVG/WebP, max 1 MB)</span></p>
@@ -518,15 +685,45 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
           </Card>
 
           <Card title={L.buyer.replace(/^Bill to.*$/, 'Customer (bill to)')}>
+            {customers.length > 0 && (
+              <Select id="pick-customer" label="Saved customers" value="" onChange={pickCustomer} options={[
+                { value: '', label: customers.length === 1 ? 'Choose from 1 saved customer…' : `Choose from ${customers.length} saved customers…` },
+                ...customers.map((c) => ({ value: c.id, label: [c.name, c.taxId].filter(Boolean).join(' · ') })),
+              ]} />
+            )}
             {partyFields('buyer', L.buyerTaxId)}
+            {isSalesInvoice && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <button type="button" className={`btn-ghost ${BUTTON}`} onClick={saveCustomer} disabled={!data.buyer.name.trim()}>Save this customer</button>
+                <span className="min-w-[180px] flex-1 text-xs leading-5 text-ink-faint">Kept in this browser only, to pick from a list on your next invoice.</span>
+              </div>
+            )}
+            {customers.length > 0 && (
+              <details className="rounded-2xl border border-brand-900/10 p-3 text-sm">
+                <summary className="cursor-pointer font-semibold text-ink">Manage saved customers ({customers.length})</summary>
+                <ul className="mt-2 max-h-72 divide-y divide-brand-900/10 overflow-y-auto">
+                  {customers.map((c) => (
+                    <li key={c.id} className="flex items-center justify-between gap-2">
+                      <span className="min-w-0 truncate">{c.name}{c.taxId ? ` · ${c.taxId}` : ''}</span>
+                      <button type="button" className="min-h-[44px] shrink-0 px-2 text-ink-soft underline lg:min-h-[36px]" onClick={() => removeCustomer(c.id)} aria-label={`Remove ${c.name} from saved customers`}>Remove</button>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </Card>
 
           {preset.toggles.includes('shipTo') && (
-            <Card title={L.shipTo} aside={sectionToggle('shipTo')}>
+            <Card optional filled={!data.shipToSame && anyOf(data.shipTo)} errorAt={fe.shipToTaxId ? attempts + 1 : 0} title={L.shipTo} aside={sectionToggle('shipTo')}>
               {on('shipTo') && (
                 <>
                   <Check id="ship-same" label={isPo ? 'Same as our address above' : 'Same as the billing address'} checked={data.shipToSame} onChange={(v) => patch({ shipToSame: v })} />
                   {!data.shipToSame && partyFields('shipTo', L.buyerTaxId)}
+                  {!data.shipToSame && gst && !isPo && (
+                    <p className="rounded-2xl bg-cream p-3 text-xs leading-5 text-ink-soft">
+                      The place of supply normally stays the state of the buyer you bill, even if the goods go to another place on the buyer&apos;s instruction (section 10(1)(b) of the IGST Act). Check it for your case.
+                    </p>
+                  )}
                 </>
               )}
             </Card>
@@ -542,7 +739,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
             <div className="grid gap-3 rounded-2xl bg-cream p-3.5 sm:grid-cols-[1fr_110px_auto] sm:items-end">
               <Field id="series-prefix" label="Number series prefix" value={series.prefix} onChange={(v) => persistSeries({ ...series, prefix: v.slice(0, 12) })} hint="Includes the financial year, e.g. INV/26-27/" />
               <Field id="series-next" label="Next no." inputMode="numeric" value={String(series.next)} onChange={(v) => persistSeries({ ...series, next: Math.max(1, Number(v.replace(/\D/g, '').slice(0, 6)) || 1) })} />
-              <button type="button" className="btn-ghost !py-2.5" onClick={() => patchIn('meta', { number: seriesNumber(series) })}>Use {seriesNumber(series)}</button>
+              <button type="button" className={`btn-ghost ${BUTTON}`} onClick={() => patchIn('meta', { number: seriesNumber(series) })}>Use {seriesNumber(series)}</button>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field id="m-number" label={L.number} value={meta.number} onChange={(v) => patchIn('meta', { number: v })} error={fe.number} maxLength={preset.india ? 16 : 40}
@@ -601,7 +798,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
           ) : null}
 
           {preset.toggles.includes('transport') && (
-            <Card title="Transport details" aside={sectionToggle('transport')}>
+            <Card optional filled={anyOf(data.transport)} title="Transport details" aside={sectionToggle('transport')}>
               {on('transport') ? (
                 <div className="grid gap-3 sm:grid-cols-2">
                   <Select id="t-mode" label="Mode" value={data.transport.mode} onChange={(v) => patchIn('transport', { mode: v as DocumentData['transport']['mode'] })}
@@ -623,7 +820,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
                 options={[{ value: '', label: `Choose from ${products.length} saved item${products.length === 1 ? '' : 's'}…` }, ...products.map((p) => ({ value: p.id, label: `${p.name}${p.price ? ` — ${p.price}` : ''}${p.unit ? `/${p.unit}` : ''}` }))]} />
             )}
             <LineItemsEditor items={data.items} preset={preset} totals={totals} currency={currency} showTaxRate={showTaxRate}
-              onChange={(items) => patch({ items })} onSaveProduct={saveProduct} announce={announce} />
+              onUpdate={updateItems} onSaveProduct={saveProduct} announce={announce} />
             {products.length > 0 && (
               <details className="rounded-2xl border border-brand-900/10 p-3 text-sm">
                 <summary className="cursor-pointer font-semibold text-ink">Manage saved items ({products.length})</summary>
@@ -631,7 +828,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
                   {products.map((p) => (
                     <li key={p.id} className="flex items-center justify-between gap-2 py-1.5">
                       <span className="min-w-0 truncate">{p.name}{p.code ? ` · ${p.code}` : ''}</span>
-                      <button type="button" className="shrink-0 text-ink-soft underline" onClick={() => removeProduct(p.id)} aria-label={`Remove ${p.name} from saved items`}>Remove</button>
+                      <button type="button" className="min-h-[44px] shrink-0 px-2 text-ink-soft underline lg:min-h-0" onClick={() => removeProduct(p.id)} aria-label={`Remove ${p.name} from saved items`}>Remove</button>
                     </li>
                   ))}
                 </ul>
@@ -671,7 +868,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
               {gst && (
                 <div className="sm:col-span-2">
                   <Select id="pos" label="Place of supply" value={meta.placeOfSupply} onChange={(v) => patchIn('meta', { placeOfSupply: v })} options={STATE_OPTIONS} error={fe.placeOfSupply}
-                    hint={isPo ? `Usually the state where goods are delivered to you. Compared with the ${L.buyer.toLowerCase()} state.` : 'Usually the customer’s state for goods delivered there. Check the place of supply rules for your case.'} />
+                    hint={isPo ? `Usually the state where goods are delivered to you. Compared with the ${formText(L.buyer).toLowerCase()} state.` : 'Usually the customer’s state for goods delivered there. Check the place of supply rules for your case.'} />
                   <p className="mt-2 inline-flex rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700" aria-live="polite">
                     {supplierOf(data).stateCode && meta.placeOfSupply ? supplyText : 'Select both states to see CGST + SGST or IGST'}
                   </p>
@@ -703,17 +900,19 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
           </Card>
 
           {(preset.toggles.includes('bank') || preset.toggles.includes('paymentInstructions')) && (
-            <Card title="Payment & bank details" aside={preset.toggles.includes('bank') ? sectionToggle('bank') : undefined}>
+            <Card optional filled={anyOf(bankText)} title={isSalesInvoice ? 'UPI QR code & bank details' : 'Payment & bank details'} aside={preset.toggles.includes('bank') ? sectionToggle('bank') : undefined}>
+              {isSalesInvoice && preset.toggles.includes('bank') && !on('bank') && <div className="grid gap-3 sm:grid-cols-2">{upiFields}</div>}
               {preset.toggles.includes('bank') && on('bank') && (
                 <div className="grid gap-3 sm:grid-cols-2">
+                  {isSalesInvoice && upiFields}
                   <Field id="b-name" label="Account name" value={data.bank.accountName} onChange={(v) => patchIn('bank', { accountName: v })} maxLength={80} />
                   <Field id="b-bank" label="Bank" value={data.bank.bankName} onChange={(v) => patchIn('bank', { bankName: v })} maxLength={80} />
-                  <Field id="b-acno" label="Account no." value={data.bank.accountNo} onChange={(v) => patchIn('bank', { accountNo: v })} maxLength={34} autoComplete="off" />
+                  <Field id="b-acno" label="Account no." value={data.bank.accountNo} onChange={(v) => patchIn('bank', { accountNo: v })} maxLength={34} autoComplete="off" inputMode={preset.india ? 'numeric' : undefined} />
                   <Field id="b-ifsc" label="IFSC" value={data.bank.ifsc} onChange={(v) => patchIn('bank', { ifsc: v.toUpperCase() })} maxLength={11} autoComplete="off" />
                   <Field id="b-swift" label="SWIFT / BIC" value={data.bank.swift} onChange={(v) => patchIn('bank', { swift: v.toUpperCase() })} maxLength={11} autoComplete="off" />
                   <Field id="b-iban" label="IBAN" value={data.bank.iban} onChange={(v) => patchIn('bank', { iban: v.toUpperCase() })} maxLength={34} autoComplete="off" />
                   <Field id="b-branch" label="Branch" value={data.bank.branch} onChange={(v) => patchIn('bank', { branch: v })} maxLength={80} />
-                  <Field id="b-upi" label="UPI ID" value={data.bank.upi} onChange={(v) => patchIn('bank', { upi: v })} maxLength={60} autoComplete="off" />
+                  {!isSalesInvoice && upiFields}
                 </div>
               )}
               {preset.toggles.includes('paymentInstructions') && (
@@ -725,7 +924,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
             </Card>
           )}
 
-          <Card title="Notes, terms & signature">
+          <Card optional filled={textChanged} title="Notes, terms & signature">
             {preset.toggles.includes('notes') && <Area id="t-notes" label="Notes" value={data.text.notes} onChange={(v) => patchIn('text', { notes: v })} />}
             {preset.toggles.includes('terms') && <Area id="t-terms" label={L.terms} value={data.text.terms} onChange={(v) => patchIn('text', { terms: v })} rows={4} />}
             {preset.toggles.includes('quality') && (
@@ -742,23 +941,27 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
             </div>
           </Card>
 
-          <Card title="Design">
-            <Choice name="layout" legend="Layout" value={data.branding.layout} onChange={(v) => patchIn('branding', { layout: v })}
-              options={[{ value: 'classic', label: 'Classic' }, { value: 'modern', label: 'Modern' }, { value: 'compact', label: 'Compact' }]} />
+          <Card optional title="Design">
+            {gallery ? (
+              <Choice<DesignId | ''> name="design" legend="Design" value={designOf(data.branding) ?? ''} options={DESIGN_OPTIONS}
+                onChange={(id) => { const d = INVOICE_DESIGNS.find((x) => x.id === id); if (d) chooseDesign(d); }} />
+            ) : (
+              <Choice name="layout" legend="Layout" value={data.branding.layout} onChange={(v) => patchDesign({ layout: v })} options={LAYOUT_OPTIONS} />
+            )}
             <fieldset>
               <legend className="label">Accent colour</legend>
               <div className="flex flex-wrap items-center gap-2">
                 {ACCENTS.map((c) => (
-                  <button key={c} type="button" onClick={() => patchIn('branding', { accent: c })} aria-label={`Accent colour ${c}`} aria-pressed={data.branding.accent.toLowerCase() === c.toLowerCase()}
-                    className={`h-9 w-9 rounded-full border-2 ${data.branding.accent.toLowerCase() === c.toLowerCase() ? 'border-amber-500 ring-2 ring-amber-500/40' : 'border-white shadow'}`} style={{ background: c }} />
+                  <button key={c} type="button" onClick={() => patchDesign({ accent: c })} aria-label={`Accent colour ${c}`} aria-pressed={data.branding.accent.toLowerCase() === c.toLowerCase()}
+                    className={`h-11 w-11 rounded-full border-2 lg:h-9 lg:w-9 ${data.branding.accent.toLowerCase() === c.toLowerCase() ? 'border-amber-500 ring-2 ring-amber-500/40' : 'border-white shadow'}`} style={{ background: c }} />
                 ))}
                 <label className="ml-1 inline-flex items-center gap-2 text-sm font-semibold text-ink">
                   Custom
-                  <input type="color" value={data.branding.accent} onChange={(e) => patchIn('branding', { accent: e.target.value })} className="h-9 w-12 cursor-pointer rounded border border-brand-900/15 bg-white" />
+                  <input type="color" value={data.branding.accent} onChange={(e) => patchDesign({ accent: e.target.value })} className="h-11 w-14 cursor-pointer rounded border lg:h-9 lg:w-12 border-brand-900/15 bg-white" />
                 </label>
               </div>
             </fieldset>
-            <Choice name="font" legend="Font" value={data.branding.font} onChange={(v) => patchIn('branding', { font: v })}
+            <Choice name="font" legend="Font" value={data.branding.font} onChange={(v) => patchDesign({ font: v })}
               options={[{ value: 'sans', label: 'Sans serif' }, { value: 'serif', label: 'Serif' }]} />
             <fieldset>
               <legend className="label">Sections on the document</legend>
@@ -768,7 +971,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
             </fieldset>
           </Card>
 
-          <Card title="Paper">
+          <Card optional title="Paper">
             <div className="grid gap-3 sm:grid-cols-2">
               <Select id="paper-size" label="Paper size" value={data.paper.size} onChange={(v) => patchIn('paper', { size: v as DocumentData['paper']['size'] })}
                 options={[{ value: 'A4', label: 'A4 (210 × 297 mm)' }, { value: 'A5', label: 'A5 (148 × 210 mm)' }, { value: 'Letter', label: 'US Letter (8.5 × 11 in)' }, { value: 'Legal', label: 'US Legal (8.5 × 14 in)' }, { value: 'Custom', label: 'Custom size (mm)' }]} />
@@ -784,32 +987,36 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
                 options={[{ value: 'normal', label: 'Normal' }, { value: 'narrow', label: 'Narrow' }]} />
             </div>
           </Card>
+          <div className="lg:hidden">{finish('form')}</div>
         </form>
 
         <div className={`min-w-0 space-y-3 lg:sticky lg:top-24 lg:self-start ${mobileView === 'form' ? 'hidden lg:block' : ''}`}>
-          {(validation.warnings.length > 0 || Object.keys(fe).length > 0) && (
-            <div className="no-print rounded-2xl border border-amber-400/60 bg-amber-300/15 p-3.5 text-sm">
-              <p className="font-semibold text-ink">Check before you print</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-ink-soft">
-                {[...new Set(Object.values(validation.fieldErrors))].map((w) => <li key={`e-${w}`}>{w}</li>)}
-                {validation.warnings.map((w) => <li key={w}>{w}</li>)}
-              </ul>
-            </div>
-          )}
-          <p className="no-print flex flex-wrap items-baseline justify-between gap-2 text-sm font-semibold text-ink">
-            <span>Live preview · {data.paper.size === 'Custom' ? 'custom size' : data.paper.size} {data.paper.orientation}</span>
-            <span>Total <span className="tabular-nums text-brand-700" aria-live="polite">{formatMoney(totals.total, currency)}</span></span>
+          <p className="no-print flex h-6 items-baseline justify-between gap-2 text-sm font-semibold text-ink">
+            <span className="truncate">Live preview · {data.paper.size === 'Custom' ? 'custom size' : data.paper.size} {data.paper.orientation}</span>
+            <span className="shrink-0">Total <span className="tabular-nums text-brand-700" aria-live="polite">{formatMoney(totals.total, currency)}</span></span>
           </p>
-          <div className="no-print max-h-[calc(100vh-8rem)] overflow-y-auto overscroll-contain rounded-xl lg:max-h-[calc(100vh-9rem)]">
-            <ScaledPreview data={data} />
+          <div className="no-print flex min-h-[44px] flex-wrap items-center gap-2 text-sm lg:min-h-[36px]">
+            <span className={pageCount > 1 ? 'font-semibold text-amber-700' : 'text-ink-soft'} role="status">{pageText}</span>
+            {lessPaper.length > 0 && <span className="text-ink-faint max-sm:hidden">To save paper:</span>}
+            {lessPaper.map((o) => <button key={o.key} type="button" className={SMALL_BUTTON} onClick={o.apply}>{o.label}</button>)}
+            <button type="button" className={`${SMALL_BUTTON} ml-auto lg:hidden`} aria-pressed={fullSize} onClick={() => setFullSize(!fullSize)}>{fullSize ? 'Fit to screen' : 'Show at 100%'}</button>
           </div>
-          <div className="no-print flex flex-wrap gap-2">
-            <button type="button" className="btn-ghost" onClick={print}>Print</button>
-            {thermalControls}
-            <button type="button" className="btn-primary" onClick={downloadPdf} disabled={pdfBusy}>{pdfBusy ? 'Creating PDF…' : 'Download PDF'}</button>
-            {shareButton}
-            {handoffButton}
+          <details className={`no-print rounded-2xl border px-3.5 text-sm ${issues.length ? 'border-amber-400/60 bg-amber-300/15' : 'border-brand-900/10 bg-white'}`} open={checkOpen} onToggle={(e) => setCheckOpen(e.currentTarget.open)}>
+            <summary className="flex h-11 cursor-pointer items-center font-semibold text-ink">
+              <span className="truncate">{issues.length === 0 ? 'Nothing to check before you print' : issues.length === 1 ? '1 thing to check before you print' : `${issues.length} things to check before you print`}</span>
+            </summary>
+            {issues.length === 0 ? <p className="pb-3 text-ink-soft">The required details are filled in.</p> : (
+              <ul className="max-h-40 list-disc space-y-0.5 overflow-y-auto pb-3 pl-5 text-ink-soft">
+                {issues.map((w) => <li key={w}>{formText(w)}</li>)}
+              </ul>
+            )}
+          </details>
+          {/* On a phone a tap on the sheet switches between the whole page and a readable size. */}
+          <div className="no-print rounded-xl max-lg:cursor-zoom-in lg:max-h-[calc(100vh-17rem)] lg:min-h-[320px] lg:overflow-y-auto lg:overscroll-contain" onClick={phone ? () => setFullSize(!fullSize) : undefined}>
+            <ScaledPreview data={shown} drawQr={drawQr} full={phone && fullSize} paused={phone && mobileView === 'form'} onPages={setPages} />
           </div>
+          <TotalExplained totals={shownTotals} sellerState={supplierOf(shown).stateCode} placeOfSupply={shown.meta.placeOfSupply} otherLabel={shown.charges.otherLabel} />
+          {finish('preview')}
           <Notice>
             The PDF shows exact page breaks; long tables continue on the next page with the column headings repeated.
             This template is a starting point: check that your document has everything your business, customer and
@@ -817,6 +1024,7 @@ export default function TemplateEditor({ templateId, handoff = false }: { templa
           </Notice>
         </div>
       </div>
+      <PhoneBar editor={editorRef} total={formatMoney(totals.total, currency)} preview={mobileView === 'preview'} onToggle={toggleView} onDownload={downloadPdf} busy={pdfBusy} message={pdfError || status} />
     </div>
   );
 }

@@ -1,6 +1,8 @@
 node_modules
 .next
 out
+# Translated copy of the source for the Hindi build
+.cache/
 .env*.local
 .env
 *.tsbuildinfo

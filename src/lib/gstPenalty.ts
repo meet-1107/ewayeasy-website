@@ -40,14 +40,12 @@ export function formatISODate(s: string): string {
 
 // ---------- Interest under Section 50 ----------
 
-export type InterestRate = '18' | '24';
-
-export const INTEREST_RATE_BP: Record<InterestRate, number> = { '18': 1800, '24': 2400 };
-
-export const INTEREST_RATE_LABEL: Record<InterestRate, string> = {
-  '18': '18% p.a. — tax paid late (Section 50(1))',
-  '24': '24% p.a. — ITC wrongly availed and utilised (Section 50(3))',
-};
+/**
+ * 18% p.a. for tax paid late (Section 50(1)) and for ITC wrongly availed and utilised (Section 50(3)).
+ * Section 50(3) was notified at 24% in Notification 13/2017–Central Tax; the Finance Act 2022 (Sixth Schedule)
+ * made it 18% with effect from 1 July 2017, in force through Notification 09/2022–Central Tax of 5 July 2022.
+ */
+export const INTEREST_RATE_BP = 1800;
 
 /** Divide two non-negative bigints, rounding half up. */
 function divRound(num: bigint, den: bigint): bigint {

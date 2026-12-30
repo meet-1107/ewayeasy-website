@@ -1,163 +1,206 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import ComplianceNote from '@/components/ComplianceNote';
 import DataTable from '@/components/DataTable';
+import DocumentPicker from '@/components/DocumentPicker';
 import DownloadCTA from '@/components/DownloadCTA';
 import JsonLd from '@/components/JsonLd';
 import PageHeader from '@/components/PageHeader';
-import { CheckList, StepList } from '@/components/feature-pages/FeatureBlocks';
+import { StepList } from '@/components/feature-pages/FeatureBlocks';
 import { FaqList, ProblemGrid, ReadingList, SectionIntro, linkClass, type Faq } from '@/components/solutions/SolutionBlocks';
+import { EXCEL_FORMATS, excelFile, excelFormat, excelImage, type ExcelFormat } from '@/lib/excelFormats';
+import type { DocumentId } from '@/lib/invoiceDocument';
+import { LANG_TAG } from '@/lib/locale';
 import { absoluteUrl, faqLd, pageMeta } from '@/lib/seo';
 
 const PATH = '/invoice-format-excel';
 const DESCRIPTION =
-  'Download a free GST invoice format and a non-GST bill format in Excel (.xlsx). CGST/SGST or IGST, totals and round-off calculate with built-in formulas.';
+  'Download free GST and non-GST invoice formats in Excel. Editable templates with automatic GST, HSN, totals in words and A4 PDF printing. Preview each one first.';
 
 export const metadata = pageMeta({
-  title: 'Invoice Format in Excel: Free GST & Non-GST Download (.xlsx)',
+  title: 'Invoice Format in Excel Free Download | GST & Non-GST',
   description: DESCRIPTION,
   path: PATH,
 });
 
-const FILES = [
-  {
-    href: '/downloads/gst-invoice-format.xlsx',
-    name: 'GST invoice format in Excel',
-    tag: 'With GST',
-    who: 'For GST-registered sellers issuing a tax invoice.',
-    points: [
-      'Seller and buyer GSTIN, state codes, place of supply, reverse charge',
-      '10 item rows: HSN/SAC, qty, unit, rate, discount, GST %',
-      'CGST + SGST or IGST chosen automatically from the state codes',
-      'Totals, round-off, invoice total, bank details and signature block',
-    ],
-  },
-  {
-    href: '/downloads/bill-format-without-gst.xlsx',
-    name: 'Bill format in Excel (without GST)',
-    tag: 'Without GST',
-    who: 'For sellers not registered under GST, or as a base for a bill of supply.',
-    points: [
-      'Shop details, bill number, date and customer',
-      '12 item rows: qty, unit, rate, amount',
-      'Subtotal, discount, other charges and rounded total',
-      'Optional declaration line (for example for composition dealers)',
-    ],
-  },
+const COMPARE_ROWS = [
+  { label: 'GST tax invoice', cells: ['Registered, charging GST', 'Yes, CGST + SGST or IGST', 'Yes, if registered and eligible'] },
+  { label: 'Bill without GST', cells: ['Not registered', 'No', 'No'] },
+  { label: 'Bill of supply', cells: ['Composition dealer, or registered and selling exempt goods', 'No', 'No'] },
+  { label: 'Proforma invoice', cells: ['Anyone, before the supply', 'Shown as an estimate', 'No, wait for the tax invoice'] },
+  { label: 'Quotation', cells: ['Anyone, before the order', 'Shown as an estimate', 'No'] },
+  { label: 'Delivery challan', cells: ['Any business sending goods without a sale', 'Only if it is a supply', 'No'] },
+];
+
+const GST_FIELDS = [
+  { label: 'Your name, address and GSTIN', cells: ['A4 to C6', 'As on your registration certificate'] },
+  { label: 'Invoice number and date', cells: ['J4, J5', 'Up to 16 characters, never repeated in the same financial year'] },
+  { label: 'Buyer’s name, address and GSTIN', cells: ['A9 to F11', 'GSTIN only if the buyer is registered'] },
+  { label: 'Ship to', cells: ['H9', 'Only when the goods go somewhere else'] },
+  { label: 'Place of supply', cells: ['L6', 'Two-digit state code. It decides the type of tax'] },
+  { label: 'Item, HSN/SAC, quantity and unit', cells: ['Rows 15 to 24', 'One row for each item or size'] },
+  { label: 'Rate, discount and GST %', cells: ['F, G and I', 'Type the rate before tax, and 18 instead of 18%'] },
+  { label: 'Reverse charge', cells: ['J7', 'Yes or No from the list'] },
+  { label: 'Signature', cells: ['J40', 'Signed by you or someone you have authorised'] },
 ];
 
 const FORMULA_ROWS = [
-  { label: 'Taxable value', cells: ['Qty × Rate − Discount', '=ROUND(D15*F15-IF(G15="",0,G15),2)'] },
-  { label: 'Supply type', cells: ['Same state code → intra-state, else inter-state', '=IF(TRIM(F6)=TRIM(L6),"Intra-state…","Inter-state…")'] },
-  { label: 'CGST and SGST', cells: ['Half the GST rate each, only within a state', '=IF(TRIM($F$6)=TRIM($L$6),ROUND(H15*I15/200,2),0)'] },
-  { label: 'IGST', cells: ['Full GST rate, only across states', '=IF(TRIM($F$6)=TRIM($L$6),0,ROUND(H15*I15/100,2))'] },
+  { label: 'Taxable value', cells: ['Quantity × rate, less discount', '=ROUND(D15*F15-IF(G15="",0,G15),2)'] },
+  { label: 'CGST and SGST', cells: ['Half the rate each, when F6 and L6 match', '=ROUND(H15*I15/200,2)'] },
+  { label: 'IGST', cells: ['The full rate, when F6 and L6 differ', '=ROUND(H15*I15/100,2)'] },
   { label: 'Round off', cells: ['Difference to the nearest rupee', '=ROUND(M25,0)-M25'] },
 ];
 
 const EXAMPLE_ROWS = [
   { label: 'Taxable value (500 × ₹41.75)', cells: ['₹20,875.00', '₹20,875.00'] },
-  { label: 'Supply type (cell B12)', cells: ['Intra-state: CGST + SGST', 'Inter-state: IGST'] },
-  { label: 'CGST at 9%', cells: ['₹1,878.75', '₹0.00'] },
-  { label: 'SGST at 9%', cells: ['₹1,878.75', '₹0.00'] },
-  { label: 'IGST at 18%', cells: ['₹0.00', '₹3,757.50'] },
-  { label: 'Total before round-off', cells: ['₹24,632.50', '₹24,632.50'] },
+  { label: 'Cell B12 says', cells: ['Intra-state: CGST + SGST', 'Inter-state: IGST'] },
+  { label: 'CGST 9% + SGST 9%', cells: ['₹1,878.75 + ₹1,878.75', 'None'] },
+  { label: 'IGST 18%', cells: ['None', '₹3,757.50'] },
   { label: 'Round off', cells: ['+₹0.50', '+₹0.50'] },
   { label: 'Invoice total', cells: ['₹24,633.00', '₹24,633.00'] },
 ];
 
+const TRADES = [
+  { label: 'Hardware and pipes', cells: ['PVC elbow, 110 mm, brand', 'PCS, MTR, KGS'] },
+  { label: 'Electrical', cells: ['Copper wire, 1.5 sq mm, 90 m coil, red', 'ROL, MTR, NOS'] },
+  { label: 'Construction material', cells: ['Cement, grade, 50 kg bag', 'BAG, TON, SQM'] },
+  { label: 'Wholesale', cells: ['Item, pack size, number of packs in a carton', 'BOX, CTN, DOZ'] },
+  { label: 'Retail counter', cells: ['The short name printed on the pack', 'PCS, PAC, KGS'] },
+  { label: 'Services', cells: ['The work done and the period, with a SAC code', 'Quantity 1, unit NOS'] },
+];
+
+const STEPS = [
+  { title: 'Download the blank file', text: 'Keep it as your master copy. Open the filled sample beside it for the first invoice.' },
+  { title: 'Fill your own details once', text: 'Name, address, GSTIN, state code, bank details and terms. Save the master again.' },
+  { title: 'Save a copy for this invoice', text: 'Put the invoice number in the file name. Never type into the master.' },
+  { title: 'Enter the number and the date', text: 'Use the next number in your series.' },
+  { title: 'Add the buyer', text: 'Copy the GSTIN from their registration certificate or an old invoice.' },
+  { title: 'Set the place of supply', text: 'Type the state code in L6, then read B12. It says CGST + SGST or IGST.' },
+  { title: 'Fill the items', text: 'Yellow cells only: description, HSN, quantity, unit, rate, discount and GST %.' },
+  { title: 'Need more than 10 rows?', text: 'Copy a whole item row, right-click a row in the middle of the list and choose Insert Copied Cells. The totals grow with it.' },
+  { title: 'Check the total', text: 'Work out one line on a calculator. If it matches, the rest will too.' },
+  { title: 'Look at the print preview', text: 'The page is already set to A4, one page wide. A long list moves to page 2 with the headings repeated.' },
+  { title: 'Save as PDF and send that', text: 'File, Save As, PDF. In Google Sheets: File, Download, PDF. Do not send the Excel file, because anyone can change it.' },
+];
+
+const MISTAKES = [
+  { title: 'Saving over last month’s invoice', text: 'The old invoice is gone, and the old number goes out again. Start from the master each time.' },
+  { title: 'Changing the buyer but not the place of supply', text: 'The tax follows cell L6, not the buyer’s address. A Pune buyer with code 24 left in L6 gets the wrong tax.' },
+  { title: 'Typing over a white cell', text: 'The number you type stays, whatever you change later. Undo with Ctrl+Z, or copy the same column’s cell from the row below and paste it back.' },
+  { title: 'Pasting numbers from WhatsApp or a PDF', text: 'They can carry a hidden space, and Excel then shows #VALUE! in that row or leaves it out of the total. Type the number again.' },
+  { title: 'Deleting the hidden sheet', text: 'The amount in words reads from a hidden sheet called Words. If you delete it, that line shows an error.' },
+  { title: 'Entering a rate that already includes GST', text: 'The sheet adds GST on top of the rate. Take the tax out first, or the buyer pays it twice.' },
+];
+
 const FAQ: Faq[] = [
   {
-    q: 'Is the invoice format in Excel free?',
-    a: 'Yes. Both files are free to download and use for your business, with no sign-up. They open in Microsoft Excel, Google Sheets, LibreOffice and WPS Office.',
+    q: 'Is an Excel invoice valid under GST?',
+    a: 'Yes, if it has the particulars listed in Rule 46 of the CGST Rules and a proper invoice number. GST law does not name any software. If e-invoicing applies to your business, a B2B invoice also needs an IRN, and an Excel file cannot get one by itself.',
   },
   {
     q: 'Does the Excel format calculate GST automatically?',
-    a: 'Yes. Enter your state code and the place of supply. If they match, the sheet charges CGST and SGST at half the rate each; if they differ, it charges IGST at the full rate. Line totals, tax totals, round-off and the invoice total use formulas.',
+    a: 'Yes. Type your state code and the place of supply. If they match, the sheet works out CGST and SGST at half the rate each. If they differ, it works out IGST. The totals, the round-off and the amount in words also fill in by formula.',
   },
   {
-    q: 'Can Excel write the amount in words in rupees?',
-    a: 'Excel has no built-in function for Indian rupees in words, so the sheet leaves a cell for you to type it. The free online invoice generator writes the amount in words for you.',
+    q: 'Which invoice format should I use if I am not registered under GST?',
+    a: 'Use the bill without GST. It has no GSTIN, HSN or tax columns, because a seller who is not registered cannot charge GST.',
   },
   {
-    q: 'Which format should I use: with GST or without GST?',
-    a: 'If you are registered under GST and the supply is taxable, use the GST invoice format. If you are not registered, use the bill format without GST. Composition dealers and exempt supplies need a bill of supply with the required declaration.',
+    q: 'What is the difference between a non-GST invoice and a bill of supply?',
+    a: 'A non-GST bill is for a seller who is not registered at all. A bill of supply is a GST document. A composition dealer, or a registered seller of exempt goods, issues it with their GSTIN but without tax.',
   },
   {
-    q: 'Is an Excel invoice valid under GST?',
-    a: 'GST law does not require any particular software. An invoice made in Excel is fine if it carries the particulars in Rule 46 of the CGST Rules and is numbered correctly. Businesses covered by e-invoicing must also report B2B invoices to the Invoice Registration Portal.',
+    q: 'Can I edit the Excel invoice format?',
+    a: 'Yes. Nothing is locked and there is no password. Add your logo, change the colours and edit the terms. Leave the white cells alone, because they hold the formulas.',
   },
   {
-    q: 'Can I make an e-way bill from this Excel invoice?',
-    a: 'Not from the sheet itself. An e-way bill is filed on the official e-way bill system, either on the portal, through its bulk tools, or through an app that files via an authorised GSP. Copy the invoice details exactly, because they must match.',
+    q: 'Can I save the Excel invoice as a PDF?',
+    a: 'Yes. In Excel choose File, Save As, PDF. In Google Sheets choose File, Download, PDF. Every format is already set to print on A4, one page wide.',
+  },
+  {
+    q: 'Do the files open in Google Sheets, WPS Office and LibreOffice?',
+    a: 'They use only basic formulas and have no macros, so they are made to open in all of them. Check the total and the amount in words once after you open a file in another program.',
+  },
+  {
+    q: 'Can I make an e-way bill from an Excel invoice?',
+    a: 'Not directly. You type the same details on the e-way bill portal or in an app. If you make the invoice in EwayEasy instead, the e-way bill opens from the saved invoice.',
+  },
+  {
+    q: 'Can I generate an e-invoice from Excel?',
+    a: 'Not from this file. The government’s offline tool has its own Excel sheet that creates an upload file for the e-invoice portal. Billing software can send the invoice for you.',
+  },
+  {
+    q: 'Is Excel or billing software better for invoices?',
+    a: 'Excel is fine for a few invoices a month from one computer. Billing software is better when you repeat the same buyers and items, bill from a phone, or need e-way bills and e-invoices.',
   },
 ];
 
-const TRAPS = [
-  {
-    title: 'Changing the buyer’s state but not the place of supply',
-    text: 'The tax type follows the place of supply code (cell L6), not the buyer block. Update L6 for every invoice and glance at cell B12, which says intra-state or inter-state.',
-  },
-  {
-    title: 'Typing state codes two different ways',
-    text: 'Type both codes the same way, for example 07 in both cells, not 07 in one and 7 in the other. Otherwise the sheet can treat a Delhi sale as inter-state.',
-  },
-  {
-    title: 'Saving over last month’s invoice',
-    text: 'Copying the last file and forgetting to change the number creates duplicates. Keep a blank master copy and use the next number in your series each time.',
-  },
-  {
-    title: 'Typing over a formula cell',
-    text: 'Once a white cell holds a typed number, it stops calculating. If totals do not change when you change a quantity, a formula has been overwritten.',
-  },
-  {
-    title: 'Pasting numbers as text',
-    text: 'Figures pasted from another file can arrive as text, and Excel then leaves them out of totals. Re-type them, or paste as values into the yellow cells.',
-  },
-  {
-    title: 'Amount in words that no longer matches',
-    text: 'The amount in words is typed by hand, so it does not update. Re-check it whenever you change a quantity, rate or discount.',
-  },
-];
+const code = (text: string) => <code className="text-[13px]">{text}</code>;
 
-function SheetPreview() {
-  const head = ['Sr', 'Description', 'HSN', 'Qty', 'Rate', 'Taxable', 'GST %', 'IGST', 'Total'];
-  const rows = [
-    ['1', 'PVC pipe 110 mm', '3917', '100', '1,250.00', '1,25,000.00', '18', '22,500.00', '1,47,500.00'],
-    ['2', 'PVC elbow 110 mm', '3917', '200', '85.00', '16,500.00', '18', '2,970.00', '19,470.00'],
-  ];
+/** One format of the library: preview, what is inside and both downloads. */
+function FormatCard({ f }: { f: ExcelFormat }) {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-brand-900/15 bg-white shadow-card">
-      <div className="flex items-center gap-2 bg-[#1D6F42] px-4 py-2 text-xs font-semibold text-white">
-        <span className="grid h-5 w-5 place-items-center rounded bg-white/20 font-bold">X</span> gst-invoice-format.xlsx
+    <article className="flex flex-col overflow-hidden rounded-[1.5rem] border border-brand-900/15 bg-white shadow-card">
+      <a href={excelImage(f, 1200)} target="_blank" rel="noopener" className="block border-b border-brand-900/10 bg-white" aria-label={`${f.name}: open the large preview`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={excelImage(f, 600)}
+          alt={f.imageAlt}
+          width={600}
+          height={Math.round(f.height / 2)}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full object-cover object-top"
+        />
+      </a>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="font-display text-xl font-bold text-ink">{f.name}</h3>
+        <p className="mt-1 text-sm font-semibold text-brand-700">{f.who}</p>
+        <ul className="mt-3 flex-1 space-y-1.5 text-[15px] leading-6 text-ink-soft">
+          {f.points.map((p) => <li key={p} className="flex gap-2"><span aria-hidden className="font-bold text-brand-600">✓</span>{p}</li>)}
+        </ul>
+        <Downloads f={f} />
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
-          <thead>
-            <tr>
-              {head.map((h) => <th key={h} className="border border-brand-900/10 bg-brand-800 px-2 py-1.5 font-semibold text-white">{h}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r[0]}>
-                {r.map((c, i) => (
-                  <td key={i} className={`border border-brand-900/10 px-2 py-1.5 ${[1, 2, 3, 4, 6].includes(i) ? 'bg-amber-50' : ''} ${i >= 4 ? 'text-right tabular-nums' : ''}`}>{c}</td>
-                ))}
-              </tr>
-            ))}
-            <tr className="bg-brand-50 font-bold">
-              <td colSpan={5} className="border border-brand-900/10 px-2 py-1.5 text-right">Total</td>
-              <td className="border border-brand-900/10 px-2 py-1.5 text-right tabular-nums">1,41,500.00</td>
-              <td className="border border-brand-900/10" />
-              <td className="border border-brand-900/10 px-2 py-1.5 text-right tabular-nums">25,470.00</td>
-              <td className="border border-brand-900/10 px-2 py-1.5 text-right tabular-nums">1,66,970.00</td>
-            </tr>
-          </tbody>
-        </table>
+    </article>
+  );
+}
+
+function Downloads({ f }: { f: ExcelFormat }) {
+  return (
+    <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+      <a href={excelFile(f, true)} download className="btn-primary !px-5" aria-label={`${f.name}: download the blank Excel file`}>Blank .xlsx</a>
+      <a href={excelFile(f)} download className="btn-ghost !px-5" aria-label={`${f.name}: download the filled sample`}>Filled sample</a>
+      {f.online && <Link href={f.online.href} className="text-sm font-semibold text-brand-700 underline">{f.online.label}</Link>}
+    </div>
+  );
+}
+
+/** Section about one document: text on the left, the filled sheet on the right. */
+function FormatSection({ id, eyebrow, title, white, children }: { id: DocumentId; eyebrow: string; title: string; white?: boolean; children: ReactNode }) {
+  const f = excelFormat(id);
+  return (
+    <section className={`section ${white ? 'bg-white' : ''}`} aria-labelledby={f.anchor}>
+      <div className="container grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
+        <div>
+          <SectionIntro id={f.anchor} eyebrow={eyebrow} title={title}>{children}</SectionIntro>
+          <Downloads f={f} />
+        </div>
+        <a href={excelImage(f, 1200)} target="_blank" rel="noopener" className="block overflow-hidden rounded-2xl border border-brand-900/15 bg-white shadow-card" aria-label={`${f.name}: open the large preview`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={excelImage(f, 1200)}
+            srcSet={`${excelImage(f, 600)} 600w, ${excelImage(f, 1200)} 1200w`}
+            sizes="(max-width: 1023px) 100vw, 560px"
+            alt={f.imageAlt}
+            width={f.width}
+            height={f.height}
+            loading="lazy"
+            decoding="async"
+            className="max-h-[560px] w-full object-cover object-top"
+          />
+        </a>
       </div>
-      <figcaption className="px-4 py-2 text-xs text-ink-faint">
-        Preview with sample data (Gujarat seller, Maharashtra buyer, so IGST applies). Yellow cells are for your input.
-      </figcaption>
-    </figure>
+    </section>
   );
 }
 
@@ -166,244 +209,263 @@ export default function InvoiceFormatExcelPage() {
     <>
       <JsonLd
         data={[
-          ...FILES.map((f) => ({
+          ...EXCEL_FORMATS.map((f) => ({
             '@context': 'https://schema.org',
             '@type': 'DigitalDocument',
-            name: f.name,
-            url: absoluteUrl(f.href),
+            name: `${f.name} format in Excel`,
+            url: absoluteUrl(excelFile(f, true)),
             encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             isAccessibleForFree: true,
-            inLanguage: 'en-IN',
+            inLanguage: LANG_TAG,
             publisher: { '@type': 'Organization', name: 'EwayEasy' },
           })),
           faqLd(FAQ),
         ]}
       />
       <PageHeader
-        eyebrow="Free download · .xlsx"
-        title="Invoice Format in Excel: GST and non-GST"
-        description="Two ready-to-use Excel invoice formats with the GST formulas already built in. Download, replace the sample details with yours, and save as PDF."
+        eyebrow="Free download · .xlsx · no sign-up"
+        title="Invoice Format in Excel: Free GST and Non-GST Templates"
+        description="Six editable Excel formats that work out the GST, the total and the amount in words. See each one filled in, then download a blank copy."
         crumbs={[{ name: 'Free tools', href: '/tools' }, { name: 'Invoice format in Excel', href: PATH }]}
       >
         <div className="flex flex-wrap gap-3">
-          <a href={FILES[0].href} download className="btn-amber">Download GST format (.xlsx)</a>
-          <a href={FILES[1].href} download className="btn-ghost-dark">Download non-GST bill (.xlsx)</a>
+          <a href={excelFile(excelFormat('gst'), true)} download className="btn-amber">Download GST invoice format</a>
+          <a href={excelFile(excelFormat('simple'), true)} download className="btn-ghost-dark">Download bill without GST</a>
         </div>
+        <p className="mt-3 text-sm text-brand-100/90">Both buttons give the blank file. The filled samples are just below.</p>
       </PageHeader>
 
-      <section className="container pt-10">
-        <div className="mx-auto max-w-3xl rounded-2xl border-l-4 border-amber-500 bg-amber-300/15 px-5 py-4 text-ink">
-          <p className="leading-7">
-            <strong>Quick answer:</strong> Download the GST invoice format if you are registered under GST, or the bill
-            format without GST if you are not. Fill the yellow cells: your details, the buyer, place of supply and items.
-            The sheet calculates taxable value, CGST and SGST or IGST, round-off and the total, and you save it as a PDF.
-          </p>
+      <section className="section" aria-labelledby="formats">
+        <div className="container">
+          <SectionIntro id="formats" eyebrow="Preview, then download" title="Six invoice formats in Excel">
+            <p>
+              Every format comes in two files: a <strong className="text-ink">blank</strong> one to use, and a{' '}
+              <strong className="text-ink">filled sample</strong> that shows what goes where. Tap a picture to see it large.
+              Names and figures in the samples are made up.
+            </p>
+          </SectionIntro>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {EXCEL_FORMATS.map((f) => <FormatCard key={f.id} f={f} />)}
+          </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="downloads">
+      <section className="section bg-white" aria-labelledby="choose">
         <div className="container">
-          <SectionIntro id="downloads" eyebrow="Downloads" title="Choose your Excel invoice format">
+          <SectionIntro id="choose" eyebrow="Two questions" title="Which invoice format do you need?">
             <p>
-              An invoice format in Excel is a ready spreadsheet with the layout and the tax formulas already in place. Pick
-              the GST format if you are registered and the supply is taxable. Pick the bill format without GST if you are
-              not registered, or as a starting point for a bill of supply.
+              It depends on your GST registration and on what you are doing today. Answer both and take the file. For the
+              reasoning, read <Link href="/blog/invoice-with-gst-vs-without-gst" className={linkClass}>invoice with GST vs without GST</Link>.
             </p>
           </SectionIntro>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {FILES.map((f) => (
-              <article key={f.href} className="flex flex-col rounded-[1.5rem] border-2 border-ink bg-white p-6 shadow-[6px_6px_0_#16211C]">
-                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-700">{f.tag}</p>
-                <h3 className="mt-2 font-display text-xl font-bold text-ink">{f.name}</h3>
-                <p className="mt-1 text-sm text-ink-soft">{f.who}</p>
-                <ul className="mt-4 flex-1 space-y-2 text-[15px] leading-6 text-ink-soft">
-                  {f.points.map((p) => <li key={p}>✓ {p}</li>)}
-                </ul>
-                <a href={f.href} download className="btn-primary mt-6 self-start">Download .xlsx</a>
-              </article>
-            ))}
+          <div className="mt-8"><DocumentPicker /></div>
+          <div className="mt-8">
+            <DataTable
+              caption="Six documents compared: who issues them, whether they show GST and whether the buyer can claim credit"
+              columns={['Document', 'Who issues it', 'Shows GST?', 'Can the buyer claim credit?']}
+              rows={COMPARE_ROWS}
+              width="wide"
+            />
           </div>
-          <div className="mt-10">
-            <SheetPreview />
+        </div>
+      </section>
+
+      <FormatSection id="gst" eyebrow="With GST" title="GST tax invoice format in Excel">
+        <p>
+          For a registered seller charging GST. Rule 46 of the CGST Rules lists what a tax invoice must show, and the sheet has a
+          place for each item. If you need an e-invoice, its IRN and QR code come from the e-invoice portal, not from Excel. You fill the yellow cells. The white ones calculate.
+        </p>
+        <p>
+          Not sure about a field? The <Link href="/gst-invoice-rules" className={linkClass}>GST invoice rules</Link> guide explains
+          each one.
+        </p>
+      </FormatSection>
+
+      <section className="container pb-16 md:pb-20" aria-label="Fields and formulas of the GST invoice format">
+        <div className="grid grid-cols-1 gap-10">
+          <div>
+            <h3 className="font-display text-xl font-bold text-ink">What to fill, and in which cell</h3>
+            <div className="mt-4">
+              <DataTable caption="Fields of the GST invoice format in Excel" columns={['Field', 'Cell', 'What to know']} rows={GST_FIELDS} />
+            </div>
           </div>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
+            <div className="min-w-0">
+              <h3 className="font-display text-xl font-bold text-ink">What calculates by itself</h3>
+              <div className="mt-4">
+                <DataTable
+                  caption="Formulas of the GST invoice format, shown for item row 15"
+                  columns={['Result', 'Rule', 'Formula']}
+                  rows={FORMULA_ROWS.map((r) => ({ label: r.label, cells: [r.cells[0], code(r.cells[1])] }))}
+                />
+              </div>
+              <p className="mt-3 text-sm leading-6 text-ink-soft">
+                In the file, each formula also keeps the cell empty until you fill the row. Freight is not a separate line: add it as
+                an item with its own GST rate.
+              </p>
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-display text-xl font-bold text-ink">One cell changes the tax</h3>
+              <div className="mt-4">
+                <DataTable
+                  caption="The same sale from Maharashtra to a buyer in the state and to a buyer in Madhya Pradesh"
+                  columns={['Line', 'Pune buyer (L6 is 27)', 'Indore buyer (L6 is 23)']}
+                  rows={EXAMPLE_ROWS}
+                />
+              </div>
+              <p className="mt-3 text-sm leading-6 text-ink-soft">
+                Made-up example: a Nashik seller, 500 boxes, and 18% only as a sample rate. Look up your product’s code in the{' '}
+                <Link href="/tools/hsn-code-lookup" className={linkClass}>HSN code list</Link>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FormatSection id="simple" eyebrow="Without GST" title="Non-GST invoice format in Excel" white>
+        <p>
+          For shops and small sellers who are not registered. It needs only your shop’s name, the bill number and date, the customer,
+          and each item with quantity and rate.
+        </p>
+        <p>
+          Do not add a GST line to it. Only a registered seller can collect GST. The line at the bottom, “Seller not registered under
+          GST”, tells a business buyer why there is no tax to claim.
+        </p>
+      </FormatSection>
+
+      <FormatSection id="supply" eyebrow="Registered, but no tax" title="Bill of supply format in Excel">
+        <p>
+          Two kinds of registered sellers use it. A composition dealer keeps the line at the top, because the law asks for those
+          words. A regular seller of exempt goods clears that line.
+        </p>
+        <p>
+          Selling taxable and exempt items to the same unregistered customer? Rule 46A allows one combined invoice. See{' '}
+          <Link href="/gst-invoice-rules#when-you-do-not-charge-gst-bill-of-supply" className={linkClass}>bill of supply in the invoice rules</Link>.
+        </p>
+      </FormatSection>
+
+      <FormatSection id="proforma" eyebrow="Before the supply" title="Proforma invoice format in Excel" white>
+        <p>
+          Send it when the buyer needs a document to approve the payment. Type the advance as a percentage and the sheet shows the
+          advance to pay now and the balance.
+        </p>
+        <p>
+          It is not a tax invoice, so give it its own number series. When the goods go, make the tax invoice with a new number and
+          date.
+        </p>
+      </FormatSection>
+
+      <FormatSection id="quotation" eyebrow="Before the order" title="Quotation format in Excel">
+        <p>
+          A price without a date can be held against you months later. This format has a valid-until date, delivery and payment terms,
+          and a line where the customer accepts.
+        </p>
+        <p>Write clearly whether freight and GST are included. Most arguments after a quotation are about those two.</p>
+      </FormatSection>
+
+      <FormatSection id="challan" eyebrow="Goods without a sale" title="Delivery challan format in Excel" white>
+        <p>
+          For goods sent for job work, to an exhibition, on line sales or for your own use. Choose the reason from the list, and answer
+          whether the movement is a supply. The tax columns stay empty when it is not.
+        </p>
+        <p>
+          A challan is made in three copies, and the marking changes in cell I2. An e-way bill may still be needed: check with the{' '}
+          <Link href="/tools/eway-bill-eligibility-checker" className={linkClass}>e-way bill eligibility checker</Link>.
+        </p>
+      </FormatSection>
+
+      <section className="section" aria-labelledby="trades">
+        <div className="container">
+          <SectionIntro id="trades" eyebrow="For your trade" title="How to fill the item rows for your business">
+            <p>
+              You do not need a different file for hardware, retail or services. The columns are the same, and what changes is how you
+              write the item. Give every size its own row, with the size in the name, so the buyer can match it with the goods.
+            </p>
+          </SectionIntro>
+          <div className="mt-8 max-w-4xl">
+            <DataTable caption="How to write items and units in the Excel invoice format by trade" columns={['Trade', 'Write the item like this', 'Common units']} rows={TRADES} />
+          </div>
+          <p className="mt-4 max-w-3xl text-sm leading-6 text-ink-soft">
+            Many sizes with different rates? Keeping them in Excel means typing them again for every bill. In EwayEasy you save the
+            sizes once under the product. See the{' '}
+            <Link href="/product-catalogue-maker" className={linkClass}>product catalogue with variants</Link>.
+          </p>
         </div>
       </section>
 
       <section className="section bg-white" aria-labelledby="how">
         <div className="container">
-          <SectionIntro id="how" eyebrow="How to use" title="Fill the Excel invoice in 4 steps">
-            <p>
-              You fill only the yellow cells and the sheet does the maths. Set up your own details once and save that as a
-              blank master copy. For each invoice, enter the next number, the buyer, the place of supply and the items,
-              then type the amount in words and save the sheet as a PDF.
-            </p>
+          <SectionIntro id="how" eyebrow="Step by step" title="How to use the Excel invoice format">
+            <p>The first invoice takes a few minutes, because you fill your own details. After that, you change only the buyer and the items.</p>
           </SectionIntro>
-          <StepList
-            steps={[
-              { title: 'Add your details once', text: 'Replace the sample business name, address, GSTIN and state code. Save the file as your own blank template.' },
-              { title: 'Enter the invoice number and buyer', text: 'Use the next number in your series, the date, buyer details and the place of supply state code.' },
-              { title: 'Fill the items', text: 'Description, HSN, quantity, unit, rate, discount and GST %. Everything in white cells calculates itself.' },
-              { title: 'Type the amount in words and save as PDF', text: 'Add bank details and terms, then File → Save As → PDF, or print on A4. In Google Sheets, use File → Download → PDF.' },
-            ]}
-          />
+          <StepList steps={STEPS} />
         </div>
       </section>
 
-      <section className="section" aria-labelledby="formulas">
+      <section className="section" aria-labelledby="mistakes">
         <div className="container">
-          <SectionIntro id="formulas" eyebrow="No hidden magic" title="The formulas inside the GST format">
-            <p>
-              Every calculation in the GST format is a plain Excel formula you can read, check and change. The sheet
-              compares your state code with the place of supply to choose CGST and SGST or IGST, then rounds the total to
-              the nearest rupee. For the reasoning, see{' '}
-              <Link href="/blog/how-to-calculate-gst-on-sales-invoice" className={linkClass}>how to calculate GST on an invoice</Link>{' '}
-              and <Link href="/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide" className={linkClass}>CGST vs SGST vs IGST</Link>.
-            </p>
+          <SectionIntro id="mistakes" eyebrow="Before it goes out" title="Common mistakes in an Excel invoice">
+            <p>Excel adds correctly. Most wrong invoices come from a cell that was not changed, or a formula that was typed over.</p>
           </SectionIntro>
-          <div className="mt-8 max-w-4xl">
-            <DataTable caption="Formulas used in the GST invoice Excel format" columns={['Field', 'Rule', 'Excel formula (row 15)']} rows={FORMULA_ROWS} />
+          <ProblemGrid items={MISTAKES} />
+        </div>
+      </section>
+
+      <section className="section bg-white" aria-labelledby="software">
+        <div className="container grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <SectionIntro id="software" eyebrow="Excel or software" title="When should you move from Excel to billing software?">
+              <p>Excel is enough for a few invoices a month from one computer. It starts to cost you time when any of these is true:</p>
+            </SectionIntro>
+            <ul className="mt-5 space-y-3 text-ink-soft">
+              <li><strong className="text-ink">You type the same buyers and items every week.</strong> Software keeps them, with the HSN code and rate.</li>
+              <li><strong className="text-ink">Your goods need e-way bills.</strong> The same details are typed twice, and a mismatch can stop the vehicle.</li>
+              <li><strong className="text-ink">E-invoicing applies to you.</strong> A spreadsheet cannot get an IRN by itself.</li>
+              <li><strong className="text-ink">You bill away from the desk.</strong> A phone screen is a poor place for a 13-column sheet.</li>
+              <li><strong className="text-ink">You cannot say who has paid.</strong> One file per invoice does not add up into a party’s balance.</li>
+            </ul>
+            <p className="mt-5 text-ink-soft">
+              Read the longer comparison: <Link href="/blog/billing-software-vs-excel" className={linkClass}>billing software vs Excel</Link>.
+            </p>
           </div>
-        </div>
-      </section>
-
-      <section className="section bg-white" aria-labelledby="example">
-        <div className="container">
-          <SectionIntro id="example" eyebrow="Example (illustrative)" title="One order, two buyers, two tax results">
-            <p>
-              Example (illustrative): a Nashik corrugated box maker (state code 27) sells 500 boxes at ₹41.75 each, with
-              GST at 18% used only as a sample rate. The taxable value is ₹20,875.00. What changes the tax is one cell: the
-              place of supply.
+          <aside className="rounded-[1.5rem] border border-brand-900/10 bg-cream p-6">
+            <h3 className="font-display text-xl font-bold text-ink">Not ready for software?</h3>
+            <p className="mt-2 leading-7 text-ink-soft">
+              The free online generator makes the same invoice in your browser, on a phone too. It has ready designs and a UPI QR, and it
+              needs no sign-up.
             </p>
-          </SectionIntro>
-          <div className="mt-8 max-w-4xl">
-            <DataTable
-              caption="Worked example of the Excel invoice format for an intra-state and an inter-state buyer (illustrative)"
-              columns={['Line', 'Pune buyer (place of supply 27)', 'Indore buyer (place of supply 23)']}
-              rows={EXAMPLE_ROWS}
-            />
-          </div>
-          <p className="mt-4 max-w-3xl text-sm text-ink-soft">
-            The business and figures are made up, and 18% is not a statement of the rate for any product. Confirm your rate
-            with the <Link href="/tools/hsn-code-lookup" className={linkClass}>HSN code lookup</Link> and your adviser.
-          </p>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="traps">
-        <div className="container">
-          <SectionIntro id="traps" eyebrow="Spreadsheet traps" title="Six Excel mistakes that break a GST invoice">
-            <p>
-              Excel calculates exactly what you give it, including your mistakes. Most wrong invoices from a spreadsheet
-              come from a stale cell, an overwritten formula or a code typed two ways, not from bad maths. These six traps
-              are worth checking before every invoice leaves your desk.
-            </p>
-          </SectionIntro>
-          <ProblemGrid items={TRAPS} />
-        </div>
-      </section>
-
-      <section className="section bg-white" aria-labelledby="fit">
-        <div className="container">
-          <SectionIntro id="fit" eyebrow="Honest limits" title="When Excel is enough, and when it is not">
-            <p>
-              Excel is enough when you make a few invoices at a desk and keep records in spreadsheets. It is not enough
-              when the invoice must also become an e-way bill or an e-invoice, because a spreadsheet files nothing. Use these
-              rules to decide when to add another tool.
-            </p>
-          </SectionIntro>
-          <ul className="mt-8 max-w-3xl space-y-3 text-ink-soft">
-            <li>
-              <strong className="text-ink">If goods worth more than ₹50,000 will move, then</strong> you generally need an
-              e-way bill too, and some states set a different limit within the state. Check with the{' '}
-              <Link href="/tools/eway-bill-eligibility-checker" className={linkClass}>e-way bill eligibility checker</Link>.
-            </li>
-            <li>
-              <strong className="text-ink">If e-invoicing applies to you, then</strong> B2B invoices must also be reported
-              to the Invoice Registration Portal. An Excel file alone does not do that.
-            </li>
-            <li>
-              <strong className="text-ink">If you need e-way bills for many invoices at once, then</strong> this invoice
-              sheet is not the upload format. The portal has its own bulk tools; see{' '}
-              <Link href="/bulk-eway-bill-generation#spreadsheet-traps-that-change-your-data-silently" className={linkClass}>preparing invoice data for
-              bulk processing</Link>.
-            </li>
-            <li>
-              <strong className="text-ink">If you bill from a phone, then</strong> the free online generator below is
-              quicker than Excel, and it writes the amount in words for you.
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="send-check">
-        <div className="container">
-          <SectionIntro id="send-check" eyebrow="Checklist" title="Five checks before you send the PDF">
-            <p>
-              A sent invoice is hard to take back, and it becomes the record you report in your returns. Spend one minute on
-              these five checks every time. They catch the traps above, and they work whether you use this sheet, another
-              template or the online generator.
-            </p>
-          </SectionIntro>
-          <CheckList
-            items={[
-              { label: 'Number', text: 'Next in your series for this financial year, with no gap or repeat.' },
-              { label: 'Place of supply', text: 'Matches where the supply goes, and cell B12 shows the tax type you expect.' },
-              { label: 'Formulas alive', text: 'Change one quantity and watch the totals move, then change it back.' },
-              { label: 'Amount in words', text: 'Matches the rounded invoice total exactly.' },
-              { label: 'File name', text: 'Save the PDF with the invoice number in the name, so you can find it at return time.' },
-            ]}
-          />
-        </div>
-      </section>
-
-      <section className="section bg-white" aria-labelledby="online">
-        <div className="container grid items-center gap-10 lg:grid-cols-2">
-          <SectionIntro id="online" eyebrow="No Excel on your phone?" title="Make the same invoice online in a minute">
-            <p>
-              The <Link href="/invoice-generator" className={linkClass}>free invoice generator</Link> is the same invoice
-              without Excel. It works in any browser, writes the amount in words, keeps an invoice number series and saved
-              products, and downloads a PDF. Choose With GST or Without GST, and nothing needs to be installed.
-            </p>
-            <p>
-              Billing every day and moving goods? In the EwayEasy Android app the buyer’s details fill from their GSTIN,
-              road distance comes from the PIN codes, and the invoice becomes the e-way bill.
-            </p>
-          </SectionIntro>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
-            <Link href="/invoice-generator" className="btn-primary">Open the invoice generator</Link>
-            <Link href="/invoice-generator#without-gst" className="btn-ghost">Make a bill without GST</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="learn">
-        <div className="container">
-          <SectionIntro id="learn" eyebrow="Get it right" title="Before you send the invoice">
-            <p>
-              A correct-looking sheet can still miss a required field or use the wrong document type. These guides explain
-              what a tax invoice must show and when a bill of supply applies. The two tools check the buyer’s GSTIN and
-              find HSN codes before you fill them in.
-            </p>
-          </SectionIntro>
-          <ReadingList
-            items={[
-              { href: '/gst-invoice-rules', label: 'GST invoice rules', text: 'The fields every tax invoice must show, numbering, copies and time limits.' },
-              { href: '/blog/invoice-with-gst-vs-without-gst', label: 'Invoice with or without GST', text: 'Tax invoice, bill of supply or a plain bill: which applies to you.' },
-              { href: '/tools/gstin-validator', label: 'GSTIN validator', text: 'Check the buyer’s GSTIN format and check digit.' },
-              { href: '/tools/hsn-code-lookup', label: 'HSN code lookup', text: 'Find the HSN code and description for each item.' },
-            ]}
-          />
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/invoice-generator" className="btn-primary">Open the invoice generator</Link>
+              <Link href="/gst-billing-software" className="btn-ghost">See the billing software</Link>
+            </div>
+          </aside>
         </div>
       </section>
 
       <FaqList id="faq" faq={FAQ} />
 
-      <section className="container pb-4">
+      <section className="section bg-white" aria-labelledby="learn">
+        <div className="container">
+          <SectionIntro id="learn" eyebrow="Related" title="Tools and guides for your next invoice" />
+          <ReadingList
+            items={[
+              { href: '/gst-invoice-rules', label: 'GST invoice rules', text: 'The fields every tax invoice must show, numbering, copies and time limits.' },
+              { href: '/tools/gstin-validator', label: 'GSTIN validator', text: 'Check the buyer’s GSTIN format and check digit.' },
+              { href: '/eway-bill-generator', label: 'E-way bill generator', text: 'Make the e-way bill from a saved invoice.' },
+              { href: '/bulk-eway-bill-generation', label: 'Bulk e-way bills from Excel', text: 'For many invoices at once, with the columns that are needed.' },
+              { href: '/eway-bill-correction', label: 'E-way bill correction', text: 'What you can change after a mistake, and what you must cancel.' },
+              { href: '/sales-invoice-templates', label: 'Sales invoice templates', text: 'Fill a template online and download the PDF.' },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="container pb-4 pt-12">
         <div className="mx-auto max-w-3xl">
           <ComplianceNote title="Please note">
             <p>
-              These formats are a starting point with illustrative sample values. You are responsible for the tax rates,
-              details and any e-invoicing requirement that applies to you. Check current rules on the{' '}
+              These formats are a starting point with made-up sample values. You are responsible for the tax rates, the details and
+              any e-invoicing requirement that applies to you. Check current rules on the{' '}
               <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" className={linkClass}>GST portal</a>.
             </p>
           </ComplianceNote>

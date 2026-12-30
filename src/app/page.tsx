@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import BlogCard from '@/components/BlogCard';
+import LinkHub from '@/components/LinkHub';
 import JsonLd from '@/components/JsonLd';
 import PlayBadge from '@/components/PlayBadge';
 import ProductShot from '@/components/ProductShot';
@@ -8,15 +9,18 @@ import { SignupButton, TrackedLink } from '@/components/Tracked';
 import { getAllPosts, toSummary } from '@/lib/content';
 import { EINVOICE_PLAN, EWB_PLAN, FROM_PRICE, OFFER_TEXT, PROOF_STATS } from '@/lib/offer';
 import { PLANS, TRIAL, planRupees } from '@/lib/plans';
+import { HINDI } from '@/lib/locale';
 import { pageMeta, softwareAppLd, websiteLd } from '@/lib/seo';
 import { INDUSTRY_NAV } from '@/lib/site';
 
+// 30 Dec 2026 (owner's SEO plan): the page presents the whole product, GST invoices, e-invoices, e-way bills, catalogue
+// and the books, instead of the e-way bill generator alone (that search has /eway-bill-generator).
 // Redesign of 12 Dec 2026 (docs/seo/2026-12-redesign.md). Before: "E-Way Bill & GST Invoice Generator
 // Software Online | EwayEasy" (positioning of 6 Dec 2026, docs/seo/2026-12-positioning-and-signin.md).
 export const metadata = pageMeta({
-  title: 'E-Way Bill Generator Software Online | Web + Android App',
+  title: 'EwayEasy: GST Invoice, E-Invoice, E-Way Bill & Billing Software',
   description:
-    `Generate GST e-way bills from invoices in 3 steps, one at a time or in bulk, on web or Android. Free for 1 month, then plans from ${FROM_PRICE} a month.`,
+    `GST billing software for web and Android: make GST invoices, e-invoices (IRN) and e-way bills, share a product catalogue, take orders. Free for 1 month.`,
   path: '/',
   image: '/images/product/dashboard-1600.webp',
 });
@@ -40,6 +44,61 @@ const STEPS = [
   },
 ];
 
+/** The four hubs (LinkHub.tsx) as sections of the home page. */
+const SOLUTIONS: {
+  id: string; tag: string; title: string; text: string; points: string[]; links: { label: string; href: string }[];
+  shot: 'invoice' | 'einvoice' | 'generate' | 'catalogue'; alt: string;
+}[] = [
+  {
+    id: 'gst-invoice',
+    tag: 'GST invoice software',
+    title: 'GST invoices with the tax worked out',
+    text: 'Pick the buyer and the products. CGST and SGST or IGST, totals and the amount in words fill in as you type, and the PDF is ready to share.',
+    points: ['Tax invoice, bill of supply, delivery challan, credit and debit notes', 'Buyer name and address from the GSTIN', 'Your logo, bank details and additional charges'],
+    links: [{ label: 'GST invoice generator', href: '/invoice-generator' }, { label: 'Invoice formats', href: '/sales-invoice-templates' }],
+    shot: 'invoice',
+    alt: 'Create Sales Invoice screen in the EwayEasy web app with buyer, items and a live invoice preview (sample data)',
+  },
+  {
+    id: 'e-invoice',
+    tag: 'E-invoice software',
+    title: 'E-invoice from the saved invoice',
+    text: 'For B2B sales, generate the IRN on the official e-invoice system. The IRN, Ack No. and signed QR code print on your invoice PDF.',
+    points: ['Tax invoices, credit notes and debit notes', 'The e-way bill in the same step when goods move', 'Checked before it is sent, counted only when the portal makes it'],
+    links: [{ label: 'E-invoice generation', href: '/einvoice-generation' }, { label: 'Is it needed for you?', href: '/tools/einvoice-applicability-checker' }],
+    shot: 'einvoice',
+    alt: 'Top of a tax invoice PDF made in EwayEasy with the e-invoice QR code, IRN and Ack No. above the buyer and three product lines (sample data)',
+  },
+  {
+    id: 'e-way-bill',
+    tag: 'E-way bill software',
+    title: 'E-way bills without retyping, one or many',
+    text: 'Part A comes from the invoice and the distance from the PIN codes. Add the vehicle and generate on the official NIC system.',
+    points: ['Bulk e-way bills from saved invoices, no Excel or JSON', 'Update Part B, extend or cancel later', 'PDF, print and WhatsApp share'],
+    links: [{ label: 'E-way bill generator', href: '/eway-bill-generator' }, { label: 'Bulk e-way bill generation', href: '/bulk-eway-bill-generation' }],
+    shot: 'generate',
+    alt: 'Generate E-Way Bill screen in the EwayEasy web app showing the transport details step with distance and vehicle number (sample data)',
+  },
+  {
+    id: 'product-catalogue',
+    tag: 'Product catalogue maker',
+    title: 'A product catalogue that takes orders',
+    text: 'Share your products as a PDF with your logo, photos and rates, or as a link where customers choose and send the order.',
+    points: ['Sizes, colours and packs, each with its own rate', 'Orders arrive in your account and become invoices', 'Add many products at once from a CSV file'],
+    links: [{ label: 'Product catalogue maker', href: '/product-catalogue-maker' }, { label: 'For wholesalers', href: '/solutions/wholesalers-distributors' }],
+    shot: 'catalogue',
+    alt: 'First page of a product catalogue PDF made in EwayEasy: business logo and name, then a steel bottle with its photo and four sizes with rates (sample data)',
+  },
+];
+
+/** The rest of the account: each opens its part of the features page. */
+const BOOKS = [
+  { title: 'Purchases', text: 'Enter supplier bills with GST. What you bought and what you owe stays with the supplier.', href: '/features#purchases' },
+  { title: 'Cash and bank entries', text: 'Record money received and paid, and expenses, by cash or bank account.', href: '/features#cash-bank' },
+  { title: 'Business reports', text: 'Sales, purchase, cash and bank reports, and party ledgers with a PDF statement.', href: '/features#reports' },
+  { title: 'Stock', text: 'Stock goes down with sales and up with purchases, with an alert when a product runs low.', href: '/features#stock' },
+];
+
 const FEATURES: { title: string; text: string; where: Where; href?: string }[] = [
   { title: 'E-way bill from an invoice', text: 'Generate from the saved invoice: check Part A, add the vehicle, submit. No retyping into the portal.', where: 'both', href: '/eway-bill-generator' },
   { title: 'Bulk e-way bills', text: 'Tick saved invoices and their e-way bills are generated one after the other, each checked like a single bill.', where: 'both', href: '/bulk-eway-bill-generation' },
@@ -49,10 +108,10 @@ const FEATURES: { title: string; text: string; where: Where; href?: string }[] =
   { title: 'Distance from PIN codes', text: 'Road distance is filled from the dispatch and delivery PIN codes; you can still edit it.', where: 'both', href: '/tools/distance-calculator' },
   { title: 'Buyer details from the GSTIN', text: 'Type the buyer’s GSTIN and their registered name, address and state fill in.', where: 'both', href: '/tools/gstin-validator' },
   { title: 'Saved parties and products', text: 'Save buyers and products with HSN and GST rate once, then pick them on every invoice.', where: 'both' },
-  { title: 'E-invoice (IRN)', text: 'The IRN and signed QR for B2B invoices, with the e-way bill in the same step if the goods move.', where: 'both', href: '/einvoice-generation' },
+  { title: 'E-invoice (IRN) with QR', text: 'The IRN and signed QR for B2B invoices, with the e-way bill in the same step if the goods move.', where: 'both', href: '/einvoice-generation' },
   { title: 'PDF, print and WhatsApp share', text: 'Print or save the invoice and e-way bill as PDF and share the details on WhatsApp.', where: 'both' },
   { title: 'Ledger and reports', text: 'Party ledgers with a PDF statement, and sales, purchase, cash and bank reports.', where: 'both' },
-  { title: 'Product catalogue and orders', text: 'Share your catalogue as a PDF or a link, take customer orders and turn an order into an invoice.', where: 'both' },
+  { title: 'Product catalogue and orders', text: 'Share your catalogue as a PDF or a link, take customer orders and turn an order into an invoice.', where: 'both', href: '/product-catalogue-maker' },
   { title: 'Stock', text: 'Stock goes down with sales and up with purchases, with an alert when a product runs low.', where: 'both' },
 ];
 
@@ -75,7 +134,7 @@ const AUDIENCES = [
 const FAQ: { q: string; a: string }[] = [
   {
     q: 'What is EwayEasy?',
-    a: 'EwayEasy is e-way bill generator software for Indian businesses. You make GST sales invoices and generate e-way bills from them, one at a time or in bulk, in your browser at ewayeasy.in or in the Android app, with one account and the same data on both.',
+    a: 'EwayEasy is GST billing software for Indian businesses. You make GST invoices, turn them into e-invoices (IRN) and e-way bills, share a product catalogue, take customer orders, and record purchases, cash and bank entries. It runs in your browser at ewayeasy.in and in the Android app, with one account and the same data on both.',
   },
   {
     q: 'Is EwayEasy the government e-way bill portal?',
@@ -83,7 +142,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much does it cost?',
-    a: `The first month is free. After it, plans start at ${FROM_PRICE} a month with unlimited GST invoices. ${EWB_PLAN.name}, at ${EWB_PLAN.price} a month, adds ${EWB_PLAN.count} e-way bills a month, and ${EINVOICE_PLAN.name}, at ${EINVOICE_PLAN.price} a month, adds ${EINVOICE_PLAN.count} e-invoices, customer orders and stock. Paying for 6 months or a year costs less.`,
+    a: `The first month is free. After it, plans start at ${FROM_PRICE} a month with unlimited GST invoices. ${EWB_PLAN.name}, at ${EWB_PLAN.price} a month, adds ${EWB_PLAN.count} e-way bills a month, and ${EINVOICE_PLAN.name}, at ${EINVOICE_PLAN.price} a month, adds ${EINVOICE_PLAN.count} e-invoices a month, customer orders and stock. Paying for 6 months or a year costs less.`,
   },
   {
     q: 'What is the e-way bill API login and why do I need it?',
@@ -128,7 +187,7 @@ export default function Home() {
 
   return (
     <>
-      <JsonLd data={[websiteLd(), softwareAppLd()]} />
+      <JsonLd data={HINDI ? [softwareAppLd()] : [websiteLd(), softwareAppLd()]} />
 
       {/* Hero: product first */}
       <section className="relative overflow-hidden bg-brand-700 text-white">
@@ -136,15 +195,15 @@ export default function Home() {
         <div aria-hidden className="absolute -right-40 -top-24 h-[28rem] w-[28rem] rounded-full bg-brand-500/40 blur-3xl" />
         <div className="container relative grid items-center gap-10 pb-16 pt-10 md:pb-20 md:pt-14 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
           <div>
-            <h1 className="inline-flex rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-sand ring-1 ring-white/20 sm:text-sm">
-              Generate E-Way Bills &amp; GST Sales Invoices Online
-            </h1>
-            <p className="mt-5 font-display text-[2.35rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.35rem]">
-              Generate E-Way Bills from Your Invoices
+            <p className="inline-flex rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-sand ring-1 ring-white/20 sm:text-sm">
+              GST billing software for traders, wholesalers and manufacturers
             </p>
+            <h1 className="mt-5 font-display text-[2.35rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.2rem]">
+              Catalogue to GST Invoice, E-Way Bill and E-Invoice, Without Retyping
+            </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-brand-50/90">
-              Create the GST sales invoice, review the e-way bill and generate it on the official NIC system. One
-              bill or many from saved invoices, on the web or the Android app.
+              Save a product and a buyer once. Share the catalogue, take the order, make the GST invoice, then generate its
+              e-way bill and e-invoice on the official systems. All in one account, on the web and Android.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <SignupButton placement="home_hero" event="hero_signup_click" label="Start Free Trial" className="btn-sand px-6 py-3.5 text-base shadow-lg" />
@@ -184,39 +243,46 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Product overview */}
+      {/* One solution: a section for each part of the business, linked to its own page */}
       <section className="section" aria-labelledby="overview-h">
         <div className="container">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow">Product overview</p>
-            <h2 id="overview-h" className="h2 mt-3">Invoice, e-way bill and bulk generation in one place</h2>
+            <p className="eyebrow">Save once, use everywhere</p>
+            <h2 id="overview-h" className="h2 mt-3">One place for your GST business billing</h2>
             <p className="mt-4 text-ink-soft">
-              The truck is waiting and the e-way bill still means retyping the invoice into the portal. EwayEasy makes the e-way
-              bill from the invoice you already saved.
+              Billing in one app, e-way bills on the portal, the price list in Excel: the same product and buyer get typed again and
+              again. In EwayEasy you save them once and use them for every document.
             </p>
           </div>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {[
-              { shot: 'invoice' as const, tag: 'GST sales invoice', title: 'Create the invoice', text: 'Pick the buyer and products; tax, totals and amount in words update in the live preview.', href: '/invoice-generator', cta: 'GST invoice generator', alt: 'Create Sales Invoice screen in the EwayEasy web app with buyer, items and a live invoice preview (sample data)' },
-              { shot: 'generate' as const, tag: 'E-way bill generator', title: 'Generate the e-way bill', text: 'Part A from the invoice, distance from PIN codes, vehicle for Part B. Then generate on the official system.', href: '/eway-bill-generator', cta: 'E-way bill generator', alt: 'Generate E-Way Bill screen in the EwayEasy web app showing the transport details step with distance and vehicle number (sample data)' },
-              { shot: 'bulk' as const, tag: 'Bulk generation', title: 'Many bills from saved invoices', text: 'Tick ready invoices and generate their e-way bills one after the other. No Excel, no JSON.', href: '/bulk-eway-bill-generation', cta: 'Bulk e-way bill generation', alt: 'Bulk E-Way Bill screen in the EwayEasy web app with four ready invoices ticked and a Generate 4 e-way bills button (sample data)' },
-            ].map((c) => (
-              <article key={c.tag} className="flex flex-col rounded-[1.75rem] border border-brand-900/10 bg-white p-4 shadow-card">
-                <ProductShot name={c.shot} alt={c.alt} caption={false} sizes="(min-width: 1024px) 380px, 100vw" />
-                <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600">{c.tag}</p>
-                  <h3 className="mt-1.5 font-display text-xl font-bold text-ink">{c.title}</h3>
-                  <p className="mt-2 flex-1 text-[15px] leading-7 text-ink-soft">{c.text}</p>
-                  {c.shot === 'bulk' ? (
-                    <TrackedLink href={c.href} event="bulk_cta_click" placement="home_overview" className="mt-4 text-sm font-semibold text-brand-700 hover:underline">{c.cta} →</TrackedLink>
-                  ) : (
-                    <Link href={c.href} className="mt-4 text-sm font-semibold text-brand-700 hover:underline">{c.cta} →</Link>
-                  )}
+          <div className="mt-14 space-y-16 lg:space-y-20">
+            {SOLUTIONS.map((s, i) => (
+              <article key={s.id} id={s.id} className="grid scroll-mt-24 items-center gap-8 lg:grid-cols-2 lg:gap-14">
+                <div className={i % 2 ? 'lg:order-2' : ''}>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600">{s.tag}</p>
+                  <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-ink md:text-[1.75rem]">{s.title}</h3>
+                  <p className="mt-3 text-[17px] leading-8 text-ink-soft">{s.text}</p>
+                  <Ticks className="mt-5" items={s.points} />
+                  <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-brand-700">
+                    {s.links.map((l) => (
+                      <Link key={l.href} href={l.href} className="hover:underline">{l.label} <span aria-hidden>→</span></Link>
+                    ))}
+                  </p>
                 </div>
+                <ProductShot name={s.shot} alt={s.alt} sizes="(min-width: 1024px) 560px, 100vw" className={i % 2 ? 'lg:order-1' : ''} />
               </article>
             ))}
           </div>
-          <p className="mt-4 text-center text-xs text-ink-faint">Real EwayEasy web app screens, shown with sample data.</p>
+          <h3 className="mt-20 text-center font-display text-2xl font-bold text-ink">And the books behind the billing</h3>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {BOOKS.map((b) => (
+              <li key={b.title}>
+                <Link href={b.href} className="block h-full rounded-[1.25rem] border border-brand-900/10 bg-white p-5 transition hover:border-brand-500 hover:shadow-card">
+                  <span className="font-display text-lg font-bold text-ink">{b.title}</span>
+                  <span className="mt-2 block text-[15px] leading-7 text-ink-soft">{b.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -250,7 +316,7 @@ export default function Home() {
       <section className="section" aria-labelledby="features-h">
         <div className="container">
           <p className="eyebrow">Features</p>
-          <h2 id="features-h" className="h2 mt-2 max-w-3xl">Everything for e-way bills and GST invoices</h2>
+          <h2 id="features-h" className="h2 mt-2 max-w-3xl">Every feature, on the web and on your phone</h2>
           <p className="mt-3 max-w-3xl text-ink-soft">They work in the web app at ewayeasy.in and in the Android app, with one account.</p>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => {
@@ -275,7 +341,6 @@ export default function Home() {
             })}
           </ul>
           <p className="mt-6 text-sm text-ink-soft">
-            New: <Link href="/einvoice-generation" className="font-semibold text-brand-700 underline">e-invoice (IRN) with the e-way bill in one step</Link>, on the web and Android.
             Not included: multi-user team logins. See the{' '}
             <Link href="/features" className="font-semibold text-brand-700 underline">full feature list</Link>.
           </p>
@@ -284,7 +349,7 @@ export default function Home() {
 
       {/* Web + Android continuity */}
       <section className="section bg-brand-700 text-white" aria-labelledby="sync-h">
-        <div className="container grid items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
+        <div className="container grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sand">Web + Android</p>
             <h2 id="sync-h" className="mt-2 font-display text-3xl font-bold leading-tight md:text-4xl">Start on the desk, finish on the road</h2>
@@ -358,7 +423,7 @@ export default function Home() {
 
       {/* Pricing */}
       <section className="section bg-sand/60" aria-labelledby="pricing-h">
-        <div className="container grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <div className="container grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <p className="eyebrow">Pricing</p>
             <h2 id="pricing-h" className="h2 mt-2">{OFFER_TEXT.trial}, then plans from {FROM_PRICE} a month</h2>
@@ -394,7 +459,7 @@ export default function Home() {
 
       {/* Guides */}
       <section className="section bg-white" aria-labelledby="learn-h">
-        <div className="container grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div className="container grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="eyebrow">Guides</p>
             <h2 id="learn-h" className="h2 mt-2">E-way bill guides</h2>
@@ -441,6 +506,10 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="pb-16 md:pb-20">
+        <div className="container"><LinkHub title="Everything EwayEasy helps you with" /></div>
+      </section>
+
       {/* Final CTA */}
       <section className="pb-20">
         <div className="container">
@@ -448,12 +517,12 @@ export default function Home() {
             <div aria-hidden className="absolute inset-0 bg-hero-grid opacity-60" />
             <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
               <div>
-                <h2 className="font-display text-3xl font-bold leading-tight md:text-4xl">Your next e-way bill, from the invoice you already made</h2>
-                <p className="mt-3 max-w-xl text-brand-50/90">Start on the web or Android. The first month is free, with {OFFER_TEXT.trialHas}.</p>
+                <h2 className="font-display text-3xl font-bold leading-tight md:text-4xl">Make your next GST invoice in EwayEasy</h2>
+                <p className="mt-3 max-w-xl text-brand-50/90">The e-way bill, the e-invoice and the party’s balance come from the same bill. The first month is free, with {OFFER_TEXT.trialHas}.</p>
               </div>
               <div className="flex flex-wrap items-center gap-3 lg:justify-end">
                 <SignupButton placement="home_final" label="Start Free Trial" className="btn-sand px-6 py-3.5 text-base" />
-                <TrackedLink href="/bulk-eway-bill-generation" event="bulk_cta_click" placement="home_final" className="btn-ghost-dark px-5 py-3.5">Bulk generation</TrackedLink>
+                <TrackedLink href="/download" event="app_download_click" placement="home_final" className="btn-ghost-dark px-5 py-3.5">Download Android App</TrackedLink>
               </div>
             </div>
           </div>

@@ -5,7 +5,7 @@ excerpt: "When goods cross a state border, and when they stay inside one state: 
 category: "eway-bill"
 tags: ["e-way bill", "inter-state", "intra-state", "state rules", "IGST", "threshold"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-10-16"
 seoTitle: "E-Way Bill Requirement: Inter-State vs Intra-State Movement"
 metaDescription: "When inter-state and intra-state movement needs an e-way bill: the ₹50,000 rule, state limits, job work at any value, IGST vs CGST + SGST and the 50 km Part B relief."
@@ -35,7 +35,7 @@ faq:
   - q: "Does sending stock to my own branch in another state need an e-way bill?"
     a: "Generally yes, if the value crosses the threshold. A branch in another state has its own GSTIN, so the transfer is usually a supply between distinct persons, with a tax invoice and IGST. Within one GSTIN in the same state, a delivery challan is used."
   - q: "Can an unregistered buyer in another state receive goods under an e-way bill?"
-    a: "Yes. The supplier enters URP (unregistered person) in place of the recipient GSTIN, with the correct state and delivery PIN. The invoice still carries IGST, because the supply crosses a state border."
+    a: "Yes. The supplier enters URP (unregistered person) in place of the recipient GSTIN, with the correct state and delivery PIN. With that address on the invoice, the supply is inter-state, so the invoice carries IGST."
   - q: "Can I generate an e-way bill even if my state's limit is not crossed?"
     a: "Yes. The rules allow a registered person to generate one voluntarily below the threshold. Some businesses do this for loads close to the limit to avoid arguments in transit."
 related: ["eway-bill-limit-50000-threshold-exceptions", "eway-bill-rules-for-job-work", "delivery-challan-vs-tax-invoice"]
@@ -100,7 +100,7 @@ A supply is inter-state when your location and the place of supply are in differ
 
 Bill-to-ship-to is where Part A goes wrong most. The ship-to PIN drives distance and validity, while the place of supply drives the tax type, and the two can sit in different states. Check each field against the right address. The full method is in [how to calculate GST on a sales invoice](/blog/how-to-calculate-gst-on-sales-invoice#cgst-and-sgst-or-igst-how-to-decide), and the free [IGST or CGST + SGST checker](/tools/igst-or-cgst-sgst-checker) works out a single order.
 
-An unregistered buyer in another state is simple once you know the trick: enter URP for the recipient, but still enter the correct state and delivery PIN. The supply is still inter-state, so IGST applies.
+An unregistered buyer in another state is simple once you know the trick: enter URP for the recipient, but still enter the correct state and delivery PIN. With the buyer's address in that state on the invoice, the supply is inter-state, so IGST applies.
 
 ## The 50 km Part B relief (intra-state only)
 
@@ -117,7 +117,7 @@ The misreading to avoid is "no e-way bill under 50 km". A direct local delivery 
 
 ## Validity: short local trips and long routes
 
-E-way bill validity is one day for every 200 km or part of it for normal cargo, and one day per 20 km for over-dimensional cargo. Validity is counted from when Part B is first entered, and the first day ends at midnight of the day after. Local trips live and die by that midnight; long routes by the distance you enter.
+E-way bill validity is one day for every 200 km or part of it for normal cargo, and one day for every 20 km or part of it for over-dimensional cargo. Validity is counted from when Part B is first entered, and the first day ends at midnight of the day after. Local trips live and die by that midnight; long routes by the distance you enter.
 
 | Distance | Normal cargo validity |
 |---|---|
@@ -166,7 +166,7 @@ These two examples show the same rules applied on a normal day within one state,
 
 **Within Tamil Nadu.** A Coimbatore pump manufacturer (GSTIN `33ABCDE1234F1Z5`) has three dispatches:
 
-1. **Pumps worth ₹85,000 incl. GST to a dealer 40 km away, by own vehicle.** Above the general limit. The accounts team checks the current state notification, then generates an e-way bill with Part A and Part B. The 50 km relief does not apply, because no transporter is involved.
+1. **Pumps worth ₹1,45,000 incl. GST to a dealer 40 km away, by own vehicle.** Above the general limit, and above Tamil Nadu's higher limit for movement within the state. The accounts team checks the current state notification, then generates an e-way bill with Part A and Part B. The 50 km relief does not apply, because no transporter is involved.
 2. **Spare parts worth ₹30,000 to a local mechanic.** Below the general threshold, so no e-way bill unless the state has a lower or goods-specific rule.
 3. **Pumps worth ₹3,20,000 to a buyer 300 km away, via a transporter.** The goods go by tempo to the transporter's godown 8 km away with Part A only. The transporter fills Part B with the truck number before the long leg, giving 2 days of validity.
 

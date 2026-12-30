@@ -5,7 +5,7 @@ excerpt: "Supplier, recipient or transporter? Who can generate the e-way bill in
 category: "eway-bill"
 tags: ["e-way bill", "responsibility", "transporter", "supplier"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-12-20"
 seoTitle: "Who Can Generate an E-Way Bill? Seller, Buyer or Transporter"
 metaDescription: "The seller or buyer who causes the movement, or the transporter if neither has. Who generates in 6 common cases, unregistered parties, and who can cancel."
@@ -69,7 +69,7 @@ Each party has a different job around the same e-way bill. The supplier owns the
 | Party | Can generate? | Typical role | Key duty |
 |---|---|---|---|
 | Registered supplier | Yes | Generates Part A from their invoice; may also fill Part B | Correct invoice-level data |
-| Registered recipient | Yes | Generates when they arrange transport or buy from unregistered suppliers | Accept or reject within 72 hours |
+| Registered recipient | Yes | Generates when they arrange transport or buy from unregistered suppliers | Accept or reject within 72 hours, or before delivery, whichever is earlier |
 | Transporter (GSTIN or TRANSIN) | Yes | Fills or updates Part B; generates when parties haven't | Must not move goods above threshold without a valid e-way bill |
 | Unregistered supplier | Can enrol on the portal | Supplies to a registered buyer | Where the recipient is registered and known, the movement is treated as caused by the recipient |
 
@@ -129,7 +129,7 @@ After generation, each action belongs to a specific party. The generator can can
 - **Cancel:** the generator, within 24 hours, if goods were not moved or not moved as per details, and only if not verified in transit.
 - **Update Part B / change transporter:** the generator or the assigned transporter, during validity.
 - **Extend validity:** the generator or the transporter in charge, within 8 hours before or after expiry, for exceptional circumstances.
-- **Reject:** the recipient, within 72 hours or before delivery, if earlier.
+- **Reject:** the recipient, within 72 hours, or before delivery, whichever is earlier.
 
 Recipients often forget the last one. E-way bills generated against your GSTIN are deemed accepted if you do nothing within the window. Someone in accounts should glance at them, so a wrong one gets rejected while it still can be.
 
@@ -139,7 +139,7 @@ Responsibility mistakes come from unclear ownership, not from the law. There is 
 
 - **No written agreement on who generates.** Put it in the PO, the transport contract or a dispatch SOP.
 - **Transporter ID not entered.** The transporter can't update Part B if they aren't assigned.
-- **Recipient ignoring e-way bills against their GSTIN.** Unchecked bills are deemed accepted after 72 hours.
+- **Recipient ignoring e-way bills against their GSTIN.** Unchecked bills are deemed accepted after 72 hours, or on delivery, whichever is earlier.
 - **Supplier assuming the buyer's vehicle means no responsibility.** The supplier's invoice data still drives Part A.
 - **Unregistered transporter without TRANSIN.** Enrol on the portal before taking consignments that need e-way bills.
 

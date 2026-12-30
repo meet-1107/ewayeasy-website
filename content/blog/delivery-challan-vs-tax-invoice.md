@@ -5,7 +5,7 @@ excerpt: "Not every movement of goods is a sale. Learn when to issue a delivery 
 category: "invoicing"
 tags: ["delivery challan", "tax invoice", "job work", "stock transfer"]
 publishedAt: "2026-10-16"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-10-16"
 seoTitle: "Delivery Challan vs Tax Invoice: Difference, When to Use"
 metaDescription: "Not the same: a tax invoice records a sale, a delivery challan moves goods without one. Which to issue for job work, approval, stock transfer and line sales."
@@ -45,8 +45,8 @@ Rule 55 allows a challan in place of an invoice at removal in specified cases:
 
 - Supply of liquid gas where the quantity at removal is not known
 - Transportation of goods for job work
-- Transportation of goods for reasons other than by way of supply
-- Other supplies as may be notified (such as goods sent on approval)
+- Transportation of goods for reasons other than by way of supply (such as goods sent on approval)
+- Other supplies as may be notified
 
 It also covers goods moved in semi-knocked down (SKD) or completely knocked down (CKD) condition in several lots. There, the full invoice comes before the first lot and each lot moves with a challan.
 

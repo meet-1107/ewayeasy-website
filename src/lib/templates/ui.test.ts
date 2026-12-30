@@ -9,12 +9,13 @@ import TemplateThumbnail from '@/components/templates/TemplateThumbnail';
 import { computeDocument } from './calc';
 import { TEMPLATE_IDS } from './ids';
 import { fromLegacyInvoice, quotationToTaxInvoice } from './legacy';
+import { LAYOUTS } from './model';
 import { PRESETS, SAMPLE_DATE } from './presets';
 
 describe('server rendering', () => {
   it('DocumentPreview renders every sample in every layout without HTML injection', () => {
     for (const id of TEMPLATE_IDS) {
-      for (const layout of ['classic', 'modern', 'compact'] as const) {
+      for (const layout of LAYOUTS) {
         const d = PRESETS[id].sample(SAMPLE_DATE);
         d.branding.layout = layout;
         d.items[0].description = '<script>alert(1)</script> & <b>bold</b>';

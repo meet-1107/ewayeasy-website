@@ -4,9 +4,9 @@ import GstInterestCalculator from '@/components/tools/GstInterestCalculator';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
-  title: 'GST Interest Calculator (Section 50) — 18% and 24%',
+  title: 'GST Interest Calculator (Section 50): Late Tax at 18%',
   description:
-    'Work out interest on late GST payment under Section 50: days late, 18% or 24% per annum, per tax head, rounded to the paisa and to the rupee.',
+    'Work out interest on late GST payment under Section 50: days late, 18% per annum, per tax head, rounded to the paisa and to the rupee.',
   path: '/tools/gst-interest-calculator',
 });
 
@@ -16,8 +16,8 @@ const faq: Faq[] = [
     a: 'Under the proviso to Section 50(1), as generally applied, interest on tax paid late with a delayed return is charged on the part of the tax paid in cash (through the electronic cash ledger), not on the portion set off from input tax credit. The exception is where the return is filed after the start of proceedings, such as an audit or demand. Confirm how it applies to your case.',
   },
   {
-    q: 'When does the 24% rate apply?',
-    a: 'Section 50(3) provides for interest where input tax credit is wrongly availed and utilised. The rate is generally stated as 24% per annum, and interest runs from the date of utilisation until it is reversed or paid. Credit that was availed but never utilised generally does not attract this interest.',
+    q: 'What is the interest rate on wrong ITC: 18% or 24%?',
+    a: 'It is 18% per annum, the same as for tax paid late. Section 50(3) charges it where input tax credit is wrongly availed and utilised, on the credit used, from the date of utilisation until it is reversed or paid. Credit that was availed but never utilised generally does not attract this interest. Older articles still show 24%, because the Finance Act 2022 reduced the rate with effect from 1 July 2017.',
   },
   {
     q: 'How are days counted?',
@@ -42,7 +42,7 @@ export default function Page() {
     <ToolPageLayout
       slug="gst-interest-calculator"
       title="GST Interest Calculator"
-      description="Interest on late GST payment under Section 50, for each tax head, at 18% or 24% per annum."
+      description="Interest on late GST payment under Section 50, for each tax head, at 18% per annum."
       tool={<GstInterestCalculator />}
       faq={faq}
       related={['gst-late-fee-calculator', 'gstr-1-vs-gstr-3b-reconciliation', 'gst-calculator']}
@@ -50,8 +50,7 @@ export default function Page() {
       <h2>Interest under Section 50 of the CGST Act</h2>
       <p>
         GST interest is simple interest charged under Section 50 of the CGST Act when tax is paid late. The rate, set by
-        notification, is generally stated as 18% per annum for late tax and 24% for input tax credit wrongly availed and
-        utilised. Each head (IGST, CGST, SGST/UTGST, cess) is worked out separately.
+        notification, is 18% per annum, both for late tax and for input tax credit wrongly availed and utilised. Each head (IGST, CGST, SGST/UTGST, cess) is worked out separately.
       </p>
       <p>
         For late returns, the proviso to Section 50(1) generally limits interest to the tax paid in cash. So if your
@@ -64,15 +63,15 @@ export default function Page() {
         <li><strong>Interest</strong> = Tax × Rate × Days late ÷ 365</li>
       </ul>
 
-      <h2>Which rate and which amount to enter</h2>
+      <h2>Which amount and which dates to enter</h2>
       <p>
-        The two choices that change your answer most are the rate and the tax amount. The rate depends on why interest
-        arises, and the amount depends on how the tax was paid. Get both right before you look at the days, because a
-        wrong rate or the gross liability can overstate interest several times over.
+        The rate is 18% in both cases, so the amount and the dates decide your answer. Late tax runs on the part paid in
+        cash, from the due date. Wrong ITC runs on the credit you used, from the date of use. Get these right before you
+        look at the total, because the gross liability can overstate interest several times over.
       </p>
       <ul>
-        <li><strong>If you filed GSTR-3B late and paid the cash part late</strong>, use 18% on the cash portion only.</li>
-        <li><strong>If you claimed ITC you were not entitled to and used it to pay tax</strong>, use 24% from the date of use.</li>
+        <li><strong>If you filed GSTR-3B late and paid the cash part late</strong>, enter the cash portion only, with the due date and the payment date.</li>
+        <li><strong>If you claimed ITC you were not entitled to and used it to pay tax</strong>, enter the credit you used. Put the date of use as the due date and the date you reversed or paid it as the payment date.</li>
         <li><strong>If you claimed wrong ITC but it is still unused in your ledger</strong>, interest generally does not arise. Reverse it and check with your adviser.</li>
         <li><strong>If the return was filed after proceedings began</strong>, the cash-only relief may not apply. Take advice on the base amount.</li>
         <li><strong>If you paid in parts</strong>, enter one row per payment with its own date.</li>
@@ -116,13 +115,13 @@ export default function Page() {
 
       <h2>Common mistakes</h2>
       <p>
-        Interest errors usually come from the base amount, not the arithmetic. People charge the gross liability, pick the
-        wrong rate or lump all heads together, and the portal figure then will not match. Fix the inputs and the maths
+        Interest errors usually come from the base amount, not the arithmetic. People charge the gross liability, take the
+        wrong dates or lump all heads together, and the portal figure then will not match. Fix the inputs and the maths
         takes care of itself.
       </p>
       <ul>
         <li>Charging interest on the full liability when part of it was set off from ITC.</li>
-        <li>Using 24% for ordinary late payment. That rate is for ITC wrongly availed and utilised.</li>
+        <li>Charging interest on wrong ITC that was never used. Interest runs only when the credit was both availed and utilised.</li>
         <li>Adding up all heads and calculating interest once, when the heads had different payment dates.</li>
         <li>Counting the due date itself as a day of delay.</li>
         <li>Using the original due date when the deadline for that period was extended.</li>
@@ -149,7 +148,7 @@ export default function Page() {
       <ul>
         <li>Find the due date that applied to the period.</li>
         <li>Work out the cash portion for each head.</li>
-        <li>Choose 18% or 24% based on why interest arises.</li>
+        <li>For wrong ITC, work out how much of it you used and the date of use.</li>
         <li>Add a row for each separate payment date.</li>
         <li>Match the rounded total with the portal before paying.</li>
       </ul>

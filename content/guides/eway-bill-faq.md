@@ -3,7 +3,7 @@ title: "E-Way Bill FAQ: 30 Common Questions Answered"
 slug: "eway-bill-faq"
 description: "Short, practical answers to 30 common e-way bill questions on applicability, generation, Part A and Part B, distance, validity, cancellation, corrections, penalties and recent changes."
 publishedAt: "2026-10-16"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-30"
 verifiedAt: "2026-10-16"
 seoTitle: "E-Way Bill FAQ: 30 Common Questions Answered"
 metaDescription: "30 e-way bill questions answered briefly: threshold, who generates, Part A/B, 50 km rule, validity, extension, cancellation, corrections and penalties."
@@ -38,6 +38,8 @@ faq:
     a: "No. The e-way bill applies to the movement of goods only. A pure service invoice never needs one."
 related: ["eway-bill-guide", "eway-bill-rules", "eway-bill-validity", "eway-bill-common-errors"]
 updateHistory:
+  - date: "2026-12-30"
+    note: "Question 21 now matches the validity guide: take advice before generating anything new. Question 29 now says the block under Rule 138E covers only goods going out from your GSTIN."
   - date: "2026-11-16"
     note: "Added a direct answer and a practical tip to each question group, noted the 14-digit e-way bill number from January 2027, and added a quick action checklist."
   - date: "2026-11-14"
@@ -151,7 +153,7 @@ Yes, within 8 hours before or after expiry, when goods cannot reach on time beca
 
 ### 21. What if it has expired?
 
-If the 8-hour window has passed, it cannot be extended. A fresh e-way bill is needed before the goods move further.
+If the 8-hour window has passed, it cannot be extended. Do not move the goods further on it. Check on the portal what is possible for that document, and take advice before generating anything new.
 
 ## Changes, cancellation and acceptance
 
@@ -195,7 +197,7 @@ Goods and the vehicle can be detained or seized, and a penalty imposed under Sec
 
 ### 29. Can I be blocked from generating e-way bills?
 
-Yes. Under Rule 138E, generation can be blocked for taxpayers who have not filed returns for the prescribed period. Filing the pending returns is the usual way to get access back, once the system updates.
+Yes. Under Rule 138E, e-way bills for goods going out from your GSTIN can be blocked if you have not filed returns for the prescribed period. Goods coming to you are not covered. Filing the pending returns is the usual way to get access back, once the system updates.
 
 ## Using EwayEasy
 

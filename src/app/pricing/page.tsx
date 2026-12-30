@@ -124,7 +124,7 @@ export default function PricingPage() {
       </PageHeader>
 
       <section className="border-b border-brand-900/10 bg-white">
-        <div className="container grid gap-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container grid grid-cols-1 gap-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { k: '1 month free', v: `${OFFER_TEXT.trialHas}` },
             { k: 'Unlimited GST invoices', v: 'In every paid plan, with unlimited parties and products' },

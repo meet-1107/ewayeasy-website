@@ -27,6 +27,19 @@ function RealScreen({ screen, width, rotate = 0, caption = true }: { screen: Scr
   );
 }
 
+/** The top of a real PDF made by the app (public/images/product, 1600×1000, sample data), shown whole. */
+function RealDoc({ doc, width, rotate = 0 }: { doc: 'catalogue' | 'einvoice'; width: number; rotate?: number }) {
+  return (
+    <figure style={{ width, transform: `rotate(${rotate}deg)` }}>
+      <div className="relative overflow-hidden rounded-2xl bg-white shadow-lift ring-4 ring-white/80">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/images/product/${doc}-1600.webp`} alt="" className="block w-full" />
+      </div>
+      <figcaption className="mt-2 text-center text-[15px] font-medium text-white/75">Real PDF made by EwayEasy · sample data</figcaption>
+    </figure>
+  );
+}
+
 export const dynamicParams = false;
 export const metadata = { robots: { index: false, follow: false } };
 export function generateStaticParams() {
@@ -39,7 +52,7 @@ export default async function Cover({ params }: { params: Promise<{ slug: string
   if (!c) notFound();
   const long = Math.max(c.l1.length, c.l2.length);
   // Fit the headline into the space the artwork leaves free (uppercase glyphs ≈ 0.66em wide).
-  const free = { phones: 580, person: 590, phone: 620, truck: 700 }[c.variant];
+  const free = c.doc ? 560 : { phones: 580, person: 590, phone: 620, truck: 700 }[c.variant];
   const size = Math.min(132, Math.floor(free / (0.66 * long)));
 
   return (
@@ -82,7 +95,9 @@ export default async function Cover({ params }: { params: Promise<{ slug: string
       {c.variant === 'phone' && (
         <div className="absolute right-[70px] top-[130px]">
           <div className="absolute -inset-10 rounded-full bg-amber-400/25 blur-3xl" />
-          <div className="relative"><RealScreen screen={c.screen ?? 'review'} width={470} rotate={4} /></div>
+          <div className="relative">
+            {c.doc ? <RealDoc doc={c.doc} width={540} rotate={4} /> : <RealScreen screen={c.screen ?? 'review'} width={470} rotate={4} />}
+          </div>
         </div>
       )}
 

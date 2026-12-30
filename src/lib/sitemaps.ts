@@ -2,7 +2,8 @@ import 'server-only';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { PAGE_OWNED_GUIDES, getAllGuides, getAllPosts, getHindiGuides } from './content';
+import { PAGE_OWNED_GUIDES, getAllGuides, getAllPosts } from './content';
+import { hasHindi } from './locale';
 import { absoluteUrl } from './seo';
 import { AUTHOR, CATEGORIES } from './site';
 import { categoryIndexable } from './category-guides';
@@ -37,7 +38,7 @@ const pageFile = (p: string) => (p === '/' ? 'src/app/page.tsx' : `src/app${p}/p
 
 // Routes that never belong in a sitemap (internal render pages, dynamic segments handled elsewhere).
 // The web app and its sign-in pages are private (noindex, nofollow): never listed.
-const EXCLUDE_TOP = new Set(['cover', 'tools', 'blog', 'authors', 'app', 'hi', 'login', 'register', 'forgot-password', ...Object.values(CATEGORY_SLUGS)]);
+const EXCLUDE_TOP = new Set(['cover', 'tools', 'blog', 'authors', 'app', 'login', 'register', 'forgot-password', ...Object.values(CATEGORY_SLUGS)]);
 
 /** Static marketing pages discovered from src/app (every folder with a page.tsx and no dynamic segment). */
 function staticPages(): string[] {
@@ -56,7 +57,10 @@ function staticPages(): string[] {
   return ['/', ...out.sort()];
 }
 
-const PRIORITY: Record<string, number> = { '/': 1, '/eway-bill-generator': 0.9, '/bulk-eway-bill-generation': 0.9, '/download': 0.9, '/features': 0.9, '/how-it-works': 0.8, '/pricing': 0.8, '/guides': 0.8 };
+const PRIORITY: Record<string, number> = { '/': 1, '/gst-billing-software': 0.9, '/invoice-generator': 0.9, '/einvoice-generation': 0.9, '/product-catalogue-maker': 0.9, '/eway-bill-generator': 0.9, '/bulk-eway-bill-generation': 0.9, '/download': 0.9, '/features': 0.9, '/how-it-works': 0.8, '/pricing': 0.8, '/guides': 0.8 };
+
+/** The day the whole site got its Hindi version. */
+const HINDI_SINCE = '2026-12-30';
 
 export const SITEMAPS: Record<string, () => Entry[]> = {
   pages: () =>
@@ -86,8 +90,12 @@ export const SITEMAPS: Record<string, () => Entry[]> = {
       ...templatesOf(kind).map((id) => ({ path: templateHref(id), lastmod: changed('src/lib/templates/catalog.ts', 'src/lib/templates/presets.ts'), changefreq: 'monthly' as const, priority: 0.7 })),
     ]),
   guides: () => getAllGuides().filter((g) => !PAGE_OWNED_GUIDES.has(g.slug)).map((g) => ({ path: `/${g.slug}`, lastmod: g.updatedAt, changefreq: 'monthly', priority: 0.8, images: g.image ? [g.image] : undefined })),
-  // Hindi versions of guides (/hi/<slug>); each page also carries hreflang links to its English guide.
-  hi: () => getHindiGuides().map((g) => ({ path: `/hi/${g.slug}`, lastmod: g.updatedAt, changefreq: 'monthly' as const, priority: 0.7, images: g.image ? [g.image] : undefined })),
+  // The Hindi version of every page above and below (/hi/…); each also carries hreflang links to its English page.
+  hi: () =>
+    ['pages', 'tools', 'templates', 'guides', 'blog']
+      .flatMap((name) => SITEMAPS[name]!())
+      .filter((e) => hasHindi(e.path))
+      .map((e) => ({ ...e, path: e.path === '/' ? '/hi' : `/hi${e.path}`, lastmod: e.lastmod && e.lastmod > HINDI_SINCE ? e.lastmod : HINDI_SINCE, priority: e.priority === undefined ? undefined : Math.max(0.3, e.priority - 0.1) })),
   blog: () => {
     const posts = getAllPosts();
     const entries: Entry[] = [

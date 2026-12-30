@@ -28,6 +28,10 @@ const faq: Faq[] = [
     a: 'From 1 April 2025, taxpayers with AATO of ₹10 crore or more are generally required to report invoices to the IRP within 30 days of the invoice date. Check the latest advisory on the e-invoice portal.',
   },
   {
+    q: 'What changes in e-invoicing from 1 January 2027?',
+    a: 'Notification 04/2026-Central Tax adds two kinds of self-invoice for businesses already covered: reverse-charge purchases from unregistered persons, and import of services. The turnover test stays the same. Check the notification with your accountant.',
+  },
+  {
     q: 'How does e-invoicing affect e-way bills?',
     a: 'Once an IRN is generated, the e-way bill can be generated from it, with Part A filled from the e-invoice data. You still add Part B (vehicle details) before the goods move.',
   },

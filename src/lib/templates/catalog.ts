@@ -128,7 +128,7 @@ export const CATEGORY_CONTENT: Record<DocumentKind, CategoryContent> = {
           heading: 'Sales invoice or tax invoice?',
           paragraphs: [
             '“Sales invoice” is the everyday business name. Under GST, a registered person making a taxable supply issues a tax invoice, which is a sales invoice that carries the particulars the GST rules ask for. So for most GST-registered sellers the sales invoice and the tax invoice are the same piece of paper.',
-            'Sellers who are not registered, or who supply only exempt goods, or who are under the composition scheme, generally issue a bill of supply instead and do not charge GST on it. Check which applies to you before choosing a format.',
+            'Registered sellers of exempt goods and composition dealers issue a bill of supply instead, with no GST charged on it. If you are not registered, a simple bill is enough. Check which applies to you before choosing a format.',
           ],
         },
         {
@@ -153,7 +153,7 @@ export const CATEGORY_CONTENT: Record<DocumentKind, CategoryContent> = {
     faq: [
       {
         q: 'What is a sales bill format?',
-        a: 'A sales bill is the everyday name for a sales invoice. If you are GST-registered and the sale is taxable, the format must be a tax invoice with the details Rule 46 requires; composition dealers and exempt supplies use a bill of supply instead. Use the GST tax invoice template for the first case and the simple sales invoice for the second.',
+        a: 'A sales bill is the everyday name for a sales invoice. If you are GST-registered and the sale is taxable, the format must be a tax invoice with the details Rule 46 requires. Composition dealers and sellers of exempt goods issue a bill of supply. If you are not registered under GST, the simple sales invoice is enough.',
       },
       {
         q: 'Which sales invoice template should I use?',
@@ -575,7 +575,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
         heading: 'When a simple bill is not enough',
         paragraphs: [
           'A simple bill stops being enough once you are registered under GST and make a taxable sale. The law then asks for a tax invoice with your GSTIN, HSN codes, tax rates and tax amounts. Registered sellers under the composition scheme, or selling only exempt goods, generally issue a bill of supply instead.',
-          'A bill of supply carries a declaration that no tax is collected. Check the current wording with your adviser before you print it.',
+          'A composition dealer’s bill of supply must also say that the seller is a composition taxable person and cannot collect tax. Check the exact wording with your adviser before you print it.',
           'If you are not registered, never add GST to your price or print a tax line. A person who is not registered is not allowed to collect tax, even “just to cover costs”.',
         ],
       },
@@ -844,7 +844,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
         paragraphs: [
           'An e-way bill is generally needed when a consignment worth more than ₹50,000 moves by road, and wholesale loads usually cross that line. It is generated on the official portal from your invoice number, date, value, HSN codes and GSTINs, so the invoice and the e-way bill must match exactly.',
           'Vehicle details go into Part B. Some states have set different limits for movement within the state, so confirm current rules with the eligibility checker before dispatch.',
-          'Validity runs from when Part B is first entered: generally 1 day for every 200 km for normal cargo. If the truck changes on the way, update Part B instead of generating a new e-way bill.',
+          'Validity runs from when Part B is first entered: generally 1 day for every 200 km or part of it for normal cargo. If the truck changes on the way, update Part B instead of generating a new e-way bill.',
         ],
         links: [
           { title: 'Documents required for an e-way bill', href: '/documents-required-for-eway-bill' },
@@ -868,7 +868,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
           'Billing in square metres while the packing list counts boxes, with no conversion shown.',
           'Putting the buyer’s customer under “Bill to” when your contract is with the distributor.',
           'Typing the vehicle number from memory; one wrong letter breaks the match with Part B.',
-          'Generating the e-way bill before the invoice is final, then changing the value. An e-way bill cannot be edited, only cancelled within 24 hours and generated again.',
+          'Generating the e-way bill before the invoice is final, then changing the value. Part A of an e-way bill cannot be edited: cancel it within 24 hours and generate it again.',
           'Leaving out the total package count, so a short delivery is hard to prove.',
         ],
       },
@@ -1389,7 +1389,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
           'HS code: India uses an 8-digit ITC(HS) code on the shipping bill; the first six digits are shared internationally, so the buyer’s customs reads the same base code.',
           'Marks and numbers: identical on the cartons, the invoice and the packing list.',
           'Consignee, buyer and notify party: copied exactly from the LC or the buyer’s order.',
-          'Incoterm and values: on CIF or CFR, show FOB value, freight and insurance separately.',
+          'Incoterm and values: on CFR show the FOB value and freight separately, on CIF the insurance as well.',
           'Exchange rate: customs converts values at the rate notified by CBIC for the relevant date, which can differ from your bank’s rate.',
           'Country of origin: India for goods made here; a certificate of origin may be needed for trade agreement benefits.',
         ],
@@ -1405,7 +1405,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
       {
         heading: 'FOB, CIF and the shipping bill',
         paragraphs: [
-          'FOB value covers the goods delivered on board at the port of loading; CIF adds freight and insurance to the destination port. If you sell on CIF or CFR terms, show FOB value, freight and insurance separately, because the export value declared on the shipping bill is generally on an FOB basis.',
+          'FOB value covers the goods delivered on board at the port of loading; CFR adds freight to the destination port, and CIF adds freight and insurance. If you sell on these terms, show each amount separately, because the export value declared on the shipping bill is generally on an FOB basis.',
           'Your customs broker (CHA) files the shipping bill from this invoice and the packing list, so descriptions, HS codes, quantities and values must match across all three. The buyer clears the goods at destination with the same invoice, so check that country’s customs requirements too.',
         ],
       },
@@ -1592,7 +1592,7 @@ export const TEMPLATE_CONTENT: Record<TemplateId, TemplateContent> = {
       },
       {
         q: 'Can I send a commercial order by courier instead of cargo?',
-        a: 'Often yes, for small and light consignments. Commercial exports by courier from India have their own customs rules and value limits, and your courier may ask for your IEC and GSTIN, so check with them before you book.',
+        a: 'Often yes, for small and light consignments. Commercial exports by courier from India have their own customs rules, which changed in 2026, and your courier may ask for your IEC and GSTIN, so check with them before you book.',
       },
       {
         q: 'Can I mark a business shipment as a gift to save duty?',

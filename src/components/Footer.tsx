@@ -8,12 +8,14 @@ const COLS = [
   {
     title: 'Product',
     links: [
+      { label: 'GST billing software', href: '/gst-billing-software' },
+      { label: 'E-invoice software', href: '/einvoice-generation' },
       { label: 'E-way bill generator', href: '/eway-bill-generator' },
       { label: 'Bulk e-way bill generation', href: '/bulk-eway-bill-generation' },
+      { label: 'Product catalogue maker', href: '/product-catalogue-maker' },
       { label: 'Features', href: '/features' },
       { label: 'How it works', href: '/how-it-works' },
       { label: 'Manage e-way bills', href: '/eway-bill-management-app' },
-      { label: 'E-invoice (IRN)', href: '/einvoice-generation' },
       { label: 'API login setup', href: '/eway-bill-api-setup' },
       { label: 'Pricing', href: '/pricing' },
       { label: 'Compare', href: '/compare' },
@@ -87,7 +89,7 @@ export default function Footer() {
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo light />
           <p className="mt-4 max-w-xs text-sm leading-6">
-            EwayEasy (E-Way Easy) is e-way bill software for Indian businesses, on the web and Android: invoice, review, generate, one bill or many.
+            EwayEasy (E-Way Easy) is GST billing software for Indian businesses, on the web and Android: GST invoices, e-invoices, e-way bills and your product catalogue.
           </p>
           {SUPPORT_EMAIL && (
             <p className="mt-4 text-sm">
@@ -121,7 +123,7 @@ export default function Footer() {
             <a className="underline" href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer">e-way bill portal</a>.
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p>© {new Date().getFullYear()} EwayEasy · Built with care in Nani Bhagedi, Gujarat, by <a href="/about" className="underline hover:text-white">Meet Akabari</a>.</p>
+            <p>© {new Date().getFullYear()} EwayEasy · Built with care in Nani Bhagedi, Gujarat, by <Link href="/about" className="underline hover:text-white">Meet Akabari</Link>.</p>
             <ul className="flex flex-wrap gap-4">
               <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
               <li><Link href="/terms-and-conditions" className="hover:text-white">Terms</Link></li>
